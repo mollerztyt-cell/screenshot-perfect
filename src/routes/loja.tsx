@@ -38,7 +38,7 @@ const products = [
   {
     id: "mobile",
     title: "Mobile",
-    description: "O sistema do Vyron Launcher no seu celular Android.",
+    description: "Jogue no Android por transmissão do seu PC com o Vyron Launcher.",
     priceLabel: "Uma vez só",
     price: "R$ 49,90",
     image: "/images/vyron-mobile.webp",
@@ -56,6 +56,40 @@ const products = [
     buttonClass: "bg-foreground text-background",
   },
 ];
+
+// Positions use the 758 × 468 coordinate system of the phone artwork.
+const floatingCovers = [
+  { id: 4000, x: 322, y: 98, angle: -12, width: 104 },
+  { id: 730, x: 247, y: 229, angle: -13, width: 120 },
+  { id: 1142710, x: 674, y: 168, angle: 21, width: 112 },
+  { id: 570, x: 615, y: 344, angle: 22, width: 126 },
+];
+
+function MobileArtwork({ src }: { src: string }) {
+  return (
+    <div aria-hidden="true" className="absolute inset-0 p-[clamp(10px,1.5dvh,20px)]">
+      <svg viewBox="0 0 758 468" preserveAspectRatio="xMaxYMid meet" className="size-full">
+        <image href={src} width="758" height="468" />
+        {floatingCovers.map(({ id, x, y, angle, width }) => (
+          <g key={id} transform={`translate(${x} ${y}) rotate(${angle})`}>
+            <rect x={-width / 2 - 3} y={-width * .75 - 3} width={width + 6} height={width * 1.5 + 6}
+              rx="9" fill="#160b29" stroke="#c36aff" strokeWidth="2" />
+            <image href={`/images/mobile/${id}.jpg`} x={-width / 2} y={-width * .75}
+              width={width} height={width * 1.5} />
+          </g>
+        ))}
+        <g transform="matrix(1 .21 -.34 .97 379 146)">
+          <rect width="177" height="226" rx="10" fill="#100a19" />
+          {[362890, 1229490, 1366540].map((id, index) => (
+            <image key={id} href={`/images/mobile/${id}.jpg`} x="5" y={5 + index * 73}
+              width="167" height="68" />
+          ))}
+        </g>
+      </svg>
+      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/10 to-transparent" />
+    </div>
+  );
+}
 
 function LojaPage() {
   return (
@@ -75,9 +109,11 @@ function LojaPage() {
               <div className="absolute inset-y-0 right-0 w-[64%] bg-[radial-gradient(ellipse_at_center,#44216d88,transparent_70%)]">
                 <Image src={p.image} alt="" fill className="object-contain" />
               </div>
+            ) : p.id === "mobile" ? (
+              <MobileArtwork src={p.image} />
             ) : (
               <>
-                <Image src={p.image} alt="" fill style={p.id === "mobile" ? { padding: "clamp(10px, 1.5dvh, 20px)" } : undefined} sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain object-right transition-[filter] duration-300 group-hover:brightness-110 motion-reduce:transition-none" />
+                <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain object-right transition-[filter] duration-300 group-hover:brightness-110 motion-reduce:transition-none" />
                 <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,black_0%,rgba(0,0,0,.83)_30%,transparent_68%)]" />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
               </>
