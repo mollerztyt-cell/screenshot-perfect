@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Gamepad2, Smartphone, Wifi } from "lucide-react";
+import { ArrowRight, Gamepad2, LockKeyhole, Smartphone, Wifi } from "lucide-react";
 import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
 
@@ -50,9 +50,27 @@ function CelularPage() {
             enquanto você joga do sofá ou da cama, com os mesmos saves.
           </p>
 
-          <div className="mt-8 flex flex-col items-start gap-3.5">
+          <div className="mt-7 flex flex-col items-start gap-4">
+            <div
+              id="mobile-comfort-requirement"
+              className="flex w-full max-w-[28rem] items-center gap-3 rounded-xl border border-gold/35 bg-gold/8 px-3.5 py-3 text-left"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-gold/25 bg-gold/10 text-gold">
+                <LockKeyhole className="size-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-gold">
+                  Requisito obrigatório
+                </p>
+                <p className="mt-1 text-sm leading-snug text-foreground">
+                  Para jogar no celular, você precisa ter o{" "}
+                  <strong className="font-bold text-gold">Vyron Comfort.</strong>
+                </p>
+              </div>
+            </div>
             <Link
               to="/loja"
+              aria-describedby="mobile-comfort-requirement"
               className="vyron-mobile-sale-cta group inline-flex items-center justify-between gap-5 rounded-full px-7 py-4 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Quero jogar no celular
@@ -61,9 +79,6 @@ function CelularPage() {
                 aria-hidden="true"
               />
             </Link>
-            <p className="text-sm text-muted-foreground">
-              Requer o <span className="font-semibold text-foreground">Vyron Comfort</span>
-            </p>
           </div>
         </div>
 
