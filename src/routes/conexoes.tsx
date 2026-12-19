@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/conexoes")({
   component: ConexoesPage,
@@ -55,31 +55,55 @@ function segment(x: number, y: number) {
 function ConexoesPage() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [motionOverride, setMotionOverride] = useState<boolean | null>(null);
+  const [motion, setMotion] = useState(true);
+  const orbitRef = useRef<SVGSVGElement>(null);
+
+  // Drive the small SVG effects directly rather than relying on CSS dash animations.
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-  const motion = motionOverride ?? !reducedMotion;
+    const svg = orbitRef.current;
+    if (!svg || !motion) return;
+
+    const orbitParticles = Array.from(svg.querySelectorAll<SVGGElement>("[data-orbit-particle]"));
+    const signals = Array.from(svg.querySelectorAll<SVGGElement>("[data-signal]"));
+    const glow = svg.querySelector<SVGCircleElement>("[data-core-glow]");
+    let frame = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      orbitParticles.forEach((particle, i) => {
+        const angle = (elapsed / 11500 + i / orbitParticles.length) * Math.PI * 2;
+        particle.setAttribute("transform", `translate(${CX + 455 * Math.cos(angle)} ${CY + 302 * Math.sin(angle)})`);
+      });
+      signals.forEach((signal, i) => {
+        const phase = ((elapsed + i * 510) % 2800) / 2800;
+        const link = segment(nodes[i].x, nodes[i].y);
+        const dx = link.x2 - link.x1;
+        const dy = link.y2 - link.y1;
+        const opacity = Math.min(1, phase * 9, (1 - phase) * 9);
+        signal.setAttribute("transform", `translate(${link.x1 + dx * phase} ${link.y1 + dy * phase}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`);
+        signal.setAttribute("opacity", String(opacity));
+      });
+      glow?.setAttribute("opacity", String(0.65 + 0.35 * Math.sin(elapsed / 4000 * Math.PI * 2)));
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [motion]);
   const active = nodes.find((node) => node.id === (hovered ?? focused));
   return (
     <div className="flex min-h-full flex-col px-6 pt-6 pb-6 lg:px-7">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-3xl font-bold tracking-tight">Conexões</h1>
-        {reducedMotion && (
-          <button
-            type="button"
-            className="connections-motion-toggle"
-            aria-pressed={motion}
-            onClick={() => setMotionOverride(!motion)}
-          >
-            {motion ? "Reduzir animações" : "Ativar animações"}
-          </button>
-        )}
+        <button
+          type="button"
+          className="connections-motion-toggle"
+          aria-pressed={motion}
+          onClick={() => setMotion((enabled) => !enabled)}
+        >
+          {motion ? "Pausar efeitos" : "Ativar efeitos"}
+        </button>
       </div>
 
       <div className="connections-layout flex flex-1 items-center justify-center">
@@ -93,11 +117,11 @@ function ConexoesPage() {
             aspectRatio: `${W} / ${H}`,
           }}
         >
-          <svg viewBox={`0 0 ${W} ${H}`} className="connections-orbit absolute inset-0 size-full" aria-hidden="true">
+          <svg ref={orbitRef} viewBox={`0 0 ${W} ${H}`} className="connections-orbit absolute inset-0 size-full" aria-hidden="true" style={{ pointerEvents: "none", overflow: "visible" }}>
             <defs>
               <radialGradient id="core-glow">
-                <stop offset="0%" stopColor="oklch(0.55 0.25 300)" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="oklch(0.55 0.25 300)" stopOpacity="0" />
+                <stop offset="0%" stopColor={active ? `rgb(${active.glow})` : "#9a48ff"} stopOpacity="0.75" />
+                <stop offset="100%" stopColor={active ? `rgb(${active.glow})` : "#9a48ff"} stopOpacity="0" />
               </radialGradient>
             </defs>
             <ellipse
@@ -109,67 +133,59 @@ function ConexoesPage() {
               stroke="rgb(168 122 255 / 0.25)"
               strokeWidth={1.5}
             />
-            {[0, 1, 2].map((i) => (
-              <ellipse
+            {motion && [0, 1, 2].map((i) => (
+              <g
                 key={i}
-                cx={CX}
-                cy={CY}
-                rx={455}
-                ry={302}
-                fill="none"
-                stroke="rgb(200 155 255 / 0.95)"
-                strokeWidth={4.5}
-                strokeLinecap="round"
-                pathLength={100}
-                strokeDasharray="1.15 98.85"
-                className="orbit-particle"
-                style={{ animationDelay: `${-i * 5.3}s` }}
-              />
+                data-orbit-particle={i}
+                transform={`translate(${CX + 455 * Math.cos(i * Math.PI * 2 / 3)} ${CY + 302 * Math.sin(i * Math.PI * 2 / 3)})`}
+              >
+                <circle r={11} fill="#a66fff" opacity={0.14} />
+                <circle r={6} fill="#bd8cff" opacity={0.45} />
+                <circle r={3.8} fill="#e1caff" />
+              </g>
             ))}
-            <circle cx={CX} cy={CY} r={215} fill="url(#core-glow)" className="core-glow" />
-            <circle cx={CX} cy={CY} r={150} className="core-tint" />
+            <circle cx={CX} cy={CY} r={220} fill="url(#core-glow)" data-core-glow opacity={motion ? 0.85 : 0.7} />
             {nodes.map((n, i) => {
               const s = segment(n.x, n.y);
               const color = `rgb(${n.glow})`;
+              const highlighted = active?.id === n.id;
               return (
-                <g key={n.id} data-link={n.id} data-active={active?.id === n.id ? "true" : "false"} className="conn-link">
+                <g
+                  key={n.id}
+                  data-link={n.id}
+                  data-active={highlighted ? "true" : "false"}
+                  style={{ opacity: active && !highlighted ? 0.43 : 1, transition: motion ? "opacity 260ms ease" : "none" }}
+                >
                   <line
                     {...s}
-                    className="conn-base"
-                    stroke="rgb(184 157 239 / 0.34)"
+                    stroke="rgb(184 157 239 / 0.38)"
                     strokeWidth={1.6}
                     strokeDasharray="1.5 7"
                     strokeLinecap="round"
+                    opacity={highlighted ? 0.15 : 1}
                   />
                   <line
                     {...s}
-                    className="connection-pulse"
-                    style={{ animationDelay: `${-i * 0.65}s` }}
                     stroke={color}
-                    strokeWidth={3.4}
+                    strokeWidth={11}
                     strokeLinecap="round"
-                    pathLength={100}
-                    strokeDasharray="12 88"
+                    style={{ opacity: highlighted ? 0.27 : 0, transition: motion ? "opacity 250ms ease" : "none", filter: "blur(3px)" }}
                   />
                   <line
                     {...s}
-                    className="conn-halo"
-                    stroke={color}
-                    strokeWidth={10}
-                    strokeLinecap="round"
-                    pathLength={100}
-                    strokeDasharray="100 100"
-                  />
-                  <line
-                    {...s}
-                    className="conn-beam"
-                    style={{ color }}
                     stroke={color}
                     strokeWidth={3}
                     strokeLinecap="round"
-                    pathLength={100}
-                    strokeDasharray="100 100"
+                    style={{ opacity: highlighted ? 1 : 0, transition: motion ? "opacity 250ms ease" : "none", filter: `drop-shadow(0 0 4px ${color})` }}
                   />
+                  {motion && (
+                    <g data-signal={i} transform={`translate(${s.x1} ${s.y1})`} opacity={0}>
+                      <line x1={-22} x2={0} y1={0} y2={0} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.7} />
+                      <circle r={8} fill={color} opacity={0.25} />
+                      <circle r={4} fill={color} />
+                      <circle r={1.6} fill="white" opacity={0.9} />
+                    </g>
+                  )}
                 </g>
               );
             })}
@@ -188,6 +204,8 @@ function ConexoesPage() {
               className="core-logo h-auto mix-blend-screen"
               style={{
                 width: "calc(var(--u) * 200)",
+                transform: active ? "scale(1.09)" : "scale(1)",
+                filter: active ? `drop-shadow(0 0 18px rgb(${active.glow} / 0.6))` : "none",
                 maskImage: "radial-gradient(ellipse 50% 50% at center, #000 62%, transparent 100%)",
                 WebkitMaskImage:
                   "radial-gradient(ellipse 50% 50% at center, #000 62%, transparent 100%)",
@@ -208,7 +226,7 @@ function ConexoesPage() {
                 data-node={n.id}
                 data-active={active?.id === n.id ? "true" : "false"}
                 className="store-li absolute"
-                style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%` }}
+                style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%`, opacity: active && active.id !== n.id ? 0.69 : 1 }}
               >
                 <StoreNode
                   node={n}
