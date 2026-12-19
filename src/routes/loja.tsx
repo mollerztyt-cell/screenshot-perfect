@@ -11,7 +11,7 @@ import Image from "@/components/arena/image";
 import { ArrowRight, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const accents = ["#f5c518", "#a36aff", "#69dba4", "#e9c878"];
+const accents = ["#f5c518", "#a36aff", "#69dba4", "#faf9ff"];
 
 const products = [
   {
@@ -51,7 +51,7 @@ const products = [
     description: "Uma licença do Vyron para presentear um amigo ou alguém da família.",
     priceLabel: "Cada uma",
     price: "R$ 69,90",
-    image: "/images/vyron-gift.webp",
+    image: "/images/vyron-gift-card.webp",
     priceClass: "text-foreground",
     buttonClass: "bg-foreground text-background",
   },
@@ -71,12 +71,20 @@ function LojaPage() {
             style={{ animationDelay: `${i * 70}ms`, "--shop-accent": accents[i] } as CSSProperties}
             className="rise-in group relative isolate flex min-h-[250px] w-full sm:min-h-[300px] lg:min-h-[clamp(240px,calc(50dvh-64px),38vw)] overflow-hidden rounded-3xl border border-white/10 bg-black transition-[border-color,box-shadow] duration-300 hover:border-[var(--shop-accent)] focus-within:border-[var(--shop-accent)] hover:shadow-[0_0_24px_color-mix(in_srgb,var(--shop-accent)_18%,transparent)] motion-reduce:animate-none"
           >
-            <Image src={p.image} alt="" fill style={p.id === "mobile" || p.id === "licenca" ? { padding: "clamp(10px, 1.5dvh, 20px)" } : undefined} sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain object-right transition-[filter] duration-300 group-hover:brightness-110 motion-reduce:transition-none" />
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,black_0%,rgba(0,0,0,.83)_30%,transparent_68%)]" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-            <div className="relative z-10 flex w-[58%] flex-col justify-between gap-4 py-4 pl-4 xl:py-5 xl:pl-5">
+            {p.id === "licenca" ? (
+              <div className="absolute inset-y-0 right-0 w-[64%] bg-[radial-gradient(ellipse_at_center,#44216d88,transparent_70%)]">
+                <Image src={p.image} alt="" fill className="object-contain" />
+              </div>
+            ) : (
+              <>
+                <Image src={p.image} alt="" fill style={p.id === "mobile" ? { padding: "clamp(10px, 1.5dvh, 20px)" } : undefined} sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain object-right transition-[filter] duration-300 group-hover:brightness-110 motion-reduce:transition-none" />
+                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,black_0%,rgba(0,0,0,.83)_30%,transparent_68%)]" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+              </>
+            )}
+            <div className={cn("relative z-10 flex flex-col justify-between gap-4 py-4 pl-4 xl:py-5 xl:pl-5", p.id === "licenca" ? "w-[44%] sm:w-[40%]" : "w-[58%]")}>
               <div>
-                <h2 className="text-[clamp(1.25rem,1.65vw,1.75rem)] font-extrabold tracking-tight text-balance">{p.title}</h2>
+                <h2 className="text-[clamp(1.25rem,1.65vw,1.75rem)] font-extrabold tracking-tight text-balance">{p.id === "licenca" ? <span className="block max-w-min text-[clamp(1.3rem,2.3vw,3rem)] leading-none">{p.title}</span> : p.title}</h2>
                 <p className="mt-2 max-w-[220px] text-[13px] leading-snug text-white [text-shadow:0_1px_4px_black]">{p.description}</p>
               </div>
               <div>
