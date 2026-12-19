@@ -7,10 +7,15 @@ export const Route = createFileRoute("/consoles")({
 });
 
 import { ConsoleGrid } from "@/components/arena/console-grid";
+import { useRef } from "react";
+import { useConsoleWheel } from "@/hooks/use-console-wheel";
 
 function ConsolesPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useConsoleWheel(pageRef);
+
   return (
-    <div className="px-6 pt-8 pb-16 lg:px-12 xl:px-20 2xl:px-28">
+    <div ref={pageRef} className="px-6 pt-8 pb-16 lg:px-12 xl:px-20 2xl:px-28">
       <h1 className="sr-only">Consoles</h1>
       <ConsoleGrid />
     </div>
