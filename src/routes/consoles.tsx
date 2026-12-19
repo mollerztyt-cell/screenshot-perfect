@@ -10,7 +10,7 @@ import { ConsoleGrid } from "@/components/arena/console-grid";
 
 function ConsolesPage() {
   return (
-    <div className="px-6 pt-8 pb-16 lg:px-40">
+    <div className="px-6 pt-8 pb-16 lg:px-12 xl:px-20 2xl:px-28">
       <h1 className="sr-only">Consoles</h1>
       <ConsoleGrid />
     </div>

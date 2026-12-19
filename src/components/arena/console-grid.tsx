@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { consoles, type ConsoleLogo } from "@/lib/data";
+import { consoleLogos } from "@/lib/console-logos";
 import { cn } from "@/lib/utils";
 import { ToastButton } from "@/components/arena/toast-button";
 
@@ -14,6 +15,40 @@ const styleClass: Record<NonNullable<ConsoleLogo["style"]> | "default", string> 
   tight: "font-black tracking-tighter",
   outline: "font-black tracking-widest",
 };
+
+function ConsoleMark({ console: c, eager }: { console: ConsoleLogo; eager: boolean }) {
+  const logo = consoleLogos[c.name];
+  const [failed, setFailed] = useState(false);
+
+  if (!logo || failed) {
+    return (
+      <span
+        aria-hidden="true"
+        className={cn("relative text-center text-xl leading-tight", styleClass[c.style ?? "default"])}
+        style={{ color: c.color }}
+      >
+        {c.name}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={logo.src}
+      alt=""
+      width={176}
+      height={96}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      draggable={false}
+      onError={() => setFailed(true)}
+      className={cn(
+        "relative h-24 w-44 max-w-full object-contain transition-[transform,scale] duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105",
+        logo.blend && "mix-blend-screen",
+      )}
+    />
+  );
+}
 
 export function ConsoleGrid() {
   const [query, setQuery] = useState("");
@@ -42,29 +77,21 @@ export function ConsoleGrid() {
       </div>
 
       <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3 xl:grid-cols-6">
-        {filtered.map((c) => (
+        {filtered.map((c, index) => (
           <li key={c.name}>
             <ToastButton
+              aria-label={c.name}
               message={c.name}
               description="Abrindo a biblioteca desse console..."
-              className="group relative flex h-48 w-full items-center justify-center rounded-3xl transition"
+              className="group relative flex h-48 w-full items-center justify-center rounded-3xl px-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary"
               style={{ ["--glow" as string]: c.color }}
             >
               <span
-                className="absolute inset-6 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-25"
+                className="absolute inset-6 rounded-full opacity-0 blur-3xl transition-opacity duration-200 group-hover:opacity-20 group-focus-visible:opacity-20 motion-reduce:transition-none"
                 style={{ background: c.color }}
                 aria-hidden="true"
               />
-              <span
-                className={cn(
-                  "relative text-center text-2xl leading-none uppercase transition-transform duration-300 group-hover:scale-110",
-                  styleClass[c.style ?? "default"],
-                  c.style === "outline" && "rounded-md border-2 px-3 py-2",
-                )}
-                style={{ color: c.color, borderColor: c.color }}
-              >
-                {c.name}
-              </span>
+              <ConsoleMark key={c.name} console={c} eager={index < 12} />
             </ToastButton>
           </li>
         ))}
