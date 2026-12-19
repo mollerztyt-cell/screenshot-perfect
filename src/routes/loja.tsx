@@ -59,10 +59,10 @@ const products = [
 
 // Positions use the 758 × 468 coordinate system of the phone artwork.
 const floatingCovers = [
-  { id: 4000, x: 322, y: 98, angle: -12, width: 104 },
-  { id: 730, x: 247, y: 229, angle: -13, width: 120 },
-  { id: 1142710, x: 674, y: 168, angle: 21, width: 112 },
-  { id: 570, x: 615, y: 344, angle: 22, width: 126 },
+  { id: 2050650, x: 322, y: 98, angle: -12, width: 104 },
+  { id: 271590, x: 247, y: 229, angle: -13, width: 120 },
+  { id: 1174180, x: 674, y: 168, angle: 21, width: 112 },
+  { id: 1593500, x: 615, y: 344, angle: 22, width: 126 },
 ];
 
 function MobileArtwork({ src }: { src: string }) {
@@ -80,7 +80,7 @@ function MobileArtwork({ src }: { src: string }) {
         ))}
         <g transform="matrix(1 .21 -.34 .97 379 146)">
           <rect width="177" height="226" rx="10" fill="#100a19" />
-          {[362890, 1229490, 1366540].map((id, index) => (
+          {[1091500, 1245620, 814380].map((id, index) => (
             <image key={id} href={`/images/mobile/${id}.jpg`} x="5" y={5 + index * 73}
               width="167" height="68" />
           ))}
