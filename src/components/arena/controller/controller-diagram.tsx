@@ -8,7 +8,7 @@ const faceLabels: Record<PadKind, [string, string, string, string]> = {
   generic: ["A", "B", "X", "Y"],
 };
 
-const IDLE = "#585466";
+const IDLE = "#6b637a";
 const ACTIVE = "var(--color-primary)";
 const SHELL = "M128 56 h264 q82 0 106 112 l14 112 q10 84 -56 84 q-42 0 -76 -62 l-36 -58 h-168 l-36 58 q-34 62 -76 62 q-66 0 -56 -84 l14 -112 q24 -112 106 -112 z";
 
@@ -39,13 +39,13 @@ export function ControllerDiagram({ pad, className }: Props) {
   return (
     <svg
       viewBox="0 -18 520 398"
-      className={cn("w-full", className)}
+      className={cn("pad-controller-diagram w-full", className)}
       role="img"
       aria-label={pad ? `Diagrama do ${pad.id}` : "Diagrama do controle"}
     >
       <defs>
         <linearGradient id="pad-body" x1="0%" y1="0%" x2="18%" y2="100%">
-          <stop offset="0%" stopColor="#3d3949" />
+          <stop offset="0%" stopColor="#474151" />
           <stop offset="14%" stopColor="#302d3b" />
           <stop offset="44%" stopColor="#1a1923" />
           <stop offset="78%" stopColor="#111018" />
@@ -56,12 +56,12 @@ export function ControllerDiagram({ pad, className }: Props) {
           <stop offset="100%" stopColor="#8c48ff" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="pad-key" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#55515f" />
+          <stop offset="0%" stopColor="#65606f" />
           <stop offset="28%" stopColor="#3a3744" />
           <stop offset="100%" stopColor="#1e1c27" />
         </linearGradient>
         <radialGradient id="pad-stick" cx="35%" cy="25%" r="80%">
-          <stop offset="0%" stopColor="#5b5765" />
+          <stop offset="0%" stopColor="#686272" />
           <stop offset="64%" stopColor="#34313e" />
           <stop offset="100%" stopColor="#17151f" />
         </radialGradient>
@@ -87,7 +87,7 @@ export function ControllerDiagram({ pad, className }: Props) {
           <g key={t.i}>
             <text x={t.x + 55} y="-2" textAnchor="middle" fontSize="10" fontWeight="600" fill="#a8a3b5">{t.label}</text>
             <rect x={t.x} y="6" width="110" height="12" rx="6" fill="#24222e" stroke="#4e495d" />
-            <rect x={t.x} y="6" width={110 * v(t.i)} height="12" rx="6" fill={ACTIVE} />
+            <rect x={t.x} y="6" width={110 * v(t.i)} height="12" rx="6" fill={ACTIVE} data-pad-lit={v(t.i) > 0.02 ? "true" : "false"} />
           </g>
         ))}
 
@@ -97,6 +97,7 @@ export function ControllerDiagram({ pad, className }: Props) {
           strokeWidth="6"
           strokeLinecap="round"
           stroke={stroke(on(4))}
+          data-pad-lit={on(4) ? "true" : "false"}
         />
         <path
           d="M312 56 q4-26 40-26 h40 q38 0 42 26"
@@ -104,6 +105,7 @@ export function ControllerDiagram({ pad, className }: Props) {
           strokeWidth="6"
           strokeLinecap="round"
           stroke={stroke(on(5))}
+          data-pad-lit={on(5) ? "true" : "false"}
         />
 
         {!pad && <path d={SHELL} className="pad-shell-glow" fill="none" stroke="#a26aff" strokeWidth="6" aria-hidden="true" />}
@@ -136,6 +138,7 @@ export function ControllerDiagram({ pad, className }: Props) {
             height="22"
             rx="4"
             fill={on(d.i) ? ACTIVE : "url(#pad-key)"}
+            data-pad-lit={on(d.i) ? "true" : "false"}
             stroke={on(d.i) ? "#b995ff" : "#4e4859"}
             strokeWidth=".65"
           />
@@ -148,7 +151,8 @@ export function ControllerDiagram({ pad, className }: Props) {
           width="24"
           height="10"
           rx="5"
-          fill={on(8) ? ACTIVE : "#45414e"}
+          fill={on(8) ? ACTIVE : "#565062"}
+          data-pad-lit={on(8) ? "true" : "false"}
         />
         <rect
           x="282"
@@ -156,13 +160,15 @@ export function ControllerDiagram({ pad, className }: Props) {
           width="24"
           height="10"
           rx="5"
-          fill={on(9) ? ACTIVE : "#45414e"}
+          fill={on(9) ? ACTIVE : "#565062"}
+          data-pad-lit={on(9) ? "true" : "false"}
         />
         <circle
           cx="260"
           cy="168"
           r="12"
           fill={on(16) ? ACTIVE : "#1a1823"}
+          data-pad-lit={on(16) ? "true" : "false"}
           stroke={stroke(on(16))}
           strokeWidth="2"
         />
@@ -171,7 +177,7 @@ export function ControllerDiagram({ pad, className }: Props) {
         {face.map((b) => (
           <g key={b.i}>
             <circle cx={b.cx} cy={b.cy + 1.5} r="17.4" fill="#100e17" stroke="#514858" strokeOpacity=".75" />
-            <circle cx={b.cx} cy={b.cy} r="15" fill={on(b.i) ? ACTIVE : "url(#pad-key)"} stroke={on(b.i) ? "#c6a2ff" : "#56515f"} strokeWidth="1.1" />
+            <circle cx={b.cx} cy={b.cy} r="15" data-pad-lit={on(b.i) ? "true" : "false"} fill={on(b.i) ? ACTIVE : "url(#pad-key)"} stroke={on(b.i) ? "#c6a2ff" : "#71677c"} strokeWidth="1.1" />
             <path d={`M${b.cx - 10} ${b.cy - 6} Q${b.cx} ${b.cy - 16} ${b.cx + 10} ${b.cy - 6}`} fill="none" stroke="#e3d3fa" strokeOpacity={on(b.i) ? ".35" : ".18"} strokeWidth="1" strokeLinecap="round" />
             <text
               x={b.cx}
@@ -179,7 +185,7 @@ export function ControllerDiagram({ pad, className }: Props) {
               textAnchor="middle"
               fontSize="14"
               fontWeight="700"
-              fill={on(b.i) ? "var(--color-primary-foreground)" : "#d5d1df"}
+              fill={on(b.i) ? "var(--color-primary-foreground)" : "#e8e0ed"}
             >
               {b.label}
             </text>
@@ -207,6 +213,7 @@ export function ControllerDiagram({ pad, className }: Props) {
               cy={226 + axis(s.y)}
               r="20"
               fill={on(s.press) ? ACTIVE : "url(#pad-stick)"}
+              data-pad-lit={on(s.press) || Math.abs(axis(s.x)) + Math.abs(axis(s.y)) > 1 ? "true" : "false"}
               stroke={Math.abs(axis(s.x)) + Math.abs(axis(s.y)) > 1 ? ACTIVE : IDLE}
               strokeWidth="2"
             />

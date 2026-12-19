@@ -12,11 +12,11 @@ function Stick({ label, x, y }: { label: string; x: number | undefined; y: numbe
     <div className="pad-stick-diagnostic">
       <p className="text-xs font-medium text-muted-foreground">{label}</p>
       <svg viewBox="0 0 100 100" className="pad-stick-crosshair" role="img" aria-label={available ? `Posição do analógico ${label}: X ${x.toFixed(2)}, Y ${y.toFixed(2)}` : `Analógico ${label} aguardando dados`}>
-        <circle cx="50" cy="50" r="43" fill="#101018" stroke="#514362" strokeWidth="1" />
-        <circle cx="50" cy="50" r="28" fill="none" stroke="#40344e" strokeDasharray="2 4" />
-        <path d="M7 50H93 M50 7V93" stroke="#40344e" strokeWidth="0.8" />
-        <circle cx="50" cy="50" r="2" fill="#82708f" />
-        {available && <circle cx={50 + clamp(x) * 38} cy={50 + clamp(y) * 38} r="5.5" fill="#ae7bff" stroke="#e3ceff" strokeWidth="1" style={{ filter: "drop-shadow(0 0 5px #995aff)" }} />}
+        <circle cx="50" cy="50" r="43" fill="#171321" stroke="#76618d" strokeWidth="1.25" />
+        <circle cx="50" cy="50" r="28" fill="none" stroke="#534465" strokeDasharray="2 4" />
+        <path d="M7 50H93 M50 7V93" stroke="#69587c" strokeWidth="0.9" />
+        <circle cx="50" cy="50" r="2" fill="#b2a0ce" />
+        {available && <circle cx={50 + clamp(x) * 38} cy={50 + clamp(y) * 38} r="6.5" fill="#b990ff" stroke="#e3ceff" strokeWidth="1" style={{ filter: "drop-shadow(0 0 5px #995aff)" }} />}
       </svg>
       <p className="font-mono text-[11px] tabular-nums text-muted-foreground">
         {available ? `X ${x.toFixed(2)} · Y ${y.toFixed(2)}` : "X — · Y —"}

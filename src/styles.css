@@ -718,15 +718,35 @@ a:active {
   color:#b8afca; font-size:11px; font-weight:600;
   transition: background 90ms ease, border-color 90ms ease, box-shadow 90ms ease;
 }
-.pad-input-key[data-available="false"] { color:#766b86; background:rgb(158 130 207 / .025); }
-.pad-input-key[data-pressed="true"] { color:#fff; background:#7c42e0; border-color:#c29aff; box-shadow:0 0 11px rgb(155 85 255 / .42); }
+.pad-input-key[data-available="false"] { color:#978ba9; background:rgb(158 130 207 / .045); }
+.pad-input-key[data-pressed="true"] { color:#fff; background:#8d4ef1; border-color:#dac0ff; box-shadow:0 0 15px rgb(155 85 255 / .65), inset 0 1px 3px rgb(255 255 255 /.2); transition-duration:0ms; }
 .pad-sticks-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:10px; }
 .pad-stick-diagnostic { min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
-.pad-stick-crosshair { width:100%; max-width:83px; height:83px; }
+.pad-stick-crosshair { width:100%; max-width:98px; height:98px; }
 .pad-trigger-readings { display:grid; gap:19px; margin-top:17px; }
 .pad-trigger-reading { display:grid; gap:8px; }
-.pad-trigger-meter { height:8px; overflow:hidden; border-radius:999px; border:1px solid rgb(170 141 223 / .13); background:rgb(158 130 207 / .07); }
+.pad-trigger-meter { height:11px; overflow:hidden; border-radius:999px; border:1px solid rgb(170 141 223 / .24); background:rgb(158 130 207 / .11); }
 .pad-trigger-meter > div { height:100%; border-radius:inherit; background:linear-gradient(90deg,#7142e5,#ba87ff); box-shadow:0 0 8px rgb(157 83 255 /.55); }
 .pad-connection-help { background:rgb(155 130 205 / .025); }
 @media (max-width: 1200px) { .pad-diagnostics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .pad-diagnostic-card:last-child { grid-column:1/-1; min-height:auto; } .pad-trigger-readings { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 720px) { .pad-diagnostics-grid { grid-template-columns:minmax(0,1fr); } .pad-trigger-readings { grid-template-columns:1fr; } }
+
+.pad-controller-diagram [data-pad-lit] {
+  transition: fill 100ms ease, stroke 100ms ease, filter 150ms ease;
+}
+.pad-controller-diagram [data-pad-lit="true"] {
+  filter: drop-shadow(0 0 6px rgb(162 101 255 / .9));
+  transition-duration: 0ms;
+}
+.pad-vibration-button {
+  cursor: pointer;
+  color: #e2d2ff;
+  background: rgb(143 88 237 / .16);
+  border: 1px solid rgb(174 128 255 / .35);
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.pad-vibration-button:hover:not(:disabled), .pad-vibration-button:focus-visible {
+  background: rgb(143 88 237 / .28);
+  border-color: rgb(198 160 255 / .7);
+}
+.pad-vibration-button:disabled { cursor: wait; opacity: .65; }

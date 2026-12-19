@@ -10,6 +10,7 @@ export type PadState = {
   kind: PadKind;
   values: number[];
   axes: number[];
+  canRumble?: boolean;
 };
 
 export const padKindLabel: Record<PadKind, string> = {
@@ -36,6 +37,13 @@ export function getPadKind(id: string): PadKind {
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
+function supportsRumble(pad: Gamepad): boolean {
+  const actuator = pad.vibrationActuator;
+  if (!actuator || typeof actuator.playEffect !== "function") return false;
+  const effects = (actuator as typeof actuator & { effects?: readonly string[] }).effects;
+  return !effects || effects.includes("dual-rumble");
+}
+
 function readPads(): PadState[] {
   return Array.from(navigator.getGamepads?.() ?? [])
     .filter((p): p is Gamepad => !!p)
@@ -43,16 +51,23 @@ function readPads(): PadState[] {
       id: p.id,
       index: p.index,
       kind: getPadKind(p.id),
+      canRumble: supportsRumble(p),
       values: p.buttons.map((b, index) => round(index === 6 || index === 7 ? b.value : b.pressed ? Math.max(b.value, 1) : b.value)),
       axes: p.axes.map((a) => (Math.abs(a) < 0.08 ? 0 : round(a))),
     }));
 }
 
-export function rumble(index: number) {
-  const pad = navigator.getGamepads?.()[index];
-  pad?.vibrationActuator
-    ?.playEffect("dual-rumble", { duration: 220, strongMagnitude: 0.6, weakMagnitude: 0.4 })
-    .catch(() => {});
+export async function rumble(index: number, duration = 220): Promise<boolean> {
+  try {
+    const pad = navigator.getGamepads?.()[index];
+    if (!pad || !supportsRumble(pad)) return false;
+    const result = await pad.vibrationActuator?.playEffect("dual-rumble", {
+      duration, strongMagnitude: 0.6, weakMagnitude: 0.4,
+    });
+    return result === "complete";
+  } catch {
+    return false;
+  }
 }
 
 type PadEvents = {

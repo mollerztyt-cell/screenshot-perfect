@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bluetooth, ChevronDown, Gamepad2, Usb } from "lucide-react";
+import { Bluetooth, ChevronDown, Gamepad2, Usb, Vibrate } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { playConnectSound, unlockAudio } from "./controller/connect-sound";
 import { ConnectedOverlay } from "./controller/connected-overlay";
@@ -15,6 +15,7 @@ const NOTICE_MS = 5000;
 
 export function GamepadTester() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [vibrationTest, setVibrationTest] = useState<{ key: string; state: "running" | "complete" | "unavailable" } | null>(null);
   const [celebrating, setCelebrating] = useState<{ pad: PadState; key: number } | null>(null);
   const [lost, setLost] = useState<{ pad: PadState; key: number } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -30,7 +31,7 @@ export function GamepadTester() {
       clearTimeout(timer.current);
       setLost((current) => (current?.pad.index === pad.index ? null : current));
       setCelebrating({ pad, key: Date.now() });
-      rumble(pad.index);
+      void rumble(pad.index);
       playConnectSound();
       timer.current = setTimeout(() => setCelebrating(null), OVERLAY_MS);
     },
@@ -39,6 +40,7 @@ export function GamepadTester() {
       clearTimeout(lostTimer.current);
       setCelebrating(null);
       setLost({ pad, key: Date.now() });
+      setVibrationTest((current) => current?.key === `${pad.index}:${pad.id}` ? null : current);
       lostTimer.current = setTimeout(() => setLost(null), NOTICE_MS);
     },
   });
@@ -55,6 +57,16 @@ export function GamepadTester() {
   }, []);
 
   const pad = pads.find((p) => p.index === selectedIndex) ?? pads[0];
+  const vibrationKey = pad ? `${pad.index}:${pad.id}` : null;
+  const vibrationState = vibrationTest?.key === vibrationKey ? vibrationTest?.state : undefined;
+
+  const testVibration = async () => {
+    if (!pad?.canRumble || !vibrationKey || vibrationTest?.state === "running") return;
+    const key = vibrationKey;
+    setVibrationTest({ key, state: "running" });
+    const success = await rumble(pad.index, 500);
+    setVibrationTest((current) => current?.key === key ? { key, state: success ? "complete" : "unavailable" } : current);
+  };
 
   return (
     <div className="pad-tester min-h-full">
@@ -145,6 +157,16 @@ export function GamepadTester() {
               </li>
             ))}
           </ul>
+        )}
+        {pad?.canRumble && (
+          <div className="mt-4">
+            <button type="button" className="pad-vibration-button flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold" onClick={() => void testVibration()} disabled={vibrationTest?.state === "running"}>
+              <Vibrate className="size-4" aria-hidden="true" />
+              {vibrationState === "running" ? "Testando vibração…" : "Testar vibração"}
+            </button>
+            {vibrationState === "complete" && <p role="status" className="mt-2 text-xs text-muted-foreground">Comando de vibração concluído.</p>}
+            {vibrationState === "unavailable" && <p role="status" className="mt-2 text-xs text-muted-foreground">Vibração não confirmada pelo dispositivo.</p>}
+          </div>
         )}
         {pads.length === 0 && (
           <details className="pad-connection-help mt-5 rounded-xl border border-white/10 px-3 py-3">
