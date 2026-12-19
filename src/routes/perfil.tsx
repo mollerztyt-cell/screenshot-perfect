@@ -1,15 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Camera, Pencil, Plus, Trophy, Gamepad2, Users, Search, ArrowLeft } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { currentUser, newArrivals, consoles } from "@/lib/data";
 
 export const Route = createFileRoute("/perfil")({ component: ProfilePage });
-type Profile = { name: string; bio: string; country: string; avatar: string; cover: string; favorites: string[]; console: string };
+type Profile = { name: string; bio: string; country: string; avatar: string; cover: string; favorites: string[]; console: string; privacy?: Record<string, boolean> };
 const initial: Profile = { name: currentUser.name, bio: "", country: "", avatar: "", cover: "", favorites: [], console: "" };
 function ProfilePage() {
   const [profile, setProfile] = useState<Profile>(initial);
   const [ready, setReady] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<Profile>(initial);
+  const edit = () => { setDraft({...profile}); setEditing(true); };
+  const patchDraft = (patch: Partial<Profile>) => setDraft(p=>({...p,...patch}));
+  const draftUpload = (file: File | undefined, key: "avatar" | "cover") => { if (!file || !file.type.startsWith("image/") || file.size > 2_000_000) return; const reader = new FileReader(); reader.onload = () => patchDraft({[key]:String(reader.result)}); reader.readAsDataURL(file); };
   const [choosing, setChoosing] = useState(false);
   useEffect(() => { try { const saved = localStorage.getItem("vyron-profile"); if (saved) setProfile({ ...initial, ...JSON.parse(saved) }); } catch {} setReady(true); }, []);
   useEffect(() => { if (ready) { try { localStorage.setItem("vyron-profile", JSON.stringify(profile)); } catch {} } }, [profile, ready]);
@@ -25,9 +30,24 @@ function ProfilePage() {
       <div className="relative flex flex-wrap items-end gap-5 px-6 pb-6">
         <label className="relative -mt-16 flex size-32 cursor-pointer items-center justify-center overflow-hidden rounded-full border-4 border-violet-500 bg-gradient-to-br from-blue-800 to-violet-950 text-5xl font-black">{profile.avatar ? <img src={profile.avatar} alt="Avatar" className="size-full object-cover" /> : profile.name.slice(0,1).toUpperCase()}<span className="absolute bottom-1 right-2 rounded-full bg-violet-600 p-2"><Camera className="size-4" /></span><input type="file" accept="image/*" className="sr-only" onChange={e=>upload(e.target.files?.[0],"avatar")} /></label>
         <div className="min-w-0 flex-1"><h1 className="text-4xl font-black">{profile.name} <span className="text-xl text-muted-foreground">#{currentUser.tag}</span></h1><p className="mt-2 text-sm text-violet-300">{profile.country || "Escolher país"}</p><p className="mt-2 text-sm text-muted-foreground">{profile.bio || "Escreva uma bio — uma frase sobre você."}</p></div>
-        <button onClick={()=>setEditing(!editing)} className="flex items-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-bold"><Pencil className="size-4" /> Editar perfil</button>
+        <button onClick={edit} className="flex items-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-bold"><Pencil className="size-4" /> Editar perfil</button>
       </div>
-      {editing && <div className="grid gap-3 border-t border-white/10 p-6 md:grid-cols-3">{(["name","country","bio"] as const).map((key,i)=><label key={key} className="text-sm text-muted-foreground">{["Nome","País","Biografia"][i]}<input value={profile[key]} maxLength={key==="bio"?160:40} onChange={e=>update({[key]:e.target.value})} className="mt-2 w-full rounded-lg border border-white/10 bg-background p-3 text-foreground" /></label>)}<button onClick={()=>setEditing(false)} className="rounded-xl bg-primary px-4 py-2 font-bold text-primary-foreground">Salvar</button></div>}
+      <Dialog open={editing} onOpenChange={setEditing}>
+        <DialogContent className="flex max-h-[94dvh] w-[calc(100%-2rem)] max-w-[704px] flex-col gap-0 overflow-hidden rounded-2xl border-white/10 bg-[#0c0b10] p-0">
+          <DialogTitle className="sr-only">Editar perfil</DialogTitle>
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <div className="h-48 bg-gradient-to-br from-violet-950 to-[#100b18] bg-cover bg-center" style={draft.cover ? {backgroundImage:"url("+draft.cover+")"} : undefined}/>
+            <div className="relative -mt-8 flex items-center gap-3 px-6"><div className="flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-violet-400 bg-blue-950 text-2xl font-bold">{draft.avatar?<img src={draft.avatar} alt="Avatar" className="size-full object-cover"/>:draft.name.slice(0,1).toUpperCase()}</div><div><p className="font-bold">{draft.name} <span className="text-violet-400">#{currentUser.tag}</span></p><p className="text-sm text-muted-foreground">{draft.bio || "Sem bio ainda"}</p></div></div>
+            <div className="space-y-5 p-6">
+              <section className="space-y-3"><h3 className="text-sm font-bold">Aparência</h3><div className="flex flex-wrap gap-2">{(["avatar","cover"] as const).map((key,i)=><label key={key} className="flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-sm font-bold"><Camera className="size-4"/>{i===0?"Trocar foto":"Escolher capa"}<input type="file" accept="image/*" className="sr-only" onChange={e=>draftUpload(e.target.files?.[0],key)}/></label>)}</div><label className="block text-xs text-muted-foreground">Trocar apelido<input value={draft.name} maxLength={40} onChange={e=>patchDraft({name:e.target.value})} className="mt-1 w-full rounded-xl border border-white/15 bg-black/20 p-3 text-sm text-foreground"/></label></section>
+              <section className="border-t border-white/10 pt-5"><h3 className="mb-3 text-sm font-bold">Sobre você</h3><textarea value={draft.bio} maxLength={140} onChange={e=>patchDraft({bio:e.target.value})} placeholder="Uma frase sobre você. Ex.: Zerando todos os Resident Evil, um por mês." className="min-h-20 w-full rounded-xl border border-white/15 bg-black/20 p-3 text-sm"/><p className="text-right text-xs text-muted-foreground">{draft.bio.length}/140</p></section>
+              <section className="border-t border-white/10 pt-5"><h3 className="mb-3 text-sm font-bold">Jogos favoritos <span className="text-muted-foreground">{draft.favorites.length}/6</span></h3><div className="flex flex-wrap gap-2">{newArrivals.map(g=><button key={g.id} type="button" aria-pressed={draft.favorites.includes(g.id)} onClick={()=>patchDraft({favorites:draft.favorites.includes(g.id)?draft.favorites.filter(id=>id!==g.id):[...draft.favorites,g.id].slice(0,6)})} className={"overflow-hidden rounded-lg border text-left "+(draft.favorites.includes(g.id)?"border-violet-400 ring-2 ring-violet-500":"border-white/10")}><img src={g.cover} alt={g.title} className="h-24 w-16 object-cover"/></button>)}</div></section>
+              <section className="border-t border-white/10 pt-5"><h3 className="mb-3 text-sm font-bold">O que aparece pra quem visita</h3>{[["birthday","Mostrar aniversário","Só o dia e o mês."],["stats","Mostrar números de jogo","Horas jogadas, jogos e sessões."],["highlights","Mostrar destaques","Jogo mais jogado e console favorito."],["achievements","Mostrar conquistas","Conquistas dos jogos de PC e RetroAchievements."],["recent","Mostrar Jogando ultimamente","Os últimos jogos que você abriu."]].map(([key,title,desc])=><label key={key} className="mb-2 flex cursor-pointer items-center gap-3 rounded-xl bg-white/[0.03] p-4"><span className="flex-1"><span className="block text-sm font-bold">{title}</span><span className="text-xs text-muted-foreground">{desc}</span></span><input type="checkbox" role="switch" checked={draft.privacy?.[key!]??true} onChange={e=>patchDraft({privacy:{...draft.privacy,[key!]:e.target.checked}})} className="peer sr-only"/><span className="relative h-6 w-11 rounded-full bg-zinc-700 transition peer-checked:bg-violet-500 peer-focus-visible:ring-2 peer-focus-visible:ring-violet-300 after:absolute after:left-1 after:top-1 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"/></label>)}<p className="text-xs text-muted-foreground">Preferências salvas neste dispositivo. Você continua vendo tudo no seu perfil.</p></section>
+            </div>
+          </div>
+          <div className="flex justify-end gap-3 border-t border-white/10 p-4"><button onClick={()=>setEditing(false)} className="rounded-xl border border-white/15 px-5 py-3 text-sm font-bold">Cancelar</button><button onClick={()=>{setProfile(draft);setEditing(false);}} disabled={!draft.name.trim()} className="rounded-xl bg-violet-500 px-5 py-3 text-sm font-bold text-white disabled:opacity-50">Salvar perfil</button></div>
+        </DialogContent>
+      </Dialog>
       <div className="grid grid-cols-2 gap-4 border-t border-white/10 p-6 sm:grid-cols-4">{["Tempo de jogo","Jogos","Sessões","Conquistas"].map(label=><div key={label}><p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{label}</p><p className="mt-2 text-3xl font-black">—</p></div>)}</div>
     </header>
     <section><div className="mb-4 flex justify-between"><h2 className="text-xl font-bold">Jogos favoritos</h2><button onClick={()=>setChoosing(!choosing)} className="text-sm font-bold text-violet-300">Escolher</button></div>
