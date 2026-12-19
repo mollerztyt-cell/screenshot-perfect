@@ -140,14 +140,12 @@
 .connections-stage .store-li[data-active="true"] .store-tile,
 .connections-stage .store-node:hover .store-tile,
 .connections-stage .store-node:focus-visible .store-tile {
-  transform: translateY(-4px) scale(1.17);
   box-shadow:
     0 calc(var(--u) * 14) calc(var(--u) * 53) rgb(var(--glow) / 0.75),
     0 0 calc(var(--u) * 28) rgb(var(--glow) / 0.48);
 }
-.store-node:active .store-tile {
-  transform: scale(0.96);
-}
+.connections-orbit, .connections-center { pointer-events: none; }
+.store-li { z-index: 1; }
 .store-li[data-active="true"],
 .store-li:hover,
 .store-li:focus-within {
@@ -308,9 +306,6 @@
 .connections-stage[data-motion="off"] .core-logo {
   transition: none;
 }
-.connections-stage[data-motion="off"] .store-li[data-active="true"] .store-tile,
-.connections-stage[data-motion="off"] .store-node:hover .store-tile,
-.connections-stage[data-motion="off"] .store-node:focus-visible .store-tile,
 .connections-stage[data-motion="off"][data-highlight="on"] .core-logo {
   transform: none;
 }

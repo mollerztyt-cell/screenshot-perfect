@@ -12,7 +12,17 @@ export type StoreNodeData = {
   glow: string;
 };
 
-export function StoreNode({ node }: { node: StoreNodeData }) {
+export function StoreNode({
+  node,
+  active,
+  onHover,
+  onFocusChange,
+}: {
+  node: StoreNodeData;
+  active: boolean;
+  onHover: (hovered: boolean) => void;
+  onFocusChange: (focused: boolean) => void;
+}) {
   const labels = (
     <span className="store-labels flex flex-col items-center" style={{ gap: "calc(var(--u) * 4)" }}>
       <span
@@ -36,8 +46,12 @@ export function StoreNode({ node }: { node: StoreNodeData }) {
       message={`Conectando ${node.name}`}
       description="Faça login para importar sua biblioteca para a Vyron."
       aria-label={`Conectar ${node.name}`}
+      onMouseEnter={() => onHover(true)}
+      onMouseLeave={() => onHover(false)}
+      onFocus={() => onFocusChange(true)}
+      onBlur={() => onFocusChange(false)}
       className={cn(
-        "store-node group absolute left-0 flex -translate-x-1/2 flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "store-node group pointer-events-auto cursor-pointer absolute left-0 flex -translate-x-1/2 flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring",
         node.label === "top"
           ? "bottom-0 translate-y-[calc(var(--u)*56)]"
           : "top-0 -translate-y-[calc(var(--u)*56)]",
@@ -46,11 +60,13 @@ export function StoreNode({ node }: { node: StoreNodeData }) {
     >
       {node.label === "top" && labels}
       <span
-        className="store-tile relative block shrink-0 overflow-hidden"
+        className="store-tile pointer-events-none relative block shrink-0 overflow-hidden"
         style={{
           width: "calc(var(--u) * 112)",
           height: "calc(var(--u) * 112)",
           borderRadius: "calc(var(--u) * 26)",
+          transform: active ? "scale(1.22)" : "scale(1)",
+          transformOrigin: "center",
         }}
       >
         <Image

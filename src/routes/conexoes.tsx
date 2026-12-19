@@ -207,14 +207,15 @@ function ConexoesPage() {
                 key={n.id}
                 data-node={n.id}
                 data-active={active?.id === n.id ? "true" : "false"}
-                onPointerEnter={() => setHovered(n.id)}
-                onPointerLeave={() => setHovered((current) => current === n.id ? null : current)}
-                onFocus={() => setFocused(n.id)}
-                onBlur={() => setFocused((current) => current === n.id ? null : current)}
                 className="store-li absolute"
                 style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%` }}
               >
-                <StoreNode node={n} />
+                <StoreNode
+                  node={n}
+                  active={active?.id === n.id}
+                  onHover={(value) => setHovered((current) => value ? n.id : current === n.id ? null : current)}
+                  onFocusChange={(value) => setFocused((current) => value ? n.id : current === n.id ? null : current)}
+                />
               </li>
             ))}
           </ul>
