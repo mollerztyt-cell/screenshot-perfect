@@ -1,6 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   ChevronsUpDown,
+  UserCircle, Settings, Headphones, LogOut,
   Cpu,
   Download,
   Gamepad2,
@@ -14,6 +15,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
 import { currentUser } from "@/lib/data";
@@ -144,15 +146,7 @@ export function AppSidebar() {
         </div>
       </nav>
 
-      <button
-        type="button"
-        onClick={() =>
-          toast(`${currentUser.name}#${currentUser.tag}`, {
-            id: "account",
-            description: "Menu da conta em breve.",
-          })
-        }
-        className="mt-3 flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50"
+      <Popover><PopoverTrigger asChild><button type="button" className="mt-3 flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50"
       >
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30">
           {currentUser.initial}
@@ -163,7 +157,14 @@ export function AppSidebar() {
         </span>
         <ChevronsUpDown className="size-4 text-muted-foreground" aria-hidden="true" />
         <span className="sr-only">Abrir menu da conta</span>
-      </button>
+      </button></PopoverTrigger>
+      <PopoverContent side="top" align="start" className="w-56 rounded-xl border border-white/10 bg-[#100d19] p-2">
+        <div className="flex items-center gap-3 border-b border-white/10 p-3"><span className="flex size-10 items-center justify-center rounded-full bg-blue-900 font-bold">{currentUser.initial}</span><div><p className="font-bold">{currentUser.name}</p><p className="text-xs text-muted-foreground">#{currentUser.tag}</p></div></div>
+        <Link to="/perfil" className="mt-2 flex items-center gap-3 rounded-lg bg-violet-900/50 p-3 text-sm font-bold"><UserCircle className="size-4"/> Meu perfil</Link>
+        <button onClick={()=>toast("Configurações em breve")} className="flex w-full items-center gap-3 rounded-lg p-3 text-sm hover:bg-white/10"><Settings className="size-4"/> Configurações</button>
+        <button onClick={()=>toast("Suporte ainda não conectado")} className="flex w-full items-center gap-3 rounded-lg p-3 text-sm hover:bg-white/10"><Headphones className="size-4"/> Suporte</button>
+        <button onClick={()=>toast("Nenhuma sessão autenticada")} className="flex w-full items-center gap-3 border-t border-white/10 p-3 text-sm text-red-300"><LogOut className="size-4"/> Sair</button>
+      </PopoverContent></Popover>
     </aside>
   );
 }
