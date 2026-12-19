@@ -17,9 +17,9 @@ export function ReferralCode() {
   };
 
   return (
-    <section className="flex flex-col items-center justify-center rounded-3xl bg-[radial-gradient(ellipse_at_top,_#2c1a4d,_transparent_70%)] bg-card/80 px-8 py-9 text-center">
+    <section className="flex flex-col items-center justify-center rounded-3xl border border-violet-400/20 bg-[radial-gradient(ellipse_at_top,_#2c1a4d,_transparent_70%)] bg-card/80 px-8 py-9 text-center">
       <p className="text-sm text-muted-foreground">Seu código de amigo</p>
-      <p className="mt-3 font-mono text-6xl font-bold tracking-[0.15em]">{CODE}</p>
+      <p className="mt-3 font-mono rounded-2xl border border-violet-400/25 bg-black/20 px-5 py-3 text-4xl sm:text-5xl font-bold tracking-[0.15em] text-violet-100">{CODE}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         <button
           type="button"
@@ -42,7 +42,7 @@ export function ReferralCode() {
           Personalizar
         </ToastButton>
       </div>
-      <p className="mt-5 max-w-sm font-mono text-xs break-all text-muted-foreground">{LINK}</p>
+      <p className="mt-5 max-w-sm rounded-xl bg-black/25 p-3 font-mono text-xs break-all text-muted-foreground">{LINK}</p>
       <p className="mt-5 max-w-md text-sm leading-relaxed text-foreground">
         Manda o link pra quem joga. Cada amigo te dá <b className="text-foreground">R$ 12,50</b> na
         hora e mais <b className="text-foreground">5%</b> do que ele comprar depois. Juntou{" "}
