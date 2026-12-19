@@ -55,13 +55,12 @@ function segment(x: number, y: number) {
 function ConexoesPage() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
-  const [motion, setMotion] = useState(true);
   const orbitRef = useRef<SVGSVGElement>(null);
 
   // Drive the small SVG effects directly rather than relying on CSS dash animations.
   useEffect(() => {
     const svg = orbitRef.current;
-    if (!svg || !motion) return;
+    if (!svg) return;
 
     const orbitParticles = Array.from(svg.querySelectorAll<SVGGElement>("[data-orbit-particle]"));
     const signals = Array.from(svg.querySelectorAll<SVGGElement>("[data-signal]"));
@@ -90,26 +89,15 @@ function ConexoesPage() {
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [motion]);
+  }, []);
   const active = nodes.find((node) => node.id === (hovered ?? focused));
   return (
     <div className="flex min-h-full flex-col px-6 pt-6 pb-6 lg:px-7">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold tracking-tight">Conexões</h1>
-        <button
-          type="button"
-          className="connections-motion-toggle"
-          aria-pressed={motion}
-          onClick={() => setMotion((enabled) => !enabled)}
-        >
-          {motion ? "Pausar efeitos" : "Ativar efeitos"}
-        </button>
-      </div>
+      <h1 className="text-3xl font-bold tracking-tight">Conexões</h1>
 
       <div className="connections-layout flex flex-1 items-center justify-center">
         <div
           className="connections-stage relative"
-          data-motion={motion ? "on" : "off"}
           data-highlight={active ? "on" : "off"}
           style={{
             ["--core" as string]: active?.glow ?? "150 80 255",
@@ -133,7 +121,7 @@ function ConexoesPage() {
               stroke="rgb(168 122 255 / 0.25)"
               strokeWidth={1.5}
             />
-            {motion && [0, 1, 2].map((i) => (
+            {[0, 1, 2].map((i) => (
               <g
                 key={i}
                 data-orbit-particle={i}
@@ -144,7 +132,7 @@ function ConexoesPage() {
                 <circle r={3.8} fill="#e1caff" />
               </g>
             ))}
-            <circle cx={CX} cy={CY} r={220} fill="url(#core-glow)" data-core-glow opacity={motion ? 0.85 : 0.7} />
+            <circle cx={CX} cy={CY} r={220} fill="url(#core-glow)" data-core-glow opacity={0.85} />
             {nodes.map((n, i) => {
               const s = segment(n.x, n.y);
               const color = `rgb(${n.glow})`;
@@ -154,7 +142,7 @@ function ConexoesPage() {
                   key={n.id}
                   data-link={n.id}
                   data-active={highlighted ? "true" : "false"}
-                  style={{ opacity: active && !highlighted ? 0.43 : 1, transition: motion ? "opacity 260ms ease" : "none" }}
+                  style={{ opacity: active && !highlighted ? 0.43 : 1, transition: "opacity 260ms ease" }}
                 >
                   <line
                     {...s}
@@ -169,23 +157,21 @@ function ConexoesPage() {
                     stroke={color}
                     strokeWidth={11}
                     strokeLinecap="round"
-                    style={{ opacity: highlighted ? 0.27 : 0, transition: motion ? "opacity 250ms ease" : "none", filter: "blur(3px)" }}
+                    style={{ opacity: highlighted ? 0.27 : 0, transition: "opacity 250ms ease", filter: "blur(3px)" }}
                   />
                   <line
                     {...s}
                     stroke={color}
                     strokeWidth={3}
                     strokeLinecap="round"
-                    style={{ opacity: highlighted ? 1 : 0, transition: motion ? "opacity 250ms ease" : "none", filter: `drop-shadow(0 0 4px ${color})` }}
+                    style={{ opacity: highlighted ? 1 : 0, transition: "opacity 250ms ease", filter: `drop-shadow(0 0 4px ${color})` }}
                   />
-                  {motion && (
-                    <g data-signal={i} transform={`translate(${s.x1} ${s.y1})`} opacity={0}>
+                  <g data-signal={i} transform={`translate(${s.x1} ${s.y1})`} opacity={0}>
                       <line x1={-22} x2={0} y1={0} y2={0} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.7} />
                       <circle r={8} fill={color} opacity={0.25} />
                       <circle r={4} fill={color} />
                       <circle r={1.6} fill="white" opacity={0.9} />
-                    </g>
-                  )}
+                  </g>
                 </g>
               );
             })}
