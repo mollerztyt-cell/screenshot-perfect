@@ -439,3 +439,60 @@ a:active {
     animation: none;
   }
 }
+
+
+/* Console gallery: avoid expensive blur filters on every off-screen tile. */
+.console-tile {
+  content-visibility: auto;
+  contain-intrinsic-block-size: 12rem;
+}
+
+.console-tile-glow {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--console-glow) 22%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.console-mark {
+  transform: translateY(0) scale(1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.console-tile-button {
+  transition: scale 150ms ease-out;
+}
+
+.console-tile-button:focus-visible .console-tile-glow {
+  opacity: 1;
+}
+
+.console-tile-button:focus-visible .console-mark {
+  transform: translateY(-2px) scale(1.04);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .console-tile-button:hover .console-tile-glow {
+    opacity: 1;
+  }
+
+  .console-tile-button:hover .console-mark {
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-mark,
+  .console-tile-button,
+  .console-tile-glow {
+    transition: none;
+  }
+
+  .console-tile-button:focus-visible .console-mark,
+  .console-tile-button:hover .console-mark {
+    transform: none;
+  }
+}
