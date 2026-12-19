@@ -24,7 +24,7 @@ function ConsoleMark({ console: c, eager }: { console: ConsoleLogo; eager: boole
     return (
       <span
         aria-hidden="true"
-        className={cn("relative text-center text-xl leading-tight", styleClass[c.style ?? "default"])}
+        className={cn("console-mark relative text-center text-xl leading-tight", styleClass[c.style ?? "default"])}
         style={{ color: c.color }}
       >
         {c.name}
@@ -43,7 +43,7 @@ function ConsoleMark({ console: c, eager }: { console: ConsoleLogo; eager: boole
       draggable={false}
       onError={() => setFailed(true)}
       className={cn(
-        "console-mark relative h-24 w-44 max-w-full object-contain",
+        "console-mark relative h-24 w-44 max-w-[88%] object-contain",
         logo.blend && "mix-blend-screen",
       )}
     />
