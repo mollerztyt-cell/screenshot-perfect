@@ -71,7 +71,7 @@ function CelularPage() {
           <div className="vyron-mobile-sale-halo" />
           <div className="vyron-mobile-sale-float">
             <Image
-              src="/images/mobile-hands-tlou.png"
+              src="/images/mobile-hands-cinematic.webp"
               alt=""
               fill
               priority
