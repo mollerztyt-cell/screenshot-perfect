@@ -1,5 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Gamepad2, Smartphone, Wifi } from "lucide-react";
+import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
+
 export const Route = createFileRoute("/celular")({
   component: CelularPage,
   head: () =>
@@ -9,71 +12,52 @@ export const Route = createFileRoute("/celular")({
     ),
 });
 
-import Image from "@/components/arena/image";
-import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-
 const STEPS = [
   {
-    title: "Instale o Vyron Mobile",
-    description: "Baixe no Android e entre com a mesma conta deste PC.",
+    title: "Vyron Mobile no Android",
+    description: "A experiência do seu PC na tela do celular.",
+    icon: Smartphone,
   },
   {
-    title: "Fique na mesma rede",
-    description: "O celular acha o PC sozinho. Wi-Fi 5 GHz deixa tudo mais liso.",
+    title: "Conexão pela sua rede",
+    description: "Seu PC roda o jogo. Wi-Fi 5 GHz é recomendado.",
+    icon: Wifi,
   },
   {
     title: "Jogue do seu jeito",
-    description: "Botões na tela ou qualquer controle Bluetooth.",
+    description: "Controles na tela ou um controle Bluetooth compatível.",
+    icon: Gamepad2,
   },
 ];
 
 function CelularPage() {
   return (
-    <section className="relative isolate flex min-h-full flex-col overflow-hidden">
-      <div className="absolute inset-0 -z-20 lg:inset-y-auto lg:top-0 lg:right-0 lg:left-auto lg:aspect-video lg:w-[80%]">
-        <Image
-          src="/images/mobile-hands-tlou.png"
-          alt="Mãos segurando um celular deitado, rodando um jogo de sobrevivência numa cidade em ruínas com botões na tela"
-          fill
-          priority
-          sizes="(min-width: 1024px) 68vw, 100vw"
-          className="object-cover object-right [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
-        />
-      </div>
-      <div
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-background from-30% via-background/60 via-45% to-transparent to-60%"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-background to-transparent"
-        aria-hidden="true"
-      />
-
-      <div className="flex flex-1 flex-col justify-between gap-16 px-6 py-12 lg:px-12">
-        <div className="rise-in flex max-w-lg flex-col gap-6 pt-4 lg:pt-10">
-          <span className="flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 font-mono text-xs font-bold tracking-widest text-gold shadow-[0_0_24px_-6px] shadow-gold/50">
-            <span className="size-1.5 animate-pulse rounded-full bg-gold" aria-hidden="true" />
+    <section className="vyron-mobile-sale relative isolate min-h-full overflow-hidden px-5 py-9 sm:px-8 lg:px-12 lg:py-11">
+      <div className="vyron-mobile-sale-hero relative isolate">
+        <div className="vyron-mobile-sale-copy relative z-10 flex flex-col items-start">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/8 px-3 py-1.5 font-mono text-[11px] font-bold tracking-widest text-gold shadow-[0_0_24px_-8px] shadow-gold/40">
+            <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
             BETA · ANDROID
           </span>
 
-          <h1 className="text-5xl font-bold leading-none tracking-tight text-balance lg:text-6xl">
-            Seu PC inteiro na palma da mão.
+          <h1 className="vyron-mobile-sale-title mt-6 font-bold tracking-tight">
+            Seu PC inteiro{" "}
+            <span className="vyron-mobile-sale-accent block">na palma da mão.</span>
           </h1>
 
-          <p className="max-w-md text-lg leading-relaxed text-muted-foreground text-pretty">
-            O PC roda o jogo e manda a imagem pro celular na hora. Mesmos jogos, mesmos saves, do
-            sofá ou da cama.
+          <p className="mt-5 max-w-[28rem] text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Leve seus jogos de PC para o Android. O computador faz o trabalho pesado,
+            enquanto você joga do sofá ou da cama, com os mesmos saves.
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
+          <div className="mt-8 flex flex-col items-start gap-3.5">
             <Link
               to="/loja"
-              className="group flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="vyron-mobile-sale-cta group inline-flex items-center justify-between gap-5 rounded-full px-7 py-4 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Quero jogar no celular
               <ArrowRight
-                className="size-4 transition-transform group-hover:translate-x-0.5"
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none"
                 aria-hidden="true"
               />
             </Link>
@@ -83,18 +67,46 @@ function CelularPage() {
           </div>
         </div>
 
-        <ol className="rise-in grid gap-6 border-t border-border/60 pt-6 sm:grid-cols-3 sm:gap-10">
-          {STEPS.map((step, index) => (
-            <li key={step.title} className="flex flex-col gap-1.5">
-              <span className="font-mono text-xs font-bold tracking-widest text-gold">
-                {`PASSO ${index + 1}`}
-              </span>
-              <h2 className="font-semibold">{step.title}</h2>
-              <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="vyron-mobile-sale-art pointer-events-none" aria-hidden="true">
+          <div className="vyron-mobile-sale-halo" />
+          <div className="vyron-mobile-sale-float">
+            <Image
+              src="/images/mobile-hands-tlou.png"
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 68vw, 100vw"
+              className="vyron-mobile-sale-photo object-contain object-right"
+            />
+          </div>
+          <div className="vyron-mobile-sale-art-fade" />
+        </div>
       </div>
+
+      <ol
+        aria-label="Como funciona o Vyron Mobile"
+        className="vyron-mobile-sale-benefits relative z-10 grid gap-3 border-t border-border/70 pt-6"
+      >
+        {STEPS.map((step, index) => {
+          const Icon = step.icon;
+          return (
+            <li key={step.title} className="vyron-mobile-sale-benefit flex min-w-0 items-start gap-4 rounded-2xl border p-5">
+              <div className="vyron-mobile-sale-icon flex size-11 shrink-0 items-center justify-center rounded-xl">
+                <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <span className="font-mono text-[10px] font-semibold tracking-widest text-gold">
+                  PASSO {index + 1}
+                </span>
+                <h2 className="mt-1.5 text-base font-semibold tracking-tight">{step.title}</h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {step.description}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

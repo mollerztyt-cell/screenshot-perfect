@@ -489,3 +489,149 @@ a:active {
     transition: none;
   }
 }
+
+
+/* Vyron Mobile storefront — informational sales page, no connection controls. */
+.vyron-mobile-sale {
+  container: vyron-mobile-sale / inline-size;
+}
+.vyron-mobile-sale-hero {
+  display: flex;
+  flex-direction: column;
+}
+.vyron-mobile-sale-copy {
+  padding-block: .9rem .2rem;
+}
+.vyron-mobile-sale-title {
+  max-width: 100%;
+  font-size: clamp(2.6rem, 7.2cqw, 4rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.vyron-mobile-sale-accent {
+  color: #c7a3ff;
+  background: linear-gradient(100deg, #f2eaff 0%, #c39aff 48%, #a36aff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.vyron-mobile-sale-cta {
+  min-height: 52px;
+  background: linear-gradient(110deg, #7440e8, #9550fb);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 18%),
+    0 8px 26px rgb(134 64 241 / 38%);
+  transition:
+    transform 350ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 350ms ease,
+    filter 350ms ease;
+}
+.vyron-mobile-sale-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 22%),
+    0 10px 32px rgb(134 64 241 / 48%);
+}
+.vyron-mobile-sale-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-top: .25rem;
+  isolation: isolate;
+  overflow: hidden;
+}
+.vyron-mobile-sale-halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 68% 45%, rgb(133 64 247 / 24%), transparent 63%);
+}
+.vyron-mobile-sale-float {
+  position: absolute;
+  inset: 0;
+}
+.vyron-mobile-sale-photo {
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+.vyron-mobile-sale-art-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 76%, var(--background) 100%);
+}
+.vyron-mobile-sale-benefit {
+  background: linear-gradient(135deg, rgb(28 21 39 / 76%), rgb(12 11 17 / 90%));
+  border-color: rgb(174 132 255 / 14%);
+}
+.vyron-mobile-sale-icon {
+  background: linear-gradient(145deg, rgb(166 105 255 / 16%), rgb(130 68 239 / 5%));
+  border: 1px solid rgb(178 138 255 / 18%);
+  color: #c39aff;
+}
+@container vyron-mobile-sale (min-width: 720px) {
+  .vyron-mobile-sale-benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vyron-mobile-sale-benefit {
+    flex-direction: column;
+  }
+}
+@container vyron-mobile-sale (min-width: 890px) {
+  .vyron-mobile-sale-hero {
+    justify-content: center;
+    min-height: clamp(440px, 37cqw, 520px);
+  }
+  .vyron-mobile-sale-copy {
+    width: 52%;
+    max-width: 640px;
+    padding-block: 1rem 2.75rem;
+  }
+  .vyron-mobile-sale-title {
+    font-size: clamp(3rem, 4.65cqw, 4.5rem);
+  }
+  .vyron-mobile-sale-art {
+    position: absolute;
+    inset: -2.5rem -3rem -1.5rem auto;
+    width: 79%;
+    aspect-ratio: auto;
+    margin-top: 0;
+  }
+  .vyron-mobile-sale-photo {
+    object-fit: cover;
+    mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  }
+  .vyron-mobile-sale-art-fade {
+    background:
+      linear-gradient(90deg, var(--background) 0%, transparent 45%),
+      linear-gradient(to top, var(--background) 0%, transparent 25%);
+  }
+  .vyron-mobile-sale-float {
+    animation: vyron-mobile-sale-float 8s ease-in-out infinite;
+  }
+  .vyron-mobile-sale-halo {
+    animation: vyron-mobile-sale-glow 8s ease-in-out infinite alternate;
+  }
+}
+@container vyron-mobile-sale (min-width: 1160px) {
+  .vyron-mobile-sale-benefit {
+    flex-direction: row;
+  }
+}
+@keyframes vyron-mobile-sale-float {
+  0%, 100% { transform: translate3d(0, 2px, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+@keyframes vyron-mobile-sale-glow {
+  from { opacity: .66; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vyron-mobile-sale-float,
+  .vyron-mobile-sale-halo {
+    animation: none;
+  }
+  .vyron-mobile-sale-cta,
+  .vyron-mobile-sale-cta:hover {
+    transition: none;
+    transform: none;
+  }
+}
