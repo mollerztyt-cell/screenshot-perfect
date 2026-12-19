@@ -9,8 +9,15 @@ import { ToastButton } from "@/components/arena/toast-button";
 
 export function GameRail() {
   const scroller = useRef<HTMLDivElement>(null);
-  const scroll = (dir: 1 | -1) =>
-    scroller.current?.scrollBy({ left: dir * 620, behavior: "smooth" });
+  const scroll = (dir: 1 | -1) => {
+    const rail = scroller.current;
+    if (!rail) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rail.scrollBy({
+      left: dir * Math.max(208, rail.clientWidth - 208),
+      behavior: reduceMotion ? "instant" : "smooth",
+    });
+  };
 
   return (
     <section aria-labelledby="recem-chegados">
@@ -40,7 +47,7 @@ export function GameRail() {
 
       <div
         ref={scroller}
-        className="no-scrollbar -mx-2 flex snap-x gap-4 overflow-x-auto px-2 py-2"
+        className="no-scrollbar -mx-2 flex snap-x gap-4 overflow-x-auto overscroll-x-contain px-2 py-2"
       >
         {newArrivals.map((game, i) => {
           const premium = game.badge === "Stars Pack";
@@ -49,9 +56,8 @@ export function GameRail() {
               key={game.id}
               message={game.title}
               description={`${game.badge} · ${game.platform}`}
-              style={{ animationDelay: `${i * 60}ms` }}
               className={cn(
-                "rise-in relative aspect-[183/277] w-48 shrink-0 snap-start overflow-hidden rounded-xl text-left ring-2 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-primary/20",
+                "rise-in relative aspect-[183/277] w-48 shrink-0 snap-start overflow-hidden rounded-xl text-left ring-2 transition-[transform,translate,scale,box-shadow] duration-180 ease-out motion-reduce:transition-none motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20",
                 premium
                   ? "ring-[#ff3d8b] shadow-lg shadow-[#ff3d8b]/25"
                   : "ring-transparent hover:ring-primary",

@@ -66,7 +66,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       to={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex items-center gap-2.5 rounded-lg border px-2.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200 ease-out",
+        "relative flex items-center gap-2.5 rounded-lg border px-2.5 py-2 text-sm font-semibold whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out motion-reduce:transition-none",
         active
           ? "border-primary bg-sidebar-accent text-sidebar-accent-foreground"
           : "border-transparent text-sidebar-foreground hover:bg-secondary hover:text-foreground",
@@ -99,7 +99,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
 export function AppSidebar() {
   const pathname = useLocation({ select: (location) => location.pathname });
   const isActive = (href: RoutePath) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-2.5 pb-3 backdrop-blur md:flex">

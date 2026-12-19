@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -112,14 +113,18 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useLocation({ select: (location) => location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
       <div className="starfield pointer-events-none fixed inset-0 opacity-70" aria-hidden="true" />
       <div className="relative flex h-dvh overflow-hidden">
         <AppSidebar />
-        <main className="relative flex-1 overflow-y-auto">
-          <div className="page-in min-h-full">
+        <main
+          data-scroll-restoration-id="vyron-main"
+          className="relative min-w-0 flex-1 overflow-y-auto overscroll-y-contain"
+        >
+          <div key={pathname} className="page-in min-h-full">
             <Outlet />
           </div>
         </main>

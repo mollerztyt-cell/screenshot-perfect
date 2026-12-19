@@ -38,9 +38,10 @@ export function HeroCarousel() {
           alt=""
           fill
           priority={i === 0}
+          loading="eager"
           sizes="100vw"
           className={cn(
-            "object-cover object-center transition-opacity duration-1000",
+            "object-cover object-center transition-opacity duration-500 ease-out motion-reduce:transition-none",
             i === index ? "opacity-100" : "opacity-0",
           )}
         />
@@ -85,7 +86,7 @@ export function HeroCarousel() {
               aria-label={`Ir para o destaque ${i + 1}`}
               aria-current={i === index}
               className={cn(
-                "h-2 rounded-full transition-all",
+                "h-2 rounded-full transition-[width,background-color] duration-180 ease-out motion-reduce:transition-none",
                 i === index ? "w-8 bg-primary" : "w-2 bg-foreground/40 hover:bg-foreground/70",
               )}
             />

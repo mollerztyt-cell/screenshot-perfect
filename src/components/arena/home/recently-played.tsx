@@ -14,7 +14,7 @@ export function RecentlyPlayed() {
             key={game.id}
             message={`Iniciando ${game.title}`}
             description="Preparando o emulador..."
-            className="relative aspect-[186/280] w-48 overflow-hidden rounded-xl text-left ring-2 ring-transparent transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-primary/20 hover:ring-primary"
+            className="relative aspect-[186/280] w-48 overflow-hidden rounded-xl text-left ring-2 ring-transparent transition-[transform,translate,scale,box-shadow] duration-180 ease-out motion-reduce:transition-none motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20 hover:ring-primary"
           >
             <Image src={game.cover} alt="" fill sizes="192px" className="object-cover" />
             <span className="sr-only">
