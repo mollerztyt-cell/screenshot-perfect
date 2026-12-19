@@ -51,13 +51,6 @@ function CelularPage() {
           </p>
 
           <div className="mt-7 flex w-full max-w-[17rem] flex-col items-start gap-2.5">
-            <p
-              id="mobile-comfort-requirement"
-              className="vyron-mobile-sale-requirement inline-flex max-w-full items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
-            >
-              <LockKeyhole className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
-              <span className="text-gold/80">Requer <strong className="font-semibold text-gold">Vyron Comfort</strong></span>
-            </p>
             <Link
               to="/loja"
               aria-describedby="mobile-comfort-requirement"
@@ -71,6 +64,13 @@ function CelularPage() {
                 />
               </span>
             </Link>
+            <p
+              id="mobile-comfort-requirement"
+              className="inline-flex max-w-full items-center gap-1.5 px-1 text-xs leading-relaxed text-muted-foreground"
+            >
+              <LockKeyhole className="size-3 shrink-0 opacity-70" aria-hidden="true" />
+              <span>Requer <strong className="font-semibold text-foreground">Vyron Comfort</strong></span>
+            </p>
           </div>
         </div>
 
