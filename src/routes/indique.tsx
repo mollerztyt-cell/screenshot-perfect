@@ -9,11 +9,12 @@ export const Route = createFileRoute("/indique")({
     ),
 });
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Wallet, ReceiptText, UserPlus, ShieldCheck, TrendingUp, Sparkles } from "lucide-react";
 import { EarningsSimulator } from "@/components/arena/referral/earnings-simulator";
 import { ReferralCode } from "@/components/arena/referral/referral-code";
 import { WithdrawProgress } from "@/components/arena/referral/withdraw-progress";
 
+const stepIcons = [UserPlus, ShieldCheck, TrendingUp];
 const steps = [
   { title: "Você se candidata", text: "Manda o link das suas redes. Leva um minuto." },
   {
@@ -33,8 +34,9 @@ function IndiquePage() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(ellipse_at_top_left,_var(--color-accent),_transparent_60%)]"
         aria-hidden="true"
       />
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-6 pt-12 pb-16">
-        <header>
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-6 pt-10 pb-16">
+        <header className="rounded-3xl border border-violet-400/15 bg-gradient-to-br from-violet-950/50 to-card/60 p-7">
+          <span className="mb-3 inline-flex items-center gap-2 text-xs font-bold tracking-widest text-violet-300"><Sparkles className="size-4" /> PROGRAMA VYRON</span>
           <h1 className="text-4xl font-bold tracking-tight">Indique e ganhe</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
             Você já ganha indicando. Se cria conteúdo, sobe de patente e cada venda rende mais, no
@@ -44,13 +46,13 @@ function IndiquePage() {
 
         <EarningsSimulator />
 
-        <div className="grid items-start gap-8 lg:grid-cols-[2fr_1fr]">
-          <div className="flex flex-col gap-8">
+        <div className="grid items-stretch gap-6 lg:grid-cols-[2fr_1fr]">
+          <div className="flex flex-col gap-6">
             <ReferralCode />
             <WithdrawProgress />
           </div>
-          <section className="flex flex-col rounded-3xl bg-card/80 p-7">
-            <p className="text-sm">Disponível pra saque</p>
+          <section className="flex flex-col rounded-3xl border border-violet-400/15 bg-gradient-to-b from-violet-950/30 to-card/90 p-7">
+            <Wallet className="mb-4 size-7 text-violet-400" /><p className="text-sm">Disponível pra saque</p>
             <p className="mt-1 font-mono text-4xl font-bold">R$ 0,00</p>
             <dl className="mt-6 flex flex-col gap-3 border-b border-border pb-6 font-mono text-sm">
               <div className="flex items-center gap-2">
@@ -66,7 +68,7 @@ function IndiquePage() {
             </dl>
             <h2 className="mt-6 border-b border-border pb-3 text-lg font-bold">Extrato</h2>
             <p className="flex flex-1 items-center justify-center py-10 text-center text-sm leading-relaxed text-muted-foreground">
-              Nada por aqui ainda. O primeiro bônus aparece assim que um amigo entrar pelo seu link.
+              <span className="flex flex-col items-center gap-3"><ReceiptText className="size-8 text-violet-400/60" />Nada por aqui ainda. O primeiro bônus aparece assim que um amigo entrar pelo seu link.</span>
             </p>
           </section>
         </div>
@@ -75,18 +77,18 @@ function IndiquePage() {
           <h2 id="como-funciona" className="text-2xl font-bold">
             Como funciona
           </h2>
-          <ol className="mt-8 grid gap-8 md:grid-cols-3">
+          <ol className="mt-5 grid gap-4 md:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.title} className="relative flex flex-col gap-2">
+              <li key={s.title} className="relative flex flex-col gap-3 rounded-2xl border border-violet-400/15 bg-card/80 p-6 transition-colors hover:border-violet-400/50">
                 <div className="mb-3 flex items-center">
                   <span
                     className={
                       i === 0
-                        ? "flex size-10 items-center justify-center rounded-full bg-destructive font-bold"
+                        ? "flex size-10 items-center justify-center rounded-full bg-violet-600 font-bold"
                         : "flex size-10 items-center justify-center rounded-full border border-border bg-background font-bold"
                     }
                   >
-                    {i + 1}
+                    {(() => { const Icon = stepIcons[i]!; return <Icon className="size-5" aria-hidden="true" />; })()}
                   </span>
                   {i < steps.length - 1 && (
                     <span
@@ -102,7 +104,7 @@ function IndiquePage() {
           </ol>
         </section>
 
-        <section className="mt-8 flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-destructive/30 to-card/60 p-10 md:flex-row md:items-center">
+        <section className="mt-8 flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-violet-900/60 to-card/60 border border-violet-400/20 p-10 md:flex-row md:items-center">
           <div>
             <h2 className="text-2xl font-bold">Bora começar?</h2>
             <p className="mt-1 text-sm text-foreground">
@@ -111,7 +113,7 @@ function IndiquePage() {
           </div>
           <button
             type="button"
-            className="flex items-center gap-2 rounded-xl bg-destructive px-7 py-3.5 font-bold text-destructive-foreground shadow-lg shadow-destructive/30 transition hover:brightness-110"
+            className="flex items-center gap-2 rounded-xl bg-violet-600 px-7 py-3.5 font-bold text-destructive-foreground shadow-lg shadow-violet-600/30 transition hover:brightness-110"
           >
             Quero ser criador
             <ArrowRight className="size-4" aria-hidden="true" />
