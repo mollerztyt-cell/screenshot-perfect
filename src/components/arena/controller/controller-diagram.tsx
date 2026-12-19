@@ -15,6 +15,9 @@ const SHELL = "M128 56 h264 q82 0 106 112 l14 112 q10 84 -56 84 q-42 0 -76 -62 l
 type Props = { pad: PadState | undefined; className?: string };
 
 export function ControllerDiagram({ pad, className }: Props) {
+  const kind = pad?.kind ?? "generic";
+  const asymmetric = kind === "xbox" || kind === "nintendo";
+  const shell = kind === "playstation" ? "M128 56 Q90 56 66 105 L20 265 Q-2 353 57 365 Q91 374 126 320 L177 245 H343 L394 320 Q429 374 463 365 Q522 353 500 265 L454 105 Q430 56 392 56 Z" : kind === "xbox" ? "M128 56 Q260 38 392 56 Q465 58 487 151 L510 281 Q526 357 466 361 Q430 362 394 302 L350 244 H170 L126 302 Q90 362 54 361 Q-6 357 10 281 L33 151 Q55 58 128 56 Z" : kind === "nintendo" ? "M128 56 H392 Q470 56 490 146 L507 282 Q516 350 462 355 Q425 355 388 296 L351 244 H169 L132 296 Q95 355 58 355 Q4 350 13 282 L30 146 Q50 56 128 56 Z" : SHELL;
   const v = (i: number) => pad?.values[i] ?? 0;
   const on = (i: number) => v(i) > 0.5;
   const stroke = (active: boolean) => (active ? ACTIVE : IDLE);
@@ -38,18 +41,19 @@ export function ControllerDiagram({ pad, className }: Props) {
 
   return (
     <svg
+      key={kind}
       viewBox="0 -18 520 398"
-      className={cn("pad-controller-diagram w-full", className)}
+      className={cn("pad-controller-diagram w-full", pad && "rise-in", className)}
       role="img"
       aria-label={pad ? `Diagrama do ${pad.id}` : "Diagrama do controle"}
     >
       <defs>
         <linearGradient id="pad-body" x1="0%" y1="0%" x2="18%" y2="100%">
-          <stop offset="0%" stopColor="#474151" />
-          <stop offset="14%" stopColor="#302d3b" />
-          <stop offset="44%" stopColor="#1a1923" />
+          <stop offset="0%" stopColor={kind === "playstation" ? "#dedce5" : kind === "xbox" ? "#41454a" : kind === "nintendo" ? "#55535b" : "#474151"} />
+          <stop offset="14%" stopColor={kind === "playstation" ? "#b8b5c4" : "#302d3b"} />
+          <stop offset="44%" stopColor={kind === "playstation" ? "#85818f" : "#1a1923"} />
           <stop offset="78%" stopColor="#111018" />
-          <stop offset="100%" stopColor="#282333" />
+          <stop offset="100%" stopColor={kind === "playstation" ? "#b9b5c4" : "#282333"} />
         </linearGradient>
         <radialGradient id="pad-light" cx="50%" cy="5%" r="90%">
           <stop offset="0%" stopColor="#a778f5" stopOpacity={pad ? 0.17 : 0.09} />
@@ -108,15 +112,15 @@ export function ControllerDiagram({ pad, className }: Props) {
           data-pad-lit={on(5) ? "true" : "false"}
         />
 
-        {!pad && <path d={SHELL} className="pad-shell-glow" fill="none" stroke="#a26aff" strokeWidth="6" aria-hidden="true" />}
+        {!pad && <path d={shell} className="pad-shell-glow" fill="none" stroke="#a26aff" strokeWidth="6" aria-hidden="true" />}
         <path
-          d={SHELL}
+          d={shell}
           fill="url(#pad-body)"
           stroke={pad ? "#9d6aff" : "url(#pad-edge)"}
           strokeWidth="2"
           style={{ filter: pad ? "drop-shadow(0 0 9px rgb(145 82 255 / 0.25))" : "drop-shadow(0 12px 12px rgb(0 0 0 / 0.5))" }}
         />
-        <path d={SHELL} fill="url(#pad-light)" pointerEvents="none" />
+        <path d={shell} fill="url(#pad-light)" pointerEvents="none" />
         <path d="M45 169 Q65 66 132 66 H388 Q455 66 475 169" fill="none" stroke="#d3b9f7" strokeOpacity=".2" strokeWidth="2" strokeLinecap="round" />
         {["M29 181 Q42 145 69 171 Q89 195 100 238 L112 263 Q81 323 59 339 Q27 354 18 322 Q12 285 29 181 Z", "M491 181 Q478 145 451 171 Q431 195 420 238 L408 263 Q439 323 461 339 Q493 354 502 322 Q508 285 491 181 Z"].map((grip, i) => (
           <g key={i} pointerEvents="none">
@@ -128,6 +132,8 @@ export function ControllerDiagram({ pad, className }: Props) {
         <text x="147" y="48" textAnchor="middle" fontSize="10" fontWeight="600" fill={on(4) ? ACTIVE : "#a8a3b5"}>{shoulderLabels[2]}</text>
         <text x="373" y="48" textAnchor="middle" fontSize="10" fontWeight="600" fill={on(5) ? ACTIVE : "#a8a3b5"}>{shoulderLabels[3]}</text>
 
+        {kind === "playstation" && <g><path d="M196 78 H324 L337 146 Q260 160 183 146 Z" fill="#24232d" stroke="#777283" strokeWidth="2"/><path d="M190 146 Q260 159 330 146" fill="none" stroke="#a975ff" strokeWidth="2"/></g>}
+        <g transform={asymmetric ? "translate(67 84)" : undefined}>
         <path d="M118 109 h22 v20 h20 v28 h-20 v20 h-22 v-20 h-20 v-28 h20 z" fill="#14121c" stroke="#4d475a" strokeWidth="1.5" strokeLinejoin="round" />
         {dpad.map((d) => (
           <rect
@@ -144,6 +150,7 @@ export function ControllerDiagram({ pad, className }: Props) {
           />
         ))}
         <rect x="118" y="132" width="22" height="22" fill="url(#pad-key)" />
+        </g>
 
         <rect
           x="214"
@@ -185,7 +192,7 @@ export function ControllerDiagram({ pad, className }: Props) {
               textAnchor="middle"
               fontSize="14"
               fontWeight="700"
-              fill={on(b.i) ? "var(--color-primary-foreground)" : "#e8e0ed"}
+              fill={on(b.i) ? "var(--color-primary-foreground)" : kind === "xbox" ? ({0:"#72d77e",1:"#ff7777",2:"#79b9ff",3:"#f5d56a"} as Record<number,string>)[b.i] : "#e8e0ed"}
             >
               {b.label}
             </text>
@@ -196,7 +203,7 @@ export function ControllerDiagram({ pad, className }: Props) {
           { press: 10, x: 0, y: 1, cx: 196 },
           { press: 11, x: 2, y: 3, cx: 324 },
         ].map((s) => (
-          <g key={s.press}>
+          <g key={s.press} transform={asymmetric && s.press === 10 ? "translate(-67 -84)" : undefined}>
             <circle
               cx={s.cx}
               cy="226"
