@@ -102,7 +102,7 @@ export function AppSidebar() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-3 pb-4 backdrop-blur md:flex">
+    <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop-blur md:flex">
       <div className="flex justify-center pt-3 pb-4">
         <Link to="/" aria-label="Vyron, ir para o início" className="relative">
           <span
@@ -152,7 +152,7 @@ export function AppSidebar() {
             description: "Menu da conta em breve.",
           })
         }
-        className="mt-3 flex items-center gap-3 shrink-0 rounded-xl border border-white/10 bg-white/[0.035] p-2.5 text-left hover:bg-secondary/50"
+        className="mt-3 flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50"
       >
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30">
           {currentUser.initial}
