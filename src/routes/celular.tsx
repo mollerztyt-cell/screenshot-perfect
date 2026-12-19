@@ -50,24 +50,26 @@ function CelularPage() {
             enquanto você joga do sofá ou da cama, com os mesmos saves.
           </p>
 
-          <div className="mt-7 flex flex-col items-start gap-3">
+          <div className="mt-7 flex w-full max-w-[17rem] flex-col items-start gap-2.5">
             <p
               id="mobile-comfort-requirement"
-              className="inline-flex max-w-full items-center gap-2 rounded-full border border-gold/30 bg-gold/8 px-3 py-1.5 text-xs font-medium text-gold"
+              className="vyron-mobile-sale-requirement inline-flex max-w-full items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
             >
-              <LockKeyhole className="size-3.5 shrink-0" aria-hidden="true" />
-              <span>Requer <strong className="font-bold">Vyron Comfort</strong></span>
+              <LockKeyhole className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
+              <span className="text-gold/80">Requer <strong className="font-semibold text-gold">Vyron Comfort</strong></span>
             </p>
             <Link
               to="/loja"
               aria-describedby="mobile-comfort-requirement"
-              className="vyron-mobile-sale-cta group inline-flex items-center justify-between gap-5 rounded-full px-7 py-4 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="vyron-mobile-sale-cta group inline-flex w-full items-center justify-between gap-3 rounded-full py-2.5 pr-3 pl-6 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              Quero jogar no celular
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none"
-                aria-hidden="true"
-              />
+              <span>Quero jogar no celular</span>
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/12">
+                <ArrowRight
+                  className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                  aria-hidden="true"
+                />
+              </span>
             </Link>
           </div>
         </div>
