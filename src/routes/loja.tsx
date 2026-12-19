@@ -20,7 +20,7 @@ const products = [
     description: "Stars Pack e Expand: 22.309 jogos a mais na sua biblioteca.",
     priceLabel: "Uma vez só",
     price: "R$ 129,90",
-    image: "/images/store-expansions.png",
+    image: "/images/vyron-expansions.webp",
     priceClass: "text-[#f5c518]",
     buttonClass: "bg-[#f5c518] text-background",
   },
@@ -31,7 +31,7 @@ const products = [
       "Gráficos de PC nos seus jogos, suas lojas de PC no mesmo lugar e prioridade no suporte.",
     priceLabel: "Uma vez só",
     price: "R$ 49,90",
-    image: "/images/store-comfort.png",
+    image: "/images/vyron-comfort.webp",
     priceClass: "text-primary",
     buttonClass: "bg-primary text-primary-foreground",
   },
@@ -41,7 +41,7 @@ const products = [
     description: "O sistema do Vyron Launcher no seu celular Android.",
     priceLabel: "Uma vez só",
     price: "R$ 49,90",
-    image: "/images/store-mobile.png",
+    image: "/images/vyron-mobile.webp",
     priceClass: "text-foreground",
     buttonClass: "bg-foreground text-background",
   },
@@ -51,7 +51,7 @@ const products = [
     description: "Uma licença do Vyron para presentear um amigo ou alguém da família.",
     priceLabel: "Cada uma",
     price: "R$ 69,90",
-    image: "/images/store-gift.png",
+    image: "/images/vyron-gift.webp",
     priceClass: "text-foreground",
     buttonClass: "bg-foreground text-background",
   },
@@ -69,19 +69,19 @@ function LojaPage() {
           <article
             key={p.id}
             style={{ animationDelay: `${i * 70}ms`, "--shop-accent": accents[i] } as CSSProperties}
-            className="rise-in group relative isolate flex min-h-[360px] sm:min-h-[400px] overflow-hidden rounded-3xl border border-white/10 bg-card/40 transition-[border-color,box-shadow] duration-300 hover:border-[var(--shop-accent)] focus-within:border-[var(--shop-accent)] hover:shadow-[0_0_24px_color-mix(in_srgb,var(--shop-accent)_18%,transparent)] motion-reduce:animate-none"
+            className="rise-in group relative isolate flex min-h-[300px] aspect-[1.58] w-full self-start overflow-hidden rounded-3xl border border-white/10 bg-black transition-[border-color,box-shadow] duration-300 hover:border-[var(--shop-accent)] focus-within:border-[var(--shop-accent)] hover:shadow-[0_0_24px_color-mix(in_srgb,var(--shop-accent)_18%,transparent)] motion-reduce:animate-none"
           >
-            <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-right transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,9,.94)_0%,rgba(5,5,9,.65)_28%,rgba(5,5,9,.05)_58%,transparent_100%)]" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-            <div className="relative z-10 flex w-full max-w-sm flex-col justify-between gap-12 p-6 sm:p-8">
+            <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain object-right transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,black_0%,rgba(0,0,0,.83)_30%,transparent_68%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+            <div className="relative z-10 flex w-[58%] flex-col justify-between gap-6 py-5 pl-5 sm:py-7 sm:pl-7">
               <div>
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-balance">{p.title}</h2>
-                <p className="mt-3 max-w-[280px] text-sm leading-relaxed text-foreground/90">{p.description}</p>
+                <h2 className="text-2xl sm:text-3xl 2xl:text-4xl font-black tracking-tight text-balance">{p.title}</h2>
+                <p className="mt-3 max-w-[235px] text-sm leading-snug text-white [text-shadow:0_1px_4px_black]">{p.description}</p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">{p.priceLabel}</p>
-                <p className="text-3xl sm:text-4xl font-black tracking-tight tabular-nums" style={{ color: accents[i] }}>{p.price}</p>
+                <p className="text-xs text-white/85">{p.priceLabel}</p>
+                <p className="text-2xl sm:text-3xl 2xl:text-4xl font-black tracking-tight whitespace-nowrap tabular-nums" style={{ color: accents[i] }}>{p.price}</p>
               </div>
             </div>
             <button
