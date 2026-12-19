@@ -50,24 +50,14 @@ function CelularPage() {
             enquanto você joga do sofá ou da cama, com os mesmos saves.
           </p>
 
-          <div className="mt-7 flex flex-col items-start gap-4">
-            <div
+          <div className="mt-7 flex flex-col items-start gap-3">
+            <p
               id="mobile-comfort-requirement"
-              className="flex w-full max-w-[28rem] items-center gap-3 rounded-xl border border-gold/35 bg-gold/8 px-3.5 py-3 text-left"
+              className="inline-flex max-w-full items-center gap-2 rounded-full border border-gold/30 bg-gold/8 px-3 py-1.5 text-xs font-medium text-gold"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-gold/25 bg-gold/10 text-gold">
-                <LockKeyhole className="size-5" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-gold">
-                  Requisito obrigatório
-                </p>
-                <p className="mt-1 text-sm leading-snug text-foreground">
-                  Para jogar no celular, você precisa ter o{" "}
-                  <strong className="font-bold text-gold">Vyron Comfort.</strong>
-                </p>
-              </div>
-            </div>
+              <LockKeyhole className="size-3.5 shrink-0" aria-hidden="true" />
+              <span>Requer <strong className="font-bold">Vyron Comfort</strong></span>
+            </p>
             <Link
               to="/loja"
               aria-describedby="mobile-comfort-requirement"
