@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { AppSidebar } from "@/components/arena/app-sidebar";
+import { Starfield } from "@/components/arena/starfield";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
@@ -117,7 +118,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="starfield pointer-events-none fixed inset-0 opacity-70" aria-hidden="true" />
+      <Starfield />
       <div className="relative flex h-dvh overflow-hidden">
         <AppSidebar />
         <main
