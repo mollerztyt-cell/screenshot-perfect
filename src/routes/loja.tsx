@@ -71,7 +71,7 @@ function LojaPage() {
             style={{ animationDelay: `${i * 70}ms`, "--shop-accent": accents[i] } as CSSProperties}
             className="rise-in group relative isolate flex min-h-[250px] w-full sm:min-h-[300px] lg:min-h-[clamp(240px,calc(50dvh-64px),38vw)] overflow-hidden rounded-3xl border border-white/10 bg-black transition-[border-color,box-shadow] duration-300 hover:border-[var(--shop-accent)] focus-within:border-[var(--shop-accent)] hover:shadow-[0_0_24px_color-mix(in_srgb,var(--shop-accent)_18%,transparent)] motion-reduce:animate-none"
           >
-            <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-right lg:object-contain transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+            <Image src={p.image} alt="" fill style={p.id === "mobile" || p.id === "licenca" ? { padding: "clamp(10px, 1.5dvh, 20px)" } : undefined} sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain object-right transition-[filter] duration-300 group-hover:brightness-110 motion-reduce:transition-none" />
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,black_0%,rgba(0,0,0,.83)_30%,transparent_68%)]" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
             <div className="relative z-10 flex w-[58%] flex-col justify-between gap-4 py-4 pl-4 xl:py-5 xl:pl-5">
