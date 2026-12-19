@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bluetooth, Gamepad2, Usb } from "lucide-react";
+import { Bluetooth, ChevronDown, Gamepad2, Usb } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { playConnectSound, unlockAudio } from "./controller/connect-sound";
 import { ConnectedOverlay } from "./controller/connected-overlay";
@@ -57,8 +57,9 @@ export function GamepadTester() {
   const pad = pads.find((p) => p.index === selectedIndex) ?? pads[0];
 
   return (
-    <div className="pad-tester flex min-h-full flex-col lg:flex-row">
-      <section className="flex min-w-0 flex-1 flex-col px-6 pt-6 pb-8 lg:px-10">
+    <div className="pad-tester min-h-full">
+      <div className="pad-tester-layout">
+      <section className="flex min-w-0 flex-col">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-4xl font-bold tracking-tight">Controle</h1>
@@ -106,7 +107,7 @@ export function GamepadTester() {
         <PadDiagnostics pad={pad} />
       </section>
 
-      <aside className="pad-device-panel w-full border-t border-border p-5 lg:w-72 lg:shrink-0 lg:border-t-0 lg:border-l">
+      <aside className="pad-device-panel" aria-label="Controles conectados">
         <p className="flex items-center justify-between gap-2 text-sm font-bold">
           Controles conectados
           <span className="pad-device-count font-mono text-xs tabular-nums">{pads.length}</span>
@@ -114,7 +115,7 @@ export function GamepadTester() {
         {pads.length === 0 ? (
           <div className="pad-device-empty mt-4 flex items-start gap-3 rounded-xl p-3">
             <Gamepad2 className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-medium text-foreground/80">Nenhum controle</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 Conecte um controle e pressione um botão para detectá-lo.
@@ -137,7 +138,7 @@ export function GamepadTester() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{padKindLabel[p.kind]}</span>
-                    <span className="block truncate text-muted-foreground">{p.id}</span>
+                    <span className="pad-device-id block text-muted-foreground">{p.id}</span>
                   </span>
                   <span className="size-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
                 </button>
@@ -147,7 +148,7 @@ export function GamepadTester() {
         )}
         {pads.length === 0 && (
           <details className="pad-connection-help mt-5 rounded-xl border border-white/10 px-3 py-3">
-            <summary className="cursor-pointer text-xs font-semibold text-muted-foreground">Controle não apareceu?</summary>
+            <summary className="pad-help-summary cursor-pointer text-xs font-semibold text-muted-foreground"><span>Controle não apareceu?</span><ChevronDown className="size-4 shrink-0" aria-hidden="true" /></summary>
             <ul className="mt-3 space-y-2 pl-4 text-xs leading-relaxed text-muted-foreground list-disc">
               <li>Confira se o controle está ligado e pareado no sistema.</li>
               <li>Se usar USB, teste outra porta ou cabo de dados.</li>
@@ -156,6 +157,7 @@ export function GamepadTester() {
           </details>
         )}
       </aside>
+      </div>
     </div>
   );
 }

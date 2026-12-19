@@ -653,8 +653,40 @@ a:active {
 .pad-status-connected .pad-status-dot { background: #53db95; box-shadow: 0 0 9px rgb(83 219 149 / 0.6); }
 .pad-connection-method { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 8px; border: 1px solid rgb(180 156 232 / 0.12); background: rgb(155 130 205 / 0.05); }
 .pad-connection-method svg { color: #ad8ce9; }
-.pad-device-panel { background: rgb(10 9 15 / 0.28); }
-.pad-device-count { min-width: 24px; text-align: center; padding: 3px 6px; border-radius: 6px; color: #b4a9ca; background: rgb(155 130 205 / 0.10); }
+.pad-tester {
+  container: pad-workspace / inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 24px clamp(18px, 2.4vw, 40px) 32px;
+}
+.pad-tester-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  min-width: 0;
+}
+.pad-device-panel {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  align-self: start;
+  padding: 18px;
+  border: 1px solid rgb(169 141 220 / .16);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgb(26 20 37 / .44), rgb(12 10 17 / .58));
+  overflow-wrap: anywhere;
+}
+@container pad-workspace (min-width: 1040px) {
+  .pad-tester-layout { grid-template-columns: minmax(0, 1fr) minmax(264px, 300px); }
+}
+.pad-device-id { overflow-wrap: anywhere; line-height: 1.5; }
+.pad-help-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none; }
+.pad-help-summary::-webkit-details-marker { display: none; }
+.pad-help-summary svg { transition: transform 180ms ease; }
+.pad-connection-help[open] .pad-help-summary svg { transform: rotate(180deg); }
+.pad-device-count { flex-shrink: 0; min-width: 24px; text-align: center; padding: 3px 6px; border-radius: 6px; color: #b4a9ca; background: rgb(155 130 205 / 0.10); }
 .pad-device-empty { border: 1px dashed rgb(170 135 235 / 0.17); background: rgb(155 130 205 / 0.035); }
 .pad-device-row { cursor: pointer; border: 1px solid rgb(155 130 205 / 0.13); background: rgb(155 130 205 / 0.045); transition: border-color 180ms ease, background 180ms ease; }
 .pad-device-row:hover, .pad-device-row:focus-visible, .pad-device-row[data-selected="true"] { border-color: rgb(156 105 255 / 0.56); background: rgb(136 80 240 / 0.13); }
