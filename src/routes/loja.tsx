@@ -59,29 +59,29 @@ const products = [
 
 function LojaPage() {
   return (
-    <div className="px-5 py-6 sm:px-8">
-      <header className="mb-6 flex items-center gap-4">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary"><ShoppingBag className="size-6" /></span>
-        <div><h1 className="text-3xl font-bold tracking-tight">Loja Vyron</h1><p className="mt-1 text-sm text-muted-foreground">Expanda sua experiência e descubra novas formas de jogar.</p></div>
+    <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6">
+      <header className="mb-4 flex items-center gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary"><ShoppingBag className="size-6" /></span>
+        <div><h1 className="text-2xl font-bold tracking-tight">Loja Vyron</h1><p className="mt-1 text-sm text-muted-foreground">Expanda sua experiência e descubra novas formas de jogar.</p></div>
       </header>
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         {products.map((p, i) => (
           <article
             key={p.id}
             style={{ animationDelay: `${i * 70}ms`, "--shop-accent": accents[i] } as CSSProperties}
-            className="rise-in group relative isolate flex min-h-[300px] aspect-[1.58] w-full self-start overflow-hidden rounded-3xl border border-white/10 bg-black transition-[border-color,box-shadow] duration-300 hover:border-[var(--shop-accent)] focus-within:border-[var(--shop-accent)] hover:shadow-[0_0_24px_color-mix(in_srgb,var(--shop-accent)_18%,transparent)] motion-reduce:animate-none"
+            className="rise-in group relative isolate flex min-h-[250px] w-full sm:min-h-[300px] lg:min-h-[clamp(240px,calc(50dvh-64px),400px)] overflow-hidden rounded-3xl border border-white/10 bg-black transition-[border-color,box-shadow] duration-300 hover:border-[var(--shop-accent)] focus-within:border-[var(--shop-accent)] hover:shadow-[0_0_24px_color-mix(in_srgb,var(--shop-accent)_18%,transparent)] motion-reduce:animate-none"
           >
-            <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain object-right transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+            <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-right lg:object-contain transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,black_0%,rgba(0,0,0,.83)_30%,transparent_68%)]" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-            <div className="relative z-10 flex w-[58%] flex-col justify-between gap-6 py-5 pl-5 sm:py-7 sm:pl-7">
+            <div className="relative z-10 flex w-[58%] flex-col justify-between gap-4 py-4 pl-4 xl:py-5 xl:pl-5">
               <div>
-                <h2 className="text-2xl sm:text-3xl 2xl:text-4xl font-black tracking-tight text-balance">{p.title}</h2>
-                <p className="mt-3 max-w-[235px] text-sm leading-snug text-white [text-shadow:0_1px_4px_black]">{p.description}</p>
+                <h2 className="text-[clamp(1.25rem,1.65vw,1.75rem)] font-extrabold tracking-tight text-balance">{p.title}</h2>
+                <p className="mt-2 max-w-[220px] text-[13px] leading-snug text-white [text-shadow:0_1px_4px_black]">{p.description}</p>
               </div>
               <div>
                 <p className="text-xs text-white/85">{p.priceLabel}</p>
-                <p className="text-2xl sm:text-3xl 2xl:text-4xl font-black tracking-tight whitespace-nowrap tabular-nums" style={{ color: accents[i] }}>{p.price}</p>
+                <p className="text-[clamp(1.25rem,1.65vw,1.75rem)] font-extrabold tracking-tight whitespace-nowrap tabular-nums" style={{ color: accents[i] }}>{p.price}</p>
               </div>
             </div>
             <button
@@ -89,7 +89,7 @@ function LojaPage() {
               aria-label={`Comprar ${p.title}`}
               style={{ backgroundColor: accents[i], color: "#111019" }}
               className={cn(
-                "absolute right-6 bottom-6 z-10 flex size-12 items-center justify-center rounded-full transition-[box-shadow,filter] duration-300 group-hover:shadow-[0_0_20px_var(--shop-accent)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4",
+                "absolute right-4 bottom-4 z-10 flex size-10 items-center justify-center rounded-full transition-[box-shadow,filter] duration-300 group-hover:shadow-[0_0_20px_var(--shop-accent)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4",
                 p.buttonClass,
               )}
             >
