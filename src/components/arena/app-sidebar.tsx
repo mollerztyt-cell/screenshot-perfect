@@ -66,7 +66,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       to={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex items-center gap-2.5 rounded-lg border px-2.5 py-2 text-sm font-semibold whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out motion-reduce:transition-none",
+        "relative flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary border px-2.5 py-2 text-sm font-semibold whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out motion-reduce:transition-none",
         active
           ? "border-primary bg-sidebar-accent text-sidebar-accent-foreground"
           : "border-transparent text-sidebar-foreground hover:bg-secondary hover:text-foreground",
@@ -102,7 +102,7 @@ export function AppSidebar() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-2.5 pb-3 backdrop-blur md:flex">
+    <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-3 pb-4 backdrop-blur md:flex">
       <div className="flex justify-center pt-3 pb-4">
         <Link to="/" aria-label="Vyron, ir para o início" className="relative">
           <span
@@ -122,7 +122,7 @@ export function AppSidebar() {
 
       <nav
         aria-label="Navegação principal"
-        className="no-scrollbar flex flex-1 flex-col gap-4 overflow-y-auto"
+        className="no-scrollbar -mx-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-2"
       >
         <div className="flex flex-col gap-0.5">
           <p className="px-3 pb-1 text-xs font-medium text-muted-foreground">Jogar</p>
@@ -152,12 +152,12 @@ export function AppSidebar() {
             description: "Menu da conta em breve.",
           })
         }
-        className="mt-3 flex items-center gap-3 rounded-lg border-t border-sidebar-border px-2 pt-4 pb-1 text-left hover:bg-secondary/50"
+        className="mt-3 flex items-center gap-3 shrink-0 rounded-xl border border-white/10 bg-white/[0.035] p-2.5 text-left hover:bg-secondary/50"
       >
-        <span className="flex size-9 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30">
           {currentUser.initial}
         </span>
-        <span className="flex-1 truncate text-sm font-bold">
+        <span className="min-w-0 flex-1 truncate text-sm font-bold">
           {currentUser.name}
           <span className="font-medium text-muted-foreground">#{currentUser.tag}</span>
         </span>
