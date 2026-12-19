@@ -116,16 +116,60 @@
   }
 }
 
+/* Two continuous star layers drift at different speeds for subtle space depth.
+   Each travels one exact pattern period, so the loop has no visible jump. */
 .starfield {
+  overflow: hidden;
+  contain: paint;
+}
+
+.starfield::before,
+.starfield::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+.starfield::before {
+  inset: 0 -340px -300px 0;
   background-image:
-    radial-gradient(1px 1px at 20px 30px, oklch(1 0 0 / 0.6), transparent),
+    radial-gradient(1px 1px at 20px 30px, oklch(1 0 0 / 0.55), transparent),
     radial-gradient(1px 1px at 140px 90px, oklch(1 0 0 / 0.4), transparent),
-    radial-gradient(1px 1px at 260px 210px, oklch(1 0 0 / 0.5), transparent),
-    radial-gradient(1.5px 1.5px at 90px 260px, oklch(1 0 0 / 0.7), transparent),
-    radial-gradient(1px 1px at 310px 40px, oklch(1 0 0 / 0.35), transparent),
+    radial-gradient(1px 1px at 260px 210px, oklch(1 0 0 / 0.45), transparent),
     radial-gradient(1px 1px at 200px 150px, oklch(1 0 0 / 0.3), transparent),
-    radial-gradient(1px 1px at 50px 180px, oklch(1 0 0 / 0.45), transparent);
+    radial-gradient(1px 1px at 50px 180px, oklch(1 0 0 / 0.4), transparent);
   background-size: 340px 300px;
+  animation: vyron-stars-far 110s linear infinite;
+}
+
+.starfield::after {
+  inset: 0 -420px -360px 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 90px 260px, oklch(1 0 0 / 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 310px 40px, oklch(0.89 0.09 295 / 0.55), transparent),
+    radial-gradient(1px 1px at 365px 295px, oklch(1 0 0 / 0.4), transparent);
+  background-size: 420px 360px;
+  animation: vyron-stars-near 73s linear infinite;
+}
+
+@keyframes vyron-stars-far {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-340px, -300px, 0); }
+}
+
+@keyframes vyron-stars-near {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-420px, -360px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield::before,
+  .starfield::after {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 .connections-stage {
