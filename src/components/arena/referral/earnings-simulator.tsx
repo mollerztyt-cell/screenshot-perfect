@@ -49,7 +49,7 @@ export function EarningsSimulator() {
   const progress = (sales / MAX_SALES) * 100;
 
   return (
-    <section className="overflow-hidden rounded-3xl bg-card/80 px-7 pt-7">
+    <section className="overflow-hidden rounded-3xl border border-violet-400/15 bg-gradient-to-b from-violet-950/25 to-card/90 p-6">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
           <h2 className="text-xl font-bold">Até onde você chega?</h2>
@@ -61,7 +61,7 @@ export function EarningsSimulator() {
         </div>
         <div className="flex items-center gap-8">
           <div className="text-right">
-            <p className="text-xs text-muted-foreground">Só de bônus</p>
+            <p className="text-xs text-muted-foreground">Bônus simulado</p>
             <p className="text-3xl leading-tight font-black tabular-nums">
               {formatBRL(creatorBonus(sales))}
             </p>
@@ -71,7 +71,7 @@ export function EarningsSimulator() {
           </div>
           <button
             type="button"
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#e5121e] to-[#ff4a3d] px-5 py-3 text-sm font-bold text-destructive-foreground shadow-lg shadow-destructive/30 transition hover:brightness-110"
+            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-700 to-violet-500 px-5 py-3 text-sm font-bold text-destructive-foreground shadow-lg shadow-violet-600/30 transition hover:brightness-110"
           >
             Quero ser criador
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function EarningsSimulator() {
         className="tier-range mt-6 w-full"
       />
 
-      <ol className="mt-20 grid grid-cols-7 items-end gap-1.5">
+      <ol className="mt-12 grid grid-cols-2 items-stretch gap-x-3 gap-y-12 sm:grid-cols-4 xl:grid-cols-7">
         {tiers.map((t, i) => {
           const lit = isLit(i, sales);
           const current = i === currentIdx && i !== 0;
@@ -103,7 +103,7 @@ export function EarningsSimulator() {
             <li
               key={t.name}
               style={{
-                height: `${112 + i * 18}px`,
+                minHeight: '142px',
                 background: lit
                   ? `linear-gradient(to bottom, ${color.from}, ${color.to})`
                   : undefined,
@@ -112,7 +112,7 @@ export function EarningsSimulator() {
                   : undefined,
               }}
               className={cn(
-                "relative flex flex-col items-center rounded-t-2xl px-2 pt-10 text-center transition-[background,box-shadow] duration-300",
+                "relative flex flex-col items-center rounded-2xl border border-white/10 px-2 pt-10 pb-4 text-center transition-[background,box-shadow,transform] duration-300 motion-safe:hover:-translate-y-1",
                 !lit && "bg-[#16141d]",
               )}
             >
@@ -127,8 +127,8 @@ export function EarningsSimulator() {
                 </>
               ) : (
                 <span
-                  className="absolute -top-5 flex size-11 items-center justify-center [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]"
-                  style={{ background: lit ? color.badge : "#3a3842" }}
+                  className="absolute -top-5 flex size-12 items-center justify-center [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]"
+                  style={{ background: lit ? (i === 6 ? color.badge : `linear-gradient(145deg, #ffffff, ${color.badge} 35%, ${color.to} 80%, ${color.badge})`) : "#3a3842" }}
                 >
                   <span
                     className={cn(
