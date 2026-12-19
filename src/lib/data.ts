@@ -1,0 +1,234 @@
+export const currentUser = {
+  name: "gbzin",
+  tag: "8466",
+  initial: "G",
+  online: 288,
+};
+
+export type Game = {
+  id: string;
+  title: string;
+  cover: string;
+  platform: string;
+  badge: "Grátis" | "Stars Pack";
+};
+
+export const newArrivals: Game[] = [
+  {
+    id: "ff-resonance",
+    title: "FINAL FANTASY RESONANCE",
+    cover: "/images/covers/real-final-fantasy-resonance.png",
+    platform: "Nintendo Switch 2",
+    badge: "Stars Pack",
+  },
+  {
+    id: "aot3",
+    title: "Attack on Titan 3",
+    cover: "/images/covers/real-attack-on-titan-3.png",
+    platform: "Nintendo Switch 2",
+    badge: "Grátis",
+  },
+  {
+    id: "asteroids",
+    title: "No Asteroids",
+    cover: "/images/covers/real-no-asteroids.png",
+    platform: "PlayStation 5",
+    badge: "Grátis",
+  },
+  {
+    id: "lawn",
+    title: "One More Lawn",
+    cover: "/images/covers/real-one-more-lawn.png",
+    platform: "PlayStation 5",
+    badge: "Grátis",
+  },
+  {
+    id: "heir",
+    title: "Heir of the Dog",
+    cover: "/images/covers/real-heir-of-the-dog.png",
+    platform: "PlayStation 5",
+    badge: "Grátis",
+  },
+  {
+    id: "trees",
+    title: "Trees Hate You",
+    cover: "/images/covers/real-trees-hate-you.png",
+    platform: "PlayStation 5",
+    badge: "Grátis",
+  },
+  {
+    id: "journey",
+    title: "The Journey Home",
+    cover: "/images/covers/real-journey-home.png",
+    platform: "PlayStation 5",
+    badge: "Grátis",
+  },
+  {
+    id: "playrooms",
+    title: "Playrooms",
+    cover: "/images/covers/real-playrooms.png",
+    platform: "PlayStation 5",
+    badge: "Grátis",
+  },
+];
+
+export const continuePlaying = {
+  title: "The Texas Chain Saw Massacre",
+  cover: "/images/covers/real-texas-chainsaw.png",
+  platform: "PlayStation 5",
+  lastPlayed: "há 8 dias",
+};
+
+export const recentlyPlayed = [
+  {
+    id: "toy",
+    title: "Toy Story 3 Complete Edition",
+    cover: "/images/covers/real-toy-story-3.png",
+    meta: "há 8 dias · 11 min",
+  },
+];
+
+export const heroSlides = [
+  {
+    title: "EA SPORTS FC 27",
+    subtitle: "Já disponível no Stars Pack",
+    image: "/images/hero-football.png",
+  },
+  {
+    title: "Crimson Resonance",
+    subtitle: "Nova aventura no Switch 2",
+    image: "/images/covers/crimson-resonance.png",
+  },
+  {
+    title: "The Journey Home",
+    subtitle: "Grátis pra todos os jogadores",
+    image: "/images/covers/journey-home.png",
+  },
+];
+
+export type ConsoleLogo = {
+  name: string;
+  color: string;
+  style?: "italic" | "wide" | "serif" | "tight" | "outline";
+};
+
+export const consoles: ConsoleLogo[] = [
+  { name: "SWITCH 2", color: "#e60012", style: "wide" },
+  { name: "SWITCH", color: "#e60012", style: "wide" },
+  { name: "PS5", color: "#ffffff", style: "wide" },
+  { name: "XBOX SERIES", color: "#3dbb3d", style: "tight" },
+  { name: "PS4", color: "#ffffff", style: "wide" },
+  { name: "XBOX ONE", color: "#3dbb3d", style: "tight" },
+  { name: "PS3", color: "#ffffff", style: "wide" },
+  { name: "XBOX 360", color: "#7cc142", style: "tight" },
+  { name: "PS2", color: "#2f6fe0", style: "wide" },
+  { name: "PlayStation", color: "#ffffff" },
+  { name: "PSP", color: "#d4d4d4", style: "wide" },
+  { name: "Wii U", color: "#a1a1aa", style: "tight" },
+  { name: "SUPER NINTENDO", color: "#e4002b", style: "italic" },
+  { name: "NES", color: "#e4002b", style: "outline" },
+  { name: "GAMECUBE", color: "#c7c7d1", style: "wide" },
+  { name: "NINTENDO 64", color: "#2c8ad4", style: "tight" },
+  { name: "Dreamcast", color: "#ff5a1f" },
+  { name: "SEGA SATURN", color: "#7aa3ff", style: "wide" },
+  { name: "3DS", color: "#e60012", style: "tight" },
+  { name: "NINTENDO DS", color: "#ffffff", style: "wide" },
+  { name: "GAME BOY ADVANCE", color: "#3b5bff", style: "italic" },
+  { name: "GAME BOY", color: "#3b82f6", style: "italic" },
+  { name: "GAME BOY COLOR", color: "#ff3ea5", style: "italic" },
+  { name: "MEGA DRIVE", color: "#ffffff", style: "outline" },
+  { name: "Master System", color: "#e30613", style: "serif" },
+  { name: "GAME GEAR", color: "#ffffff", style: "italic" },
+  { name: "MEGA-CD", color: "#ffffff", style: "wide" },
+  { name: "32X", color: "#ffffff", style: "wide" },
+  { name: "SG-1000", color: "#e30613", style: "wide" },
+  { name: "MAME", color: "#2f6fe0", style: "italic" },
+  { name: "FINALBURN NEO", color: "#e30613", style: "italic" },
+  { name: "CPS I", color: "#f5c518", style: "wide" },
+  { name: "CPS II", color: "#f5c518", style: "wide" },
+  { name: "CPS III", color: "#f5c518", style: "wide" },
+  { name: "NEO GEO", color: "#f5c518", style: "italic" },
+  { name: "NEO·GEO CD", color: "#ffffff", style: "serif" },
+  { name: "NEOGEO POCKET", color: "#ffffff" },
+  { name: "POCKET COLOR", color: "#e30613" },
+  { name: "ATOMISWAVE", color: "#ffffff", style: "italic" },
+  { name: "LIGHT GUN", color: "#f97316", style: "italic" },
+  { name: "ATARI 2600", color: "#e30613", style: "tight" },
+  { name: "ATARI 5200", color: "#1e90ff", style: "tight" },
+  { name: "ATARI 7800", color: "#e30613", style: "tight" },
+  { name: "JAGUAR", color: "#e30613", style: "italic" },
+  { name: "DISK SYSTEM", color: "#f5c518", style: "wide" },
+  { name: "VIRTUAL BOY", color: "#c8102e", style: "tight" },
+  { name: "GAME & WATCH", color: "#ffffff", style: "outline" },
+  { name: "PC Engine", color: "#e30613", style: "italic" },
+  { name: "PC Engine CD", color: "#e30613", style: "italic" },
+  { name: "SUPERGRAFX", color: "#2f6fe0", style: "wide" },
+  { name: "NAOMI 2", color: "#ffffff", style: "wide" },
+  { name: "WonderSwan Color", color: "#e30613", style: "italic" },
+  { name: "3DO", color: "#ffffff", style: "serif" },
+  { name: "COLECOVISION", color: "#ff6fa8", style: "tight" },
+  { name: "ODYSSEY²", color: "#ffb000", style: "italic" },
+  { name: "VECTREX", color: "#3b82f6", style: "outline" },
+  { name: "SUFAMI TURBO", color: "#2f3bff", style: "italic" },
+  { name: "PHILIPS CD-i", color: "#ffffff", style: "outline" },
+  { name: "AMIGA", color: "#ffffff", style: "italic" },
+  { name: "XBOX", color: "#7cc142", style: "wide" },
+  { name: "Wii", color: "#a1a1aa", style: "tight" },
+  { name: "LYNX", color: "#f5c518", style: "wide" },
+  { name: "WonderSwan", color: "#ffffff", style: "italic" },
+  { name: "INTELLIVISION", color: "#ffffff", style: "tight" },
+  { name: "Pokémon mini", color: "#ffffff" },
+  { name: "SEGA PICO", color: "#3b5bff", style: "tight" },
+  { name: "64DD", color: "#ffffff", style: "tight" },
+  { name: "Satellaview", color: "#d4d4d4", style: "outline" },
+  { name: "JAGUAR CD", color: "#e30613", style: "italic" },
+  { name: "CDTV", color: "#e30613", style: "tight" },
+  { name: "CHANNEL F", color: "#f5c518", style: "tight" },
+  { name: "astrocade", color: "#f5c518" },
+  { name: "ARCADIA-2001", color: "#ffffff", style: "tight" },
+  { name: "Super Cassette Vision", color: "#ff3b1f", style: "italic" },
+  { name: "CASIO LOOPY", color: "#7ab8ff", style: "italic" },
+  { name: "CASIO PV-1000", color: "#f5c518", style: "tight" },
+  { name: "SUPER A'CAN", color: "#e30613", style: "italic" },
+  { name: "CREATIVISION", color: "#d4a64a", style: "wide" },
+  { name: "V.SMILE", color: "#3b82f6", style: "italic" },
+  { name: "GP32", color: "#7ab8ff", style: "italic" },
+  { name: "game.com", color: "#d4d4d4", style: "tight" },
+  { name: "SUPERVISION", color: "#ffffff", style: "tight" },
+  { name: "GAME MASTER", color: "#ff3b1f", style: "wide" },
+  { name: "ADVENTURE VISION", color: "#ff3b1f", style: "italic" },
+];
+
+export const stores = [
+  { id: "steam", name: "Steam", initial: "S", bg: "bg-[#1b6fb8]" },
+  { id: "epic", name: "Epic Games", initial: "E", bg: "bg-[#222226]" },
+  { id: "xbox", name: "Xbox", initial: "X", bg: "bg-[#1f9d3a]" },
+  { id: "ea", name: "EA App", initial: "EA", bg: "bg-[#e0303f]" },
+  { id: "battle", name: "Battle.net", initial: "B", bg: "bg-[#1a8ae6]" },
+  { id: "ubisoft", name: "Ubisoft Connect", initial: "U", bg: "bg-[#1f4fe0]" },
+];
+
+type Room = {
+  id: string;
+  host: string;
+  tag: string;
+  game: string;
+  cover: string;
+  players: number;
+  max: number;
+  private: boolean;
+};
+
+export const rooms: Room[] = [];
+
+export const tiers = [
+  { roman: "", name: "Jogador", reward: "R$ 12,50 + 5%", sales: 0, note: null },
+  { roman: "I", name: "Estreante", reward: "R$ 25 + 10%", sales: 0, note: "na aprovação" },
+  { roman: "II", name: "Criador", reward: "R$ 27 + 11%", sales: 50, note: "50 vendas" },
+  { roman: "III", name: "Destaque", reward: "R$ 30 + 12%", sales: 200, note: "200 vendas" },
+  { roman: "IV", name: "Embaixador", reward: "R$ 34 + 13%", sales: 500, note: "500 vendas" },
+  { roman: "V", name: "Lenda", reward: "R$ 38 + 14%", sales: 1000, note: "1.000 vendas" },
+  { roman: "VI", name: "GOAT", reward: "R$ 45 + 20%", sales: 2500, note: "2.500 vendas" },
+];
+
+export const tierRates = [12.5, 25, 27, 30, 34, 38, 45];

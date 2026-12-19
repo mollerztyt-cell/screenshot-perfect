@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep the migrated Arena experience on TanStack Start, with pages in `src/routes`, shared UI in `src/components/arena`, and its source-provided static catalogs in `src/lib`; the archive has no backend or user accounts.

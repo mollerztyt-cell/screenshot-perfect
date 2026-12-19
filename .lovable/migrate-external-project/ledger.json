@@ -1,0 +1,111 @@
+{
+  "source": "code-archive",
+  "archive": "criar-app-arena_1.zip",
+  "capabilities": [
+    {
+      "capability": "application_code",
+      "source": "Next.js App Router, React, TypeScript and Tailwind CSS archive",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None; verified in the Lovable preview."
+    },
+    {
+      "capability": "routes",
+      "source": "/, /amigos, /celular, /conexoes, /consoles, /controle, /downloads, /emuladores, /indique, /loja, /meus-jogos, /multiplayer",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None; verified in the Lovable preview."
+    },
+    {
+      "capability": "catalog_and_static_records",
+      "source": "lib/data.ts and lib/emulators.ts",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None; verified in the Lovable preview."
+    },
+    {
+      "capability": "database_schema",
+      "source": "No database SDK, schema or remote data calls detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None; the source uses bundled static data."
+    },
+    {
+      "capability": "database_records",
+      "source": "No external record export or database detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None; preserve the bundled static records."
+    },
+    {
+      "capability": "authentication_and_identities",
+      "source": "No authentication provider or user export detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None; profile and social interfaces are presentational in the source."
+    },
+    {
+      "capability": "authorization",
+      "source": "No protected server resources detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "public/ image and icon files",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None; verified in the Lovable preview."
+    },
+    {
+      "capability": "analytics_provider",
+      "source": "@vercel/analytics in production layout",
+      "outcome": "replace",
+      "status": "verified",
+      "next_action": "None; verified in the Lovable preview."
+    },
+    {
+      "capability": "external_checkout_and_referral_link",
+      "source": "https://checkout.arenaxgamer.com.br/VCCL108SD169 referral checkout URL",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None; verified in the Lovable preview."
+    },
+    {
+      "capability": "public_endpoints_callbacks_webhooks_schedules",
+      "source": "No API routes, callbacks, webhooks or schedules detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "secrets",
+      "source": "Only NODE_ENV detected; no user-owned secrets detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "cutover",
+      "source": "Standalone frontend archive",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None; verified in the Lovable preview."
+    },
+    {
+      "capability": "verification",
+      "source": "All routes and interactive client behavior",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": "None; verified in the Lovable preview."
+    },
+    {
+      "capability": "physical_gamepad_verification",
+      "source": "Gamepad API tester, connection sound and vibration",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Connect a physical USB or Bluetooth controller and test buttons, axes, vibration and disconnect feedback."
+    }
+  ]
+}

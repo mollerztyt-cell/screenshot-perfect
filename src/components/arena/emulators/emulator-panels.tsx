@@ -1,0 +1,187 @@
+"use client";
+
+import Image from "@/components/arena/image";
+import { useState } from "react";
+import { graphicsPresets, type Emulator, type EmulatorSetting } from "@/lib/emulators";
+import { cn } from "@/lib/utils";
+import { ToastButton } from "@/components/arena/toast-button";
+
+const panel = "rounded-2xl border border-border bg-card/60 p-5";
+
+function Segmented({
+  label,
+  options,
+  value,
+  onChange,
+  className,
+}: {
+  label: string;
+  options: { id: string; label: string }[];
+  value: string;
+  onChange: (id: string) => void;
+  className?: string;
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={cn("flex gap-1 rounded-xl bg-secondary p-1", className)}
+    >
+      {options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          role="radio"
+          aria-checked={o.id === value}
+          onClick={() => onChange(o.id)}
+          className={cn(
+            "flex-1 rounded-lg px-3 py-2.5 text-sm font-bold whitespace-nowrap transition",
+            o.id === value
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function SettingValue({ setting }: { setting: EmulatorSetting }) {
+  const tone = setting.tone ?? "plain";
+  if (tone === "on") {
+    return (
+      <dd className="flex items-center gap-2 font-bold text-primary">
+        <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+        {setting.value}
+      </dd>
+    );
+  }
+  return (
+    <dd
+      className={cn(
+        "font-bold",
+        tone === "accent" && "text-primary",
+        tone === "off" && "font-medium text-muted-foreground",
+      )}
+    >
+      {setting.value}
+    </dd>
+  );
+}
+
+export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
+  const [preset, setPreset] = useState(graphicsPresets[0]?.id ?? "baixo");
+  const [choice, setChoice] = useState(0);
+  const activePreset = graphicsPresets.find((p) => p.id === preset) ?? graphicsPresets[0]!;
+
+  if (!emulator.settings) return null;
+
+  return (
+    <section className={panel} aria-labelledby="graficos-title">
+      <div className="flex items-center justify-between">
+        <h3 id="graficos-title" className="text-lg font-bold">
+          Gráficos
+        </h3>
+        <span className="text-xs text-muted-foreground">Vyron Comfort</span>
+      </div>
+      <Segmented
+        label="Qualidade gráfica"
+        options={graphicsPresets}
+        value={preset}
+        onChange={setPreset}
+        className="mt-4"
+      />
+      <p className="mt-4 border-b border-border pb-4 text-sm text-muted-foreground">
+        {activePreset.description}
+      </p>
+      <dl className="text-sm">
+        {emulator.settings.map((s) => (
+          <div
+            key={s.label}
+            className="flex items-center justify-between gap-4 border-b border-border py-3 last:border-b-0"
+          >
+            <dt>{s.label}</dt>
+            <SettingValue setting={s} />
+          </div>
+        ))}
+      </dl>
+      {emulator.choice ? (
+        <div className="flex flex-col gap-3 border-t border-border pt-4 2xl:flex-row 2xl:items-center 2xl:justify-between 2xl:gap-6">
+          <div className="min-w-0">
+            <p className="text-sm font-bold">{emulator.choice.label}</p>
+            <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
+              {emulator.choice.description}
+            </p>
+          </div>
+          <Segmented
+            label={emulator.choice.label}
+            options={emulator.choice.options.map((o, i) => ({ id: String(i), label: o }))}
+            value={String(choice)}
+            onChange={(id) => setChoice(Number(id))}
+            className="w-full 2xl:w-auto 2xl:shrink-0"
+          />
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+export function AdjustmentsPanel({ emulator }: { emulator: Emulator }) {
+  return (
+    <section className={panel}>
+      <h3 className="text-lg font-bold">Ajustes</h3>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Instale o {emulator.name} para ver e mudar os ajustes dele.
+      </p>
+    </section>
+  );
+}
+
+export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
+  const total = emulator.totalConsoles ?? emulator.consoles.length;
+  const many = emulator.consoles.length > 3;
+
+  return (
+    <section className={panel}>
+      <div className="flex items-center justify-between">
+        <h3 className="text-lg font-bold">Abre os jogos de</h3>
+        <span className="font-mono text-xs text-muted-foreground">
+          {total} {total === 1 ? "console" : "consoles"}
+        </span>
+      </div>
+      <ul
+        className={cn(
+          "mt-4",
+          many ? "grid grid-cols-3 gap-x-4 gap-y-2" : "flex flex-wrap gap-x-10 gap-y-4",
+        )}
+      >
+        {emulator.consoles.map((c) => (
+          <li
+            key={c.id}
+            className={cn("flex items-center", many ? "h-20 justify-center" : "h-20 px-4")}
+          >
+            <Image
+              src={`/images/emulators/console-${c.id}.png`}
+              alt={c.name}
+              title={c.name}
+              width={c.width}
+              height={c.height}
+              className="h-auto max-h-full w-auto max-w-full mix-blend-lighten"
+            />
+          </li>
+        ))}
+      </ul>
+      {emulator.totalConsoles && emulator.totalConsoles > emulator.consoles.length ? (
+        <ToastButton
+          message={`${emulator.name} abre ${emulator.totalConsoles} consoles`}
+          description="A lista completa aparece depois de instalar."
+          className="mt-4 text-sm text-muted-foreground transition hover:text-foreground"
+        >
+          Mostrar todos os {emulator.totalConsoles}
+        </ToastButton>
+      ) : null}
+    </section>
+  );
+}

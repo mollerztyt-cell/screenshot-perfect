@@ -1,0 +1,144 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/metadata";
+export const Route = createFileRoute("/multiplayer")({
+  component: MultiplayerPage,
+  head: () =>
+    pageHead("Multiplayer", "Abra uma sala ou entre com um código para jogar com seus amigos."),
+});
+
+import Image from "@/components/arena/image";
+import { ArrowRight, Gamepad2, Gem, Lock, Play, RefreshCw, Users } from "lucide-react";
+import { currentUser, rooms } from "@/lib/data";
+
+function MultiplayerPage() {
+  return (
+    <div className="relative flex min-h-dvh flex-col overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_35%,_color-mix(in_oklch,var(--color-primary)_38%,transparent)_0%,_color-mix(in_oklch,var(--color-primary)_14%,transparent)_45%,_transparent_80%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,_color-mix(in_oklch,var(--color-foreground)_4%,transparent)_0px,_color-mix(in_oklch,var(--color-foreground)_4%,transparent)_1px,_transparent_1px,_transparent_14px)] [mask-image:linear-gradient(to_bottom,black_0%,black_60%,transparent_95%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent"
+        aria-hidden="true"
+      />
+
+      <aside className="relative z-10 flex w-full max-w-md flex-col gap-10 px-8 pt-6 lg:absolute lg:top-0 lg:left-0">
+        <button
+          type="button"
+          className="flex w-fit items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-1.5 text-sm font-bold backdrop-blur transition hover:bg-background/80"
+        >
+          <span className="flex size-7 items-center justify-center rounded-full bg-primary">
+            <Play className="size-3 fill-current" aria-hidden="true" />
+          </span>
+          Tutorial <span className="text-xs font-medium text-muted-foreground">1 min</span>
+        </button>
+
+        <div className="flex flex-col gap-5 pl-3">
+          <h2 className="flex items-center gap-3 text-lg font-bold">
+            Salas abertas
+            <button
+              type="button"
+              aria-label="Atualizar salas"
+              className="text-muted-foreground transition hover:text-foreground"
+            >
+              <RefreshCw className="size-4" aria-hidden="true" />
+            </button>
+          </h2>
+
+          {rooms.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Nenhuma sala aberta agora.</p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {rooms.map((room) => (
+                <li
+                  key={room.id}
+                  className="flex items-center gap-4 rounded-2xl border border-border bg-card/70 p-3 backdrop-blur"
+                >
+                  <Image
+                    src={room.cover}
+                    alt=""
+                    width={60}
+                    height={76}
+                    className="h-20 w-[60px] rounded-lg object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-2 font-bold">
+                      <span className="truncate">Sala de {room.host}</span>
+                      {room.private && (
+                        <span className="flex items-center gap-1 rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                          <Lock className="size-2.5" aria-hidden="true" />
+                          Privada
+                        </span>
+                      )}
+                    </p>
+                    <p className="truncate text-sm text-muted-foreground">{room.game}</p>
+                  </div>
+                  <span className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
+                    <Users className="size-3" aria-hidden="true" />
+                    {room.players}/{room.max}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </aside>
+
+      <section className="relative z-10 flex flex-1 flex-col items-center justify-center gap-14 px-6 py-16">
+        <h1 className="text-4xl font-bold tracking-tight">Multiplayer</h1>
+
+        <div className="flex flex-col items-center">
+          <div className="relative">
+            <div className="flex size-[120px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]">
+              {currentUser.initial}
+            </div>
+            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">
+              P1
+            </span>
+          </div>
+          <p className="mt-5 text-base font-bold">
+            {currentUser.name}
+            <span className="font-medium text-muted-foreground">#{currentUser.tag}</span>
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">Você</p>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <button
+            type="button"
+            className="flex h-[52px] items-center gap-3 rounded-xl bg-primary px-8 text-lg font-bold text-primary-foreground shadow-[0_12px_40px_-8px_var(--color-primary)] transition hover:brightness-110"
+          >
+            <Gamepad2 className="size-5" aria-hidden="true" />
+            Abrir sala
+            <span className="flex items-center gap-1 rounded-full bg-primary-foreground/20 px-2.5 py-1 text-xs">
+              <Gem className="size-3" aria-hidden="true" />
+              Comfort
+            </span>
+          </button>
+          <span className="text-sm text-muted-foreground">ou</span>
+          <form className="flex h-[52px] overflow-hidden rounded-xl border border-border bg-background/80">
+            <label htmlFor="room-code" className="sr-only">
+              Código da sala
+            </label>
+            <input
+              id="room-code"
+              placeholder="Código"
+              className="w-[168px] bg-transparent px-4 text-lg font-semibold placeholder:text-muted-foreground focus:outline-none"
+            />
+            <button
+              type="submit"
+              aria-label="Entrar na sala"
+              className="flex w-[52px] items-center justify-center border-l border-border transition hover:bg-secondary"
+            >
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}

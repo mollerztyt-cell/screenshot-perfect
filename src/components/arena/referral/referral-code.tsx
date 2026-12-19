@@ -1,0 +1,56 @@
+"use client";
+
+import { useState } from "react";
+import { Check, Link2, Pencil } from "lucide-react";
+import { ToastButton } from "@/components/arena/toast-button";
+
+const CODE = "Q7Y6AB";
+const LINK = `https://checkout.arenaxgamer.com.br/VCCL108SD169?src=ref_${CODE}&utm_campaign=friend`;
+
+export function ReferralCode() {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    await navigator.clipboard?.writeText(LINK).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <section className="flex flex-col items-center justify-center rounded-3xl bg-[radial-gradient(ellipse_at_top,_#2c1a4d,_transparent_70%)] bg-card/80 px-8 py-9 text-center">
+      <p className="text-sm text-muted-foreground">Seu código de amigo</p>
+      <p className="mt-3 font-mono text-6xl font-bold tracking-[0.15em]">{CODE}</p>
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
+        <button
+          type="button"
+          onClick={copy}
+          className="flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:brightness-110"
+        >
+          {copied ? (
+            <Check className="size-4" aria-hidden="true" />
+          ) : (
+            <Link2 className="size-4" aria-hidden="true" />
+          )}
+          {copied ? "Link copiado" : "Copiar link de convite"}
+        </button>
+        <ToastButton
+          message="Personalizar código"
+          description="Em breve você escolhe o seu próprio código."
+          className="flex items-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-bold hover:bg-secondary"
+        >
+          <Pencil className="size-4" aria-hidden="true" />
+          Personalizar
+        </ToastButton>
+      </div>
+      <p className="mt-5 max-w-sm font-mono text-xs break-all text-muted-foreground">{LINK}</p>
+      <p className="mt-5 max-w-md text-sm leading-relaxed text-foreground">
+        Manda o link pra quem joga. Cada amigo te dá <b className="text-foreground">R$ 12,50</b> na
+        hora e mais <b className="text-foreground">5%</b> do que ele comprar depois. Juntou{" "}
+        <b className="text-foreground">R$ 50</b>, saca no PIX.
+      </p>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Link copiado para a área de transferência" : ""}
+      </span>
+    </section>
+  );
+}

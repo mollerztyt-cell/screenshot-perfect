@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AmigosRouteImport } from './routes/amigos'
+import { Route as CelularRouteImport } from './routes/celular'
+import { Route as ConexoesRouteImport } from './routes/conexoes'
+import { Route as ConsolesRouteImport } from './routes/consoles'
+import { Route as ControleRouteImport } from './routes/controle'
+import { Route as DownloadsRouteImport } from './routes/downloads'
+import { Route as EmuladoresRouteImport } from './routes/emuladores'
+import { Route as IndiqueRouteImport } from './routes/indique'
+import { Route as LojaRouteImport } from './routes/loja'
+import { Route as MeusJogosRouteImport } from './routes/meus-jogos'
+import { Route as MultiplayerRouteImport } from './routes/multiplayer'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AmigosRoute = AmigosRouteImport.update({
+  id: '/amigos',
+  path: '/amigos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CelularRoute = CelularRouteImport.update({
+  id: '/celular',
+  path: '/celular',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConexoesRoute = ConexoesRouteImport.update({
+  id: '/conexoes',
+  path: '/conexoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsolesRoute = ConsolesRouteImport.update({
+  id: '/consoles',
+  path: '/consoles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ControleRoute = ControleRouteImport.update({
+  id: '/controle',
+  path: '/controle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DownloadsRoute = DownloadsRouteImport.update({
+  id: '/downloads',
+  path: '/downloads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmuladoresRoute = EmuladoresRouteImport.update({
+  id: '/emuladores',
+  path: '/emuladores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndiqueRoute = IndiqueRouteImport.update({
+  id: '/indique',
+  path: '/indique',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LojaRoute = LojaRouteImport.update({
+  id: '/loja',
+  path: '/loja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeusJogosRoute = MeusJogosRouteImport.update({
+  id: '/meus-jogos',
+  path: '/meus-jogos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MultiplayerRoute = MultiplayerRouteImport.update({
+  id: '/multiplayer',
+  path: '/multiplayer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/amigos': typeof AmigosRoute
+  '/celular': typeof CelularRoute
+  '/conexoes': typeof ConexoesRoute
+  '/consoles': typeof ConsolesRoute
+  '/controle': typeof ControleRoute
+  '/downloads': typeof DownloadsRoute
+  '/emuladores': typeof EmuladoresRoute
+  '/indique': typeof IndiqueRoute
+  '/loja': typeof LojaRoute
+  '/meus-jogos': typeof MeusJogosRoute
+  '/multiplayer': typeof MultiplayerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/amigos': typeof AmigosRoute
+  '/celular': typeof CelularRoute
+  '/conexoes': typeof ConexoesRoute
+  '/consoles': typeof ConsolesRoute
+  '/controle': typeof ControleRoute
+  '/downloads': typeof DownloadsRoute
+  '/emuladores': typeof EmuladoresRoute
+  '/indique': typeof IndiqueRoute
+  '/loja': typeof LojaRoute
+  '/meus-jogos': typeof MeusJogosRoute
+  '/multiplayer': typeof MultiplayerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/amigos': typeof AmigosRoute
+  '/celular': typeof CelularRoute
+  '/conexoes': typeof ConexoesRoute
+  '/consoles': typeof ConsolesRoute
+  '/controle': typeof ControleRoute
+  '/downloads': typeof DownloadsRoute
+  '/emuladores': typeof EmuladoresRoute
+  '/indique': typeof IndiqueRoute
+  '/loja': typeof LojaRoute
+  '/meus-jogos': typeof MeusJogosRoute
+  '/multiplayer': typeof MultiplayerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/amigos'
+    | '/celular'
+    | '/conexoes'
+    | '/consoles'
+    | '/controle'
+    | '/downloads'
+    | '/emuladores'
+    | '/indique'
+    | '/loja'
+    | '/meus-jogos'
+    | '/multiplayer'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/amigos'
+    | '/celular'
+    | '/conexoes'
+    | '/consoles'
+    | '/controle'
+    | '/downloads'
+    | '/emuladores'
+    | '/indique'
+    | '/loja'
+    | '/meus-jogos'
+    | '/multiplayer'
+  id:
+    | '__root__'
+    | '/'
+    | '/amigos'
+    | '/celular'
+    | '/conexoes'
+    | '/consoles'
+    | '/controle'
+    | '/downloads'
+    | '/emuladores'
+    | '/indique'
+    | '/loja'
+    | '/meus-jogos'
+    | '/multiplayer'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AmigosRoute: typeof AmigosRoute
+  CelularRoute: typeof CelularRoute
+  ConexoesRoute: typeof ConexoesRoute
+  ConsolesRoute: typeof ConsolesRoute
+  ControleRoute: typeof ControleRoute
+  DownloadsRoute: typeof DownloadsRoute
+  EmuladoresRoute: typeof EmuladoresRoute
+  IndiqueRoute: typeof IndiqueRoute
+  LojaRoute: typeof LojaRoute
+  MeusJogosRoute: typeof MeusJogosRoute
+  MultiplayerRoute: typeof MultiplayerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/amigos': {
+      id: '/amigos'
+      path: '/amigos'
+      fullPath: '/amigos'
+      preLoaderRoute: typeof AmigosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/celular': {
+      id: '/celular'
+      path: '/celular'
+      fullPath: '/celular'
+      preLoaderRoute: typeof CelularRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conexoes': {
+      id: '/conexoes'
+      path: '/conexoes'
+      fullPath: '/conexoes'
+      preLoaderRoute: typeof ConexoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consoles': {
+      id: '/consoles'
+      path: '/consoles'
+      fullPath: '/consoles'
+      preLoaderRoute: typeof ConsolesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/controle': {
+      id: '/controle'
+      path: '/controle'
+      fullPath: '/controle'
+      preLoaderRoute: typeof ControleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/downloads': {
+      id: '/downloads'
+      path: '/downloads'
+      fullPath: '/downloads'
+      preLoaderRoute: typeof DownloadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emuladores': {
+      id: '/emuladores'
+      path: '/emuladores'
+      fullPath: '/emuladores'
+      preLoaderRoute: typeof EmuladoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/indique': {
+      id: '/indique'
+      path: '/indique'
+      fullPath: '/indique'
+      preLoaderRoute: typeof IndiqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loja': {
+      id: '/loja'
+      path: '/loja'
+      fullPath: '/loja'
+      preLoaderRoute: typeof LojaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meus-jogos': {
+      id: '/meus-jogos'
+      path: '/meus-jogos'
+      fullPath: '/meus-jogos'
+      preLoaderRoute: typeof MeusJogosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/multiplayer': {
+      id: '/multiplayer'
+      path: '/multiplayer'
+      fullPath: '/multiplayer'
+      preLoaderRoute: typeof MultiplayerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AmigosRoute: AmigosRoute,
+  CelularRoute: CelularRoute,
+  ConexoesRoute: ConexoesRoute,
+  ConsolesRoute: ConsolesRoute,
+  ControleRoute: ControleRoute,
+  DownloadsRoute: DownloadsRoute,
+  EmuladoresRoute: EmuladoresRoute,
+  IndiqueRoute: IndiqueRoute,
+  LojaRoute: LojaRoute,
+  MeusJogosRoute: MeusJogosRoute,
+  MultiplayerRoute: MultiplayerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
