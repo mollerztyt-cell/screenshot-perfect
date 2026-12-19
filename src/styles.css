@@ -137,16 +137,18 @@
     0 0 calc(var(--u) * 18) rgb(var(--glow) / 0.22);
   transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 320ms ease-out;
 }
-.store-node:hover .store-tile,
-.store-node:focus-visible .store-tile {
-  transform: translateY(-3px) scale(1.13);
+.connections-stage .store-li[data-active="true"] .store-tile,
+.connections-stage .store-node:hover .store-tile,
+.connections-stage .store-node:focus-visible .store-tile {
+  transform: translateY(-4px) scale(1.17);
   box-shadow:
-    0 calc(var(--u) * 14) calc(var(--u) * 53) rgb(var(--glow) / 0.6),
-    0 0 calc(var(--u) * 25) rgb(var(--glow) / 0.38);
+    0 calc(var(--u) * 14) calc(var(--u) * 53) rgb(var(--glow) / 0.75),
+    0 0 calc(var(--u) * 28) rgb(var(--glow) / 0.48);
 }
 .store-node:active .store-tile {
   transform: scale(0.96);
 }
+.store-li[data-active="true"],
 .store-li:hover,
 .store-li:focus-within {
   z-index: 2;
@@ -158,21 +160,21 @@
   to { stroke-dashoffset: 0; opacity: 0; }
 }
 .connection-pulse {
-  animation: connection-pulse 3.6s linear infinite;
+  animation: connection-pulse 2.8s linear infinite;
 }
 @keyframes orbit-travel {
   to { stroke-dashoffset: -100; }
 }
 .orbit-particle {
-  animation: orbit-travel 22s linear infinite;
-  filter: drop-shadow(0 0 4px rgb(159 99 255 / 0.75));
+  animation: orbit-travel 16s linear infinite;
+  filter: drop-shadow(0 0 5px rgb(166 110 255 / 0.95));
 }
 @keyframes core-breathe {
-  0%, 100% { opacity: 0.62; }
+  0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }
 }
 .core-glow {
-  animation: core-breathe 5s ease-in-out infinite;
+  animation: core-breathe 4s ease-in-out infinite;
 }
 
 .conn-link {
@@ -200,28 +202,51 @@
 .store-li {
   transition: opacity 300ms ease-out;
 }
-.connections-stage:has(li[data-node]:hover, li[data-node]:focus-within) .conn-link {
-  opacity: 0.55;
+.connections-stage[data-highlight="on"] .conn-link:not([data-active="true"]) {
+  opacity: 0.52;
 }
-.connections-stage:has(li[data-node]:hover, li[data-node]:focus-within)
-  .store-li:not(:hover, :focus-within) {
-  opacity: 0.68;
+.connections-stage[data-highlight="on"] .store-li:not([data-active="true"]) {
+  opacity: 0.66;
 }
-
+.conn-link[data-active="true"] .conn-beam {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.conn-link[data-active="true"] .conn-halo {
+  stroke-dashoffset: 0;
+  opacity: 0.42;
+}
+.conn-link[data-active="true"] .conn-base,
+.conn-link[data-active="true"] .connection-pulse {
+  visibility: hidden;
+}
 .core-tint {
   fill: rgb(var(--core, 150 80 255) / 0);
-  filter: blur(40px);
+  filter: blur(32px);
   transition: fill 400ms ease-out;
 }
 .core-logo {
   transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), filter 400ms ease-out;
 }
-.connections-stage:has(li[data-node]:hover, li[data-node]:focus-within) .core-tint {
-  fill: rgb(var(--core) / 0.20);
+.connections-stage[data-highlight="on"] .core-tint {
+  fill: rgb(var(--core) / 0.4);
 }
-.connections-stage:has(li[data-node]:hover, li[data-node]:focus-within) .core-logo {
-  transform: scale(1.055);
-  filter: drop-shadow(0 0 12px rgb(var(--core) / 0.28));
+.connections-stage[data-highlight="on"] .core-logo {
+  transform: scale(1.09);
+  filter: drop-shadow(0 0 18px rgb(var(--core) / 0.6));
+}
+.connections-motion-toggle {
+  color: var(--color-muted-foreground);
+  font-size: 12px;
+  padding: 6px 10px;
+  border: 1px solid rgb(160 115 255 / 0.24);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.connections-motion-toggle:hover,
+.connections-motion-toggle:focus-visible {
+  color: var(--color-foreground);
+  border-color: rgb(160 115 255 / 0.65);
 }
 
 @container connections (max-width: 620px) {
@@ -268,15 +293,26 @@
   }
   .connections-nodes .store-labels { order: 2; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .connection-pulse, .orbit-particle, .core-glow { animation: none; }
-  .connection-pulse, .orbit-particle { opacity: 0; }
-  .conn-beam, .conn-halo { transition: opacity 200ms ease-out; }
-  .store-tile, .core-logo { transition: box-shadow 200ms ease-out, filter 200ms ease-out; }
-  .store-node:hover .store-tile, .store-node:focus-visible .store-tile,
-  .connections-stage:has(li[data-node]:hover, li[data-node]:focus-within) .core-logo {
-    transform: none;
-  }
+.connections-stage[data-motion="off"] .connection-pulse,
+.connections-stage[data-motion="off"] .orbit-particle,
+.connections-stage[data-motion="off"] .core-glow {
+  animation: none;
+}
+.connections-stage[data-motion="off"] .connection-pulse,
+.connections-stage[data-motion="off"] .orbit-particle {
+  opacity: 0;
+}
+.connections-stage[data-motion="off"] .conn-beam,
+.connections-stage[data-motion="off"] .conn-halo,
+.connections-stage[data-motion="off"] .store-tile,
+.connections-stage[data-motion="off"] .core-logo {
+  transition: none;
+}
+.connections-stage[data-motion="off"] .store-li[data-active="true"] .store-tile,
+.connections-stage[data-motion="off"] .store-node:hover .store-tile,
+.connections-stage[data-motion="off"] .store-node:focus-visible .store-tile,
+.connections-stage[data-motion="off"][data-highlight="on"] .core-logo {
+  transform: none;
 }
 
 .dot-grid {

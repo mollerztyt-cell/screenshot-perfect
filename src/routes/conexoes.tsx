@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/conexoes")({
   component: ConexoesPage,
@@ -52,29 +53,42 @@ function segment(x: number, y: number) {
 }
 
 function ConexoesPage() {
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [focused, setFocused] = useState<string | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [motionOverride, setMotionOverride] = useState<boolean | null>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  const motion = motionOverride ?? !reducedMotion;
+  const active = nodes.find((node) => node.id === (hovered ?? focused));
   return (
     <div className="flex min-h-full flex-col px-6 pt-6 pb-6 lg:px-7">
-      <h1 className="text-3xl font-bold tracking-tight">Conexões</h1>
-
-      <style>
-        {nodes
-          .map(
-            (n) =>
-              `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"]{opacity:1}` +
-              `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within){--core:${n.glow}}` +
-              `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .conn-beam,` +
-              `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .conn-halo{stroke-dashoffset:0;opacity:1}` +
-              `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .conn-halo{opacity:.28}` +
-              `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .conn-base,` +
-              `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .connection-pulse{visibility:hidden}`,
-          )
-          .join("")}
-      </style>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold tracking-tight">Conexões</h1>
+        {reducedMotion && (
+          <button
+            type="button"
+            className="connections-motion-toggle"
+            aria-pressed={motion}
+            onClick={() => setMotionOverride(!motion)}
+          >
+            {motion ? "Reduzir animações" : "Ativar animações"}
+          </button>
+        )}
+      </div>
 
       <div className="connections-layout flex flex-1 items-center justify-center">
         <div
           className="connections-stage relative"
+          data-motion={motion ? "on" : "off"}
+          data-highlight={active ? "on" : "off"}
           style={{
+            ["--core" as string]: active?.glow ?? "150 80 255",
             width: `min(100%, calc((100dvh - 132px) * ${W / H}))`,
             aspectRatio: `${W} / ${H}`,
           }}
@@ -82,7 +96,7 @@ function ConexoesPage() {
           <svg viewBox={`0 0 ${W} ${H}`} className="connections-orbit absolute inset-0 size-full" aria-hidden="true">
             <defs>
               <radialGradient id="core-glow">
-                <stop offset="0%" stopColor="oklch(0.55 0.25 300)" stopOpacity="0.45" />
+                <stop offset="0%" stopColor="oklch(0.55 0.25 300)" stopOpacity="0.65" />
                 <stop offset="100%" stopColor="oklch(0.55 0.25 300)" stopOpacity="0" />
               </radialGradient>
             </defs>
@@ -92,8 +106,8 @@ function ConexoesPage() {
               rx={455}
               ry={302}
               fill="none"
-              stroke="rgb(168 122 255 / 0.15)"
-              strokeWidth={1.2}
+              stroke="rgb(168 122 255 / 0.25)"
+              strokeWidth={1.5}
             />
             {[0, 1, 2].map((i) => (
               <ellipse
@@ -103,26 +117,26 @@ function ConexoesPage() {
                 rx={455}
                 ry={302}
                 fill="none"
-                stroke="rgb(176 130 255 / 0.8)"
-                strokeWidth={3}
+                stroke="rgb(200 155 255 / 0.95)"
+                strokeWidth={4.5}
                 strokeLinecap="round"
                 pathLength={100}
-                strokeDasharray="0.55 99.45"
+                strokeDasharray="1.15 98.85"
                 className="orbit-particle"
-                style={{ animationDelay: `${-i * 7.3}s` }}
+                style={{ animationDelay: `${-i * 5.3}s` }}
               />
             ))}
-            <circle cx={CX} cy={CY} r={190} fill="url(#core-glow)" className="core-glow" />
+            <circle cx={CX} cy={CY} r={215} fill="url(#core-glow)" className="core-glow" />
             <circle cx={CX} cy={CY} r={150} className="core-tint" />
             {nodes.map((n, i) => {
               const s = segment(n.x, n.y);
               const color = `rgb(${n.glow})`;
               return (
-                <g key={n.id} data-link={n.id} className="conn-link">
+                <g key={n.id} data-link={n.id} data-active={active?.id === n.id ? "true" : "false"} className="conn-link">
                   <line
                     {...s}
                     className="conn-base"
-                    stroke="oklch(1 0 0 / 0.22)"
+                    stroke="rgb(184 157 239 / 0.34)"
                     strokeWidth={1.6}
                     strokeDasharray="1.5 7"
                     strokeLinecap="round"
@@ -132,10 +146,10 @@ function ConexoesPage() {
                     className="connection-pulse"
                     style={{ animationDelay: `${-i * 0.65}s` }}
                     stroke={color}
-                    strokeWidth={2.8}
+                    strokeWidth={3.4}
                     strokeLinecap="round"
                     pathLength={100}
-                    strokeDasharray="8 92"
+                    strokeDasharray="12 88"
                   />
                   <line
                     {...s}
@@ -151,7 +165,7 @@ function ConexoesPage() {
                     className="conn-beam"
                     style={{ color }}
                     stroke={color}
-                    strokeWidth={2.4}
+                    strokeWidth={3}
                     strokeLinecap="round"
                     pathLength={100}
                     strokeDasharray="100 100"
@@ -192,6 +206,11 @@ function ConexoesPage() {
               <li
                 key={n.id}
                 data-node={n.id}
+                data-active={active?.id === n.id ? "true" : "false"}
+                onPointerEnter={() => setHovered(n.id)}
+                onPointerLeave={() => setHovered((current) => current === n.id ? null : current)}
+                onFocus={() => setFocused(n.id)}
+                onBlur={() => setFocused((current) => current === n.id ? null : current)}
                 className="store-li absolute"
                 style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%` }}
               >

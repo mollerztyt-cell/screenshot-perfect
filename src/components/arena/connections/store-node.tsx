@@ -46,7 +46,7 @@ export function StoreNode({ node }: { node: StoreNodeData }) {
     >
       {node.label === "top" && labels}
       <span
-        className="store-tile relative block overflow-hidden"
+        className="store-tile relative block shrink-0 overflow-hidden"
         style={{
           width: "calc(var(--u) * 112)",
           height: "calc(var(--u) * 112)",
@@ -58,6 +58,7 @@ export function StoreNode({ node }: { node: StoreNodeData }) {
           alt=""
           fill
           sizes="112px"
+          priority
           className="scale-[1.04] object-cover"
         />
       </span>
