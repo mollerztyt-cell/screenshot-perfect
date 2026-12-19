@@ -24,7 +24,7 @@ function ConsoleMark({ console: c, eager }: { console: ConsoleLogo; eager: boole
     return (
       <span
         aria-hidden="true"
-        className={cn("console-mark relative text-center text-xl leading-tight", styleClass[c.style ?? "default"])}
+        className={cn("relative text-center text-xl leading-tight", styleClass[c.style ?? "default"])}
         style={{ color: c.color }}
       >
         {c.name}
@@ -42,36 +42,81 @@ function ConsoleMark({ console: c, eager }: { console: ConsoleLogo; eager: boole
       decoding="async"
       draggable={false}
       onError={() => setFailed(true)}
-      className={cn(
-        "console-mark relative h-24 w-44 max-w-[88%] object-contain",
-        logo.blend && "mix-blend-screen",
-      )}
+      className="relative h-full w-full object-contain"
     />
   );
 }
+
+const ConsoleTile = memo(function ConsoleTile({
+  console: c,
+  eager,
+}: {
+  console: ConsoleLogo;
+  eager: boolean;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
+  const [pressed, setPressed] = useState(false);
+  const active = hovered || keyboardFocused;
+  const scale = active ? (pressed ? 1.15 : 1.36) : 1;
+
+  return (
+    <li
+      className={cn("console-tile-cell h-48 min-w-0", !consoleLogos[c.name]?.blend && "console-tile")}
+      data-console-active={active ? "true" : "false"}
+    >
+      <ToastButton
+        aria-label={c.name}
+        message={c.name}
+        description="Abrindo a biblioteca desse console..."
+        className="console-tile-button group relative flex h-full w-full items-center justify-center rounded-3xl px-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
+        style={{ ["--console-glow" as string]: c.color }}
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "touch") setHovered(true);
+        }}
+        onPointerLeave={() => {
+          setHovered(false);
+          setPressed(false);
+        }}
+        onPointerCancel={() => {
+          setHovered(false);
+          setPressed(false);
+        }}
+        onPointerDown={(event) => {
+          if (event.pointerType !== "touch") setPressed(true);
+        }}
+        onPointerUp={() => setPressed(false)}
+        onFocus={(event) => setKeyboardFocused(event.currentTarget.matches(":focus-visible"))}
+        onBlur={() => {
+          setKeyboardFocused(false);
+          setPressed(false);
+        }}
+      >
+        <span
+          className="console-tile-glow pointer-events-none absolute inset-2 rounded-full"
+          aria-hidden="true"
+        />
+        <span
+          className={cn(
+            "console-mark pointer-events-none relative flex h-24 w-44 max-w-[88%] items-center justify-center",
+            consoleLogos[c.name]?.blend && "mix-blend-screen",
+          )}
+          style={{
+            transform: `translate3d(0, ${active ? (pressed ? -2 : -6) : 0}px, 0) scale(${scale})`,
+          }}
+        >
+          <ConsoleMark console={c} eager={eager} />
+        </span>
+      </ToastButton>
+    </li>
+  );
+});
 
 const ConsoleTiles = memo(function ConsoleTiles({ items }: { items: ConsoleLogo[] }) {
   return (
     <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3 xl:grid-cols-6">
       {items.map((c, index) => (
-        <li
-          key={c.name}
-          className={cn("h-48 min-w-0", !consoleLogos[c.name]?.blend && "console-tile")}
-        >
-          <ToastButton
-            aria-label={c.name}
-            message={c.name}
-            description="Abrindo a biblioteca desse console..."
-            className="console-tile-button group relative flex h-full w-full items-center justify-center rounded-3xl px-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
-            style={{ ["--console-glow" as string]: c.color }}
-          >
-            <span
-              className="console-tile-glow pointer-events-none absolute inset-2 rounded-full"
-              aria-hidden="true"
-            />
-            <ConsoleMark console={c} eager={index < 6} />
-          </ToastButton>
-        </li>
+        <ConsoleTile key={c.name} console={c} eager={index < 6} />
       ))}
     </ul>
   );

@@ -441,16 +441,16 @@ a:active {
 }
 
 
-/* Console gallery: avoid expensive blur filters on every off-screen tile. */
+/* Console gallery: skip offscreen tiles while allowing the selected mark to overflow. */
 .console-tile {
   content-visibility: auto;
   contain-intrinsic-block-size: 12rem;
-  overflow-clip-margin: 24px;
+  overflow-clip-margin: 40px;
 }
 
-.console-tile:focus-within {
+.console-tile-cell[data-console-active="true"] {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   content-visibility: visible;
 }
 
@@ -464,12 +464,12 @@ a:active {
   opacity: 0;
   transform: scale(0.78);
   transition:
-    opacity 300ms ease-out,
-    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 260ms ease-out,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .console-mark {
-  transform: translateY(0) scale(1);
+  transform-origin: center;
   transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -477,35 +477,9 @@ a:active {
   transition: scale 150ms ease-out;
 }
 
-.console-tile-button:focus-visible .console-tile-glow {
+.console-tile-cell[data-console-active="true"] .console-tile-glow {
   opacity: 1;
   transform: scale(1);
-}
-
-.console-tile-button:focus-visible .console-mark {
-  transform: translateY(-6px) scale(1.28);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .console-tile:hover {
-    position: relative;
-    z-index: 2;
-    content-visibility: visible;
-  }
-
-  .console-tile-button:hover .console-tile-glow {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .console-tile-button:hover .console-mark {
-    transform: translateY(-6px) scale(1.28);
-  }
-
-  .console-tile-button:hover:active .console-mark {
-    transform: translateY(-2px) scale(1.14);
-    transition-duration: 100ms;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -513,13 +487,5 @@ a:active {
   .console-tile-button,
   .console-tile-glow {
     transition: none;
-  }
-
-  .console-tile-button:focus-visible .console-mark,
-  .console-tile-button:hover .console-mark,
-  .console-tile-button:hover:active .console-mark,
-  .console-tile-button:focus-visible .console-tile-glow,
-  .console-tile-button:hover .console-tile-glow {
-    transform: none;
   }
 }
