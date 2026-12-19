@@ -15,23 +15,23 @@ const CX = W / 2;
 const CY = H / 2;
 
 const nodes: StoreNodeData[] = [
-  { id: "steam", name: "Steam", x: CX - 235, y: CY - 321, label: "top", glow: "27 140 230" },
-  { id: "epic", name: "Epic Games", x: CX + 236, y: CY - 321, label: "top", glow: "150 150 160" },
-  { id: "xbox", name: "Xbox", x: CX - 470, y: CY, label: "bottom", glow: "40 190 70" },
-  { id: "ea", name: "EA App", x: CX + 472, y: CY, label: "bottom", glow: "240 60 75" },
+  { id: "steam", name: "Steam", x: CX - 228, y: CY - 262, label: "top", glow: "27 140 230" },
+  { id: "epic", name: "Epic Games", x: CX + 228, y: CY - 262, label: "top", glow: "150 150 160" },
+  { id: "xbox", name: "Xbox", x: CX - 455, y: CY, label: "bottom", glow: "40 190 70" },
+  { id: "ea", name: "EA App", x: CX + 455, y: CY, label: "bottom", glow: "240 60 75" },
   {
     id: "battle",
     name: "Battle.net",
-    x: CX - 235,
-    y: CY + 323,
+    x: CX - 228,
+    y: CY + 262,
     label: "bottom",
     glow: "40 160 255",
   },
   {
     id: "ubisoft",
     name: "Ubisoft Connect",
-    x: CX + 236,
-    y: CY + 323,
+    x: CX + 228,
+    y: CY + 262,
     label: "bottom",
     glow: "50 100 255",
   },
@@ -66,20 +66,20 @@ function ConexoesPage() {
               `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .conn-halo{stroke-dashoffset:0;opacity:1}` +
               `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .conn-halo{opacity:.28}` +
               `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .conn-base,` +
-              `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .connection-pulse{opacity:0}`,
+              `.connections-stage:has(li[data-node="${n.id}"]:hover, li[data-node="${n.id}"]:focus-within) g[data-link="${n.id}"] .connection-pulse{visibility:hidden}`,
           )
           .join("")}
       </style>
 
-      <div className="flex flex-1 items-center justify-center">
+      <div className="connections-layout flex flex-1 items-center justify-center">
         <div
           className="connections-stage relative"
           style={{
-            width: `min(100%, calc((100dvh - 96px) * ${W / H}))`,
+            width: `min(100%, calc((100dvh - 132px) * ${W / H}))`,
             aspectRatio: `${W} / ${H}`,
           }}
         >
-          <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full" aria-hidden="true">
+          <svg viewBox={`0 0 ${W} ${H}`} className="connections-orbit absolute inset-0 size-full" aria-hidden="true">
             <defs>
               <radialGradient id="core-glow">
                 <stop offset="0%" stopColor="oklch(0.55 0.25 300)" stopOpacity="0.45" />
@@ -89,13 +89,30 @@ function ConexoesPage() {
             <ellipse
               cx={CX}
               cy={CY}
-              rx={470}
-              ry={322}
+              rx={455}
+              ry={302}
               fill="none"
-              stroke="oklch(1 0 0 / 0.07)"
+              stroke="rgb(168 122 255 / 0.15)"
               strokeWidth={1.2}
             />
-            <circle cx={CX} cy={CY} r={170} fill="url(#core-glow)" />
+            {[0, 1, 2].map((i) => (
+              <ellipse
+                key={i}
+                cx={CX}
+                cy={CY}
+                rx={455}
+                ry={302}
+                fill="none"
+                stroke="rgb(176 130 255 / 0.8)"
+                strokeWidth={3}
+                strokeLinecap="round"
+                pathLength={100}
+                strokeDasharray="0.55 99.45"
+                className="orbit-particle"
+                style={{ animationDelay: `${-i * 7.3}s` }}
+              />
+            ))}
+            <circle cx={CX} cy={CY} r={190} fill="url(#core-glow)" className="core-glow" />
             <circle cx={CX} cy={CY} r={150} className="core-tint" />
             {nodes.map((n, i) => {
               const s = segment(n.x, n.y);
@@ -113,9 +130,9 @@ function ConexoesPage() {
                   <line
                     {...s}
                     className="connection-pulse"
-                    style={{ animationDelay: `${i * 0.45}s` }}
+                    style={{ animationDelay: `${-i * 0.65}s` }}
                     stroke={color}
-                    strokeWidth={2}
+                    strokeWidth={2.8}
                     strokeLinecap="round"
                     pathLength={100}
                     strokeDasharray="8 92"
@@ -134,7 +151,7 @@ function ConexoesPage() {
                     className="conn-beam"
                     style={{ color }}
                     stroke={color}
-                    strokeWidth={1.5}
+                    strokeWidth={2.4}
                     strokeLinecap="round"
                     pathLength={100}
                     strokeDasharray="100 100"
@@ -145,7 +162,7 @@ function ConexoesPage() {
           </svg>
 
           <div
-            className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
+            className="connections-center absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
             style={{ left: "50%", top: "50%", gap: "calc(var(--u) * 8)" }}
           >
             <Image
@@ -170,7 +187,7 @@ function ConexoesPage() {
             </p>
           </div>
 
-          <ul aria-label="Lojas conectáveis">
+          <ul className="connections-nodes" aria-label="Lojas conectáveis">
             {nodes.map((n) => (
               <li
                 key={n.id}

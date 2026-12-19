@@ -14,7 +14,7 @@ export type StoreNodeData = {
 
 export function StoreNode({ node }: { node: StoreNodeData }) {
   const labels = (
-    <span className="flex flex-col items-center" style={{ gap: "calc(var(--u) * 4)" }}>
+    <span className="store-labels flex flex-col items-center" style={{ gap: "calc(var(--u) * 4)" }}>
       <span
         className="font-bold whitespace-nowrap text-foreground"
         style={{ fontSize: "max(13px, calc(var(--u) * 15))" }}
@@ -37,7 +37,7 @@ export function StoreNode({ node }: { node: StoreNodeData }) {
       description="Faça login para importar sua biblioteca para a Vyron."
       aria-label={`Conectar ${node.name}`}
       className={cn(
-        "group absolute left-0 flex -translate-x-1/2 flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "store-node group absolute left-0 flex -translate-x-1/2 flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring",
         node.label === "top"
           ? "bottom-0 translate-y-[calc(var(--u)*56)]"
           : "top-0 -translate-y-[calc(var(--u)*56)]",
@@ -46,7 +46,7 @@ export function StoreNode({ node }: { node: StoreNodeData }) {
     >
       {node.label === "top" && labels}
       <span
-        className="store-tile relative block overflow-hidden transition-transform duration-200 ease-out group-hover:-translate-y-1 group-hover:scale-105 group-active:scale-95"
+        className="store-tile relative block overflow-hidden"
         style={{
           width: "calc(var(--u) * 112)",
           height: "calc(var(--u) * 112)",
