@@ -10,6 +10,7 @@ const faceLabels: Record<PadKind, [string, string, string, string]> = {
 
 const IDLE = "#585466";
 const ACTIVE = "var(--color-primary)";
+const SHELL = "M128 56 h264 q82 0 106 112 l14 112 q10 84 -56 84 q-42 0 -76 -62 l-36 -58 h-168 l-36 58 q-34 62 -76 62 q-66 0 -56 -84 l14 -112 q24 -112 106 -112 z";
 
 type Props = { pad: PadState | undefined; className?: string };
 
@@ -44,23 +45,38 @@ export function ControllerDiagram({ pad, className }: Props) {
     >
       <defs>
         <linearGradient id="pad-body" x1="0%" y1="0%" x2="18%" y2="100%">
-          <stop offset="0%" stopColor="#33313f" />
-          <stop offset="36%" stopColor="#1c1b25" />
-          <stop offset="78%" stopColor="#121119" />
-          <stop offset="100%" stopColor="#24202e" />
+          <stop offset="0%" stopColor="#3d3949" />
+          <stop offset="14%" stopColor="#302d3b" />
+          <stop offset="44%" stopColor="#1a1923" />
+          <stop offset="78%" stopColor="#111018" />
+          <stop offset="100%" stopColor="#282333" />
         </linearGradient>
         <radialGradient id="pad-light" cx="50%" cy="5%" r="90%">
           <stop offset="0%" stopColor="#a778f5" stopOpacity={pad ? 0.17 : 0.09} />
           <stop offset="100%" stopColor="#8c48ff" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="pad-key" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#41404b" />
-          <stop offset="100%" stopColor="#24232c" />
+          <stop offset="0%" stopColor="#55515f" />
+          <stop offset="28%" stopColor="#3a3744" />
+          <stop offset="100%" stopColor="#1e1c27" />
         </linearGradient>
         <radialGradient id="pad-stick" cx="35%" cy="25%" r="80%">
-          <stop offset="0%" stopColor="#484653" />
-          <stop offset="100%" stopColor="#1d1c24" />
+          <stop offset="0%" stopColor="#5b5765" />
+          <stop offset="64%" stopColor="#34313e" />
+          <stop offset="100%" stopColor="#17151f" />
         </radialGradient>
+        <linearGradient id="pad-edge" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#8a829a" />
+          <stop offset="40%" stopColor="#514b60" />
+          <stop offset="100%" stopColor="#746981" />
+        </linearGradient>
+        <radialGradient id="pad-grip" cx="45%" cy="22%" r="80%">
+          <stop offset="0%" stopColor="#5b4d73" stopOpacity=".26" />
+          <stop offset="100%" stopColor="#14111c" stopOpacity=".52" />
+        </radialGradient>
+        <pattern id="pad-grip-texture" width="5" height="5" patternUnits="userSpaceOnUse">
+          <circle cx="2.5" cy="2.5" r=".65" fill="#baabd0" opacity=".1" />
+        </pattern>
       </defs>
 
       <g className="[&_*]:transition-[fill,stroke,opacity] [&_*]:duration-100">
@@ -90,18 +106,27 @@ export function ControllerDiagram({ pad, className }: Props) {
           stroke={stroke(on(5))}
         />
 
+        {!pad && <path d={SHELL} className="pad-shell-glow" fill="none" stroke="#a26aff" strokeWidth="6" aria-hidden="true" />}
         <path
-          d="M128 56 h264 q82 0 106 112 l14 112 q10 84 -56 84 q-42 0 -76 -62 l-36 -58 h-168 l-36 58 q-34 62 -76 62 q-66 0 -56 -84 l14 -112 q24 -112 106 -112 z"
+          d={SHELL}
           fill="url(#pad-body)"
-          stroke={pad ? "#9d6aff" : "#696474"}
+          stroke={pad ? "#9d6aff" : "url(#pad-edge)"}
           strokeWidth="2"
           style={{ filter: pad ? "drop-shadow(0 0 9px rgb(145 82 255 / 0.25))" : "drop-shadow(0 12px 12px rgb(0 0 0 / 0.5))" }}
         />
-        <path d="M128 56 h264 q82 0 106 112 l14 112 q10 84 -56 84 q-42 0 -76 -62 l-36 -58 h-168 l-36 58 q-34 62 -76 62 q-66 0 -56 -84 l14 -112 q24 -112 106 -112 z" fill="url(#pad-light)" pointerEvents="none" />
-        <path d="M45 169 Q65 66 132 66 H388 Q455 66 475 169" fill="none" stroke="#c1a5ef" strokeOpacity=".12" strokeWidth="2" strokeLinecap="round" />
+        <path d={SHELL} fill="url(#pad-light)" pointerEvents="none" />
+        <path d="M45 169 Q65 66 132 66 H388 Q455 66 475 169" fill="none" stroke="#d3b9f7" strokeOpacity=".2" strokeWidth="2" strokeLinecap="round" />
+        {["M29 181 Q42 145 69 171 Q89 195 100 238 L112 263 Q81 323 59 339 Q27 354 18 322 Q12 285 29 181 Z", "M491 181 Q478 145 451 171 Q431 195 420 238 L408 263 Q439 323 461 339 Q493 354 502 322 Q508 285 491 181 Z"].map((grip, i) => (
+          <g key={i} pointerEvents="none">
+            <path d={grip} fill="url(#pad-grip)" stroke="#65596f" strokeOpacity=".24" />
+            <path d={grip} fill="url(#pad-grip-texture)" />
+          </g>
+        ))}
+        <path d="M130 70 H390" fill="none" stroke="#d5c1ec" strokeOpacity=".08" strokeWidth="1.3" strokeLinecap="round" />
         <text x="147" y="48" textAnchor="middle" fontSize="10" fontWeight="600" fill={on(4) ? ACTIVE : "#a8a3b5"}>{shoulderLabels[2]}</text>
         <text x="373" y="48" textAnchor="middle" fontSize="10" fontWeight="600" fill={on(5) ? ACTIVE : "#a8a3b5"}>{shoulderLabels[3]}</text>
 
+        <path d="M118 109 h22 v20 h20 v28 h-20 v20 h-22 v-20 h-20 v-28 h20 z" fill="#14121c" stroke="#4d475a" strokeWidth="1.5" strokeLinejoin="round" />
         {dpad.map((d) => (
           <rect
             key={d.i}
@@ -111,9 +136,11 @@ export function ControllerDiagram({ pad, className }: Props) {
             height="22"
             rx="4"
             fill={on(d.i) ? ACTIVE : "url(#pad-key)"}
+            stroke={on(d.i) ? "#b995ff" : "#4e4859"}
+            strokeWidth=".65"
           />
         ))}
-        <rect x="118" y="132" width="22" height="22" fill="#2c2a34" />
+        <rect x="118" y="132" width="22" height="22" fill="url(#pad-key)" />
 
         <rect
           x="214"
@@ -143,7 +170,9 @@ export function ControllerDiagram({ pad, className }: Props) {
 
         {face.map((b) => (
           <g key={b.i}>
+            <circle cx={b.cx} cy={b.cy + 1.5} r="17.4" fill="#100e17" stroke="#514858" strokeOpacity=".75" />
             <circle cx={b.cx} cy={b.cy} r="15" fill={on(b.i) ? ACTIVE : "url(#pad-key)"} stroke={on(b.i) ? "#c6a2ff" : "#56515f"} strokeWidth="1.1" />
+            <path d={`M${b.cx - 10} ${b.cy - 6} Q${b.cx} ${b.cy - 16} ${b.cx + 10} ${b.cy - 6}`} fill="none" stroke="#e3d3fa" strokeOpacity={on(b.i) ? ".35" : ".18"} strokeWidth="1" strokeLinecap="round" />
             <text
               x={b.cx}
               y={b.cy + 5}
@@ -170,7 +199,9 @@ export function ControllerDiagram({ pad, className }: Props) {
               stroke={IDLE}
               strokeWidth="2"
             />
-            <circle cx={s.cx} cy="226" r="27" fill="none" stroke="#3e394a" strokeWidth="1" strokeDasharray="2 5" />
+            <circle cx={s.cx} cy="226" r="29" fill="none" stroke="#756981" strokeOpacity=".5" strokeWidth="1.1" />
+            <circle cx={s.cx} cy="226" r="26" fill="none" stroke="#3e394a" strokeWidth="1" strokeDasharray="2 5" />
+            <circle cx={s.cx + axis(s.x)} cy={228 + axis(s.y)} r="22" fill="#0c0b12" stroke="#514859" strokeWidth="1.2" />
             <circle
               cx={s.cx + axis(s.x)}
               cy={226 + axis(s.y)}
@@ -179,6 +210,8 @@ export function ControllerDiagram({ pad, className }: Props) {
               stroke={Math.abs(axis(s.x)) + Math.abs(axis(s.y)) > 1 ? ACTIVE : IDLE}
               strokeWidth="2"
             />
+            <circle cx={s.cx + axis(s.x)} cy={226 + axis(s.y)} r="16.5" fill="none" stroke={on(s.press) ? "#e0caff" : "#9b90ab"} strokeOpacity=".39" strokeWidth="1.4" strokeDasharray="1.1 2.2" />
+            <circle cx={s.cx + axis(s.x)} cy={226 + axis(s.y)} r="12.5" fill="none" stroke="#d8c4ee" strokeOpacity=".1" />
           </g>
         ))}
       </g>
