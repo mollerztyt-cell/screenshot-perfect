@@ -20,7 +20,7 @@ function createStars(width: number, height: number): Star[] {
       x: Math.random() * width,
       y: Math.random() * height,
       radius: near ? 1 + Math.random() * 0.6 : 0.45 + Math.random() * 0.5,
-      speed: near ? 15 + Math.random() * 10 : 6 + Math.random() * 6,
+      speed: near ? 28 + Math.random() * 12 : 13 + Math.random() * 9,
       alpha: near ? 0.38 + Math.random() * 0.28 : 0.19 + Math.random() * 0.27,
       phase: Math.random() * Math.PI * 2,
       violet: Math.random() < 0.18,
@@ -43,12 +43,15 @@ export function Starfield() {
     let frame = 0;
     let lastTime = 0;
     let elapsed = 0;
+    // The user explicitly enabled the moving space background. Reduced-motion
+    // mode keeps the drift gentler and disables twinkling instead of freezing it.
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const draw = (seconds: number) => {
       context.clearRect(0, 0, width, height);
       for (const star of stars) {
-        const alpha = Math.min(0.85, star.alpha * (0.85 + 0.15 * Math.sin(seconds * 0.85 + star.phase)));
+        const shimmer = motion.matches ? 1 : 0.85 + 0.15 * Math.sin(seconds * 0.85 + star.phase);
+        const alpha = Math.min(0.85, star.alpha * shimmer);
         context.globalAlpha = alpha;
         context.fillStyle = star.violet ? "#c5a5ff" : "#f4f2ff";
         context.beginPath();
@@ -82,14 +85,14 @@ export function Starfield() {
 
     const tick = (now: number) => {
       frame = 0;
-      if (document.hidden || motion.matches) return;
-      const delta = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
+      const delta = lastTime ? Math.max(0, Math.min((now - lastTime) / 1000, 0.1)) : 0;
+      const drift = motion.matches ? 0.65 : 1;
       lastTime = now;
       elapsed += delta;
 
       for (const star of stars) {
-        star.x -= star.speed * delta;
-        star.y -= star.speed * 0.48 * delta;
+        star.x -= star.speed * delta * drift;
+        star.y -= star.speed * 0.48 * delta * drift;
         if (star.x < -overscan) {
           star.x = width + overscan;
           star.y = Math.random() * height;
@@ -103,29 +106,29 @@ export function Starfield() {
       frame = window.requestAnimationFrame(tick);
     };
 
-    const sync = () => {
-      stop();
-      if (!document.hidden && !motion.matches) {
-        frame = window.requestAnimationFrame(tick);
-      } else {
-        draw(elapsed);
-      }
-    };
-
+    // Start immediately. Browsers already suspend requestAnimationFrame when
+    // a document is not visible; avoid a separate gate that can freeze previews.
     resize();
+    frame = window.requestAnimationFrame(tick);
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
     observer?.observe(canvas);
     window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", sync);
-    motion.addEventListener("change", sync);
-    sync();
+
+    // Embedded previews can temporarily lose their animation-frame callback.
+    // Resume a stalled loop without running a second animation in parallel.
+    const watchdog = window.setInterval(() => {
+      if (document.hidden) return;
+      if (lastTime && performance.now() - lastTime > 500) {
+        stop();
+        frame = window.requestAnimationFrame(tick);
+      }
+    }, 750);
 
     return () => {
       stop();
+      window.clearInterval(watchdog);
       observer?.disconnect();
       window.removeEventListener("resize", resize);
-      document.removeEventListener("visibilitychange", sync);
-      motion.removeEventListener("change", sync);
     };
   }, []);
 
