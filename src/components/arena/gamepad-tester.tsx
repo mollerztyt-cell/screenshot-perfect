@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { playConnectSound, unlockAudio } from "./controller/connect-sound";
 import { ConnectedOverlay } from "./controller/connected-overlay";
 import { ControllerDiagram } from "./controller/controller-diagram";
+import { PadDiagnostics } from "./controller/pad-diagnostics";
 import { DisconnectedNotice } from "./controller/disconnected-notice";
 import { padKindLabel, rumble, useGamepads, type PadState } from "./controller/use-gamepads";
 
@@ -54,7 +55,6 @@ export function GamepadTester() {
   }, []);
 
   const pad = pads.find((p) => p.index === selectedIndex) ?? pads[0];
-  const pressed = pad?.values.filter((value) => value > 0.5).length ?? 0;
 
   return (
     <div className="pad-tester flex min-h-full flex-col lg:flex-row">
@@ -79,7 +79,7 @@ export function GamepadTester() {
         </header>
 
         <div
-          className="pad-test-stage relative mt-8 flex flex-1 flex-col items-center justify-center gap-5 overflow-hidden rounded-2xl px-6 py-8"
+          className="pad-test-stage relative mt-6 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl px-6 py-6"
           data-connected={pad ? "true" : "false"}
         >
           <div className="pad-stage-visual relative flex w-full max-w-[620px] items-center justify-center">
@@ -100,26 +100,10 @@ export function GamepadTester() {
               </div>
             )}
           </div>
-          {pad && (
-            <div className="pad-live-readout relative z-[1] grid w-full max-w-xl grid-cols-3 divide-x divide-white/10 rounded-xl border border-white/8">
-              <div className="px-3 py-2.5 text-center">
-                <p className="text-xs text-muted-foreground">Botões ativos</p>
-                <p className="mt-1 font-mono text-sm font-semibold tabular-nums">{pressed}</p>
-              </div>
-              {[{ label: "Analógico E", x: 0, y: 1 }, { label: "Analógico D", x: 2, y: 3 }].map((stick) => (
-                <div key={stick.label} className="px-3 py-2.5 text-center">
-                  <p className="text-xs text-muted-foreground">{stick.label}</p>
-                  <p className="mt-1 font-mono text-xs font-semibold tabular-nums">
-                    {pad.axes[stick.x] === undefined ? "—" : pad.axes[stick.x].toFixed(2)} / {pad.axes[stick.y] === undefined ? "—" : pad.axes[stick.y].toFixed(2)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-
           {celebrating && <ConnectedOverlay key={celebrating.key} pad={celebrating.pad} />}
           {lost && <DisconnectedNotice key={lost.key} pad={lost.pad} onClose={closeLost} />}
         </div>
+        <PadDiagnostics pad={pad} />
       </section>
 
       <aside className="pad-device-panel w-full border-t border-border p-5 lg:w-72 lg:shrink-0 lg:border-t-0 lg:border-l">
@@ -160,6 +144,16 @@ export function GamepadTester() {
               </li>
             ))}
           </ul>
+        )}
+        {pads.length === 0 && (
+          <details className="pad-connection-help mt-5 rounded-xl border border-white/10 px-3 py-3">
+            <summary className="cursor-pointer text-xs font-semibold text-muted-foreground">Controle não apareceu?</summary>
+            <ul className="mt-3 space-y-2 pl-4 text-xs leading-relaxed text-muted-foreground list-disc">
+              <li>Confira se o controle está ligado e pareado no sistema.</li>
+              <li>Se usar USB, teste outra porta ou cabo de dados.</li>
+              <li>Volte para esta janela e pressione um botão do controle.</li>
+            </ul>
+          </details>
         )}
       </aside>
     </div>

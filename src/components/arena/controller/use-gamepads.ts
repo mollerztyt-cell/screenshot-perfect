@@ -43,7 +43,7 @@ function readPads(): PadState[] {
       id: p.id,
       index: p.index,
       kind: getPadKind(p.id),
-      values: p.buttons.map((b) => round(b.pressed ? Math.max(b.value, 1) : b.value)),
+      values: p.buttons.map((b, index) => round(index === 6 || index === 7 ? b.value : b.pressed ? Math.max(b.value, 1) : b.value)),
       axes: p.axes.map((a) => (Math.abs(a) < 0.08 ? 0 : round(a))),
     }));
 }
