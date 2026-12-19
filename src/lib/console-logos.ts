@@ -1,6 +1,6 @@
 // Platform logo files are stored locally; see public/images/console-logos/ATTRIBUTION.md.
 export const consoleLogos: Record<string, { src: string; blend?: boolean }> = {
-  "SWITCH 2": { src: "/images/console-logos/switch-2.png", blend: true },
+  "SWITCH 2": { src: "/images/console-logos/switch-2-hd.svg" },
   "SWITCH": { src: "/images/console-logos/switch.png" },
   "PS5": { src: "/images/console-logos/ps5.png" },
   "XBOX SERIES": { src: "/images/console-logos/xbox-series.png" },

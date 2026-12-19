@@ -3,7 +3,8 @@
 Console logos are used solely to identify their corresponding platforms. All trademarks and logos belong to their respective holders. Vyron is not affiliated with or endorsed by these companies.
 
 - 80 recommended color PNG marks: Dan Patrick's console logo set, mirrored by [PRO100BYTE/console-logos](https://github.com/PRO100BYTE/console-logos). See the repository's license below and the original logo authors' rights.
-- Nintendo Switch 2, Light Gun, V.Smile and GP32: individual marks extracted from reference screenshots supplied by the project owner.
+- Light Gun, V.Smile and GP32: individual marks extracted from reference screenshots supplied by the project owner.
+- Nintendo Switch 2: [Nintendo red vector logo](https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_Red_Logo.svg), mirrored by [Runeicons](https://github.com/Runeicons/runeicons/blob/43496f550bb0d2343826f480f2578cd23a297634/public/brand-logos/nintendo-switch.svg).
 
 ## Mirror license
 
