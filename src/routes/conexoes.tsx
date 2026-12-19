@@ -14,6 +14,7 @@ const W = 1160;
 const H = 860;
 const CX = W / 2;
 const CY = H / 2;
+const CORE_COLOR = [154, 72, 255] as const;
 
 const nodes: StoreNodeData[] = [
   { id: "steam", name: "Steam", x: CX - 228, y: CY - 262, label: "top", glow: "27 140 230" },
@@ -56,6 +57,12 @@ function ConexoesPage() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const orbitRef = useRef<SVGSVGElement>(null);
+  const active = nodes.find((node) => node.id === (hovered ?? focused));
+  const targetColor = useRef<number[]>([...CORE_COLOR]);
+
+  useEffect(() => {
+    targetColor.current = active ? active.glow.split(" ").map(Number) : [...CORE_COLOR];
+  }, [active]);
 
   // Drive the small SVG effects directly rather than relying on CSS dash animations.
   useEffect(() => {
@@ -65,14 +72,34 @@ function ConexoesPage() {
     const orbitParticles = Array.from(svg.querySelectorAll<SVGGElement>("[data-orbit-particle]"));
     const signals = Array.from(svg.querySelectorAll<SVGGElement>("[data-signal]"));
     const glow = svg.querySelector<SVGCircleElement>("[data-core-glow]");
+    const glowStops = Array.from(svg.querySelectorAll<SVGStopElement>("[data-glow-stop]"));
+    const trails = orbitParticles.map((particle) => Array.from(particle.querySelectorAll<SVGCircleElement>("[data-orbit-trail]")));
+    const logo = svg.parentElement?.querySelector<HTMLElement>(".core-logo");
+    const currentColor: number[] = [...CORE_COLOR];
     let frame = 0;
     const start = performance.now();
+    let lastFrame = start;
 
     const tick = (now: number) => {
       const elapsed = now - start;
+      const dt = Math.min(64, Math.max(0, now - lastFrame));
+      lastFrame = now;
+      const mix = 1 - Math.exp(-dt / 145);
+      for (let channel = 0; channel < 3; channel++) {
+        currentColor[channel] += (targetColor.current[channel] - currentColor[channel]) * mix;
+      }
+      const color = `rgb(${currentColor.map(Math.round).join(" ")})`;
+      glowStops.forEach((stop) => stop.setAttribute("stop-color", color));
       orbitParticles.forEach((particle, i) => {
         const angle = (elapsed / 11500 + i / orbitParticles.length) * Math.PI * 2;
-        particle.setAttribute("transform", `translate(${CX + 455 * Math.cos(angle)} ${CY + 302 * Math.sin(angle)})`);
+        const x = 455 * Math.cos(angle);
+        const y = 302 * Math.sin(angle);
+        particle.setAttribute("transform", `translate(${CX + x} ${CY + y})`);
+        trails[i].forEach((trail, j) => {
+          const behind = angle - 0.032 * (j + 1);
+          trail.setAttribute("cx", String(455 * Math.cos(behind) - x));
+          trail.setAttribute("cy", String(302 * Math.sin(behind) - y));
+        });
       });
       signals.forEach((signal, i) => {
         const phase = ((elapsed + i * 510) % 2800) / 2800;
@@ -83,14 +110,15 @@ function ConexoesPage() {
         signal.setAttribute("transform", `translate(${link.x1 + dx * phase} ${link.y1 + dy * phase}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`);
         signal.setAttribute("opacity", String(opacity));
       });
-      glow?.setAttribute("opacity", String(0.65 + 0.35 * Math.sin(elapsed / 4000 * Math.PI * 2)));
+      const breath = (1 + Math.sin(elapsed / 5400 * Math.PI * 2)) / 2;
+      glow?.setAttribute("opacity", String(0.68 + 0.26 * breath));
+      if (logo) logo.style.opacity = String(0.93 + 0.07 * breath);
       frame = requestAnimationFrame(tick);
     };
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, []);
-  const active = nodes.find((node) => node.id === (hovered ?? focused));
   return (
     <div className="flex min-h-full flex-col px-6 pt-6 pb-6 lg:px-7">
       <h1 className="text-3xl font-bold tracking-tight">Conexões</h1>
@@ -108,9 +136,15 @@ function ConexoesPage() {
           <svg ref={orbitRef} viewBox={`0 0 ${W} ${H}`} className="connections-orbit absolute inset-0 size-full" aria-hidden="true" style={{ pointerEvents: "none", overflow: "visible" }}>
             <defs>
               <radialGradient id="core-glow">
-                <stop offset="0%" stopColor={active ? `rgb(${active.glow})` : "#9a48ff"} stopOpacity="0.75" />
-                <stop offset="100%" stopColor={active ? `rgb(${active.glow})` : "#9a48ff"} stopOpacity="0" />
+                <stop data-glow-stop offset="0%" stopColor="#9a48ff" stopOpacity="0.75" />
+                <stop data-glow-stop offset="100%" stopColor="#9a48ff" stopOpacity="0" />
               </radialGradient>
+              {nodes.map((node) => (
+                <linearGradient key={node.id} id={`signal-tail-${node.id}`} gradientUnits="userSpaceOnUse" x1={-32} y1={0} x2={0} y2={0}>
+                  <stop offset="0%" stopColor={`rgb(${node.glow})`} stopOpacity="0" />
+                  <stop offset="100%" stopColor={`rgb(${node.glow})`} stopOpacity="0.78" />
+                </linearGradient>
+              ))}
             </defs>
             <ellipse
               cx={CX}
@@ -127,6 +161,9 @@ function ConexoesPage() {
                 data-orbit-particle={i}
                 transform={`translate(${CX + 455 * Math.cos(i * Math.PI * 2 / 3)} ${CY + 302 * Math.sin(i * Math.PI * 2 / 3)})`}
               >
+                <circle data-orbit-trail r={2.5} fill="#c7a0ff" opacity={0.35} />
+                <circle data-orbit-trail r={1.9} fill="#b98cff" opacity={0.23} />
+                <circle data-orbit-trail r={1.3} fill="#a66fff" opacity={0.13} />
                 <circle r={11} fill="#a66fff" opacity={0.14} />
                 <circle r={6} fill="#bd8cff" opacity={0.45} />
                 <circle r={3.8} fill="#e1caff" />
@@ -167,7 +204,7 @@ function ConexoesPage() {
                     style={{ opacity: highlighted ? 1 : 0, transition: "opacity 250ms ease", filter: `drop-shadow(0 0 4px ${color})` }}
                   />
                   <g data-signal={i} transform={`translate(${s.x1} ${s.y1})`} opacity={0}>
-                      <line x1={-22} x2={0} y1={0} y2={0} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.7} />
+                      <line x1={-32} x2={0} y1={0} y2={0} stroke={`url(#signal-tail-${n.id})`} strokeWidth={3} strokeLinecap="round" />
                       <circle r={8} fill={color} opacity={0.25} />
                       <circle r={4} fill={color} />
                       <circle r={1.6} fill="white" opacity={0.9} />
