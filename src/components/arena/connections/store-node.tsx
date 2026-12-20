@@ -94,7 +94,7 @@ export function StoreNode({
         <style>{`@keyframes vyron-dialog-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }`}</style>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{background: `radial-gradient(ellipse at 24% 15%, #8b45d52b, transparent 65%), radial-gradient(ellipse at 78% 20%, rgb(${node.glow} / .17), transparent 65%), linear-gradient(to bottom, #171522, #111015)`}} />
         <button type="button" aria-label="Fechar" onClick={() => dialog.current?.close()} className="absolute right-3 top-3 rounded-xl bg-black/40 p-2 hover:bg-black/70"><X className="size-4" /></button>
-        <Image src="/images/vyron-logo.png" alt="Vyron" width={160} height={145} priority className="h-[145px] w-[160px] max-w-full justify-self-center shrink-0 object-contain mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_72%)]" />
+        <Image src="/images/vyron-logo-v.webp" alt="Vyron" width={160} height={145} priority className="h-[145px] w-[160px] max-w-full justify-self-center shrink-0 object-contain mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_72%)]" />
         <div className="flex items-center justify-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-transparent to-violet-400" />
         <X className="size-5" />
         <span className="h-px w-8 bg-gradient-to-r from-sky-400 to-transparent" /></div>
