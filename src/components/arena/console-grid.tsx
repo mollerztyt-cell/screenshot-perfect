@@ -197,7 +197,7 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
     }, { root: scrollRef.current, rootMargin: "600px" });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [games.length, visibleCount]);
+  }, [visibleCount, search, title]);
   const [columns, setColumns] = useState(8);
   const [hideNotice, setHideNotice] = useState(false);
   const [selectedGame, setSelectedGame] = useState<string | null>(null);
