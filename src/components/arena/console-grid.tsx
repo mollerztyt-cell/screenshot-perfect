@@ -314,9 +314,9 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
           <Dialog.Content className="fixed left-1/2 top-1/2 z-[81] grid max-h-[calc(100dvh-32px)] w-[min(1180px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[24px] border border-white/10 bg-[#09080e] text-white shadow-2xl outline-none sm:grid-cols-[27%_1fr] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
             {currentGame && <>
               <aside className="relative isolate flex min-h-52 items-center justify-center overflow-hidden p-8 sm:min-h-[580px]">
-                <Image priority src={currentGame.cover} alt="" className="absolute inset-0 -z-20 size-full scale-110 object-cover opacity-55 blur-sm" />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-transparent to-[#09080e]"/>
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#09080e] via-transparent to-black/20"/>
+                <Image priority src={(currentGame as typeof currentGame & { background?: string }).background || currentGame.cover} alt="" className={cn("absolute inset-0 -z-20 size-full object-cover opacity-80", !(currentGame as typeof currentGame & { background?: string }).background && "scale-105 blur-[2px]")} onError={(event) => { const image = event.currentTarget; image.style.opacity = "0"; }} />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-transparent via-[#09080e]/15 to-[#09080e]"/>
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#09080e] via-transparent to-black/10"/>
                 <Image priority src={currentGame.cover} alt={currentGame.title} className="aspect-[2/3] w-full max-w-[200px] rounded-2xl object-cover shadow-2xl ring-1 ring-white/15"/>
               </aside>
               <div className="flex min-w-0 flex-col p-6 sm:p-9">
