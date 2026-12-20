@@ -1,4 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
+import { useRef } from "react";
 import {
   ChevronsUpDown,
   UserCircle, Settings, Headphones, LogOut,
@@ -62,11 +63,27 @@ const systemNav: NavItem[] = [
 
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon;
+  const pressAnimation = useRef<Animation | null>(null);
 
   return (
     <Link
       to={item.href}
       aria-current={active ? "page" : undefined}
+      onClick={(event) => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const link = event.currentTarget;
+        if (typeof link.animate !== "function") return;
+        pressAnimation.current?.cancel();
+        pressAnimation.current = link.animate(
+          [
+            { transform: "translateY(0) scale(1)", boxShadow: "inset 0 0 0 rgba(0, 0, 0, 0)", offset: 0 },
+            { transform: "translateY(3px) scale(0.90)", boxShadow: "inset 0 5px 12px rgba(0, 0, 0, 0.58)", offset: 0.22 },
+            { transform: "translateY(2px) scale(0.94)", boxShadow: "inset 0 3px 7px rgba(0, 0, 0, 0.35)", offset: 0.42 },
+            { transform: "translateY(0) scale(1)", boxShadow: "inset 0 0 0 rgba(0, 0, 0, 0)", offset: 1 },
+          ],
+          { duration: 380, easing: "cubic-bezier(0.22, 0.75, 0.25, 1)" },
+        );
+      }}
       className={cn(
         "relative flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary border px-2.5 py-2 text-sm font-semibold whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out motion-reduce:transition-none",
         active
