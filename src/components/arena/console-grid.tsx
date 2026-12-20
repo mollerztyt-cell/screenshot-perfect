@@ -314,10 +314,10 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
           <Dialog.Content className="fixed left-1/2 top-1/2 z-[81] grid max-h-[calc(100dvh-32px)] w-[min(1180px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[24px] border border-white/10 bg-[#09080e] text-white shadow-2xl outline-none sm:grid-cols-[27%_1fr] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
             {currentGame && <>
               <aside className="relative isolate flex min-h-52 items-center justify-center overflow-hidden p-8 sm:min-h-[580px]">
-                <img src={currentGame.cover} alt="" className="absolute inset-0 -z-20 size-full scale-110 object-cover opacity-55 blur-sm" />
+                <Image priority src={currentGame.cover} alt="" className="absolute inset-0 -z-20 size-full scale-110 object-cover opacity-55 blur-sm" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-r from-transparent to-[#09080e]"/>
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#09080e] via-transparent to-black/20"/>
-                <img src={currentGame.cover} alt={currentGame.title} className="aspect-[2/3] w-full max-w-[200px] rounded-2xl object-cover shadow-2xl ring-1 ring-white/15"/>
+                <Image priority src={currentGame.cover} alt={currentGame.title} className="aspect-[2/3] w-full max-w-[200px] rounded-2xl object-cover shadow-2xl ring-1 ring-white/15"/>
               </aside>
               <div className="flex min-w-0 flex-col p-6 sm:p-9">
                 <Dialog.Close aria-label="Fechar detalhes" className="absolute right-5 top-5 grid size-9 place-items-center rounded-lg text-white/55 hover:bg-white/10 hover:text-white"><X className="size-4" /></Dialog.Close>
