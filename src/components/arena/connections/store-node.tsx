@@ -92,11 +92,11 @@ export function StoreNode({
     <dialog ref={dialog} aria-label={node.name + " no Vyron Comfort"} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }} className="fixed inset-0 m-auto w-[min(520px,calc(100vw-32px))] max-w-none overflow-hidden rounded-[20px] border border-white/5 bg-[#111015] p-0 text-white shadow-2xl backdrop:bg-black/75">
       <div className="relative flex h-[158px] items-center justify-center gap-4 bg-gradient-to-br from-[#21152e] via-[#141523] to-[#0c2030]">
         <button type="button" aria-label="Fechar" onClick={() => dialog.current?.close()} className="absolute right-3 top-3 rounded-xl bg-black/40 p-2 hover:bg-black/70"><X className="size-4" /></button>
-        <img src="/images/vyron-logo.png" alt="Vyron" className="h-[100px] w-[126px] object-contain mix-blend-screen" />
+        <Image src="/images/vyron-logo.png" alt="Vyron" width={126} height={100} priority className="h-[100px] w-[126px] shrink-0 object-contain mix-blend-screen" />
         <span className="h-px w-8 bg-gradient-to-r from-transparent to-violet-400" />
         <X className="size-5" />
         <span className="h-px w-8 bg-gradient-to-r from-sky-400 to-transparent" />
-        <img src={`/images/stores/${node.id}.png`} alt={node.name} className="size-[82px] rounded-[22px] object-cover" style={{boxShadow: `0 12px 30px rgb(${node.glow} / .35)`}} />
+        <Image src={`/images/stores/${node.id}.png`} alt={node.name} width={82} height={82} priority className="size-[82px] shrink-0 rounded-[22px] object-cover" style={{boxShadow: `0 12px 30px rgb(${node.glow} / .35)`}} />
       </div>
       <div className="px-6 pb-6 pt-4">
         <h2 className="text-xl font-bold tracking-tight">{node.name} no Vyron é do Comfort</h2>
