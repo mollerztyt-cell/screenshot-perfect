@@ -220,7 +220,7 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
         >
           <img src={switchBanner} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_18%] opacity-60" onError={(event) => { event.currentTarget.style.display = "none"; }} />
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.25)_0%,rgba(0,0,0,.55)_20%,rgba(0,0,0,.92)_34%,#0c0c0e_40%)]" />
-          <header className="relative shrink-0 px-5 pb-3 pt-4 sm:px-10">
+          <header className="relative shrink-0 px-5 pb-3 pt-4 sm:px-14">
             <div className="flex flex-wrap items-center gap-3">
               <Dialog.Close aria-label="Voltar aos consoles" className="grid size-10 shrink-0 place-items-center rounded-full bg-black/55 backdrop-blur hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-violet-400">
                 <ArrowLeft className="size-4" />
@@ -238,7 +238,7 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
               </div>
               <label className="relative min-w-44 grow sm:max-w-[300px]">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/45" />
-                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" className="h-10 w-full rounded-lg border border-white/10 bg-black/55 pl-10 pr-3 text-left text-sm backdrop-blur placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" style={{ textAlign: "left" }} className="h-10 w-full rounded-lg border border-white/10 bg-black/55 pl-10 pr-3 text-left text-sm backdrop-blur placeholder:text-left placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-violet-500" />
               </label>
               <div className="flex h-10 items-center rounded-lg border border-white/10 bg-black/55 text-sm backdrop-blur" aria-label="Tamanho das capas">
                 <button type="button" aria-label="Menos colunas" disabled={columns <= 4} onClick={() => setColumns((n) => n - 1)} className="grid h-full w-7 place-items-center rounded-l-lg hover:bg-white/10 disabled:opacity-30"><Minus className="size-4" /></button>
@@ -247,15 +247,15 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
               </div>
             </div>
           </header>
-          <div data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-2 sm:px-10">
+          <div data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-3 sm:px-14">
             {games.length ? (
-              <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 10}px) / ${columns}))), 1fr))` }}>
+              <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 12}px) / ${columns}))), 1fr))` }}>
                 {games.map((game) => (
                   <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-xl bg-[#171421] text-left ring-1 ring-fuchsia-400/65 shadow-[0_10px_24px_-13px_rgba(236,72,153,.5)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden">
-                      <Image src={game.cover} alt="" fill className="object-cover scale-[1.12] transition-[transform,filter] duration-300 group-hover:scale-[1.15] group-hover:brightness-110" />
+                      <Image src={game.cover} alt="" fill className="object-cover transition-[transform,filter] duration-300 group-hover:scale-[1.03] group-hover:brightness-110" />
                       {game.badge === "Stars Pack" && (
-                        <span aria-hidden="true" className="absolute right-3 top-0 flex h-[38px] w-[28px] items-start justify-center bg-gradient-to-b from-[#ff607e] to-[#dc087c] pt-2 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
+                        <span aria-hidden="true" className="absolute right-3 top-0 flex h-[34px] w-[22px] items-start justify-center bg-gradient-to-b from-[#ff607e] to-[#dc087c] pt-1.5 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
                           <Sparkles className="size-3" />
                         </span>
                       )}
