@@ -218,8 +218,8 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
           onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-2-tile")?.focus(); }}
           className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-black text-white outline-none"
         >
-          <img src={switchBanner} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_30%] opacity-80" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.18)_0%,rgba(0,0,0,.42)_26%,#000_52%)]" />
+          <img src={switchBanner} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[42%] w-full object-cover object-[center_28%] opacity-75" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.22)_0%,rgba(0,0,0,.55)_24%,#000_44%)]" />
           <header className="relative shrink-0 px-5 py-4 sm:px-9">
             <div className="flex flex-wrap items-center gap-4">
               <Dialog.Close aria-label="Voltar aos consoles" className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-400">
@@ -238,7 +238,7 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
               </div>
               <label className="relative min-w-44 grow sm:max-w-xs">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/45" />
-                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" className="h-11 w-full rounded-xl border border-white/10 bg-black/35 pl-10 pr-3 text-sm placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" className="h-11 w-full rounded-xl border border-white/10 bg-black/55 pl-10 pr-3 text-sm backdrop-blur placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-violet-500" />
               </label>
               <div className="flex h-11 items-center rounded-xl border border-white/10 bg-black/30 text-sm" aria-label="Tamanho das capas">
                 <button type="button" aria-label="Menos colunas" disabled={columns <= 4} onClick={() => setColumns((n) => n - 1)} className="grid h-full w-9 place-items-center rounded-l-xl hover:bg-white/10 disabled:opacity-30"><Minus className="size-4" /></button>
@@ -254,6 +254,11 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
                   <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-fuchsia-500/70 shadow-[0_10px_28px_-8px_rgba(217,70,239,.45)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden">
                       <Image src={game.cover} alt="" fill className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none" />
+                      {game.badge === "Stars Pack" && game.id !== "aot3" && game.id !== "ff-resonance" && (
+                        <span aria-hidden="true" className="absolute right-2.5 top-0 flex h-9 w-6 items-start justify-center bg-gradient-to-b from-pink-500 to-fuchsia-600 pt-1.5 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
+                          <Sparkles className="size-3.5" />
+                        </span>
+                      )}
                       {game.note && (
                         <span className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-fuchsia-600 px-2 py-1.5 text-[10px] font-bold leading-none text-white">
                           <span className="rounded bg-black/35 px-1 py-0.5">22d</span>
