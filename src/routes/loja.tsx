@@ -223,7 +223,7 @@ function ComfortComparison() {
   const original = "/images/gta-original.webp";
   const remaster = "/images/gta-aprimorado.webp";
   return (
-    <section aria-labelledby="comfort-comparison-title" className="space-y-4">
+    <section aria-labelledby="comfort-comparison-title" className="mx-auto w-full max-w-[min(1164px,78vw)] space-y-4 max-sm:max-w-full">
       <h2 id="comfort-comparison-title" className="text-2xl font-bold tracking-tight">Arraste e veja a diferença</h2>
       <div className="relative isolate aspect-[16/9] overflow-hidden rounded-[20px] bg-[#100c1d] focus-within:ring-2 focus-within:ring-primary sm:rounded-[20px]">
         <img src={remaster} alt="GTA San Andreas com gráficos aprimorados" className="absolute inset-0 size-full object-cover" draggable={false} />
