@@ -1,14 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/loja")({
+  validateSearch: (search: Record<string, unknown>): { produto?: "comfort" } =>
+    search.produto === "comfort" ? { produto: "comfort" } : {},
   component: LojaPage,
   head: () =>
     pageHead("Loja", "Conheça Expansões, Comfort, Mobile e licenças adicionais do Vyron."),
 });
 
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Image from "@/components/arena/image";
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronsLeftRight, Gamepad2, Headphones, Monitor, ShoppingBag, Smartphone } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 const accents = ["#f5c518", "#a36aff", "#69dba4", "#faf9ff"];
@@ -92,6 +95,16 @@ function MobileArtwork({ src }: { src: string }) {
 }
 
 function LojaPage() {
+  const { produto } = Route.useSearch();
+
+  useEffect(() => {
+    if (produto === "comfort") {
+      document.querySelector<HTMLElement>('[data-scroll-restoration-id="vyron-main"]')?.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [produto]);
+
+  if (produto === "comfort") return <ComfortDetails />;
+
   return (
     <div className="mx-auto max-w-[clamp(1400px,calc(158dvh-140px),2100px)] px-4 py-4 sm:px-6">
       <header className="mb-4 flex items-center gap-3">
@@ -128,20 +141,168 @@ function LojaPage() {
                 <p className="text-[clamp(1.25rem,1.65vw,1.75rem)] font-extrabold tracking-tight whitespace-nowrap tabular-nums" style={{ color: accents[i] }}>{p.price}</p>
               </div>
             </div>
-            <button
-              type="button"
-              aria-label={`Comprar ${p.title}`}
-              style={{ backgroundColor: accents[i], color: "#111019" }}
-              className={cn(
-                "absolute right-4 bottom-4 z-10 flex size-10 items-center justify-center rounded-full transition-[box-shadow,filter] duration-300 group-hover:shadow-[0_0_20px_var(--shop-accent)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4",
-                p.buttonClass,
-              )}
-            >
-              <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none" aria-hidden="true" />
-            </button>
+            {p.id === "comfort" ? (
+              <Link
+                to="/loja"
+                search={{ produto: "comfort" }}
+                aria-label="Ver detalhes do Vyron Comfort"
+                className="absolute inset-0 z-20 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary"
+              >
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundColor: accents[i], color: "#111019" }}
+                  className="absolute right-4 bottom-4 flex size-10 items-center justify-center rounded-full transition-[box-shadow,filter] duration-300 group-hover:shadow-[0_0_20px_var(--shop-accent)] group-hover:brightness-110"
+                >
+                  <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                </span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                aria-label={`Comprar ${p.title}`}
+                style={{ backgroundColor: accents[i], color: "#111019" }}
+                className={cn(
+                  "absolute right-4 bottom-4 z-10 flex size-10 items-center justify-center rounded-full transition-[box-shadow,filter] duration-300 group-hover:shadow-[0_0_20px_var(--shop-accent)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4",
+                  p.buttonClass,
+                )}
+              >
+                <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none" aria-hidden="true" />
+              </button>
+            )}
           </article>
         ))}
       </div>
     </div>
+  );
+}
+
+
+const comfortProduct = products.find((product) => product.id === "comfort")!;
+
+const comfortPlatforms = [
+  { id: "steam", name: "Steam" },
+  { id: "epic", name: "Epic Games" },
+  { id: "ea", name: "EA" },
+  { id: "ubisoft", name: "Ubisoft" },
+  { id: "battle", name: "Battle.net" },
+  { id: "xbox", name: "Xbox" },
+];
+
+const comfortBenefits = [
+  { icon: Monitor, title: "Ajustes gráficos", description: "Explore os ajustes de qualidade dos emuladores na Vyron." },
+  { icon: ShoppingBag, title: "Lojas de PC", description: "Encontre suas plataformas de PC em um único painel." },
+  { icon: Smartphone, title: "Jogue no celular", description: "Conheça o Vyron Mobile para Android." },
+  { icon: Gamepad2, title: "Controles e multiplayer", description: "Explore as áreas de controle e multiplayer do launcher." },
+  { icon: Headphones, title: "Suporte prioritário", description: "Uma experiência com prioridade no atendimento." },
+];
+
+function ComfortActivation() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <button type="button" className="inline-flex min-h-12 w-full max-w-sm items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#6937da] to-[#aa6afb] px-6 py-3.5 text-sm font-bold text-white shadow-[0_7px_26px_rgba(138,75,246,.28)] transition hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+          Ativar por {comfortProduct.price}
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </button>
+      </DialogTrigger>
+      <DialogContent className="max-w-md border-white/10 bg-[#100d19]">
+        <DialogTitle>Ativação do Vyron Comfort</DialogTitle>
+        <DialogDescription>{comfortProduct.price} · pagamento único.</DialogDescription>
+        <p className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-muted-foreground">
+          A finalização da compra ainda não está disponível. Nenhum pagamento será iniciado nesta etapa.
+        </p>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function ComfortComparison() {
+  const [position, setPosition] = useState(50);
+  const image = "/images/comfort-clarity.webp";
+  return (
+    <section aria-labelledby="comfort-comparison-title" className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="comfort-comparison-title" className="text-2xl font-bold tracking-tight sm:text-3xl">Explore a diferença de nitidez</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Arraste a divisão para comparar uma imagem suavizada com uma imagem nítida.</p>
+        </div>
+        <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-medium text-violet-200">Demonstração ilustrativa</span>
+      </div>
+      <div className="relative isolate aspect-[16/9] max-h-[580px] overflow-hidden rounded-2xl border border-white/10 bg-[#100c1d] focus-within:ring-2 focus-within:ring-primary sm:rounded-3xl">
+        <Image src={image} alt="Cena original ilustrativa de uma rua costeira à noite" fill sizes="(min-width: 1440px) 1200px, 100vw" className="object-cover" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 " + (100 - position) + "% 0 0)" }}>
+          <Image src={image} alt="" fill sizes="(min-width: 1440px) 1200px, 100vw" className="object-cover blur-[2.5px] saturate-[.8] contrast-[.9]" />
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-3 z-10 flex justify-between sm:inset-x-5 sm:top-5">
+          <span className="rounded-lg bg-black/75 px-3 py-2 text-xs font-semibold text-white">Imagem suavizada</span>
+          <span className="rounded-lg bg-[#19112e]/85 px-3 py-2 text-xs font-semibold text-violet-200">Imagem nítida</span>
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-violet-200 shadow-[0_0_12px_rgba(173,126,255,.9)]" style={{ left: position + "%" }}>
+          <span className="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-violet-200/60 bg-[#211332] text-white shadow-lg">
+            <ChevronsLeftRight className="size-5" />
+          </span>
+        </div>
+        <input type="range" min={0} max={100} value={position} onChange={(event) => setPosition(Number(event.target.value))} aria-label="Divisão da comparação ilustrativa de nitidez" aria-valuetext={position + "% de imagem suavizada"} className="absolute inset-0 z-20 m-0 size-full cursor-ew-resize opacity-0" />
+      </div>
+      <p className="text-xs text-muted-foreground">Imagem original ilustrativa com efeito visual simulado; não é uma captura de jogo nem um resultado medido do Comfort.</p>
+    </section>
+  );
+}
+
+function ComfortDetails() {
+  return (
+    <section className="mx-auto max-w-[1440px] space-y-8 px-5 pt-6 pb-12 sm:px-8 lg:space-y-12 lg:px-12 lg:pt-9">
+      <Link to="/loja" search={{}} className="inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
+        <ArrowLeft className="size-4" aria-hidden="true" /> Voltar à loja
+      </Link>
+      <section className="relative isolate grid items-center gap-5 overflow-hidden rounded-[2rem] border border-primary/20 bg-[#110b1d] p-6 sm:p-9 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:p-11">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_40%,rgba(130,62,224,.24),transparent_64%)]" />
+        <div className="space-y-5">
+          <h1 className="text-[clamp(2.5rem,4.5vw,4.6rem)] font-extrabold leading-[.98] tracking-tight">Vyron <span className="block bg-gradient-to-r from-violet-200 to-violet-500 bg-clip-text text-transparent">Comfort</span></h1>
+          <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">Gráficos de PC nos seus jogos, suas lojas de PC no mesmo lugar e prioridade no suporte.</p>
+          <div className="space-y-2">
+            <p className="text-3xl font-bold tabular-nums text-violet-200">{comfortProduct.price}</p>
+            <p className="text-xs text-muted-foreground">Pagamento único, sem mensalidade.</p>
+          </div>
+          <ComfortActivation />
+        </div>
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-violet-300/20 bg-black shadow-[0_10px_60px_rgba(133,57,240,.18)] sm:rounded-3xl">
+          <Image src={comfortProduct.image} alt="Arte de apresentação do Vyron Comfort" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-right" />
+        </div>
+      </section>
+      <ComfortComparison />
+      <section className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#161226] to-[#0c1c27] p-6 sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-xl">
+            <h2 className="text-2xl font-bold tracking-tight">Suas plataformas em um só lugar</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Conheça as lojas listadas no painel de conexões da Vyron.</p>
+          </div>
+          <Link to="/conexoes" className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary">Ver conexões <ArrowRight className="size-4" aria-hidden="true" /></Link>
+        </div>
+        <div className="mt-7 grid grid-cols-2 gap-3 min-[480px]:grid-cols-3 xl:grid-cols-6">
+          {comfortPlatforms.map((platform) => (
+            <div key={platform.id} className="flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-black/25 p-3">
+              <Image src={"/images/stores/" + platform.id + ".png"} alt="" width={36} height={36} className="size-9 shrink-0 rounded-lg object-contain" />
+              <span className="truncate text-sm font-semibold">{platform.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="space-y-5">
+        <h2 className="text-2xl font-bold tracking-tight">Mais da sua experiência Vyron</h2>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {comfortBenefits.map(({ icon: Icon, title, description }) => (
+            <article key={title} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card/75 p-5 transition-colors hover:border-primary/40">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-violet-300"><Icon className="size-5" aria-hidden="true" /></span>
+              <div><h3 className="font-bold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <div className="flex flex-col items-center gap-3 border-t border-white/10 pt-8 text-center">
+        <ComfortActivation />
+        <p className="text-xs text-muted-foreground">Pagamento único · {comfortProduct.price}</p>
+      </div>
+    </section>
   );
 }
