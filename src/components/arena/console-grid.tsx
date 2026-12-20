@@ -5,6 +5,7 @@ import { ArrowLeft, Cpu, Gamepad2, HardDrive, Info, MemoryStick, Minus, Monitor,
 import * as Dialog from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
+import { switchBanner } from "@/lib/switch-banner";
 import { consoles, newArrivals, type ConsoleLogo } from "@/lib/data";
 import { consoleLogos } from "@/lib/console-logos";
 import { cn } from "@/lib/utils";
@@ -217,9 +218,9 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
           onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-2-tile")?.focus(); }}
           className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-[#0c0b12] text-white outline-none"
         >
-          <header className="relative isolate shrink-0 overflow-hidden border-b border-white/10 px-5 py-7 sm:px-10">
-            {switchGames[0] && <Image src={switchGames[0].cover} alt="" fill className="-z-20 object-cover object-[center_35%] opacity-20" priority />}
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#1d1230] via-[#120c1a]/90 to-[#0c0b12]/65" />
+          <header className="relative isolate shrink-0 overflow-hidden border-b border-white/10 px-5 py-4 sm:px-9">
+            <img src={switchBanner} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[center_35%] opacity-55" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0c0b12]/90 via-[#0c0b12]/35 to-[#0c0b12]/80" />
             <div className="flex flex-wrap items-center gap-4">
               <Dialog.Close aria-label="Voltar aos consoles" className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-400">
                 <ArrowLeft className="size-5" />
@@ -243,7 +244,7 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
               </div>
             </div>
           </header>
-          <div data-native-scroll className="flex-1 overflow-y-auto overscroll-contain px-5 py-7 sm:px-10">
+          <div data-native-scroll className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-9">
             {games.length ? (
               <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 16}px) / ${columns}))), 1fr))` }}>
                 {games.map((game) => (
@@ -268,36 +269,40 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
 
       <Dialog.Root open={noticeOpen} onOpenChange={setNoticeOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-[3px] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-          <Dialog.Content onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-compatibility")?.focus(); }} className="fixed left-1/2 top-1/2 z-[81] max-h-[calc(100dvh-32px)] w-[min(680px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-violet-400/20 bg-[#15111e] text-white shadow-2xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
-            <div className="relative isolate overflow-hidden border-b border-white/10 bg-gradient-to-br from-violet-900/50 to-[#15111e] p-6 sm:p-8">
-              <Dialog.Close aria-label="Fechar aviso" className="absolute right-4 top-4 grid size-9 place-items-center rounded-lg bg-black/25 text-white/70 hover:bg-white/10"><X className="size-5" /></Dialog.Close>
-              <div className="flex items-center gap-4 pr-10">
-                <div className="grid size-16 shrink-0 place-items-center rounded-2xl border border-white/10 bg-black/20"><img src={consoleLogos["SWITCH 2"].src} alt="" className="w-12 object-contain" /></div>
-                <div>
-                  <span className="mb-2 inline-flex rounded-md bg-amber-400/15 px-2 py-1 text-[10px] font-bold tracking-wider text-amber-300">BETA</span>
-                  <Dialog.Title className="text-2xl font-bold tracking-tight sm:text-3xl">Nintendo Switch 2</Dialog.Title>
-                </div>
+          <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/70 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+          <Dialog.Content
+            onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-compatibility")?.focus(); }}
+            className="fixed left-1/2 top-1/2 z-[81] max-h-[calc(100dvh-28px)] w-[min(600px,calc(100vw-28px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[20px] border border-white/10 bg-[#121218] text-white shadow-[0_24px_90px_rgba(0,0,0,.65)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+          >
+            <div className="relative isolate flex min-h-[166px] items-end overflow-hidden bg-[#29202d] px-6 pb-5 pt-12 sm:min-h-[192px]">
+              <img src={switchBanner} alt="" className="absolute inset-0 -z-20 size-full object-cover object-center" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+              <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,13,20,.78),rgba(15,13,20,.04)_80%),linear-gradient(0deg,#121218_0%,transparent_85%)]" />
+              <Dialog.Close aria-label="Fechar aviso" className="absolute right-3 top-3 grid size-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/85 hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-white"><X className="size-4" /></Dialog.Close>
+              <div>
+                <span className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-amber-300/95 px-2.5 py-1 text-[10px] font-bold tracking-wider text-amber-950">BETA</span>
+                <Dialog.Title className="text-[26px] font-bold leading-tight tracking-tight sm:text-[29px]">Nintendo Switch 2</Dialog.Title>
               </div>
-              <Dialog.Description className="mt-5 text-sm leading-relaxed text-white/65">A compatibilidade é experimental. Alguns jogos podem não abrir, apresentar travamentos ou rodar abaixo do esperado. O desempenho depende do seu computador e do emulador utilizado.</Dialog.Description>
             </div>
-            <div className="p-6 sm:p-8">
-              <h3 className="text-base font-semibold">Referência de hardware</h3>
-              <p className="mb-4 mt-1 text-xs text-white/50">Configuração de referência; desempenho e compatibilidade ainda não validados pela Vyron.</p>
-              <div className="grid gap-3 sm:grid-cols-2">
+
+            <div className="px-6 pb-5 pt-2 sm:px-7">
+              <Dialog.Description className="text-sm leading-[1.65] text-white/75">A compatibilidade com o Nintendo Switch 2 é <strong className="font-semibold text-white">experimental</strong>. Alguns jogos podem não abrir, travar ou apresentar desempenho abaixo do esperado, dependendo do seu PC e do emulador.</Dialog.Description>
+              <h3 className="mb-3 mt-5 text-[13px] font-bold text-white">Configuração de referência para jogar</h3>
+              <div className="divide-y divide-white/[0.06] overflow-hidden rounded-xl border border-white/[0.06] bg-[#0b0b10]">
                 {requirements.map(({ icon: Icon, label, value, detected }) => (
-                  <div key={label} className="rounded-xl border border-white/8 bg-black/20 p-4">
-                    <div className="mb-2 flex items-center gap-2 text-xs font-medium text-violet-300"><Icon className="size-4" />{label}</div>
-                    <p className="text-sm font-semibold leading-snug">{value}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-white/45">{detected}</p>
+                  <div key={label} className="grid grid-cols-[minmax(102px,30%)_1fr] gap-3 px-3.5 py-3 sm:px-4">
+                    <div className="flex items-start gap-2 pt-0.5 text-xs font-medium text-white/60"><Icon className="mt-0.5 size-3.5 shrink-0 text-violet-300/75" /><span>{label}</span></div>
+                    <div>
+                      <p className="text-[13px] font-semibold leading-snug text-white/95">{value}</p>
+                      <p className="mt-1 text-[11px] leading-snug text-white/50">{detected}</p>
+                    </div>
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-white/50">Computadores abaixo dessa referência podem apresentar quedas de FPS. A detecção completa de hardware não está disponível nesta versão.</p>
+              <p className="mt-3 text-[11px] leading-relaxed text-white/50">Os requisitos são uma referência ainda não validada pela Vyron. A detecção de hardware nesta versão é limitada; o desempenho pode variar.</p>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 p-5 sm:px-8">
-              <label className="flex cursor-pointer items-center gap-2.5 text-sm text-white/70"><input type="checkbox" checked={hideNotice} onChange={(event) => setHideNotice(event.target.checked)} className="size-4 accent-violet-500" /> Não mostrar de novo</label>
-              <button type="button" onClick={acknowledge} className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold shadow-lg shadow-violet-600/20 transition hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300">Entendi, vamos jogar</button>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-black/10 px-6 py-4 sm:px-7">
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-white/75"><input type="checkbox" checked={hideNotice} onChange={(event) => setHideNotice(event.target.checked)} className="size-4 accent-violet-500" /> Não mostrar de novo</label>
+              <button type="button" onClick={acknowledge} className="rounded-lg bg-gradient-to-r from-[#b12d55] to-[#d43e5a] px-5 py-2.5 text-[13px] font-bold text-white shadow-[0_5px_18px_rgba(205,49,87,.25)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300">Entendi, vamos jogar</button>
             </div>
           </Dialog.Content>
         </Dialog.Portal>
