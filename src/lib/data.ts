@@ -1,3 +1,5 @@
+import { switch2Covers } from "./switch2-covers";
+
 export const currentUser = {
   name: "gbzin",
   tag: "8466",
@@ -11,7 +13,22 @@ export type Game = {
   cover: string;
   platform: string;
   badge: "Grátis" | "Stars Pack";
+  note?: string;
 };
+
+// Catálogo visual do Nintendo Switch 2 (sem download nesta versão).
+export const switch2Games: Game[] = [
+  { id: "aot3", title: "Attack on Titan 3", cover: switch2Covers["attack-on-titan-3"], platform: "Nintendo Switch 2", badge: "Stars Pack", note: "22d · ou agora com o Stars Pack" },
+  { id: "dk-bananza", title: "Donkey Kong Bananza", cover: switch2Covers["donkey-kong-bananza"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
+  { id: "shrek-2-remastered", title: "Shrek 2 Remastered", cover: switch2Covers["shrek-2-remastered"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
+  { id: "ff-resonance", title: "FINAL FANTASY RESONANCE", cover: switch2Covers["final-fantasy-resonance"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
+  { id: "mario-kart-world", title: "Mario Kart World", cover: switch2Covers["mario-kart-world"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
+  { id: "mario-tennis-fever", title: "Mario Tennis Fever", cover: switch2Covers["mario-tennis-fever"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
+  { id: "pokemon-legends-z-a", title: "Pokémon Legends Z-A", cover: switch2Covers["pokemon-legends-z-a"], platform: "Nintendo Switch 2", badge: "Grátis" },
+  { id: "pokemon-pokopia", title: "Pokémon Pokopia", cover: switch2Covers["pokemon-pokopia"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
+  { id: "star-fox", title: "Star Fox", cover: switch2Covers["star-fox"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
+  { id: "zelda-ocarina", title: "The Legend of Zelda: Ocarina of Time", cover: switch2Covers["zelda-ocarina-of-time"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
+];
 
 export const newArrivals: Game[] = [
   {
