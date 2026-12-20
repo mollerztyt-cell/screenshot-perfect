@@ -115,12 +115,13 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation({ select: (location) => location.pathname });
+  const standaloneComfort = useLocation({ select: (location) => location.pathname === "/loja" && (location.search as Record<string, unknown>).produto === "comfort" });
 
   return (
     <QueryClientProvider client={queryClient}>
       <Starfield />
       <div className="relative flex h-dvh overflow-hidden">
-        <AppSidebar />
+        {!standaloneComfort && <AppSidebar />}
         <main
           data-scroll-restoration-id="vyron-main"
           className="relative min-w-0 flex-1 overflow-y-auto overscroll-y-contain"

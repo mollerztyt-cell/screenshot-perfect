@@ -223,12 +223,12 @@ function ComfortComparison() {
     <section aria-labelledby="comfort-comparison-title" className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="comfort-comparison-title" className="text-2xl font-bold tracking-tight sm:text-3xl">Explore a diferença de nitidez</h2>
+          <h2 id="comfort-comparison-title" className="text-2xl font-bold tracking-tight sm:text-3xl">Compare a nitidez</h2>
           <p className="mt-1 text-sm text-muted-foreground">Arraste a divisão para comparar uma imagem suavizada com uma imagem nítida.</p>
         </div>
         <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-medium text-violet-200">Demonstração ilustrativa</span>
       </div>
-      <div className="relative isolate aspect-[16/9] max-h-[580px] overflow-hidden rounded-2xl border border-white/10 bg-[#100c1d] focus-within:ring-2 focus-within:ring-primary sm:rounded-3xl">
+      <div className="relative isolate aspect-[16/9] max-h-[710px] overflow-hidden rounded-2xl border border-white/10 bg-[#100c1d] focus-within:ring-2 focus-within:ring-primary sm:rounded-3xl">
         <Image src={image} alt="Cena original ilustrativa de uma rua costeira à noite" fill sizes="(min-width: 1440px) 1200px, 100vw" className="object-cover" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 " + (100 - position) + "% 0 0)" }}>
           <Image src={image} alt="" fill sizes="(min-width: 1440px) 1200px, 100vw" className="object-cover blur-[2.5px] saturate-[.8] contrast-[.9]" />
@@ -251,39 +251,43 @@ function ComfortComparison() {
 
 function ComfortDetails() {
   return (
-    <section className="mx-auto max-w-[1440px] space-y-8 px-5 pt-6 pb-12 sm:px-8 lg:space-y-12 lg:px-12 lg:pt-9">
+    <section className="mx-auto max-w-[1400px] space-y-7 px-5 pt-6 pb-16 sm:px-8 lg:space-y-12 lg:px-10 lg:pt-8">
       <Link to="/loja" search={{}} className="inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
         <ArrowLeft className="size-4" aria-hidden="true" /> Voltar à loja
       </Link>
-      <section className="relative isolate grid items-center gap-5 overflow-hidden rounded-[2rem] border border-primary/20 bg-[#110b1d] p-6 sm:p-9 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:p-11">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_40%,rgba(130,62,224,.24),transparent_64%)]" />
-        <div className="space-y-5">
-          <h1 className="text-[clamp(2.5rem,4.5vw,4.6rem)] font-extrabold leading-[.98] tracking-tight">Vyron <span className="block bg-gradient-to-r from-violet-200 to-violet-500 bg-clip-text text-transparent">Comfort</span></h1>
-          <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">Gráficos de PC nos seus jogos, suas lojas de PC no mesmo lugar e prioridade no suporte.</p>
-          <div className="space-y-2">
-            <p className="text-3xl font-bold tabular-nums text-violet-200">{comfortProduct.price}</p>
-            <p className="text-xs text-muted-foreground">Pagamento único, sem mensalidade.</p>
+      <section className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-7">
+        <div className="relative isolate aspect-video min-w-0 overflow-hidden rounded-3xl border border-primary/25 bg-[#0a0810] shadow-[0_10px_50px_rgba(126,65,238,.12)]">
+          <Image src={comfortProduct.image} alt="Arte de apresentação do Vyron Comfort" fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover object-right" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(5,3,12,.9),transparent_34%)]" />
+          <div className="absolute inset-x-5 bottom-5 flex items-center gap-3 sm:inset-x-7 sm:bottom-7">
+            <div className="h-8 w-1 shrink-0 rounded-full bg-primary shadow-[0_0_14px_var(--primary)]" aria-hidden="true" />
+            <div>
+              <span className="text-xs font-semibold text-violet-200">Vyron Comfort</span>
+              <p className="text-sm font-medium text-white/85">Apresentação do produto</p>
+            </div>
           </div>
-          <ComfortActivation />
         </div>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-violet-300/20 bg-black shadow-[0_10px_60px_rgba(133,57,240,.18)] sm:rounded-3xl">
-          <Image src={comfortProduct.image} alt="Arte de apresentação do Vyron Comfort" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-right" />
+        <div className="flex min-w-0 flex-col justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-[#211234] via-[#150d22] to-[#100b19] p-6 sm:p-8 lg:p-9">
+          <h1 className="text-[clamp(2.4rem,4.1vw,4rem)] font-extrabold leading-[1.02] tracking-tight">Vyron <span className="block bg-gradient-to-r from-violet-200 to-violet-500 bg-clip-text text-transparent">Comfort</span></h1>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">Gráficos de PC nos seus jogos, suas lojas de PC no mesmo lugar e prioridade no suporte.</p>
+          <div className="my-6 border-t border-violet-200/10" />
+          <p className="mb-3 text-xs font-medium text-muted-foreground">Pagamento único de <strong className="text-lg font-bold tabular-nums text-violet-100">{comfortProduct.price}</strong></p>
+          <ComfortActivation />
+          <p className="mt-2.5 max-w-sm text-center text-xs text-muted-foreground">Sem mensalidade.</p>
         </div>
       </section>
       <ComfortComparison />
-      <section className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#161226] to-[#0c1c27] p-6 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-xl">
-            <h2 className="text-2xl font-bold tracking-tight">Suas plataformas em um só lugar</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Conheça as lojas listadas no painel de conexões da Vyron.</p>
-          </div>
-          <Link to="/conexoes" className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary">Ver conexões <ArrowRight className="size-4" aria-hidden="true" /></Link>
+      <section className="grid items-center gap-6 overflow-hidden rounded-3xl border border-violet-200/10 bg-gradient-to-br from-[#1a1028] via-[#121220] to-[#10232d] p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-8">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Suas plataformas em um só lugar</h2>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">Conheça as lojas listadas no painel de conexões da Vyron.</p>
+          <Link to="/conexoes" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-violet-200 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-primary">Ver conexões <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
-        <div className="mt-7 grid grid-cols-2 gap-3 min-[480px]:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
           {comfortPlatforms.map((platform) => (
-            <div key={platform.id} className="flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-black/25 p-3">
-              <Image src={"/images/stores/" + platform.id + ".png"} alt="" width={36} height={36} className="size-9 shrink-0 rounded-lg object-contain" />
-              <span className="truncate text-sm font-semibold">{platform.name}</span>
+            <div key={platform.id} className="flex min-w-0 flex-col items-center gap-2 rounded-2xl border border-violet-100/10 bg-black/20 p-3 text-center">
+              <Image src={"/images/stores/" + platform.id + ".png"} alt="" width={46} height={46} className="size-11 shrink-0 rounded-xl object-contain" />
+              <span className="w-full truncate text-[11px] font-semibold text-white/80" title={platform.name}>{platform.name}</span>
             </div>
           ))}
         </div>
