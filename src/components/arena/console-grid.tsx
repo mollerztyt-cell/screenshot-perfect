@@ -6,7 +6,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
 import { switchBanner } from "@/lib/switch-banner";
-import { consoles, switch2Games, type ConsoleLogo } from "@/lib/data";
+import { consoles, consoleLibraries, type ConsoleLogo, type Game } from "@/lib/data";
 import { consoleLogos } from "@/lib/console-logos";
 import { cn } from "@/lib/utils";
 
@@ -130,13 +130,13 @@ const ConsoleTiles = memo(function ConsoleTiles({ items, onOpen }: { items: Cons
 
 export function ConsoleGrid() {
   const [query, setQuery] = useState("");
-  const [switchOpen, setSwitchOpen] = useState(false);
+  const [libraryName, setLibraryName] = useState<string | null>(null);
   const openConsole = useCallback((name: string) => {
-    if (name !== "SWITCH 2") {
-      toast(name, { description: "Abrindo a biblioteca desse console...", id: name });
+    if (!consoleLibraries[name]) {
+      toast(name, { description: "Biblioteca desse console ainda em montagem.", id: name });
       return;
     }
-    setSwitchOpen(true);
+    setLibraryName(name);
   }, []);
   const deferredQuery = useDeferredValue(query);
   const filtered = useMemo(
@@ -169,27 +169,27 @@ export function ConsoleGrid() {
           <p className="pt-16 text-center text-muted-foreground">Nenhum console encontrado.</p>
         )}
       </div>
-      {switchOpen && <SwitchLibrary onClose={() => setSwitchOpen(false)} />}
+      {libraryName && consoleLibraries[libraryName] && (
+        <ConsoleLibrary title={consoleLibraries[libraryName].title} games={consoleLibraries[libraryName].games} notice={consoleLibraries[libraryName].notice} onClose={() => setLibraryName(null)} />
+      )}
     </>
   );
 }
 
 const SWITCH_NOTICE_KEY = "vyron.switch2.compatibility.dismissed.v2";
-const switchGames = switch2Games;
-
-function SwitchLibrary({ onClose }: { onClose: () => void }) {
+function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title: string; games: Game[]; notice?: boolean; onClose: () => void }) {
   const [noticeOpen, setNoticeOpen] = useState(false);
   useEffect(() => {
     let skipNotice = false;
     try { skipNotice = localStorage.getItem(SWITCH_NOTICE_KEY) === "1"; } catch { /* storage unavailable */ }
-    setNoticeOpen(!skipNotice);
-  }, []);
+    if (notice) setNoticeOpen(!skipNotice);
+  }, [notice]);
   const [search, setSearch] = useState("");
   const [columns, setColumns] = useState(8);
   const [hideNotice, setHideNotice] = useState(false);
   const [selectedGame, setSelectedGame] = useState<string | null>(null);
-  const games = switchGames.filter((game) => game.title.toLowerCase().includes(search.trim().toLowerCase()));
-  const currentGame = switchGames.find((game) => game.id === selectedGame);
+  const games = libraryGames.filter((game) => game.title.toLowerCase().includes(search.trim().toLowerCase()));
+  const currentGame = libraryGames.find((game) => game.id === selectedGame);
   const threads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency : undefined;
   const ram = typeof navigator !== "undefined" ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory : undefined;
 
@@ -225,15 +225,15 @@ function SwitchLibrary({ onClose }: { onClose: () => void }) {
                 <ArrowLeft className="size-4" />
               </Dialog.Close>
               <div className="mr-auto flex flex-wrap items-center gap-x-3 gap-y-2">
-                <Dialog.Title className="text-2xl font-bold tracking-tight drop-shadow">Nintendo Switch 2</Dialog.Title>
-                <span className="text-xs font-medium text-white/60">{switchGames.length} jogos</span>
+                <Dialog.Title className="text-2xl font-bold tracking-tight drop-shadow">{title}</Dialog.Title>
+                <span className="text-xs font-medium text-white/60">{libraryGames.length} jogos</span>
                 <span className="flex items-center gap-2 rounded-lg bg-black/55 py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold ring-1 ring-white/10 backdrop-blur">
                   <span className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-fuchsia-500 to-pink-600"><Sparkles className="size-3.5" /></span>
                   Stars Pack
                 </span>
-                <button id="switch-compatibility" type="button" aria-label="Compatibilidade" onClick={() => { try { setHideNotice(localStorage.getItem(SWITCH_NOTICE_KEY) === "1"); } catch { setHideNotice(false); } setNoticeOpen(true); }} className="grid size-8 place-items-center rounded-full border border-white/15 bg-black/35 text-white/80 backdrop-blur hover:bg-black/60">
+                {notice && <button id="switch-compatibility" type="button" aria-label="Compatibilidade" onClick={() => { try { setHideNotice(localStorage.getItem(SWITCH_NOTICE_KEY) === "1"); } catch { setHideNotice(false); } setNoticeOpen(true); }} className="grid size-8 place-items-center rounded-full border border-white/15 bg-black/35 text-white/80 backdrop-blur hover:bg-black/60">
                   <Info className="size-4" />
-                </button>
+                </button>}
               </div>
               <label className="relative min-w-44 grow sm:max-w-[300px]">
                 <Search className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-white/50" />
