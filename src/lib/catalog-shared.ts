@@ -68,17 +68,17 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-export function mkCatalog(rows: [string, string, boolean?][], platform: string, tier: CatalogTier, showTitle: boolean): Game[] {
+export function mkCatalog(rows: [string, string, boolean?, number?][], platform: string, tier: CatalogTier, showTitle: boolean): Game[] {
   const pool = pools[tier];
   const heavy = tier === "gen9" || tier === "gen8";
-  return rows.map(([title, cover, rowShowTitle], i) => {
+  return rows.map(([title, cover, rowShowTitle, cropTop], i) => {
     const h = hash(platform + title);
     const weight = heavy ? "pesado" : tier === "gen7" ? (h % 3 === 0 ? "pesado" : "medio") : tier === "gen6" || tier === "arcade" ? (h % 3 === 0 ? "medio" : "leve") : "leve";
     const [lo, hi] = pool.size;
     const sizeGb = Math.round((lo + ((h >> 8) % 1000) / 1000 * (hi - lo)) * 100) / 100;
     return {
       id: platform.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + i + "-" + h.toString(36),
-      title, cover, platform, badge: "Stars Pack" as const, showTitle: rowShowTitle ?? showTitle, weight, sizeGb,
+      title, cover, platform, badge: "Stars Pack" as const, showTitle: rowShowTitle ?? showTitle, cropTop, weight, sizeGb,
       spec: { cpu: pool.cpu[h % pool.cpu.length], gpu: pool.gpu[(h >> 4) % pool.gpu.length], ram: pool.ram[(h >> 9) % pool.ram.length] },
     };
   });

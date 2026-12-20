@@ -16,7 +16,7 @@ export type Game = {
   cover: string;
   platform: string;
   badge: "Grátis" | "Stars Pack";
-  showTitle?: boolean; weight?: "leve" | "medio" | "pesado"; sizeGb?: number; spec?: { cpu: string; gpu: string; ram: string };
+  showTitle?: boolean; cropTop?: number; weight?: "leve" | "medio" | "pesado"; sizeGb?: number; spec?: { cpu: string; gpu: string; ram: string };
 };
 
 // Catálogo visual do Nintendo Switch 2 (sem download nesta versão).
