@@ -170,14 +170,17 @@ export function ConsoleGrid() {
         )}
       </div>
       {libraryName && consoleLibraries[libraryName] && (
-        <ConsoleLibrary title={consoleLibraries[libraryName].title} games={consoleLibraries[libraryName].games} notice={consoleLibraries[libraryName].notice} onClose={() => setLibraryName(null)} />
+        <ConsoleLibrary key={libraryName} def={consoleLibraries[libraryName]} onClose={() => setLibraryName(null)} />
       )}
     </>
   );
 }
 
 const SWITCH_NOTICE_KEY = "vyron.switch2.compatibility.dismissed.v2";
-function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title: string; games: Game[]; notice?: boolean; onClose: () => void }) {
+function ConsoleLibrary({ def, onClose }: { def: { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> }; onClose: () => void }) {
+  const { title, notice } = def;
+  const [libraryGames, setLibraryGames] = useState<Game[]>([]);
+  useEffect(() => { let alive = true; def.load().then((g) => { if (alive) setLibraryGames(g); }).catch(() => {}); return () => { alive = false; }; }, [def]);
   const [noticeOpen, setNoticeOpen] = useState(false);
   useEffect(() => {
     let skipNotice = false;
@@ -231,9 +234,41 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
     pesado: { label: "Exige PC forte", color: "text-red-400", bar: "bg-red-400", bars: 4, cpu: "Intel Core i5/i7 de 8 núcleos ou Ryzen 5/7 — de 2017 pra cá", gpu: "Placa dedicada com Vulkan e 4 GB de memória (GTX 1650 / RX 5500 ou melhor)", ram: "16 GB" },
   }[weight];
   if (currentGame?.spec) { gameSpec.cpu = currentGame.spec.cpu; gameSpec.gpu = currentGame.spec.gpu; gameSpec.ram = currentGame.spec.ram; }
-  const emulator = /switch 2/i.test(title) ? "emulador experimental" : /switch/i.test(title) ? "Ryujinx" : /playstation 3/i.test(title) ? "RPCS3" : /playstation 2/i.test(title) ? "PCSX2" : /wii ?u/i.test(title) ? "Cemu" : /gamecube|wii/i.test(title) ? "Dolphin" : /xbox 360/i.test(title) ? "Xenia" : "emulador do console";
+  const emulator = /switch 2|playstation 5|xbox series|playstation 4|xbox one/i.test(title) ? "emulador experimental"
+    : /switch/i.test(title) ? "Ryujinx"
+    : /playstation 3/i.test(title) ? "RPCS3"
+    : /playstation 2/i.test(title) ? "PCSX2"
+    : /^playstation$/i.test(title) ? "DuckStation"
+    : /psp/i.test(title) ? "PPSSPP"
+    : /wii ?u/i.test(title) ? "Cemu"
+    : /gamecube|wii/i.test(title) ? "Dolphin"
+    : /xbox 360/i.test(title) ? "Xenia"
+    : /^xbox$/i.test(title) ? "xemu"
+    : /3ds/i.test(title) ? "Azahar"
+    : /nintendo ds/i.test(title) ? "melonDS"
+    : /game boy advance/i.test(title) ? "mGBA"
+    : /game boy/i.test(title) ? "SameBoy"
+    : /super nintendo|sufami|satellaview/i.test(title) ? "Snes9x"
+    : /^nes$|disk system/i.test(title) ? "Mesen"
+    : /nintendo 64|64dd/i.test(title) ? "RMG (Mupen64Plus)"
+    : /dreamcast|naomi|atomiswave/i.test(title) ? "Flycast"
+    : /saturn/i.test(title) ? "Mednafen (Beetle Saturn)"
+    : /mega drive|mega-cd|32x|master system|game gear|sg-1000|pico/i.test(title) ? "Genesis Plus GX"
+    : /mame|cps|light gun/i.test(title) ? "MAME"
+    : /finalburn/i.test(title) ? "FBNeo"
+    : /neo geo pocket/i.test(title) ? "Beetle NeoPop"
+    : /neo geo/i.test(title) ? "FBNeo"
+    : /pc engine|supergrafx/i.test(title) ? "Beetle PCE"
+    : /wonderswan/i.test(title) ? "Beetle WonderSwan"
+    : /atari|lynx|jaguar/i.test(title) ? "Stella / Handy / BigPEmu"
+    : /amiga|cdtv/i.test(title) ? "FS-UAE"
+    : /virtual boy/i.test(title) ? "Beetle VB"
+    : /pokémon mini/i.test(title) ? "PokeMini"
+    : /3do/i.test(title) ? "Opera"
+    : /cd-i/i.test(title) ? "CDiEmu"
+    : "emulador do console";
   const sizeGb = currentGame?.sizeGb ?? (weight === "pesado" ? 6.8 : weight === "medio" ? 4.5 : 1.2);
-  const fmtGb = (n: number) => n.toFixed(1).replace(".", ",") + " GB";
+  const fmtGb = (n: number) => n < 0.1 ? Math.max(1, Math.round(n * 1024)) + " MB" : n.toFixed(1).replace(".", ",") + " GB";
 
   return (
     <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
@@ -244,7 +279,9 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
           onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-2-tile")?.focus(); }}
           className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-[#0c0c0e] text-white outline-none"
         >
-          <img src={switchBanner} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_18%] opacity-75" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+          {(/nintendo|switch|game ?boy|wii|gamecube|super nintendo|^nes$|3ds|disk system|virtual boy|satellaview|sufami|64dd|pokémon mini|game & watch/i.test(title) || def.rawg) && libraryGames[0] ? (
+            <img src={/switch/i.test(title) ? switchBanner : libraryGames[0].cover} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_18%] opacity-60" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+          ) : null}
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.15)_0%,rgba(0,0,0,.45)_20%,rgba(0,0,0,.9)_34%,#0c0c0e_40%)]" />
           <header className="relative shrink-0 px-5 pb-4 pt-8 sm:px-14">
             <div className="flex flex-wrap items-center gap-3">
@@ -293,9 +330,9 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
                 ))}
               </div>
             ) : (
-              <div className="flex min-h-52 flex-col items-center justify-center gap-3 text-white/50"><Gamepad2 className="size-8" /><p>Nenhum jogo encontrado.</p></div>
+              <div className="flex min-h-52 flex-col items-center justify-center gap-3 text-white/50"><Gamepad2 className="size-8" /><p>{libraryGames.length === 0 && !search ? "Carregando biblioteca…" : "Nenhum jogo encontrado."}</p></div>
             )}
-            {visibleCount >= games.length && /switch$/i.test(title) && <p className="pt-6 text-center text-[11px] text-white/35">Dados do catálogo: <a href="https://rawg.io" target="_blank" rel="noreferrer" className="underline hover:text-white/60">RAWG</a></p>}
+            {visibleCount >= games.length && games.length > 0 && def.rawg && <p className="pt-6 text-center text-[11px] text-white/35">Dados do catálogo: <a href="https://rawg.io" target="_blank" rel="noreferrer" className="underline hover:text-white/60">RAWG</a></p>}
             
           </div>
         </Dialog.Content>

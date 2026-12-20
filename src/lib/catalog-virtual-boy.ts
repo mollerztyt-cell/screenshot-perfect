@@ -1,0 +1,32 @@
+// Catálogo Virtual Boy importado de libretro-thumbnails (27 jogos).
+import { mkCatalog } from "./catalog-shared";
+const rows: [string, string][] = [
+["Virtual Boy Wario Land", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Virtual%20Boy%20Wario%20Land%20%28Japan%2C%20USA%29%20%28En%29.png"],
+["3-D Tetris", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/3-D%20Tetris%20%28USA%29.png"],
+["V-Tetris", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/V-Tetris%20%28USA%29.png"],
+["Nester's Funky Bowling", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Nester%27s%20Funky%20Bowling%20%28USA%29.png"],
+["Mario Clash", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Mario%20Clash%20%28Japan%2C%20USA%29%20%28En%29.png"],
+["Mario's Tennis", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Mario%27s%20Tennis%20%28Japan%2C%20USA%29%20%28En%29.png"],
+["Galactic Pinball", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Galactic%20Pinball%20%28Japan%2C%20USA%29%20%28En%29.png"],
+["Golf", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Golf%20%28USA%29.png"],
+["Innsmouth no Yakata", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Innsmouth%20no%20Yakata%20%28Japan%29.png"],
+["Insmouth no Yakata", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Insmouth%20no%20Yakata%20%28Japan%29.png"],
+["Jack Bros.", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Jack%20Bros.%20%28USA%29.png"],
+["Jack Bros. no Meiro de Hiihoo!", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Jack%20Bros.%20no%20Meiro%20de%20Hiihoo%21%20%28Japan%29.png"],
+["Panic Bomber", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Panic%20Bomber%20%28USA%29.png"],
+["Red Alarm", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Red%20Alarm%20%28USA%29.png"],
+["SD Gundam - Dimension War", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/SD%20Gundam%20-%20Dimension%20War%20%28USA%29.png"],
+["Space Invaders - Virtual Collection", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Space%20Invaders%20-%20Virtual%20Collection%20%28Japan%29.png"],
+["Space Squash", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Space%20Squash%20%28Japan%29.png"],
+["T_E Virtual Golf", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/T_E%20Virtual%20Golf%20%28Japan%29.png"],
+["Teleroboxer", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Teleroboxer%20%28Japan%2C%20USA%29%20%28En%29.png"],
+["Tobidase! Panibon", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Tobidase%21%20Panibon%20%28Japan%29.png"],
+["Vertical Force", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Vertical%20Force%20%28USA%29.png"],
+["Virtual Bowling", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Virtual%20Bowling%20%28Japan%29.png"],
+["Virtual Fishing", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Virtual%20Fishing%20%28Japan%29.png"],
+["Virtual Lab", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Virtual%20Lab%20%28Japan%29.png"],
+["Virtual League Baseball", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Virtual%20League%20Baseball%20%28USA%29.png"],
+["Virtual Pro Yakyuu '95", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Virtual%20Pro%20Yakyuu%20%2795%20%28Japan%29.png"],
+["Waterworld", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Virtual_Boy/master/Named_Boxarts/Waterworld%20%28USA%29.png"],
+];
+export const catalog = mkCatalog(rows, "Virtual Boy", "retro16", false);
