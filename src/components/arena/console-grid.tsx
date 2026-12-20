@@ -216,11 +216,11 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
         <Dialog.Content
           aria-describedby={undefined}
           onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-2-tile")?.focus(); }}
-          className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-black text-white outline-none"
+          className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-[#0c0c0e] text-white outline-none"
         >
           <img src={switchBanner} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_18%] opacity-60" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.25)_0%,rgba(0,0,0,.55)_20%,rgba(0,0,0,.92)_34%,#000_40%)]" />
-          <header className="relative shrink-0 px-5 pb-4 pt-6 sm:px-14">
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.25)_0%,rgba(0,0,0,.55)_20%,rgba(0,0,0,.92)_34%,#0c0c0e_40%)]" />
+          <header className="relative shrink-0 px-5 pb-3 pt-4 sm:px-10">
             <div className="flex flex-wrap items-center gap-3">
               <Dialog.Close aria-label="Voltar aos consoles" className="grid size-10 shrink-0 place-items-center rounded-full bg-black/55 backdrop-blur hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-violet-400">
                 <ArrowLeft className="size-4" />
@@ -247,15 +247,15 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
               </div>
             </div>
           </header>
-          <div data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-3 sm:px-14">
+          <div data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-2 sm:px-10">
             {games.length ? (
-              <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 12}px) / ${columns}))), 1fr))` }}>
+              <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 10}px) / ${columns}))), 1fr))` }}>
                 {games.map((game) => (
-                  <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-lg bg-[#171421] text-left ring-1 ring-fuchsia-500/60 shadow-[0_12px_30px_-12px_rgba(217,70,239,.55)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
+                  <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-xl bg-[#171421] text-left ring-1 ring-fuchsia-400/65 shadow-[0_10px_24px_-13px_rgba(236,72,153,.5)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden">
-                      <Image src={game.cover} alt="" fill className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none" />
+                      <Image src={game.cover} alt="" fill className="object-cover scale-[1.12] transition-[transform,filter] duration-300 group-hover:scale-[1.15] group-hover:brightness-110" />
                       {game.badge === "Stars Pack" && (
-                        <span aria-hidden="true" className="absolute right-3 top-0 flex h-[34px] w-[22px] items-start justify-center bg-gradient-to-b from-pink-500 to-fuchsia-600 pt-1.5 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
+                        <span aria-hidden="true" className="absolute right-3 top-0 flex h-[38px] w-[28px] items-start justify-center bg-gradient-to-b from-[#ff607e] to-[#dc087c] pt-2 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
                           <Sparkles className="size-3" />
                         </span>
                       )}
