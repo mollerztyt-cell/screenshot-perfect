@@ -33,8 +33,8 @@ const STEPS = [
 
 function CelularPage() {
   return (
-    <section className="vyron-mobile-sale relative isolate min-h-full overflow-hidden px-5 pt-5 pb-9 sm:px-8 sm:pt-6 lg:px-12 lg:pb-11">
-      <div className="relative z-20 mb-2 flex items-center">
+    <section className="vyron-mobile-sale relative isolate overflow-hidden px-5 pt-5 pb-9 sm:px-8 sm:pt-6 lg:px-12 lg:pb-11">
+      <div className="vyron-mobile-sale-toolbar relative z-20 mb-2 flex items-center">
         <Dialog>
           <DialogTrigger asChild>
             <button
@@ -55,86 +55,88 @@ function CelularPage() {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="vyron-mobile-sale-hero relative isolate">
-        <div className="vyron-mobile-sale-copy relative z-10 flex flex-col items-start">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/8 px-3 py-1.5 font-mono text-[11px] font-bold tracking-widest text-gold shadow-[0_0_24px_-8px] shadow-gold/40">
-            <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
-            BETA · ANDROID
-          </span>
+      <div className="vyron-mobile-sale-content">
+        <div className="vyron-mobile-sale-hero relative isolate">
+          <div className="vyron-mobile-sale-copy relative z-10 flex flex-col items-start">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/8 px-3 py-1.5 font-mono text-[11px] font-bold tracking-widest text-gold shadow-[0_0_24px_-8px] shadow-gold/40">
+              <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
+              BETA · ANDROID
+            </span>
 
-          <h1 className="vyron-mobile-sale-title mt-6 font-bold tracking-tight">
-            Seu PC inteiro{" "}
-            <span className="vyron-mobile-sale-accent block">na palma da mão.</span>
-          </h1>
+            <h1 className="vyron-mobile-sale-title mt-6 font-bold tracking-tight">
+              Seu PC inteiro{" "}
+              <span className="vyron-mobile-sale-accent block">na palma da mão.</span>
+            </h1>
 
-          <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Jogue seus jogos de PC no Android, de qualquer lugar da casa, com os mesmos saves.
-          </p>
-
-          <div className="mt-7 flex w-full max-w-[17rem] flex-col items-start gap-2.5">
-            <Link
-              to="/loja"
-              aria-describedby="mobile-comfort-requirement"
-              className="vyron-mobile-sale-cta group inline-flex w-full items-center justify-between gap-3 rounded-full py-2.5 pr-3 pl-6 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <span>Quero jogar no celular</span>
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/12">
-                <ArrowRight
-                  className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none"
-                  aria-hidden="true"
-                />
-              </span>
-            </Link>
-            <p
-              id="mobile-comfort-requirement"
-              className="inline-flex max-w-full items-center gap-1.5 px-1 text-xs leading-relaxed text-muted-foreground"
-            >
-              <LockKeyhole className="size-3 shrink-0 opacity-70" aria-hidden="true" />
-              <span>Requer <strong className="font-semibold text-foreground">Vyron Comfort</strong></span>
+            <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Jogue seus jogos de PC no Android, de qualquer lugar da casa, com os mesmos saves.
             </p>
-          </div>
-        </div>
 
-        <div className="vyron-mobile-sale-art pointer-events-none" aria-hidden="true">
-          <div className="vyron-mobile-sale-halo" />
-          <div className="vyron-mobile-sale-float">
-            <Image
-              src="/images/mobile-hands-cinematic.webp"
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 1024px) 68vw, 100vw"
-              className="vyron-mobile-sale-photo object-contain object-right"
-            />
-          </div>
-          <div className="vyron-mobile-sale-art-fade" />
-        </div>
-      </div>
-
-      <ol
-        aria-label="Como funciona o Vyron Mobile"
-        className="vyron-mobile-sale-benefits relative z-10 grid gap-3 border-t border-border/70 pt-6"
-      >
-        {STEPS.map((step, index) => {
-          const Icon = step.icon;
-          return (
-            <li key={step.title} className="vyron-mobile-sale-benefit flex min-w-0 items-start gap-4 rounded-2xl border p-5">
-              <div className="vyron-mobile-sale-icon flex size-12 shrink-0 items-center justify-center rounded-xl">
-                <Icon className="size-6" strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <span className="font-mono text-[10px] font-semibold tracking-widest text-gold">
-                  PASSO {index + 1}
+            <div className="mt-7 flex w-full max-w-[17rem] flex-col items-start gap-2.5">
+              <Link
+                to="/loja"
+                aria-describedby="mobile-comfort-requirement"
+                className="vyron-mobile-sale-cta group inline-flex w-full items-center justify-between gap-3 rounded-full py-2.5 pr-3 pl-6 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <span>Quero jogar no celular</span>
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/12">
+                  <ArrowRight
+                    className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                    aria-hidden="true"
+                  />
                 </span>
-                <h2 className="mt-1.5 text-base font-semibold tracking-tight">{step.title}</h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                  {step.description}
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+              </Link>
+              <p
+                id="mobile-comfort-requirement"
+                className="inline-flex max-w-full items-center gap-1.5 px-1 text-xs leading-relaxed text-muted-foreground"
+              >
+                <LockKeyhole className="size-3 shrink-0 opacity-70" aria-hidden="true" />
+                <span>Requer <strong className="font-semibold text-foreground">Vyron Comfort</strong></span>
+              </p>
+            </div>
+          </div>
+
+          <div className="vyron-mobile-sale-art pointer-events-none" aria-hidden="true">
+            <div className="vyron-mobile-sale-halo" />
+            <div className="vyron-mobile-sale-float">
+              <Image
+                src="/images/mobile-hands-cinematic.webp"
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1024px) 68vw, 100vw"
+                className="vyron-mobile-sale-photo object-contain object-right"
+              />
+            </div>
+            <div className="vyron-mobile-sale-art-fade" />
+          </div>
+        </div>
+
+        <ol
+          aria-label="Como funciona o Vyron Mobile"
+          className="vyron-mobile-sale-benefits relative z-10 grid gap-3 border-t border-border/70 pt-6"
+        >
+          {STEPS.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <li key={step.title} className="vyron-mobile-sale-benefit flex min-w-0 items-start gap-4 rounded-2xl border p-5">
+                <div className="vyron-mobile-sale-icon flex size-12 shrink-0 items-center justify-center rounded-xl">
+                  <Icon className="size-6" strokeWidth={1.8} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] font-semibold tracking-widest text-gold">
+                    PASSO {index + 1}
+                  </span>
+                  <h2 className="mt-1.5 text-base font-semibold tracking-tight">{step.title}</h2>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </section>
   );
 }
