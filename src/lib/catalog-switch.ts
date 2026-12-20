@@ -11,22 +11,6 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "bayonetta",
-  "title": "Bayonetta",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/bee/bee483efadcf9d7e657e52184316a34e.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "the-legend-of-zelda-ocarina-of-time",
-  "title": "The Legend of Zelda: Ocarina of Time (1998)",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/3a0/3a0c8e9ed3a711c542218831b893a0fa.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "mario-kart-8-deluxe",
   "title": "Mario Kart 8 Deluxe",
   "cover": "https://media.rawg.io/media/resize/640/-/games/6f8/6f846e941c78cfbabe53cd67e55ced83.jpg",
@@ -59,33 +43,9 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "super-mario-bros",
-  "title": "Super Mario Bros.",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/154/154fea9689109f26c49c6a2db6263ef9.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "the-legend-of-zelda-a-link-to-the-past",
-  "title": "The Legend of Zelda: A Link to the Past",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/087/08727beb32c364d30e8b2a1aa8595f8e.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "fire-emblem-three-houses",
   "title": "Fire Emblem: Three Houses",
   "cover": "https://media.rawg.io/media/resize/640/-/games/530/53081dbd5003f990fa5312404ac3d71a.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "super-mario-bros-3",
-  "title": "Super Mario Bros. 3",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/8f8/8f848239e24815506ff20eab31c6d6a9.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -107,22 +67,6 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "the-legend-of-zelda-majoras-mask",
-  "title": "The Legend of Zelda: Majora's Mask",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/b3c/b3c209cd49aae8a469a59b79b54dc599.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "bayonetta-2",
-  "title": "Bayonetta 2",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/3d7/3d7c8e749b18cfc898c80016594981fe.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "astral-chain",
   "title": "Astral Chain",
   "cover": "https://media.rawg.io/media/resize/640/-/games/75b/75b91d05160c819fa6bbafe920548300.jpg",
@@ -139,25 +83,9 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "the-legend-of-zelda-skyward-sword",
-  "title": "The Legend of Zelda: Skyward Sword",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/884/884d12f527a9a12b5e486ee1b79ecf7f.jpeg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "metroid-dread",
   "title": "Metroid Dread",
   "cover": "https://media.rawg.io/media/resize/640/-/games/c26/c262f8b54b46edc72594c4a9bb8ee13e.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "the-legend-of-zelda",
-  "title": "The Legend of Zelda",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/f87/f87de0e93f02007fd044e4bf04d453d8.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -179,25 +107,9 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "super-mario-bros-2",
-  "title": "Super Mario Bros. 2",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/c9c/c9ce3a67180418f8ef10d04a48d794e5.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "xenoblade-chronicles-definitive-edition",
   "title": "Xenoblade Chronicles: Definitive Edition",
   "cover": "https://media.rawg.io/media/resize/640/-/games/773/7739920af75d01f6a3b7e76a21d1633a.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "donkey-kong-country-tropical-freeze",
-  "title": "Donkey Kong Country: Tropical Freeze",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/c31/c31655ab2640da333f5ca3f223d33a12.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -211,25 +123,9 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "super-mario-kart",
-  "title": "Super Mario Kart",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/4da/4da63441cb94d7adb4d954871b65db30.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "bayonetta-3",
   "title": "Bayonetta 3",
   "cover": "https://media.rawg.io/media/resize/640/-/games/c30/c30ac50cb13096f5402250bf666a321c.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "super-mario-3d-world",
-  "title": "Super Mario 3D World",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/cb7/cb78e5b2ada0e38cafb14cd00cfafbd7.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -246,14 +142,6 @@ export const switchCatalog: Game[] = [
   "id": "kirby-and-the-forgotten-land",
   "title": "Kirby and the Forgotten Land",
   "cover": "https://media.rawg.io/media/resize/640/-/games/42a/42a71f0cbe23185f778c10462faa12d8.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "arcade-archives-donkey-kong",
-  "title": "Donkey Kong",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/23e/23eecccb588a4a9c97f35ebf8f9f00ef.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -291,14 +179,6 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "pokemon-snap",
-  "title": "Pokémon Snap",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/ec4/ec4be61f0f41cf1d138501330a1b54ee.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "xenoblade-chronicles-3",
   "title": "Xenoblade Chronicles 3",
   "cover": "https://media.rawg.io/media/resize/640/-/games/ae7/ae7cfc9a66232839112663899d2c8d8d.jpg",
@@ -323,25 +203,9 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "kirby-adventure",
-  "title": "Kirby's Adventure",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/374/37428e70248ebdbc11ee628dda3eb88e.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "xenoblade-chronicles-2-torna-the-golden-country",
   "title": "Xenoblade Chronicles 2: Torna ~ The Golden Country",
   "cover": "https://media.rawg.io/media/resize/640/-/screenshots/35b/35b514c99b084d6b14ceb37181113645.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "super-mario-all-stars-1993",
-  "title": "Super Mario All-Stars (1993)",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/4a1/4a1b357e73d20695ec71461cab5a5073.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -371,25 +235,9 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "pikmin",
-  "title": "Pikmin",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/8d1/8d1c16a20bf0cd1e8d5e625b0b55ec09.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "golf-story",
   "title": "Golf Story",
   "cover": "https://media.rawg.io/media/resize/640/-/screenshots/ff1/ff118744367a9e786b7ff8692efe7d61.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "super-mario-bros-the-lost-levels",
-  "title": "Super Mario Bros.: The Lost Levels",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/521/521e0d24d09c535b2e1c8dd11c59b6d9.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -422,22 +270,6 @@ export const switchCatalog: Game[] = [
   "id": "pokemon-quest",
   "title": "Pokémon Quest",
   "cover": "https://media.rawg.io/media/resize/640/-/screenshots/0f6/0f6dc8b3c90a3db37362ff9de941a99d.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "pikmin-3",
-  "title": "Pikmin 3",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/450/450788922a6ca76924fffd0f4daf363a.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "pikmin-2",
-  "title": "Pikmin 2",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/4ad/4ad9f6dedf9764d885d3e3071ebd963b.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -515,14 +347,6 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "kirby-64-the-crystal-shards-2000",
-  "title": "Kirby 64: The Crystal Shards",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/d45/d452cba755f2798e338d6b728a40c331.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "pokemon-unite",
   "title": "Pokémon Unite",
   "cover": "https://media.rawg.io/media/resize/640/-/screenshots/b4b/b4b13242c7dedfa1b16bb15929dfac50.jpg",
@@ -534,14 +358,6 @@ export const switchCatalog: Game[] = [
   "id": "1-2-switch",
   "title": "1-2-Switch",
   "cover": "https://media.rawg.io/media/resize/640/-/screenshots/57f/57f52ac1794c3f290f630b939e1f2709.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "donkey-kong-jr",
-  "title": "Donkey Kong Jr.",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/c0c/c0cbd6e03a304ba617afe3d3d593e55f.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -619,14 +435,6 @@ export const switchCatalog: Game[] = [
   "showTitle": true
  },
  {
-  "id": "mario-bros",
-  "title": "Mario Bros.",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/f22/f22857f426275f7a09d865a2ad2376b9.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
   "id": "princess-peach-showtime",
   "title": "Princess Peach: Showtime!",
   "cover": "https://media.rawg.io/media/resize/640/-/games/18a/18a2bae4052cb181decd48765869a2e5.jpg",
@@ -646,14 +454,6 @@ export const switchCatalog: Game[] = [
   "id": "fire-emblem-warriors-three-hopes",
   "title": "Fire Emblem Warriors: Three Hopes",
   "cover": "https://media.rawg.io/media/resize/640/-/games/073/073b560fa5ab283c03e4a9a698d001af.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "kirbys-dream-land-3-1997",
-  "title": "Kirby's Dream Land 3 (1997)",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/f5b/f5b6c057771f3e24e301eb3defbfde3c.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
@@ -822,14 +622,6 @@ export const switchCatalog: Game[] = [
   "id": "fitness-boxing",
   "title": "Fitness Boxing",
   "cover": "https://media.rawg.io/media/resize/640/-/screenshots/b9d/b9da3f6374fc302b7a7ce663b047ceb0.jpg",
-  "platform": "Nintendo Switch",
-  "badge": "Stars Pack",
-  "showTitle": true
- },
- {
-  "id": "yoshi",
-  "title": "Yoshi",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/e95/e952ab06cc28a0eaf93cc182f0a9e38d.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true
