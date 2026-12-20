@@ -264,7 +264,10 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
                 {games.slice(0, visibleCount).map((game) => (
                   <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-fuchsia-500/70 shadow-[0_14px_32px_-12px_rgba(236,72,153,.6)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden">
-                      <Image src={game.cover} alt="" fill className="object-cover transition-[transform,filter] duration-300 group-hover:scale-[1.03] group-hover:brightness-110" />
+                      <Image src={game.cover} alt="" fill onError={(event) => { event.currentTarget.style.display = "none"; }} className="object-cover transition-[transform,filter] duration-300 group-hover:scale-[1.03] group-hover:brightness-110" />
+                      {game.showTitle && (
+                        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2.5 pb-2 pt-8 text-[12px] font-semibold leading-tight text-white">{game.title}</span>
+                      )}
                       {game.badge === "Stars Pack" && (
                         <span aria-hidden="true" className="absolute right-3 top-0 flex h-[36px] w-[26px] items-start justify-center bg-gradient-to-b from-[#ff607e] to-[#dc087c] pt-2 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
                           <Sparkles className="size-3" />
