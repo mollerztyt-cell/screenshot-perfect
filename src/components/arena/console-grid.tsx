@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useDeferredValue, useMemo, useState } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Cpu, Gamepad2, HardDrive, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { toast } from "sonner";
@@ -131,15 +131,11 @@ const ConsoleTiles = memo(function ConsoleTiles({ items, onOpen }: { items: Cons
 export function ConsoleGrid() {
   const [query, setQuery] = useState("");
   const [switchOpen, setSwitchOpen] = useState(false);
-  const [noticeOpen, setNoticeOpen] = useState(false);
   const openConsole = useCallback((name: string) => {
     if (name !== "SWITCH 2") {
       toast(name, { description: "Abrindo a biblioteca desse console...", id: name });
       return;
     }
-    let skipNotice = false;
-    try { skipNotice = localStorage.getItem(SWITCH_NOTICE_KEY) === "1"; } catch { /* storage unavailable */ }
-    setNoticeOpen(!skipNotice);
     setSwitchOpen(true);
   }, []);
   const deferredQuery = useDeferredValue(query);
@@ -173,19 +169,21 @@ export function ConsoleGrid() {
           <p className="pt-16 text-center text-muted-foreground">Nenhum console encontrado.</p>
         )}
       </div>
-      {switchOpen && <SwitchLibrary noticeOpen={noticeOpen} setNoticeOpen={setNoticeOpen} onClose={() => setSwitchOpen(false)} />}
+      {switchOpen && <SwitchLibrary onClose={() => setSwitchOpen(false)} />}
     </>
   );
 }
 
-const SWITCH_NOTICE_KEY = "vyron.switch2.compatibility.dismissed.v1";
+const SWITCH_NOTICE_KEY = "vyron.switch2.compatibility.dismissed.v2";
 const switchGames = switch2Games;
 
-function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
-  noticeOpen: boolean;
-  setNoticeOpen: (open: boolean) => void;
-  onClose: () => void;
-}) {
+function SwitchLibrary({ onClose }: { onClose: () => void }) {
+  const [noticeOpen, setNoticeOpen] = useState(false);
+  useEffect(() => {
+    let skipNotice = false;
+    try { skipNotice = localStorage.getItem(SWITCH_NOTICE_KEY) === "1"; } catch { /* storage unavailable */ }
+    setNoticeOpen(!skipNotice);
+  }, []);
   const [search, setSearch] = useState("");
   const [columns, setColumns] = useState(8);
   const [hideNotice, setHideNotice] = useState(false);
