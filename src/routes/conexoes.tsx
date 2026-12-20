@@ -151,13 +151,16 @@ function ConexoesPage() {
                 </linearGradient>
               ))}
             </defs>
+            <circle cx={CX} cy={CY} r={104} fill="none" stroke="rgb(190 150 255 / 0.65)" strokeWidth={1.5} strokeLinecap="round" strokeDasharray="22 632" pointerEvents="none">
+              <animateTransform attributeName="transform" type="rotate" from={`0 ${CX} ${CY}`} to={`360 ${CX} ${CY}`} dur="9s" repeatCount="indefinite" />
+            </circle>
             <ellipse
               cx={CX}
               cy={CY}
               rx={455}
               ry={302}
               fill="none"
-              stroke="rgb(168 122 255 / 0.25)"
+              stroke="rgb(168 122 255 / 0.32)"
               strokeWidth={1}
             />
             {[0, 1].map((i) => (
@@ -169,9 +172,9 @@ function ConexoesPage() {
                 <circle data-orbit-trail r={2.5} fill="#c7a0ff" opacity={0.35} />
                 <circle data-orbit-trail r={1.9} fill="#b98cff" opacity={0.23} />
                 <circle data-orbit-trail r={1.3} fill="#a66fff" opacity={0.13} />
-                <circle r={11} fill="#a66fff" opacity={0.14} />
-                <circle r={6} fill="#bd8cff" opacity={0.45} />
-                <circle r={3.8} fill="#e1caff" />
+                <circle r={9} fill="#a66fff" opacity={0.10} />
+                <circle r={5} fill="#bd8cff" opacity={0.32} />
+                <circle r={3} fill="#e1caff" opacity={0.85} />
               </g>
             ))}
             {nodes.map((n, i) => {
