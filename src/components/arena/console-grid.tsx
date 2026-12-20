@@ -316,7 +316,7 @@ function ConsoleLibrary({ def, onClose }: { def: { title: string; notice?: boole
                 {games.slice(0, visibleCount).map((game) => (
                   <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-fuchsia-500/70 shadow-[0_14px_32px_-12px_rgba(236,72,153,.6)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden">
-                      <Image src={game.cover} alt="" fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={game.cropTop ? { transform: `scale(${1 + game.cropTop * 2.4}) translateY(${game.cropTop * 85}%)` } : undefined} className="object-cover transition-[filter] duration-300 group-hover:brightness-110" />
+                      <Image src={game.cover} alt="" fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={game.cropTop ? { transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)` } : undefined} className="object-cover transition-[filter] duration-300 group-hover:brightness-110" />
                       {game.showTitle && (
                         <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2.5 pb-2 pt-8 text-[12px] font-semibold leading-tight text-white">{game.title}</span>
                       )}
