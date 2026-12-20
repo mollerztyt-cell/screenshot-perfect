@@ -1,5 +1,6 @@
 import { switch2Covers } from "./switch2-covers";
 import { switchCovers } from "./switch-covers";
+import { switchCatalog } from "./catalog-switch";
 
 export const currentUser = {
   name: "gbzin",
@@ -31,7 +32,7 @@ export const switch2Games: Game[] = [
 ];
 
 // Catálogo visual do Nintendo Switch (primeira leva, sem download nesta versão).
-export const switchGames: Game[] = [
+const switchCurated: Game[] = [
   { id: "super-smash-bros-ultimate", title: "Super Smash Bros Ultimate", cover: switchCovers["super-smash-bros-ultimate"], platform: "Nintendo Switch", badge: "Stars Pack" },
   { id: "super-mario-party-jamboree", title: "Super Mario Party Jamboree", cover: switchCovers["super-mario-party-jamboree"], platform: "Nintendo Switch", badge: "Stars Pack" },
   { id: "super-mario-galaxy", title: "Super Mario Galaxy", cover: switchCovers["super-mario-galaxy"], platform: "Nintendo Switch", badge: "Stars Pack" },
@@ -57,6 +58,8 @@ export const switchGames: Game[] = [
   { id: "hyrule-warriors-age-of-calamity", title: "Hyrule Warriors: Age of Calamity", cover: switchCovers["hyrule-warriors-age-of-calamity"], platform: "Nintendo Switch", badge: "Stars Pack" },
   { id: "the-legend-of-zelda-echoes-of-wisdom", title: "The Legend of Zelda: Echoes of Wisdom", cover: switchCovers["the-legend-of-zelda-echoes-of-wisdom"], platform: "Nintendo Switch", badge: "Stars Pack" },
 ];
+
+export const switchGames: Game[] = [...switchCurated, ...switchCatalog];
 
 // Bibliotecas já montadas, por nome do console na grade.
 export const consoleLibraries: Record<string, { title: string; games: Game[]; notice?: boolean }> = {
