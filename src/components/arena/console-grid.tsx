@@ -284,25 +284,25 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
               </div>
             </div>
 
-            <div className="px-6 pb-5 pt-2 sm:px-7">
+            <div className="px-6 pb-3 pt-1 sm:px-7">
               <Dialog.Description className="text-sm leading-[1.65] text-white/75">A compatibilidade com o Nintendo Switch 2 é <strong className="font-semibold text-white">experimental</strong>. Alguns jogos podem não abrir, travar ou apresentar desempenho abaixo do esperado, dependendo do seu PC e do emulador.</Dialog.Description>
-              <h3 className="mb-3 mt-5 text-[13px] font-bold text-white">Hardware recomendado</h3>
+              <h3 className="mb-2 mt-4 text-[13px] font-bold text-white">Hardware recomendado</h3>
               <div className="divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0d13]">
                 {requirements.map(({ icon: Icon, label, value, detected }) => (
-                  <div key={label} className="grid grid-cols-[minmax(102px,30%)_1fr] gap-3 px-3.5 py-3 sm:px-4">
+                  <div key={label} className="grid grid-cols-[minmax(102px,30%)_1fr] gap-3 px-3.5 py-2 sm:px-4">
                     <div className="flex items-start gap-2 pt-0.5 text-xs font-medium text-white/60"><Icon className="mt-0.5 size-3.5 shrink-0 text-violet-300/75" /><span>{label}</span></div>
                     <div>
                       <p className="text-[13px] font-semibold leading-snug text-white/95">{value}</p>
-                      <p className="mt-1 text-[11px] leading-snug text-white/50">{detected}</p>
+                      <p className="mt-1 text-[11px] leading-snug text-white/60"><span className="text-white/40">Seu PC: </span>{detected}</p>
                     </div>
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-[11px] leading-relaxed text-white/50">Os requisitos são uma referência ainda não validada pela Vyron. A detecção de hardware nesta versão é limitada; o desempenho pode variar.</p>
+              <p className="mt-2 text-[11px] leading-relaxed text-white/50">Os requisitos são uma referência ainda não validada pela Vyron. A detecção de hardware nesta versão é limitada; o desempenho pode variar.</p>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-black/10 px-6 py-4 sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-black/10 px-6 py-3 sm:px-7">
               <label className="flex cursor-pointer items-center gap-2 text-xs text-white/75"><input type="checkbox" checked={hideNotice} onChange={(event) => setHideNotice(event.target.checked)} className="size-4 accent-violet-500" /> Não mostrar de novo</label>
-              <button type="button" onClick={acknowledge} className="rounded-xl border border-white/10 bg-[#c63c5d] px-6 py-3 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(205,49,87,.14)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300">Entendi, vamos jogar</button>
+              <button type="button" onClick={acknowledge} className="rounded-xl border border-white/10 bg-[#c92d35] px-6 py-3 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(201,45,53,.14)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300">Entendi, vamos jogar</button>
             </div>
           </Dialog.Content>
         </Dialog.Portal>
