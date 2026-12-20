@@ -241,7 +241,6 @@ function ComfortComparison() {
         </div>
         <input type="range" min={0} max={100} value={position} onChange={(event) => setPosition(Number(event.target.value))} aria-label="Divisão da comparação entre gráficos originais e aprimorados" aria-valuetext={position + "% da versão original"} className="absolute inset-0 z-20 m-0 size-full cursor-ew-resize opacity-0" />
       </div>
-      <p className="text-xs text-muted-foreground">Comparação gráfica ilustrativa de GTA San Andreas. Não representa resultados comprovados do Comfort ou DLSS.</p>
     </section>
   );
 }
