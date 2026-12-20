@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Gamepad2, LockKeyhole, Smartphone, Wifi } from "lucide-react";
+import { ArrowRight, PlayCircle, Gamepad2, LockKeyhole, Smartphone, Wifi } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
 
@@ -71,6 +72,14 @@ function CelularPage() {
               <LockKeyhole className="size-3 shrink-0 opacity-70" aria-hidden="true" />
               <span>Requer <strong className="font-semibold text-foreground">Vyron Comfort</strong></span>
             </p>
+            <Dialog>
+              <DialogTrigger asChild><button type="button" className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold transition hover:bg-white/10"><PlayCircle className="size-5 text-violet-400"/> Assistir tutorial</button></DialogTrigger>
+              <DialogContent className="w-[calc(100%-2rem)] max-w-[1040px] gap-4 rounded-3xl border-white/10 bg-[#0c0c0e] p-4 sm:p-6">
+                <DialogTitle className="pr-8 text-xl font-bold">Como jogar no celular <span className="ml-2 text-xs font-medium text-muted-foreground">Tutorial</span></DialogTitle>
+                <video controls autoPlay playsInline preload="metadata" className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black" src="/videos/tutorial-celular.mp4" onError={e=>{e.currentTarget.hidden=true;e.currentTarget.nextElementSibling?.classList.remove("hidden");}}/>
+                <p className="hidden rounded-xl bg-white/5 p-5 text-sm text-muted-foreground">Vídeo temporariamente indisponível.</p>
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
 
