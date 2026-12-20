@@ -220,28 +220,28 @@ function ComfortActivation() {
 
 function ComfortComparison() {
   const [position, setPosition] = useState(50);
-  const original = "https://images.cgames.de/images/gamestar/287/gta-trilogy-vergleich-gta-sa-3-org_6161379.jpg";
-  const remaster = "https://images.cgames.de/images/gamestar/287/gta-trilogy-vergleich-gta-sa-3-rem_6161378.jpg";
+  const original = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjf0O3R_Kn0WHEmVrzLldvaLWY3njlqk0qf4drM0FW_FVsB_uia48pkz4N1-fvNUoAfAU8FuFjh8MOSgvWgTAHeXl_V5QlFgYx6p4tr8ww2MHL6tR9sCaZECyI5vgleQNg-gs85r6Iw7QJn/s400/gta-sa-sem-reshade.jpg";
+  const remaster = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOCkBHdQHvCNG4cb31HHFp5i0pL1gls5-5LIh7MDOx1VpkvQbLGzVL6TTAc-3icMayPf-Ruob6Ip8cUTYJGSRlax6dllvaZL2sHgK2cP53OU3t8Ch_pDg6E4HSt3kKR1w14wB9HEBx_7JM/s400/gta-sa-com-reshade.jpg";
   return (
     <section aria-labelledby="comfort-comparison-title" className="space-y-4">
       <h2 id="comfort-comparison-title" className="text-2xl font-bold tracking-tight">Arraste e veja a diferença</h2>
       <div className="relative isolate aspect-[16/9] overflow-hidden rounded-[20px] bg-[#100c1d] focus-within:ring-2 focus-within:ring-primary sm:rounded-[20px]">
-        <img src={remaster} alt="GTA San Andreas remasterizado" className="absolute inset-0 size-full object-cover" draggable={false} />
+        <img src={remaster} alt="GTA San Andreas com ReShade" className="absolute inset-0 size-full object-cover" draggable={false} />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 " + (100 - position) + "% 0 0)" }}>
           <img src={original} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-3 z-10 flex justify-between sm:inset-x-5 sm:top-5">
-          <span className="rounded-lg bg-black/75 px-3 py-2 text-xs font-semibold text-white">Original</span>
-          <span className="rounded-lg bg-[#19112e]/85 px-3 py-2 text-xs font-semibold text-violet-200">Remasterizado</span>
+          <span className="rounded-lg bg-black/75 px-3 py-2 text-xs font-semibold text-white">Sem ReShade</span>
+          <span className="rounded-lg bg-[#19112e]/85 px-3 py-2 text-xs font-semibold text-violet-200">Com ReShade</span>
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white" style={{ left: position + "%" }}>
           <span className="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#14111c] shadow-lg">
             <ChevronsLeftRight className="size-5" />
           </span>
         </div>
-        <input type="range" min={0} max={100} value={position} onChange={(event) => setPosition(Number(event.target.value))} aria-label="Divisão da comparação entre original e remaster" aria-valuetext={position + "% da versão original"} className="absolute inset-0 z-20 m-0 size-full cursor-ew-resize opacity-0" />
+        <input type="range" min={0} max={100} value={position} onChange={(event) => setPosition(Number(event.target.value))} aria-label="Divisão da comparação com e sem ReShade" aria-valuetext={position + "% da versão original"} className="absolute inset-0 z-20 m-0 size-full cursor-ew-resize opacity-0" />
       </div>
-      <p className="text-xs text-muted-foreground">Comparação ilustrativa entre GTA San Andreas original e remasterizado. Imagens: GameStar. Não representa resultados do Comfort ou DLSS.</p>
+      <p className="text-xs text-muted-foreground">Comparação ilustrativa de GTA San Andreas com e sem ReShade. Imagens: ThePedro004 / Detonando GTA. Não representa resultados do Comfort ou DLSS.</p>
     </section>
   );
 }
