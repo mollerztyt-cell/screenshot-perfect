@@ -86,7 +86,11 @@ function ConexoesPage() {
       lastFrame = now;
       const mix = 1 - Math.exp(-dt / 145);
       for (let channel = 0; channel < 3; channel++) {
-        currentColor[channel] += (targetColor.current[channel] - currentColor[channel]) * mix;
+        const current = currentColor[channel];
+        const target = targetColor.current[channel];
+        if (current !== undefined && target !== undefined) {
+          currentColor[channel] = current + (target - current) * mix;
+        }
       }
       const color = `rgb(${currentColor.map(Math.round).join(" ")})`;
       glowStops.forEach((stop) => stop.setAttribute("stop-color", color));
@@ -95,7 +99,7 @@ function ConexoesPage() {
         const x = 455 * Math.cos(angle);
         const y = 302 * Math.sin(angle);
         particle.setAttribute("transform", `translate(${CX + x} ${CY + y})`);
-        trails[i].forEach((trail, j) => {
+        trails[i]?.forEach((trail, j) => {
           const behind = angle - 0.032 * (j + 1);
           trail.setAttribute("cx", String(455 * Math.cos(behind) - x));
           trail.setAttribute("cy", String(302 * Math.sin(behind) - y));
@@ -103,7 +107,9 @@ function ConexoesPage() {
       });
       signals.forEach((signal, i) => {
         const phase = ((elapsed + i * 510) % 2800) / 2800;
-        const link = segment(nodes[i].x, nodes[i].y);
+        const node = nodes[i];
+        if (!node) return;
+        const link = segment(node.x, node.y);
         const dx = link.x2 - link.x1;
         const dy = link.y2 - link.y1;
         const opacity = Math.min(1, phase * 9, (1 - phase) * 9);

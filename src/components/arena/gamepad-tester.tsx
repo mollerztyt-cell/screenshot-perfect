@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bluetooth, ChevronDown, Gamepad2, Usb, Vibrate } from "lucide-react";
+import { Bluetooth, Usb, Vibrate } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { playConnectSound, unlockAudio } from "./controller/connect-sound";
 import { ConnectedOverlay } from "./controller/connected-overlay";
@@ -12,6 +12,14 @@ import { padKindLabel, rumble, useGamepads, type PadState } from "./controller/u
 
 const OVERLAY_MS = 2600;
 const NOTICE_MS = 5000;
+
+function friendlyPadName(pad: PadState): string {
+  if (pad.kind === "playstation") {
+    if (/dualshock|\bps4\b/i.test(pad.id)) return "PS4 Controller";
+    if (/dualsense|\bps5\b/i.test(pad.id)) return "PS5 Controller";
+  }
+  return padKindLabel[pad.kind];
+}
 
 export function GamepadTester() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -121,21 +129,13 @@ export function GamepadTester() {
 
       <aside className="pad-device-panel" aria-label="Controles conectados">
         <p className="flex items-center justify-between gap-2 text-sm font-bold">
-          Controles conectados
+          Controles
           <span className="pad-device-count font-mono text-xs tabular-nums">{pads.length}</span>
         </p>
         {pads.length === 0 ? (
-          <div className="pad-device-empty mt-4 flex items-start gap-3 rounded-xl p-3">
-            <Gamepad2 className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-foreground/80">Nenhum controle</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Conecte um controle e pressione um botão para detectá-lo.
-              </p>
-            </div>
-          </div>
+          <p role="status" className="mt-3 text-xs text-muted-foreground">Nenhum controle conectado</p>
         ) : (
-          <ul className="mt-4 flex flex-col gap-2">
+          <ul className="mt-3 flex flex-col gap-2">
             {pads.map((p) => (
               <li key={p.index}>
                 <button
@@ -143,23 +143,24 @@ export function GamepadTester() {
                   aria-pressed={p.index === pad?.index}
                   data-selected={p.index === pad?.index ? "true" : "false"}
                   onClick={() => setSelectedIndex(p.index)}
-                  className="pad-device-row flex w-full items-center gap-3 rounded-xl p-3 text-left text-xs"
+                  className="pad-device-row flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-xs"
                 >
-                  <span className="pad-player-slot flex size-9 shrink-0 items-center justify-center rounded-lg font-bold">
-                    P{p.index + 1}
+                  <span aria-label={`Jogador ${p.index + 1}`} className="pad-player-slot flex size-7 shrink-0 items-center justify-center rounded-md font-bold">
+                    {p.index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{padKindLabel[p.kind]}</span>
-                    <span className="pad-device-id block text-muted-foreground">{p.id}</span>
+                    <span className="block truncate font-semibold">{friendlyPadName(p)}</span>
+                    <span className="mt-0.5 block text-[10px] text-muted-foreground">Automático</span>
                   </span>
                   <span className="size-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+                  <span className="sr-only">Conectado</span>
                 </button>
               </li>
             ))}
           </ul>
         )}
         {pad?.canRumble && (
-          <div className="mt-4">
+          <div hidden>
             <button type="button" className="pad-vibration-button flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold" onClick={() => void testVibration()} disabled={vibrationTest?.state === "running"}>
               <Vibrate className="size-4" aria-hidden="true" />
               {vibrationState === "running" ? "Testando vibração…" : "Testar vibração"}
@@ -167,16 +168,6 @@ export function GamepadTester() {
             {vibrationState === "complete" && <p role="status" className="mt-2 text-xs text-muted-foreground">Comando de vibração concluído.</p>}
             {vibrationState === "unavailable" && <p role="status" className="mt-2 text-xs text-muted-foreground">Vibração não confirmada pelo dispositivo.</p>}
           </div>
-        )}
-        {pads.length === 0 && (
-          <details className="pad-connection-help mt-5 rounded-xl border border-white/10 px-3 py-3">
-            <summary className="pad-help-summary cursor-pointer text-xs font-semibold text-muted-foreground"><span>Controle não apareceu?</span><ChevronDown className="size-4 shrink-0" aria-hidden="true" /></summary>
-            <ul className="mt-3 space-y-2 pl-4 text-xs leading-relaxed text-muted-foreground list-disc">
-              <li>Confira se o controle está ligado e pareado no sistema.</li>
-              <li>Se usar USB, teste outra porta ou cabo de dados.</li>
-              <li>Volte para esta janela e pressione um botão do controle.</li>
-            </ul>
-          </details>
         )}
       </aside>
       </div>
