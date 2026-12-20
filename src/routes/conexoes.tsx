@@ -7,7 +7,6 @@ export const Route = createFileRoute("/conexoes")({
     pageHead("Conexões", "Conecte Steam, Epic Games, Xbox e outras lojas à sua biblioteca Vyron."),
 });
 
-import Image from "@/components/arena/image";
 import { StoreNode, type StoreNodeData } from "@/components/arena/connections/store-node";
 
 const W = 1160;
@@ -175,7 +174,6 @@ function ConexoesPage() {
                 <circle r={3.8} fill="#e1caff" />
               </g>
             ))}
-            <circle cx={CX} cy={CY} r={220} fill="url(#core-glow)" data-core-glow opacity={0.85} />
             {nodes.map((n, i) => {
               const s = segment(n.x, n.y);
               const color = `rgb(${n.glow})`;
@@ -224,52 +222,7 @@ function ConexoesPage() {
             className="connections-center absolute isolate flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
             style={{ left: "50%", top: "50%", gap: "calc(var(--u) * 8)" }}
           >
-            <style>{`@keyframes vyron-aura-breathe { 0%,100% { transform: translate(-50%,-50%) scale(.88); opacity:.48; } 50% { transform: translate(-50%,-50%) scale(1.16); opacity:.88; } } @keyframes vyron-aura-orbit { to { transform: translate(-50%,-50%) rotate(360deg); } } .vyron-v-aura { animation: vyron-aura-breathe 9s ease-in-out infinite; } .vyron-v-orbit { animation: vyron-aura-orbit 25s linear infinite; }`}</style>
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-              <div className="vyron-v-aura absolute left-1/2 top-[43%] aspect-square rounded-full" style={{width:"calc(var(--u) * 290)",background:"radial-gradient(circle, rgb(var(--core) / .25), rgb(var(--core) / .08) 40%, transparent 70%)",filter:"blur(12px)"}} />
-              <div className="vyron-v-orbit absolute left-1/2 top-[43%] aspect-square rounded-full" style={{width:"calc(var(--u) * 235)"}}>
-                {[0, 180].map((angle) => <span key={angle} className="absolute left-1/2 top-1/2 size-1 rounded-full bg-violet-300 shadow-[0_0_9px_3px_#a855f7]" style={{transform:`rotate(${angle}deg) translateX(calc(var(--u) * 112))`}} />)}
-              </div>
-            </div>
-            <svg aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[43%] -z-[1] -translate-x-1/2 -translate-y-1/2 mix-blend-screen" style={{width:"calc(var(--u) * 220)",height:"calc(var(--u) * 220)",color:`rgb(${active?.glow ?? "154 72 255"})`,transition:"color 650ms ease"}} viewBox="0 0 220 220">
-              <defs>
-                <filter id="vyron-nebula-flow" x="-40%" y="-40%" width="180%" height="180%">
-                  <feTurbulence type="fractalNoise" baseFrequency=".024 .036" numOctaves="4" seed="12" result="noise">
-                    <animate attributeName="baseFrequency" values=".024 .036;.039 .022;.024 .036" dur="16s" repeatCount="indefinite" />
-                  </feTurbulence>
-                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="48" xChannelSelector="R" yChannelSelector="G">
-                    <animate attributeName="scale" values="35;65;35" dur="12s" repeatCount="indefinite" />
-                  </feDisplacementMap>
-                  <feGaussianBlur stdDeviation="1.4" />
-                </filter>
-                <radialGradient id="vyron-nebula-fade"><stop offset="0" stopColor="#fff" stopOpacity=".2"/><stop offset=".48" stopColor="#fff"/><stop offset="1" stopColor="#000"/></radialGradient>
-                <mask id="vyron-nebula-mask"><circle cx="110" cy="110" r="103" fill="url(#vyron-nebula-fade)"/></mask>
-              </defs>
-              <g mask="url(#vyron-nebula-mask)" filter="url(#vyron-nebula-flow)">
-                <g>
-                  <animateTransform attributeName="transform" type="rotate" from="0 110 110" to="360 110 110" dur="40s" repeatCount="indefinite"/>
-                  <path d="M45 112 Q65 48 110 70 T175 100 Q190 145 115 155 T45 112Z" fill="none" stroke="currentColor" strokeWidth="18" opacity=".38"/>
-                  <path d="M53 85 Q100 44 140 89 T160 145 Q110 177 65 133" fill="none" stroke="currentColor" strokeWidth="5" opacity=".55"/>
-                  <path d="M65 70 Q110 95 147 65 M55 130 Q100 145 155 120" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".45"/>
-                </g>
-              </g>
-            </svg>
-            <Image
-              src="/images/vyron-logo-v.webp"
-              alt="Vyron"
-              width={200}
-              height={150}
-              priority
-              className="core-logo relative z-[1] h-auto mix-blend-screen"
-              style={{
-                width: "calc(var(--u) * 230)",
-                transform: "scale(1)",
-                filter: active ? `drop-shadow(0 0 18px rgb(${active.glow} / 0.6))` : "none",
-                maskImage: "radial-gradient(ellipse 50% 50% at center, #000 62%, transparent 100%)",
-                WebkitMaskImage:
-                  "radial-gradient(ellipse 50% 50% at center, #000 62%, transparent 100%)",
-              }}
-            />
+            <span className="select-none whitespace-nowrap font-black tracking-[0.18em] text-white" style={{fontSize:"max(24px, calc(var(--u) * 44))",paddingLeft:"0.18em"}}>VYRON</span>
             <p
               className="text-muted-foreground whitespace-nowrap"
               style={{ fontSize: "max(12px, calc(var(--u) * 14))" }}
