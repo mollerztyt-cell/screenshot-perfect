@@ -221,9 +221,16 @@ function ConexoesPage() {
           </svg>
 
           <div
-            className="connections-center absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
+            className="connections-center absolute isolate flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
             style={{ left: "50%", top: "50%", gap: "calc(var(--u) * 8)" }}
           >
+            <style>{`@keyframes vyron-aura-breathe { 0%,100% { transform: translate(-50%,-50%) scale(.88); opacity:.48; } 50% { transform: translate(-50%,-50%) scale(1.16); opacity:.88; } } @keyframes vyron-aura-orbit { to { transform: translate(-50%,-50%) rotate(360deg); } } .vyron-v-aura { animation: vyron-aura-breathe 5s ease-in-out infinite; } .vyron-v-orbit { animation: vyron-aura-orbit 15s linear infinite; }`}</style>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+              <div className="vyron-v-aura absolute left-1/2 top-[43%] aspect-square rounded-full" style={{width:"calc(var(--u) * 290)",background:"radial-gradient(circle, rgb(var(--core) / .45), rgb(var(--core) / .15) 40%, transparent 70%)",filter:"blur(12px)"}} />
+              <div className="vyron-v-orbit absolute left-1/2 top-[43%] aspect-square rounded-full" style={{width:"calc(var(--u) * 235)"}}>
+                {[0, 120, 240].map((angle) => <span key={angle} className="absolute left-1/2 top-1/2 size-1 rounded-full bg-violet-300 shadow-[0_0_9px_3px_#a855f7]" style={{transform:`rotate(${angle}deg) translateX(calc(var(--u) * 112))`}} />)}
+              </div>
+            </div>
             <Image
               src="/images/vyron-logo-v.webp"
               alt="Vyron"
