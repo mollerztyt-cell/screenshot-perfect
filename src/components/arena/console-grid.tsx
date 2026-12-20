@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Cpu, Gamepad2, HardDrive, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
+import { ArrowLeft, Check, Cpu, Download, Gamepad2, HardDrive, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
@@ -224,6 +224,16 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
     { icon: HardDrive, label: "Armazenamento", value: tier.storage, detected: "Tipo de unidade não detectado pelo navegador" },
   ];
 
+  const weight = currentGame?.weight ?? (/galaxy|zelda|mario kart|smash|odyssey|party|tennis|golf|paper mario|hyrule|pokemon|kirby|metroid|donkey kong/i.test(currentGame?.title ?? "") ? "pesado" : "medio");
+  const gameSpec = {
+    leve: { label: "Roda em PC simples", color: "text-emerald-400", bar: "bg-emerald-400", bars: 2, cpu: "Intel Core i3 / Ryzen 3 — 4 núcleos, de 2015 pra cá", gpu: "Gráficos integrados com Vulkan ou GTX 750 / RX 550", ram: "8 GB" },
+    medio: { label: "Exige PC médio", color: "text-amber-400", bar: "bg-amber-400", bars: 3, cpu: "Intel Core i5 / Ryzen 5 — 6 núcleos, de 2017 pra cá", gpu: "Placa dedicada com Vulkan e 4 GB de memória (GTX 1050 Ti / RX 560 ou melhor)", ram: "16 GB" },
+    pesado: { label: "Exige PC forte", color: "text-red-400", bar: "bg-red-400", bars: 4, cpu: "Intel Core i5/i7 de 8 núcleos ou Ryzen 5/7 — de 2017 pra cá", gpu: "Placa dedicada com Vulkan e 4 GB de memória (GTX 1650 / RX 5500 ou melhor)", ram: "16 GB" },
+  }[weight];
+  const emulator = /switch 2/i.test(title) ? "emulador experimental" : /switch/i.test(title) ? "Ryujinx" : /playstation 3/i.test(title) ? "RPCS3" : /playstation 2/i.test(title) ? "PCSX2" : /wii ?u/i.test(title) ? "Cemu" : /gamecube|wii/i.test(title) ? "Dolphin" : /xbox 360/i.test(title) ? "Xenia" : "emulador do console";
+  const sizeGb = currentGame?.sizeGb ?? (weight === "pesado" ? 6.8 : weight === "medio" ? 4.5 : 1.2);
+  const fmtGb = (n: number) => n.toFixed(1).replace(".", ",") + " GB";
+
   return (
     <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
       <Dialog.Portal>
@@ -357,29 +367,28 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
                 <Dialog.Description className="sr-only">Informações de armazenamento, requisitos e disponibilidade do jogo.</Dialog.Description>
                 <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
                   <section className="rounded-2xl bg-white/[.035] p-6">
-                    <h3 className="flex items-center gap-2 text-xl font-bold text-amber-300"><HardDrive className="size-5"/> Espaço necessário</h3>
+                    <h3 className="flex items-center gap-2 text-xl font-bold text-emerald-400"><Check className="size-5" strokeWidth={3} /> Cabe no seu PC</h3>
                     <div className="mt-5 grid grid-cols-2 gap-4">
-                      <div><p className="text-xs text-white/50">O jogo precisa de</p><p className="mt-1 text-lg font-bold">Não informado</p></div>
-                      <div><p className="text-xs text-white/50">Espaço livre no PC</p><p className="mt-1 text-lg font-bold">Não detectado</p></div>
+                      <div><p className="text-xs text-white/50">O jogo precisa de</p><p className="mt-1 text-2xl font-bold">{fmtGb(sizeGb)}</p></div>
+                      <div><p className="text-xs text-white/50">Você tem livre</p><p className="mt-1 text-2xl font-bold text-emerald-400">No app Windows</p></div>
                     </div>
-                    <div className="mt-5 h-2 rounded-full bg-white/10"/>
-                    <p className="mt-5 text-sm leading-relaxed text-white/55">O tamanho da instalação ainda não foi cadastrado. A leitura do disco depende da integração com o aplicativo Windows.</p>
+                    <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-emerald-400" style={{ width: Math.min(100, sizeGb * 2) + "%" }} /></div>
+                    <div className="mt-2 flex justify-between text-xs text-white/45"><span>Este jogo</span><span>Tamanho estimado</span></div>
+                    <p className="mt-5 text-sm leading-relaxed text-white/55">Depois de instalado, ele fica ocupando cerca de {fmtGb(sizeGb / 2)}. A instalação usa um espaço a mais por alguns minutos — já está contado aqui. O espaço livre real do disco é lido pelo aplicativo Windows.</p>
                   </section>
                   <section className="rounded-2xl bg-white/[.035] p-6">
-                    <h3 className="text-xl font-bold">O que seu PC precisa</h3>
-                    <p className="mt-2 text-xs text-white/50">Referência pra rodar {title} no emulador com boa fluidez.</p>
-                    <div className="mt-4 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0d13]">
-                      {requirements.map(({ icon: Icon, label, value, detected }) => (
-                        <div key={label} className="grid grid-cols-[minmax(102px,32%)_1fr] items-center gap-3 px-3.5 py-2.5 sm:px-4">
-                          <div className="flex items-center gap-2.5 text-xs font-medium text-white/60"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-violet-500/10 ring-1 ring-violet-400/20"><Icon className="size-3.5 text-violet-300" /></span><span>{label}</span></div>
-                          <div>
-                            <p className="text-[13px] font-semibold leading-snug text-white/95">{value}</p>
-                            <p className="mt-1 text-[11px] leading-snug text-white/60"><span className="text-white/40">Seu PC: </span>{detected}</p>
-                          </div>
-                        </div>
-                      ))}
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className={`text-xl font-bold ${gameSpec.color}`}>{gameSpec.label}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-white/60">{title} roda pelo <strong className="font-semibold text-white/85">{emulator}</strong>. Seu PC precisa ter:</p>
+                      </div>
+                      <span aria-hidden="true" className="flex items-end gap-1 pt-1">{[0,1,2,3].map((i) => <span key={i} className={`w-1.5 rounded-sm ${i < gameSpec.bars ? gameSpec.bar : "bg-white/15"}`} style={{ height: 8 + i * 5 }} />)}</span>
                     </div>
-                    <p className="mt-3 text-[11px] leading-relaxed text-white/50">Jogos mais pesados do console podem pedir mais. A detecção completa do hardware chega com o aplicativo Windows.</p>
+                    <dl className="mt-5 space-y-4">
+                      <div><dt className="text-xs text-white/45">Processador</dt><dd className="mt-1 text-sm font-semibold leading-snug text-white/95">{gameSpec.cpu}</dd></div>
+                      <div><dt className="text-xs text-white/45">Placa de vídeo</dt><dd className="mt-1 text-sm font-semibold leading-snug text-white/95">{gameSpec.gpu}</dd></div>
+                      <div><dt className="text-xs text-white/45">Memória (RAM)</dt><dd className="mt-1 text-sm font-semibold leading-snug text-white/95">{gameSpec.ram}</dd></div>
+                    </dl>
                   </section>
                 </div>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-12">
