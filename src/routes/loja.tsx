@@ -231,8 +231,8 @@ function ComfortComparison() {
           <img src={original} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-3 z-10 flex justify-between sm:inset-x-5 sm:top-5">
-          <span className="rounded-lg bg-black/75 px-3 py-2 text-xs font-semibold text-white">Original</span>
-          <span className="rounded-lg bg-[#19112e]/85 px-3 py-2 text-xs font-semibold text-violet-200">Aprimorado</span>
+          <span className="rounded-lg bg-black/75 px-3 py-2 text-xs font-semibold text-white">Sem Comfort</span>
+          <span className="rounded-lg bg-[#19112e]/85 px-3 py-2 text-xs font-semibold text-violet-200">Com Comfort</span>
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white" style={{ left: position + "%" }}>
           <span className="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#14111c] shadow-lg">
