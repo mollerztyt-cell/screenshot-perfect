@@ -1,6 +1,7 @@
 import Image from "@/components/arena/image";
-import { Gem } from "lucide-react";
-import { ToastButton } from "@/components/arena/toast-button";
+import { Gem, X } from "lucide-react";
+import { useRef } from "react";
+import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 export type StoreNodeData = {
@@ -23,6 +24,15 @@ export function StoreNode({
   onHover: (hovered: boolean) => void;
   onFocusChange: (focused: boolean) => void;
 }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const descriptions: Record<string, string> = {
+    xbox: "Veja aqui os jogos do app Xbox e do Game Pass instalados neste PC, com as capas, e jogue com um clique.",
+    steam: "Veja todos os seus jogos da Steam aqui, com as capas, e jogue com um clique.",
+    epic: "Veja os jogos da sua conta Epic aqui, com as capas, e jogue com um clique.",
+    ea: "Veja aqui os jogos da EA instalados neste PC, com as capas, e jogue com um clique.",
+    ubisoft: "Veja aqui os jogos da Ubisoft instalados neste PC, com as capas, e jogue com um clique.",
+    battle: "Veja aqui os jogos do Battle.net instalados neste PC, com as capas, e jogue com um clique.",
+  };
   const labels = (
     <span className="store-labels flex flex-col items-center" style={{ gap: "calc(var(--u) * 4)" }}>
       <span
@@ -42,9 +52,8 @@ export function StoreNode({
   );
 
   return (
-    <ToastButton
-      message={`Conectando ${node.name}`}
-      description="Faça login para importar sua biblioteca para a Vyron."
+    <>
+    <button type="button" onClick={() => dialog.current?.showModal()}
       aria-label={`Conectar ${node.name}`}
       onMouseEnter={() => onHover(true)}
       onMouseLeave={() => onHover(false)}
@@ -79,6 +88,28 @@ export function StoreNode({
         />
       </span>
       {node.label === "bottom" && labels}
-    </ToastButton>
+    </button>
+    <dialog ref={dialog} aria-label={node.name + " no Vyron Comfort"} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }} className="fixed inset-0 m-auto w-[min(520px,calc(100vw-32px))] max-w-none overflow-hidden rounded-[20px] border border-white/5 bg-[#111015] p-0 text-white shadow-2xl backdrop:bg-black/75">
+      <div className="relative flex h-[158px] items-center justify-center gap-4 bg-gradient-to-br from-[#21152e] via-[#141523] to-[#0c2030]">
+        <button type="button" aria-label="Fechar" onClick={() => dialog.current?.close()} className="absolute right-3 top-3 rounded-xl bg-black/40 p-2 hover:bg-black/70"><X className="size-4" /></button>
+        <img src="/images/vyron-logo.png" alt="Vyron" className="h-[100px] w-[126px] object-contain mix-blend-screen" />
+        <span className="h-px w-8 bg-gradient-to-r from-transparent to-violet-400" />
+        <X className="size-5" />
+        <span className="h-px w-8 bg-gradient-to-r from-sky-400 to-transparent" />
+        <img src={`/images/stores/${node.id}.png`} alt={node.name} className="size-[82px] rounded-[22px] object-cover" style={{boxShadow: `0 12px 30px rgb(${node.glow} / .35)`}} />
+      </div>
+      <div className="px-6 pb-6 pt-4">
+        <h2 className="text-xl font-bold tracking-tight">{node.name} no Vyron é do Comfort</h2>
+        <p className="mt-3 text-sm leading-relaxed text-white/50">{descriptions[node.id]}</p>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 px-6 py-5">
+        <div><p className="text-xl font-bold">R$ 49,90</p><p className="text-xs text-white/50">uma vez só, fica na licença</p></div>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => dialog.current?.close()} className="rounded-xl bg-white/5 px-4 py-3 text-xs font-bold text-white/70 hover:bg-white/10">Agora não</button>
+          <Link to="/loja" search={{produto:"comfort"}} onClick={() => dialog.current?.close()} className="rounded-xl bg-[#a77af5] px-4 py-3 text-xs font-bold text-white shadow-[0_8px_24px_#9b65ff40] hover:bg-[#b58df9]">Ver o Vyron Comfort</Link>
+        </div>
+      </div>
+    </dialog>
+    </>
   );
 }
