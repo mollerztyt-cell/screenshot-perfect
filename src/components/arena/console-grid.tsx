@@ -230,6 +230,7 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
     medio: { label: "Exige PC médio", color: "text-amber-400", bar: "bg-amber-400", bars: 3, cpu: "Intel Core i5 / Ryzen 5 — 6 núcleos, de 2017 pra cá", gpu: "Placa dedicada com Vulkan e 4 GB de memória (GTX 1050 Ti / RX 560 ou melhor)", ram: "16 GB" },
     pesado: { label: "Exige PC forte", color: "text-red-400", bar: "bg-red-400", bars: 4, cpu: "Intel Core i5/i7 de 8 núcleos ou Ryzen 5/7 — de 2017 pra cá", gpu: "Placa dedicada com Vulkan e 4 GB de memória (GTX 1650 / RX 5500 ou melhor)", ram: "16 GB" },
   }[weight];
+  if (currentGame?.spec) { gameSpec.cpu = currentGame.spec.cpu; gameSpec.gpu = currentGame.spec.gpu; gameSpec.ram = currentGame.spec.ram; }
   const emulator = /switch 2/i.test(title) ? "emulador experimental" : /switch/i.test(title) ? "Ryujinx" : /playstation 3/i.test(title) ? "RPCS3" : /playstation 2/i.test(title) ? "PCSX2" : /wii ?u/i.test(title) ? "Cemu" : /gamecube|wii/i.test(title) ? "Dolphin" : /xbox 360/i.test(title) ? "Xenia" : "emulador do console";
   const sizeGb = currentGame?.sizeGb ?? (weight === "pesado" ? 6.8 : weight === "medio" ? 4.5 : 1.2);
   const fmtGb = (n: number) => n.toFixed(1).replace(".", ",") + " GB";

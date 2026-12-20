@@ -10,7 +10,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "mario-kart-8-deluxe",
@@ -20,7 +25,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "animal-crossing-2019",
@@ -30,7 +40,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "the-legend-of-zelda-breath-of-the-wild-sequel",
@@ -40,7 +55,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.1,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-zelda-links-awakening",
@@ -50,7 +70,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "fire-emblem-three-houses",
@@ -60,7 +85,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.6,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pokemon-2019",
@@ -70,7 +100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.3,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "luigis-mansion-3",
@@ -80,7 +115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "astral-chain",
@@ -90,7 +130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pokemontm-lets-go-pikachu-eevee",
@@ -100,7 +145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.7,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "metroid-dread",
@@ -110,7 +160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "splatoon-2",
@@ -120,7 +175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.8,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "xenoblade-chronicles-2",
@@ -130,7 +190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "xenoblade-chronicles-definitive-edition",
@@ -140,7 +205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.9,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "pokemon-legends-arceus",
@@ -150,7 +220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "bayonetta-3",
@@ -160,7 +235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.8,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "tetris-99",
@@ -170,7 +250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kirby-and-the-forgotten-land",
@@ -180,7 +265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.7,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "cadence-of-hyrule",
@@ -190,7 +280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "yoshi-2018",
@@ -200,7 +295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-zelda-skyward-sword-hd",
@@ -210,7 +310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "ringfit-adventure",
@@ -220,7 +325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "xenoblade-chronicles-3",
@@ -230,7 +340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "pokemon-scarletviolet",
@@ -240,7 +355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "metroid-prime-remastered",
@@ -250,7 +370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.2,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "xenoblade-chronicles-2-torna-the-golden-country",
@@ -260,7 +385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.9,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "pokemon-diamond-pearl-2021",
@@ -270,7 +400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.2,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "kirby-star-allies",
@@ -280,7 +415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "arms",
@@ -290,7 +430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "golf-story",
@@ -300,7 +445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "marvel-ultimate-alliance-3-the-black-order",
@@ -310,7 +460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "guilty-gear-2019",
@@ -320,7 +475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.9,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "splatoon-3",
@@ -330,7 +490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.2,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pokemon-quest",
@@ -340,7 +505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.6,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "fire-emblem-engage",
@@ -350,7 +520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.4,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "pikmin-4",
@@ -360,7 +535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.9,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "fire-emblem-warriors",
@@ -370,7 +550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.7,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "pokemon-mystery-dungeon-rescue-team-dx",
@@ -380,7 +565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "splatoon-2-octo-expansion",
@@ -390,7 +580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "pikmin-3-deluxe",
@@ -400,7 +595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-world-ends-with-you-final-remix",
@@ -410,7 +610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.1,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "snipperclips-cut-it-out-together",
@@ -420,7 +625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "new-pokemon-snap",
@@ -430,7 +640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pokemon-unite",
@@ -440,7 +655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.1,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "1-2-switch",
@@ -450,7 +670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tokyo-mirage-sessions-fe-encore",
@@ -460,7 +685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.1,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "monster-hunter-generations-ultimate",
@@ -470,7 +700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.2,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "donkey-kong-bananza",
@@ -480,7 +715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "mario-kart-world",
@@ -490,7 +730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "warioware-get-it-together",
@@ -500,7 +745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "51-worldwide-classics",
@@ -510,7 +760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "advance-wars-12-re-boot-camp",
@@ -520,7 +775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pokken-tournament-dx",
@@ -530,7 +790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "bayonetta-origins-cereza-and-the-lost-demon",
@@ -540,7 +805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "princess-peach-showtime",
@@ -550,7 +820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nintendo-entertainment-system-nintendo-switch-onli",
@@ -560,7 +835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "fire-emblem-warriors-three-hopes",
@@ -570,7 +850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "mario-strikers-battle-league",
@@ -580,7 +865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "super-mario-bros-35",
@@ -590,7 +880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kirbys-return-to-dream-land-deluxe",
@@ -600,7 +895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nintendo-switch-sports",
@@ -610,7 +910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "super-kirby-clash",
@@ -620,7 +925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pokemon-legends-z-a",
@@ -630,7 +940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "taiko-no-tatsujin-drumnfun",
@@ -640,7 +955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fast-rmx",
@@ -650,7 +970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.7,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "good-job",
@@ -660,7 +985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-zelda-ocarina-of-time-2",
@@ -670,7 +1000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.9,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "snipperclips-plus-cut-it-out-together",
@@ -680,7 +1015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "metroid-prime-4-beyond",
@@ -690,7 +1030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.0,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "collection-of-mana",
@@ -700,7 +1045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-way-remastered",
@@ -710,7 +1060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "disgaea-5-complete",
@@ -720,7 +1075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "picross-s",
@@ -730,7 +1090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "luigis-mansion-2-hd",
@@ -740,7 +1105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.2,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "another-code-recollection",
@@ -750,7 +1120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ninjala",
@@ -760,7 +1135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "dr-kawashimas-brain-training-for-nintendo-switch",
@@ -770,7 +1150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fitness-boxing",
@@ -780,7 +1165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "donkey-kong-country-returns-hd",
@@ -790,7 +1180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-witcher-3-wild-hunt",
@@ -800,7 +1195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "portal",
@@ -810,7 +1210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-elder-scrolls-v-skyrim",
@@ -820,7 +1225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "bioshock-infinite",
@@ -830,7 +1240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "limbo",
@@ -840,7 +1255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cyberpunk-2077",
@@ -850,7 +1270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "doom",
@@ -860,7 +1285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.2,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "terraria",
@@ -870,7 +1300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.7,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "warframe",
@@ -880,7 +1315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "rocket-league",
@@ -890,7 +1330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.4,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "batman-arkham-knight",
@@ -900,7 +1345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.5,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "apex-legends",
@@ -910,7 +1360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "hollow-knight",
@@ -920,7 +1375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "little-nightmares",
@@ -930,7 +1390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-walking-dead",
@@ -940,7 +1405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "bioshock-2",
@@ -950,7 +1420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.1,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "stardew-valley",
@@ -960,7 +1435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "hotline-miami",
@@ -970,7 +1450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bioshock-remastered",
@@ -980,7 +1465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "outlast",
@@ -990,7 +1480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hellblade-senuas-sacrifice",
@@ -1000,7 +1495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "assassins-creed-iv-black-flag",
@@ -1010,7 +1510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "hitman-absolution",
@@ -1020,7 +1525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "la-noire",
@@ -1030,7 +1540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.2,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "super-meat-boy",
@@ -1040,7 +1555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "metro-last-light-redux",
@@ -1050,7 +1570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.2,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "metro-redux",
@@ -1060,7 +1585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "hades-2018",
@@ -1070,7 +1600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bioshock-2-remastered",
@@ -1080,7 +1615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.4,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "nierautomata",
@@ -1090,7 +1630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "minecraft",
@@ -1100,7 +1645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "fall-guys",
@@ -1110,7 +1660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "resident-evil-7-biohazard",
@@ -1120,7 +1675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.5,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "bastion",
@@ -1130,7 +1690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "paladins",
@@ -1140,7 +1705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ark-survival-evolved",
@@ -1150,7 +1720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "cities-skylines",
@@ -1160,7 +1735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.8,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "undertale",
@@ -1170,7 +1750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "unturned",
@@ -1180,7 +1765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.6,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "brothers-a-tale-of-two-sons-2",
@@ -1190,7 +1780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "inside",
@@ -1200,7 +1795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sega-mega-drive-and-genesis-classics",
@@ -1210,7 +1810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "firewatch",
@@ -1220,7 +1825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "assassins-creed-odyssey",
@@ -1230,7 +1840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.5,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "brawlhalla",
@@ -1240,7 +1855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "no-mans-sky",
@@ -1250,7 +1870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.2,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "alien-isolation",
@@ -1260,7 +1885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "disco-elysium",
@@ -1270,7 +1900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cuphead",
@@ -1280,7 +1915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "darksiders",
@@ -1290,7 +1930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "doom-eternal",
@@ -1300,7 +1945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.3,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "among-us",
@@ -1310,7 +1960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "transistor",
@@ -1320,7 +1975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-5-biohazard-5",
@@ -1330,7 +1990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.7,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "xcom-2",
@@ -1340,7 +2005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.2,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ori-and-the-blind-forest-definitive-edition",
@@ -1350,7 +2020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "red-dead-redemption",
@@ -1360,7 +2035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.7,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "civilization-vi",
@@ -1370,7 +2050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "trine-2-complete-story",
@@ -1380,7 +2065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "this-war-of-mine",
@@ -1390,7 +2080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "call-of-juarez-gunslinger",
@@ -1400,7 +2095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.7,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "dead-cells",
@@ -1410,7 +2110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "wolfenstein-2-the-new-colossus",
@@ -1420,7 +2125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "divinity-original-sin-2",
@@ -1430,7 +2140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.1,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "darksiders-warmastered-edition",
@@ -1440,7 +2155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "a-plague-tale-innocence",
@@ -1450,7 +2170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "subnautica",
@@ -1460,7 +2185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "south-park-the-stick-of-truth",
@@ -1470,7 +2200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "fallout-shelter",
@@ -1480,7 +2215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "darkest-dungeon",
@@ -1490,7 +2230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.8,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "fez",
@@ -1500,7 +2245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "star-wars-knights-of-the-old-republic-2",
@@ -1510,7 +2260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "castle-crashers",
@@ -1520,7 +2275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "syberia",
@@ -1530,7 +2290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "batman-arkham-city-2",
@@ -1540,7 +2305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "rayman-legends",
@@ -1550,7 +2320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "guacamelee-super-turbo-championship-edition",
@@ -1560,7 +2335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "superhot",
@@ -1570,7 +2350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "what-remains-of-edith-finch",
@@ -1580,7 +2365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "torchlight-ii",
@@ -1590,7 +2380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ori-and-the-will-of-the-wisps",
@@ -1600,7 +2395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.5,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "hotline-miami-2-wrong-number",
@@ -1610,7 +2410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-6",
@@ -1620,7 +2425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.5,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "grim-fandango-remastered",
@@ -1630,7 +2440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.8,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "the-outer-worlds",
@@ -1640,7 +2455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "broforce",
@@ -1650,7 +2470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-walking-dead-season-2",
@@ -1660,7 +2485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "borderlands-3",
@@ -1670,7 +2500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "syberia-2",
@@ -1680,7 +2515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "celeste",
@@ -1690,7 +2530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bayonetta",
@@ -1700,7 +2545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "to-the-moon",
@@ -1710,7 +2560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "frostpunk",
@@ -1720,7 +2575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.1,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "smite",
@@ -1730,7 +2590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "batman-arkham-asylum",
@@ -1740,7 +2605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "borderlands-game-of-the-year-enhanced",
@@ -1750,7 +2620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.1,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "dead-by-daylight",
@@ -1760,7 +2635,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.5,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "stalker-shadow-of-chernobyl",
@@ -1770,7 +2650,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.8,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "overcooked",
@@ -1780,7 +2665,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "human-fall-flat",
@@ -1790,7 +2680,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.7,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "the-long-dark",
@@ -1800,7 +2695,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "the-binding-of-isaac-rebirth",
@@ -1810,7 +2710,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "stray-2",
@@ -1820,7 +2725,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.9,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "mortal-kombat-11",
@@ -1830,7 +2740,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "dark-souls8482-remastered",
@@ -1840,7 +2755,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "it-takes-two-2",
@@ -1850,7 +2770,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "darksiders-ii-deathinitive-edition",
@@ -1860,7 +2785,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.9,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "kotor-ii",
@@ -1870,7 +2800,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "beholder",
@@ -1880,7 +2815,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-2-2019",
@@ -1890,7 +2830,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.4,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "prison-architect-all-day-and-a-psych",
@@ -1900,7 +2845,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "jotun",
@@ -1910,7 +2860,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "trine-enchanted-edition",
@@ -1920,7 +2875,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "re-revelations-2",
@@ -1930,7 +2890,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "enter-the-gungeon",
@@ -1940,7 +2905,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-3",
@@ -1950,7 +2920,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.4,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "fornite-battle-royale",
@@ -1960,7 +2935,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.7,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "darksiders-ii",
@@ -1970,7 +2950,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "mark-of-the-ninja",
@@ -1980,7 +2965,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "slay-the-spire",
@@ -1990,7 +2980,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "drawful-2",
@@ -2000,7 +2995,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "vampire-survivors",
@@ -2010,7 +3010,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-village",
@@ -2020,7 +3025,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.6,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "dragons-dogma-dark-arisen",
@@ -2030,7 +3040,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.4,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "abzu-2",
@@ -2040,7 +3055,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.9,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "oxenfree",
@@ -2050,7 +3070,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "child-of-light",
@@ -2060,7 +3085,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "broken-age",
@@ -2070,7 +3100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tales-from-the-borderlands",
@@ -2080,7 +3115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "dying-light",
@@ -2090,7 +3130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "sonic-mania",
@@ -2100,7 +3145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-talos-principle",
@@ -2110,7 +3160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "outer-wilds",
@@ -2120,7 +3175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "gris",
@@ -2130,7 +3190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "vampyr",
@@ -2140,7 +3205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.4,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "the-flame-in-the-flood",
@@ -2150,7 +3220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "deponia",
@@ -2160,7 +3235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "rogue-legacy",
@@ -2170,7 +3250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "crash-bandicoot-n-sane-trilogy",
@@ -2180,7 +3265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dust-an-elysian-tail",
@@ -2190,7 +3280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sniper-elite-4",
@@ -2200,7 +3295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.6,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "machinarium",
@@ -2210,7 +3310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "life-is-strange-2",
@@ -2220,7 +3325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.2,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "valiant-hearts-the-great-war",
@@ -2230,7 +3340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "yakuza-kiwami",
@@ -2240,7 +3355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "stalker-call-of-pripyat",
@@ -2250,7 +3370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "guardians-of-the-galaxy",
@@ -2260,7 +3385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.9,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "the-lego-ninjago-movie-video-game",
@@ -2270,7 +3400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.8,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "stalker-clear-sky",
@@ -2280,7 +3415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.1,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "world-of-goo",
@@ -2290,7 +3430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "outlast-2",
@@ -2300,7 +3445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-revelations-biohazard-revelations",
@@ -2310,7 +3460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "overcooked-2",
@@ -2320,7 +3475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ghostrunner",
@@ -2330,7 +3490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.9,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "star-wars-jedi-knight-jedi-academy",
@@ -2340,7 +3505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.9,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "gone-home",
@@ -2350,7 +3520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "final-fantasy-vii",
@@ -2360,7 +3535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "katana-zero",
@@ -2370,7 +3550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shadowrun-dragonfall-dc",
@@ -2380,7 +3565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "spyro-reignited-trilogy",
@@ -2390,7 +3580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.4,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "never-alone",
@@ -2400,7 +3595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "risk-of-rain-2",
@@ -2410,7 +3610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "blasphemous",
@@ -2420,7 +3625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "kholat",
@@ -2430,7 +3640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.5,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "surgeon-simulator-cpr",
@@ -2440,7 +3655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "vvvvvv",
@@ -2450,7 +3670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "sniper-elite-3",
@@ -2460,7 +3685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.4,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "genshin-impact",
@@ -2470,7 +3700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.7,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "serious-sam-the-first-encounter",
@@ -2480,7 +3715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "furi",
@@ -2490,7 +3730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "doom-3",
@@ -2500,7 +3745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.8,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "steamworld-dig",
@@ -2510,7 +3760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "titan-quest",
@@ -2520,7 +3775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "serious-sam-hd-tfe",
@@ -2530,7 +3790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "banner-saga",
@@ -2540,7 +3805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "crypt-of-the-necrodancer",
@@ -2550,7 +3820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "darksiders-iii",
@@ -2560,7 +3835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "hogwarts-legacy",
@@ -2570,7 +3850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.2,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "plague-inc-evolved",
@@ -2580,7 +3865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-vanishing-of-ethan-carter",
@@ -2590,7 +3880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.6,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "unravel",
@@ -2600,7 +3895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "thomas-was-alone",
@@ -2610,7 +3910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "star-wars-jedi-knight-ii-jedi-outcast",
@@ -2620,7 +3925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "speedrunners",
@@ -2630,7 +3940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "moonlighter",
@@ -2640,7 +3955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "gothic-1",
@@ -2650,7 +3970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.1,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "remnant-from-the-ashes",
@@ -2660,7 +3985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.8,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "risk-of-rain",
@@ -2670,7 +4000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rime",
@@ -2680,7 +4015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "need-for-speed-hot-pursuit-2",
@@ -2690,7 +4030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "south-park-the-fractured-but-whole",
@@ -2700,7 +4045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "this-is-the-police",
@@ -2710,7 +4060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "factorio",
@@ -2720,7 +4075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "steamworld-dig-2",
@@ -2730,7 +4090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "golf-with-your-friends",
@@ -2740,7 +4105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "my-friend-pedro",
@@ -2750,7 +4120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "hyper-light-drifter",
@@ -2760,7 +4135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dungeon-of-the-endless",
@@ -2770,7 +4150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ruiner",
@@ -2780,7 +4165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "overwatch",
@@ -2790,7 +4180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "snake-pass",
@@ -2800,7 +4195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "man-of-medan",
@@ -2810,7 +4210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "aegis-defenders",
@@ -2820,7 +4225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "serious-sam-hd-the-second-encounter",
@@ -2830,7 +4240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "oddworld-new-n-tasty",
@@ -2840,7 +4255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "red-faction-guerilla-re-mars-tered",
@@ -2850,7 +4270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.7,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "star-wars-republic-commando-2",
@@ -2860,7 +4285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "slime-rancher",
@@ -2870,7 +4300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "bloodstained-ritual-of-the-night",
@@ -2880,7 +4315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "persona-4-golden",
@@ -2890,7 +4330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "headsnatchers",
@@ -2900,7 +4345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pac-man-championship-edition-2",
@@ -2910,7 +4360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "doom-ii",
@@ -2920,7 +4375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.4,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "realm-royale",
@@ -2930,7 +4390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "unravel-two",
@@ -2940,7 +4405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "into-the-breach",
@@ -2950,7 +4420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "quake",
@@ -2960,7 +4435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "valkyria-chronicles",
@@ -2970,7 +4450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.3,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "children-of-morta",
@@ -2980,7 +4465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dying-light-2",
@@ -2990,7 +4480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "northgard",
@@ -3000,7 +4495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "graveyard-keeper",
@@ -3010,7 +4510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-0",
@@ -3020,7 +4525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "inscryption",
@@ -3030,7 +4540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "assassins-creed-rogue-2",
@@ -3040,7 +4555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "persona-5-royal",
@@ -3050,7 +4570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.1,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "sherlock-holmes-the-devils-daughter",
@@ -3060,7 +4585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.4,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "okami-hd-da-shen-jue-jing-ban",
@@ -3070,7 +4600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "baldurs-gate-enhanced-edition",
@@ -3080,7 +4615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.4,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "regions-of-ruin",
@@ -3090,7 +4630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "serial-cleaner",
@@ -3100,7 +4645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "kingdom-new-lands",
@@ -3110,7 +4660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "bulletstorm-full-clip-edition",
@@ -3120,7 +4675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "return-of-the-obra-dinn",
@@ -3130,7 +4690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "two-point-hospital",
@@ -3140,7 +4705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "a-hat-in-time",
@@ -3150,7 +4720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "observer_",
@@ -3160,7 +4735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "keep-talking-and-nobody-explodes",
@@ -3170,7 +4750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tomb-raider-goty",
@@ -3180,7 +4765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "astroneer",
@@ -3190,7 +4780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "invisible-inc",
@@ -3200,7 +4795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "superbrothers-sword-sworcery",
@@ -3210,7 +4810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fortnite",
@@ -3220,7 +4825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "little-inferno",
@@ -3230,7 +4840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fifa-18",
@@ -3240,7 +4855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "cave-story",
@@ -3250,7 +4870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tricky-towers",
@@ -3260,7 +4885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bomber-crew",
@@ -3270,7 +4900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.7,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "wasteland-2-directors-cut",
@@ -3280,7 +4915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.6,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "untitled-goose-game",
@@ -3290,7 +4930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "punch-club",
@@ -3300,7 +4945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "capcom-arcade-stadium",
@@ -3310,7 +4960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "superliminal",
@@ -3320,7 +4975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "horizon-chase-turbo",
@@ -3330,7 +4990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hue",
@@ -3340,7 +5005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "baldurs-gate-ii-ee",
@@ -3350,7 +5020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "spiritfire",
@@ -3360,7 +5035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dragon-ball-fighterz",
@@ -3370,7 +5050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "loop-hero",
@@ -3380,7 +5065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-turing-test",
@@ -3390,7 +5080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "jurassic-world-evolution-2",
@@ -3400,7 +5095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "wizard-of-legend",
@@ -3410,7 +5110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "portal-knights",
@@ -3420,7 +5125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "little-nightmares-ii",
@@ -3430,7 +5140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "darkwood",
@@ -3440,7 +5155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.0,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "teenage-mutant-ninja-turtles-shredders-revenge",
@@ -3450,7 +5170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ni-no-kuni-ii-revenant-kingdom",
@@ -3460,7 +5185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.8,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "wreckfest",
@@ -3470,7 +5200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "mutant-year-zero-road-to-eden",
@@ -3480,7 +5215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.1,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "my-time-at-portia",
@@ -3490,7 +5230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "house-flipper",
@@ -3500,7 +5245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "night-in-the-woods",
@@ -3510,7 +5260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "streets-of-rage-4",
@@ -3520,7 +5275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "a-plague-tale-requiem",
@@ -3530,7 +5290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "trine-3-the-artifacts-of-power",
@@ -3540,7 +5305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tunic",
@@ -3550,7 +5320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "downwell",
@@ -3560,7 +5335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-bridge",
@@ -3570,7 +5350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-escapists-2",
@@ -3580,7 +5365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.8,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "steamworld-heist",
@@ -3590,7 +5380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mini-metro",
@@ -3600,7 +5395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chaos-on-deponia",
@@ -3610,7 +5410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "call-of-cthulhu-the-official-video-game",
@@ -3620,7 +5425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "maneater",
@@ -3630,7 +5440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kentucky-route-zero",
@@ -3640,7 +5455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "acid-nerve-deaths-door",
@@ -3650,7 +5470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-escapists",
@@ -3660,7 +5485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ultimate-doom",
@@ -3670,7 +5500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "worms-wmd",
@@ -3680,7 +5515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-tiny-bang-story",
@@ -3690,7 +5530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "hitman-3",
@@ -3700,7 +5545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "yooka-laylee",
@@ -3710,7 +5560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.5,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "final-fantasy-xx-2-hd-remaster",
@@ -3720,7 +5575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.5,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "lovers-in-a-dangerous-spacetime",
@@ -3730,7 +5590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "figment",
@@ -3740,7 +5605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "banner-saga-2",
@@ -3750,7 +5620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "octodad-dadliest-catch",
@@ -3760,7 +5635,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "assassins-creed-iii-remastered",
@@ -3770,7 +5650,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.4,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "manual-samuel",
@@ -3780,7 +5665,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "baba-is-you",
@@ -3790,7 +5680,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "assassins-creed-freedom-cry",
@@ -3800,7 +5695,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.4,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "cult-of-the-lamb",
@@ -3810,7 +5710,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "darksiders-genesis",
@@ -3820,7 +5725,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.3,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "burnout-paradise-remastered",
@@ -3830,7 +5740,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "owlboy",
@@ -3840,7 +5755,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.6,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "planescape-torment-enhanced-edition",
@@ -3850,7 +5770,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-messenger-2018",
@@ -3860,7 +5785,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "gwent-thronebreaker",
@@ -3870,7 +5800,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "wolfenstein-youngblood",
@@ -3880,7 +5815,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "trine-4-the-nightmare-prince",
@@ -3890,7 +5830,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fifa-19",
@@ -3900,7 +5845,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pc-building-simulator",
@@ -3910,7 +5860,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "wargroove",
@@ -3920,7 +5875,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "diablo-3",
@@ -3930,7 +5890,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.8,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "final-fantasy-ix",
@@ -3940,7 +5905,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.4,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "moon-hunters",
@@ -3950,7 +5920,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "salt-and-sanctuary",
@@ -3960,7 +5935,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "overwatch-2",
@@ -3970,7 +5950,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.8,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "the-walking-dead-a-new-frontier",
@@ -3980,7 +5965,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "goodbye-deponia",
@@ -3990,7 +5980,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "gods-monsters",
@@ -4000,7 +5995,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.6,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "void-bastards",
@@ -4010,7 +6010,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "friday-the-13th-the-game",
@@ -4020,7 +6025,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.0,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "va-11-hall-a",
@@ -4030,7 +6040,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "uno",
@@ -4040,7 +6055,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "unpacking-2",
@@ -4050,7 +6070,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "evoland-legendary-edition",
@@ -4060,7 +6085,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nuclear-throne",
@@ -4070,7 +6100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "supraland",
@@ -4080,7 +6115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "batman-the-telltale-series",
@@ -4090,7 +6130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.7,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "zombie-army-trilogy",
@@ -4100,7 +6145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "mark-of-the-ninja-remastered",
@@ -4110,7 +6160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.8,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "world-of-tanks-blitz",
@@ -4120,7 +6175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.8,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "911-operator",
@@ -4130,7 +6190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shantae-and-the-pirates-curse",
@@ -4140,7 +6205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-dark-pictures-anthology-little-hope",
@@ -4150,7 +6220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.7,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "the-elder-scrolls-legends",
@@ -4160,7 +6235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "teslagrad",
@@ -4170,7 +6250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "yokus-island-express",
@@ -4180,7 +6265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.3,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "fifa-14",
@@ -4190,7 +6280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "towerfall",
@@ -4200,7 +6295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "victor-vran",
@@ -4210,7 +6310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "party-hard",
@@ -4220,7 +6325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "kingdom-two-crowns",
@@ -4230,7 +6340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "faeria",
@@ -4240,7 +6355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sherlock-holmes",
@@ -4250,7 +6370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.8,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "mercenary-kings",
@@ -4260,7 +6385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "book-of-demons",
@@ -4270,7 +6400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hellpoint",
@@ -4280,7 +6415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fifa-20",
@@ -4290,7 +6430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.6,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "despotism-3k",
@@ -4300,7 +6445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "moving-out-2",
@@ -4310,7 +6460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "back-to-bed",
@@ -4320,7 +6475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "beat-cop",
@@ -4330,7 +6490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ziggurat",
@@ -4340,7 +6505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "forager",
@@ -4350,7 +6520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.5,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "disco-elysium-final-cut",
@@ -4360,7 +6535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "harveys-new-eyes",
@@ -4370,7 +6550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lego-star-wars-the-sywalker-saga",
@@ -4380,7 +6565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "carrion",
@@ -4390,7 +6580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-final-station",
@@ -4400,7 +6595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-hd-remaster",
@@ -4410,7 +6610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.6,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "relic-hunters-zero",
@@ -4420,7 +6625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "poly-bridge",
@@ -4430,7 +6640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.3,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "for-the-king",
@@ -4440,7 +6655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hammerwatch",
@@ -4450,7 +6670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "guacamelee-2",
@@ -4460,7 +6685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "armello",
@@ -4470,7 +6700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shovel-knight",
@@ -4480,7 +6715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sonic-forces",
@@ -4490,7 +6730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "aer",
@@ -4500,7 +6745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "old-mans-journey",
@@ -4510,7 +6760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "subnautica-below-zero",
@@ -4520,7 +6775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "warface",
@@ -4530,7 +6790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pillars-of-eternity-ii-deadfire",
@@ -4540,7 +6805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "unepic",
@@ -4550,7 +6820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "donut-county",
@@ -4560,7 +6835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "duck-game",
@@ -4570,7 +6850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-stanley-parable-ultra-deluxe",
@@ -4580,7 +6865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "minit",
@@ -4590,7 +6880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "black-book",
@@ -4600,7 +6895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "spongebob-squarepants-battle-for-bikini-bottom-reh",
@@ -4610,7 +6910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "mega-man-legacy-collection-2",
@@ -4620,7 +6925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "idle-champions-of-the-forgotten-realms",
@@ -4630,7 +6940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "battle-chasers-nightwar",
@@ -4640,7 +6955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "journey-to-the-savage-planet",
@@ -4650,7 +6970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.7,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "deponia-doomsday",
@@ -4660,7 +6985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "clustertruck",
@@ -4670,7 +7000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nba-2k20",
@@ -4680,7 +7015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "do-not-feed-the-monkeys",
@@ -4690,7 +7030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tetris-effect-connected",
@@ -4700,7 +7045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "not-a-hero",
@@ -4710,7 +7060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dex",
@@ -4720,7 +7075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "immortal-redneck",
@@ -4730,7 +7090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-room",
@@ -4740,7 +7105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "everspace",
@@ -4750,7 +7120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.2,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "sifu",
@@ -4760,7 +7135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "aragami",
@@ -4770,7 +7150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.3,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "divinity-original-sin-ii-definitive-edition",
@@ -4780,7 +7165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "iconoclasts",
@@ -4790,7 +7180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-zelda-ocarina-of-time",
@@ -4800,7 +7195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.5,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "ghost-of-a-tale",
@@ -4810,7 +7210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pikuniku-2",
@@ -4820,7 +7225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "a-short-hike",
@@ -4830,7 +7240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "grip",
@@ -4840,7 +7255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-walking-dead-the-final-season",
@@ -4850,7 +7270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.2,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "mortal-shell",
@@ -4860,7 +7285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pinball-fx3",
@@ -4870,7 +7300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "road-redemption",
@@ -4880,7 +7315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "this-is-the-police-2",
@@ -4890,7 +7330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "syberia-3",
@@ -4900,7 +7345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "late-shift",
@@ -4910,7 +7360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "life-is-strange-true-colors",
@@ -4920,7 +7375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.4,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "retro-city-rampage-dx",
@@ -4930,7 +7390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "12-is-better-than-6",
@@ -4940,7 +7405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "outward",
@@ -4950,7 +7420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-dark-eye-chains-of-satinav",
@@ -4960,7 +7435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "biomutant",
@@ -4970,7 +7450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "last-day-of-june",
@@ -4980,7 +7465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "narita-boy",
@@ -4990,7 +7480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "borderlands-the-handsome-collection",
@@ -5000,7 +7495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.5,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "monster-train",
@@ -5010,7 +7510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "momodora-reverie-under-the-moonlight",
@@ -5020,7 +7525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "indivisible",
@@ -5030,7 +7540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tony-hawks-pro-skater-12",
@@ -5040,7 +7555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "toki-tori",
@@ -5050,7 +7570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hello-neighbor",
@@ -5060,7 +7585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "going-under",
@@ -5070,7 +7600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dc-universe-online",
@@ -5080,7 +7615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "phantom-doctrine",
@@ -5090,7 +7630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.4,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "lego-worlds",
@@ -5100,7 +7645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-jackbox-party-pack-2",
@@ -5110,7 +7660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "saints-row-iv-re-elected",
@@ -5120,7 +7675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "five-nights-at-freddys",
@@ -5130,7 +7690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "table-top-racing-world-tour",
@@ -5140,7 +7705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "sundered",
@@ -5150,7 +7720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "neverwinter-nights-enhanced-edition",
@@ -5160,7 +7735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "crash-bandicoot-4-its-about-time",
@@ -5170,7 +7750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "doom-2",
@@ -5180,7 +7765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "ultimate-chicken-horse",
@@ -5190,7 +7780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "doom-64-2020",
@@ -5200,7 +7795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.6,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "diablo-iii-eternal-collection",
@@ -5210,7 +7810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "rogue-company",
@@ -5220,7 +7825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "beholder-2",
@@ -5230,7 +7840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dragon-quest-xi",
@@ -5240,7 +7855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "grid-autosport",
@@ -5250,7 +7870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "the-jackbox-party-pack-3",
@@ -5260,7 +7885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "snowrunner",
@@ -5270,7 +7900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.2,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "wandersong",
@@ -5280,7 +7915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-sexy-brutale",
@@ -5290,7 +7930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "neon-abyss",
@@ -5300,7 +7945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hidden-folks",
@@ -5310,7 +7960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hollow-knight-silksong",
@@ -5320,7 +7975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dauntless",
@@ -5330,7 +7990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "hard-west",
@@ -5340,7 +8005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "woodle-tree-adventures",
@@ -5350,7 +8020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "yooka-laylee-and-the-impossible-lair",
@@ -5360,7 +8035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chroma-squad",
@@ -5370,7 +8050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lego-jurassic-world",
@@ -5380,7 +8065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "stranded-deep",
@@ -5390,7 +8080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.8,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "world-war-z",
@@ -5400,7 +8095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "among-the-sleep",
@@ -5410,7 +8110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "crash-team-racing-nitro-fueled",
@@ -5420,7 +8125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "project-octopath-traveler",
@@ -5430,7 +8140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.1,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "gorogoa",
@@ -5440,7 +8155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "blair-witch-2019",
@@ -5450,7 +8170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "x-morph-defense",
@@ -5460,7 +8185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "velocity-2x",
@@ -5470,7 +8200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fifa-21",
@@ -5480,7 +8215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.8,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "cultist-simulator",
@@ -5490,7 +8230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mother-russia-bleeds",
@@ -5500,7 +8245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "qube-2",
@@ -5510,7 +8260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "skyforge",
@@ -5520,7 +8275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "tower-of-time",
@@ -5530,7 +8290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "lego-dc-super-villains",
@@ -5540,7 +8305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "axiom-verge",
@@ -5550,7 +8320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "human-resource-machine",
@@ -5560,7 +8335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "west-of-dead",
@@ -5570,7 +8350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "thumper",
@@ -5580,7 +8365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "forgotten-city",
@@ -5590,7 +8380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ni-no-kuni-wrath-of-the-white-witch",
@@ -5600,7 +8395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.0,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "read-only-memories",
@@ -5610,7 +8410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hotshot-racing",
@@ -5620,7 +8425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ace-attorney-phoenix-wright-trilogy-hd",
@@ -5630,7 +8440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "far-lone-sails",
@@ -5640,7 +8455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "stories-untold",
@@ -5650,7 +8470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "unrailed",
@@ -5660,7 +8485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "batman-the-enemy-within",
@@ -5670,7 +8500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.1,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "kona",
@@ -5680,7 +8515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.8,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "icewind-dale-enhanced-edition",
@@ -5690,7 +8530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "naruto-shippuden-ultimate-ninja-storm-3-full-burst",
@@ -5700,7 +8545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.5,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "valkyria-chronicles-4",
@@ -5710,7 +8560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.2,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "rain-world",
@@ -5720,7 +8575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lost-castle",
@@ -5730,7 +8590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "totally-accurate-battle-simulator",
@@ -5740,7 +8605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "lovecrafts-untold-stories",
@@ -5750,7 +8620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "crawl",
@@ -5760,7 +8635,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "spellbreak",
@@ -5770,7 +8650,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "cat-quest",
@@ -5780,7 +8665,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.1,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "descenders",
@@ -5790,7 +8680,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pathfinder-wrath-of-the-righteous",
@@ -5800,7 +8695,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.6,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "bioshock-the-collection",
@@ -5810,7 +8710,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "greak-memories-of-azur",
@@ -5820,7 +8725,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "banjo-kazooie",
@@ -5830,7 +8740,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "project-warlock",
@@ -5840,7 +8755,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-mario-bros",
@@ -5850,7 +8770,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "neon-chrome",
@@ -5860,7 +8785,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bridge-constructor-portal",
@@ -5870,7 +8800,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "warhammer-40000-mechanicus",
@@ -5880,7 +8815,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.1,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "monster-hunter-rise",
@@ -5890,7 +8830,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.1,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "cloudpunk",
@@ -5900,7 +8845,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.5,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "tropico-6",
@@ -5910,7 +8860,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "devil-may-cry-3-special-edition",
@@ -5920,7 +8875,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.1,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "curse-of-the-dead-gods",
@@ -5930,7 +8890,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "typerider",
@@ -5940,7 +8905,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "road-96",
@@ -5950,7 +8920,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dusk",
@@ -5960,7 +8935,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "state-of-mind",
@@ -5970,7 +8950,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-red-strings-club",
@@ -5980,7 +8965,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "cook-serve-delicious-2",
@@ -5990,7 +8980,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-witcher-3-game-of-the-year",
@@ -6000,7 +8995,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "persona-5-strikers",
@@ -6010,7 +9010,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.1,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "muse-dash",
@@ -6020,7 +9025,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "minecraft-story-mode-complete",
@@ -6030,7 +9040,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.2,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "silence",
@@ -6040,7 +9055,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kingdoms-of-amalur-re-reckoning",
@@ -6050,7 +9070,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.2,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "dandara",
@@ -6060,7 +9085,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "american-fugitive",
@@ -6070,7 +9100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "battlestar-galactica-deadlock",
@@ -6080,7 +9115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "uncanny-valley",
@@ -6090,7 +9130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bad-north",
@@ -6100,7 +9145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-fall",
@@ -6110,7 +9160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "gonner",
@@ -6120,7 +9175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "yes-your-grace",
@@ -6130,7 +9190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "little-misfortune",
@@ -6140,7 +9205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "deaths-gambit",
@@ -6150,7 +9220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "gems-of-war",
@@ -6160,7 +9235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ancestors",
@@ -6170,7 +9250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "fifa-22-xbox-one",
@@ -6180,7 +9265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "friday-the-13th-killer-puzzle",
@@ -6190,7 +9280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "streets-of-rogue",
@@ -6200,7 +9295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chasm",
@@ -6210,7 +9310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "butcher",
@@ -6220,7 +9325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "turok",
@@ -6230,7 +9340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-suicide-of-rachel-foster",
@@ -6240,7 +9355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tumblestone",
@@ -6250,7 +9370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lego-marvel-super-heroes-2",
@@ -6260,7 +9385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.7,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "toki-tori-2",
@@ -6270,7 +9400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "turnip-boy-commits-tax-evasion",
@@ -6280,7 +9415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-jackbox-party-pack",
@@ -6290,7 +9430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "neon-white",
@@ -6300,7 +9445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "broken-sword-5",
@@ -6310,7 +9460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "jump-force",
@@ -6320,7 +9475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-coma-2-vicious-sisters",
@@ -6330,7 +9490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "black-the-fall",
@@ -6340,7 +9505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hot-wheels-unleashed",
@@ -6350,7 +9520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.3,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "crimsonland",
@@ -6360,7 +9535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pga-tour-2k21",
@@ -6370,7 +9550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "wwe-2k-battlegrounds",
@@ -6380,7 +9565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "dorfromantik",
@@ -6390,7 +9580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "paradise-killer",
@@ -6400,7 +9595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-zelda-a-link-to-the-past",
@@ -6410,7 +9610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.2,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "valfaris",
@@ -6420,7 +9625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "star-wars-the-force-unleashed",
@@ -6430,7 +9640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "crosscode",
@@ -6440,7 +9655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "danganronpa-v3-killing-harmony",
@@ -6450,7 +9670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "shovel-knight-treasure-trove",
@@ -6460,7 +9685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "neighbours-from-hell-compilation",
@@ -6470,7 +9700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sheltered",
@@ -6480,7 +9715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "super-crate-box",
@@ -6490,7 +9730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hyperdrive-massacre",
@@ -6500,7 +9745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-jackbox-party-pack-4",
@@ -6510,7 +9760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "final-fantasy-xii-the-zodiac-age",
@@ -6520,7 +9775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "truberbrook",
@@ -6530,7 +9790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-animal-royale",
@@ -6540,7 +9805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ring-of-pain",
@@ -6550,7 +9820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "inmost",
@@ -6560,7 +9835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.2,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "slender-the-arrival",
@@ -6570,7 +9850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "rustler",
@@ -6580,7 +9865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.2,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "everything",
@@ -6590,7 +9880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.5,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "lego-city-undercover",
@@ -6600,7 +9895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "dragon-ball-xenoverse-2",
@@ -6610,7 +9910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.8,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "sinking-city",
@@ -6620,7 +9925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.3,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "car-mechanic-simulator-2018",
@@ -6630,7 +9940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "diablo-ii-resurrected",
@@ -6640,7 +9955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "plants-vs-zombies-battle-for-neighborville",
@@ -6650,7 +9970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hob",
@@ -6660,7 +9985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "stubbs-the-zombie-in-rebel-without-a-pulse",
@@ -6670,7 +10000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "red-wings-aces-of-the-sky",
@@ -6680,7 +10015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "metal-slug",
@@ -6690,7 +10030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "railway-empire",
@@ -6700,7 +10045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sky-force-anniversary",
@@ -6710,7 +10060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-2002",
@@ -6720,7 +10075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "need-for-speed-hot-pursuit-remastered",
@@ -6730,7 +10090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.5,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-darkside-detective",
@@ -6740,7 +10105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "carto",
@@ -6750,7 +10120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sine-mora-ex",
@@ -6760,7 +10135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.2,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "blades-of-time",
@@ -6770,7 +10150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-journey-down-chapter-one",
@@ -6780,7 +10165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "assassins-creed-liberation-hd",
@@ -6790,7 +10180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "stick-it-to-the-man",
@@ -6800,7 +10195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dredge",
@@ -6810,7 +10210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.5,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "dragon-ball-z-kakarot",
@@ -6820,7 +10225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "slain-back-from-hell",
@@ -6830,7 +10240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-banner-saga-3",
@@ -6840,7 +10255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "islanders",
@@ -6850,7 +10270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "volgarr-the-viking",
@@ -6860,7 +10285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-gardens-between",
@@ -6870,7 +10300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bugsnax",
@@ -6880,7 +10315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "one-piece-pirate-warriors-3-2",
@@ -6890,7 +10330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.3,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "distrust",
@@ -6900,7 +10345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.7,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "omori",
@@ -6910,7 +10360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "wuppo",
@@ -6920,7 +10375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "automachef",
@@ -6930,7 +10390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "zombie-night-terror",
@@ -6940,7 +10405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "spelunky-2",
@@ -6950,7 +10420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bendy-and-the-ink-machine",
@@ -6960,7 +10435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "140-itch",
@@ -6970,7 +10450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "knock-knock",
@@ -6980,7 +10465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "battle-chef-brigade",
@@ -6990,7 +10480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "splasher",
@@ -7000,7 +10495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "signalis",
@@ -7010,7 +10510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "everhood",
@@ -7020,7 +10525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "rock-of-ages-2-bigger-boulder",
@@ -7030,7 +10540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mr-shifty",
@@ -7040,7 +10555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rivals-of-aether",
@@ -7050,7 +10570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nobody-saves-the-world",
@@ -7060,7 +10585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pumpkin-jack",
@@ -7070,7 +10600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-first-tree",
@@ -7080,7 +10615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-mario-bros-3",
@@ -7090,7 +10630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "yuppie-psycho",
@@ -7100,7 +10645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "estranged-act-ii",
@@ -7110,7 +10660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "peaky-blinders-mastermind",
@@ -7120,7 +10675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "police-stories",
@@ -7130,7 +10690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bright-memory-infinite-guang-ming-ji-yi-wu-xian",
@@ -7140,7 +10705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kill-it-with-fire-2",
@@ -7150,7 +10720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "nickelodeon-all-star-brawl",
@@ -7160,7 +10735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tales-of-vesperia-definitive-edition",
@@ -7170,7 +10750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-swords-of-ditto",
@@ -7180,7 +10765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "omno",
@@ -7190,7 +10780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "crysis-remastered",
@@ -7200,7 +10795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "la-mulana",
@@ -7210,7 +10810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "grand-theft-auto-san-andreas-the-definitive-editio",
@@ -7220,7 +10825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "where-the-water-tastes-like-wine",
@@ -7230,7 +10840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "beautiful-desolation",
@@ -7240,7 +10855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hyperdimension-neptunia-re-birth-1",
@@ -7250,7 +10870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.1,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "guts-and-glory",
@@ -7260,7 +10885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ibb-obb",
@@ -7270,7 +10900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lethal-league-blaze",
@@ -7280,7 +10915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "thimbleweed-park",
@@ -7290,7 +10930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "monster-sanctuary",
@@ -7300,7 +10945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rogue-legacy-2",
@@ -7310,7 +10960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "refunct",
@@ -7320,7 +10975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "sparkle-2-evo-2",
@@ -7330,7 +10990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "vampire-the-masquerade-coteries-of-new-york",
@@ -7340,7 +11005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "one-step-from-eden",
@@ -7350,7 +11020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "knockout-city",
@@ -7360,7 +11035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "duke-nukem-3d-20th-anniversary-world-tour",
@@ -7370,7 +11050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "genesis-noir",
@@ -7380,7 +11065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "sayonara-wild-hearts",
@@ -7390,7 +11080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nihilumbra",
@@ -7400,7 +11095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "caveblazers",
@@ -7410,7 +11110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rive",
@@ -7420,7 +11125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "detention",
@@ -7430,7 +11140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fell-seal-arbiters-mark",
@@ -7440,7 +11155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "mages-of-mystralia",
@@ -7450,7 +11170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "disc-jam",
@@ -7460,7 +11185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "megabyte-punch",
@@ -7470,7 +11200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dicey-dungeons",
@@ -7480,7 +11215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-adventure-pals",
@@ -7490,7 +11230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "death-squared",
@@ -7500,7 +11245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-life-and-suffering-of-sir-brante",
@@ -7510,7 +11260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "turok-2-seeds-of-evil",
@@ -7520,7 +11275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "oceanhorn",
@@ -7530,7 +11290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.5,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "tales-from-space-mutant-blobs-attack",
@@ -7540,7 +11305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-zelda-majoras-mask",
@@ -7550,7 +11320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.7,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "framed-collection",
@@ -7560,7 +11335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "full-metal-furies",
@@ -7570,7 +11350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "xeodrifter",
@@ -7580,7 +11365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "green-hell",
@@ -7590,7 +11380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "earthlock",
@@ -7600,7 +11395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.8,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "team-sonic-racing",
@@ -7610,7 +11410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "felix-the-reaper",
@@ -7620,7 +11425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "niche-a-genetics-survival-game",
@@ -7630,7 +11440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ys-origin",
@@ -7640,7 +11455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tharsis",
@@ -7650,7 +11470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "turmoil",
@@ -7660,7 +11485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "garfield-kart-furious-racing",
@@ -7670,7 +11500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.5,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dave-the-diver",
@@ -7680,7 +11515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "skul-the-hero-slayer",
@@ -7690,7 +11530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "assassins-creed-the-ezio-collection",
@@ -7700,7 +11545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "neurovoider",
@@ -7710,7 +11560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "n-nplusplus",
@@ -7720,7 +11575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "desert-child",
@@ -7730,7 +11590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "backbone",
@@ -7740,7 +11605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "max-the-curse-of-brotherhood",
@@ -7750,7 +11620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-luckys-tale",
@@ -7760,7 +11635,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pix-the-cat",
@@ -7770,7 +11650,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "burly-men-at-sea",
@@ -7780,7 +11665,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "deliver-us-the-moon",
@@ -7790,7 +11680,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nba-playgrounds",
@@ -7800,7 +11695,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "midnight-fight-express",
@@ -7810,7 +11710,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "niffelheim",
@@ -7820,7 +11725,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "vertical-drop-heroes-hd",
@@ -7830,7 +11740,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "whispering-willows",
@@ -7840,7 +11755,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "redout-enhanced-edition",
@@ -7850,7 +11770,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "goetia",
@@ -7860,7 +11785,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "toem",
@@ -7870,7 +11800,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-town-of-light",
@@ -7880,7 +11815,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.6,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "symmetry",
@@ -7890,7 +11830,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "freedom-planet",
@@ -7900,7 +11845,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sea-of-solitude",
@@ -7910,7 +11860,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "anodyne",
@@ -7920,7 +11875,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ai-the-somnium-files",
@@ -7930,7 +11890,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-pedestrian",
@@ -7940,7 +11905,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lust-for-darkness",
@@ -7950,7 +11920,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "coffee-talk",
@@ -7960,7 +11935,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "katamari-damacy-reroll",
@@ -7970,7 +11950,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ape-out",
@@ -7980,7 +11965,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bayonetta-2",
@@ -7990,7 +11980,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.7,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "barrier-x",
@@ -8000,7 +11995,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "art-of-rally",
@@ -8010,7 +12010,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "raji-an-ancient-epis",
@@ -8020,7 +12025,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lonely-mountains-downhill",
@@ -8030,7 +12040,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pathway",
@@ -8040,7 +12055,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-survivalists",
@@ -8050,7 +12070,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "roki",
@@ -8060,7 +12085,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-shapeshifting-detective",
@@ -8070,7 +12100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "florence",
@@ -8080,7 +12115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "gamedec",
@@ -8090,7 +12130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cat-quest-ii",
@@ -8100,7 +12145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "devil-may-cry",
@@ -8110,7 +12160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.4,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "in-sound-mind",
@@ -8120,7 +12175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-stillness-of-the-wind",
@@ -8130,7 +12190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fightn-rage",
@@ -8140,7 +12205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sludge-life",
@@ -8150,7 +12220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "night-call",
@@ -8160,7 +12235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "alan-wake-remastered",
@@ -8170,7 +12250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.6,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "guilty-gear-xx-accent-core-plus-r",
@@ -8180,7 +12265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ashen",
@@ -8190,7 +12280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.2,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "please-dont-touch-anything-2",
@@ -8200,7 +12295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "in-other-waters",
@@ -8210,7 +12310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "not-tonight",
@@ -8220,7 +12325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ravensword-shadowlands",
@@ -8230,7 +12340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "postal-redux",
@@ -8240,7 +12355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "balatro",
@@ -8250,7 +12370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "zen-bound-2",
@@ -8260,7 +12385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "naruto-ultimate-ninja-storm",
@@ -8270,7 +12400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "wildfire",
@@ -8280,7 +12415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shining-resonance-refrain",
@@ -8290,7 +12430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-inner-world",
@@ -8300,7 +12445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "river-city-girls",
@@ -8310,7 +12460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "skyhill",
@@ -8320,7 +12475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-shrouded-isle",
@@ -8330,7 +12490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "hand-of-fate-2",
@@ -8340,7 +12505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bloodrayne",
@@ -8350,7 +12520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "catherine-full-body",
@@ -8360,7 +12535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "blue-fire-2",
@@ -8370,7 +12550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "80-days",
@@ -8380,7 +12565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "rebel-cops",
@@ -8390,7 +12580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ultimate-custom-night",
@@ -8400,7 +12595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "wingspan",
@@ -8410,7 +12610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "vampire-the-masquerade-shadows-of-new-york",
@@ -8420,7 +12625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "holy-potatoes-a-weapon-shop",
@@ -8430,7 +12640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nekopara-vol-1",
@@ -8440,7 +12655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "paratopic",
@@ -8450,7 +12670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "a-case-of-distrust",
@@ -8460,7 +12685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.8,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "telling-lies",
@@ -8470,7 +12700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "planet-alpha",
@@ -8480,7 +12715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "eliza",
@@ -8490,7 +12730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-swindle",
@@ -8500,7 +12745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pinstripe",
@@ -8510,7 +12760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "close-to-the-sun",
@@ -8520,7 +12775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "minoria",
@@ -8530,7 +12790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "john-wick-hex",
@@ -8540,7 +12805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "temtem",
@@ -8550,7 +12820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rampage-knights",
@@ -8560,7 +12835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "distraint-deluxe-edition",
@@ -8570,7 +12850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "moastray",
@@ -8580,7 +12865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "while-true-learn",
@@ -8590,7 +12880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "submerged",
@@ -8600,7 +12895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "maid-of-sker",
@@ -8610,7 +12910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pentiment",
@@ -8620,7 +12925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "lonks-adventure",
@@ -8630,7 +12940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bleed-2",
@@ -8640,7 +12955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "final-fantasy-viii-remastered",
@@ -8650,7 +12970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.8,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "bloodstained-curse-of-the-moon",
@@ -8660,7 +12985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "zombie-army-dead-war-4",
@@ -8670,7 +13000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "she-remembered-caterpillars",
@@ -8680,7 +13015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "crown-trick",
@@ -8690,7 +13030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "prodeus",
@@ -8700,7 +13045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "colt-canyon",
@@ -8710,7 +13060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "blacksad-under-the-skin",
@@ -8720,7 +13075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "atom-rpg",
@@ -8730,7 +13090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "eldest-souls",
@@ -8740,7 +13105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "eastward",
@@ -8750,7 +13120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "198x",
@@ -8760,7 +13135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "halcyon-6-starbase-commander",
@@ -8770,7 +13150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "olliolli-world",
@@ -8780,7 +13165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "slipstream",
@@ -8790,7 +13180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-journey-down-chapter-three",
@@ -8800,7 +13195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "eternal-card-game",
@@ -8810,7 +13210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "castlestorm",
@@ -8820,7 +13225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "evans-remains",
@@ -8830,7 +13240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chernobylite",
@@ -8840,7 +13255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ninja-gaiden-2",
@@ -8850,7 +13270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.5,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "boomerang-fu",
@@ -8860,7 +13285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rock-of-ages-3-make-break",
@@ -8870,7 +13300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "hades-ii",
@@ -8880,7 +13315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "youropa",
@@ -8890,7 +13330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ink",
@@ -8900,7 +13345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "naruto-shippuden-ultimate-ninja-storm-2",
@@ -8910,7 +13360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "mable-the-wood",
@@ -8920,7 +13375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "totally-reliable-delivery-service",
@@ -8930,7 +13390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pico-park",
@@ -8940,7 +13405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "wrath-aeon-of-ruin",
@@ -8950,7 +13420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "werewolf-the-apocalypse-heart-of-the-forest",
@@ -8960,7 +13435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ion-fury",
@@ -8970,7 +13450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-bit-blaster-xl",
@@ -8980,7 +13465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "chicken-police",
@@ -8990,7 +13480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "nba-2k18",
@@ -9000,7 +13495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "gato-roboto",
@@ -9010,7 +13510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "as-far-as-the-eye",
@@ -9020,7 +13525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "millie",
@@ -9030,7 +13540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "afterparty",
@@ -9040,7 +13555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "monster-loves-you",
@@ -9050,7 +13570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "remothered-broken-porcelain",
@@ -9060,7 +13585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-jackbox-party-pack-5",
@@ -9070,7 +13600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ikenfell",
@@ -9080,7 +13615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tinboy",
@@ -9090,7 +13630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "five-nights-at-freddys-2",
@@ -9100,7 +13645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-artful-escape",
@@ -9110,7 +13660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-coma-recut",
@@ -9120,7 +13675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "rover-mechanic-simulator",
@@ -9130,7 +13690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "lifeless-planet-premier-edition",
@@ -9140,7 +13705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "20-minutes-till-dawn",
@@ -9150,7 +13720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "levelhead",
@@ -9160,7 +13735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "path-of-giants",
@@ -9170,7 +13750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "unmetal",
@@ -9180,7 +13765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-zelda-skyward-sword",
@@ -9190,7 +13780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.9,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "bee-simulator",
@@ -9200,7 +13795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "frederic-resurrection-of-music",
@@ -9210,7 +13810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "blazing-chrome",
@@ -9220,7 +13825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nba-2k19-2",
@@ -9230,7 +13840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "himno",
@@ -9240,7 +13855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "struggling",
@@ -9250,7 +13870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ohsir-the-insult-simulator",
@@ -9260,7 +13885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "doom-64",
@@ -9270,7 +13900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "atomicrops",
@@ -9280,7 +13915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "toejam-earl-back-in-the-groove",
@@ -9290,7 +13930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "train-station-renovation",
@@ -9300,7 +13945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sea-of-stars-2",
@@ -9310,7 +13960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "underhero",
@@ -9320,7 +13975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-last-campfire",
@@ -9330,7 +13990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dead-synchronicity-tomorrow-comes-today",
@@ -9340,7 +14005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dragon-quest-builders-2",
@@ -9350,7 +14020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pac-man",
@@ -9360,7 +14035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "freddy-fazbears-pizzeria-simulator",
@@ -9370,7 +14050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "13-sentinels-aegis-rim",
@@ -9380,7 +14065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "wonder-boy-the-dragons-trap",
@@ -9390,7 +14080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ittle-dew",
@@ -9400,7 +14095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "fault-milestone-one",
@@ -9410,7 +14110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sparkle-3-genesis",
@@ -9420,7 +14125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.4,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "morbid-the-seven-acolytes",
@@ -9430,7 +14140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "boreal-blade",
@@ -9440,7 +14155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "super-daryl-deluxe",
@@ -9450,7 +14170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "planet-of-lana",
@@ -9460,7 +14185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "puss",
@@ -9470,7 +14200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "another-world",
@@ -9480,7 +14215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "torchlight-iii",
@@ -9490,7 +14230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ageless",
@@ -9500,7 +14245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lost-in-random",
@@ -9510,7 +14260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nairi-tower-of-shirin",
@@ -9520,7 +14275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "12-labours-of-hercules-ii-the-cretan-bull",
@@ -9530,7 +14290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "griftlands",
@@ -9540,7 +14305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "citizen-sleeper",
@@ -9550,7 +14320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "60-seconds",
@@ -9560,7 +14335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "swords-and-soldiers-2-shawarmageddon",
@@ -9570,7 +14350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "scourgebringer",
@@ -9580,7 +14365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "severed-steel",
@@ -9590,7 +14380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pool-panic",
@@ -9600,7 +14395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "valley",
@@ -9610,7 +14410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "the-little-acre",
@@ -9620,7 +14425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nine-parchments",
@@ -9630,7 +14440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "metal-slug-2",
@@ -9640,7 +14455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "thems-fightin-herds",
@@ -9650,7 +14470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "vagante",
@@ -9660,7 +14485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "death-road-to-canada",
@@ -9670,7 +14500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "undermine",
@@ -9680,7 +14515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "haven-2",
@@ -9690,7 +14530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.1,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "five-nights-at-freddys-sl",
@@ -9700,7 +14545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "two-point-campus",
@@ -9710,7 +14560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "agony",
@@ -9720,7 +14575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kero-blaster",
@@ -9730,7 +14590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "black-future-88",
@@ -9740,7 +14605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "etherborn",
@@ -9750,7 +14620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-jackbox-party-pack-6",
@@ -9760,7 +14635,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-end-is-nigh",
@@ -9770,7 +14650,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "icey",
@@ -9780,7 +14665,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "redeemer",
@@ -9790,7 +14680,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "odallus-the-dark-call",
@@ -9800,7 +14695,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.5,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "god-eater-3",
@@ -9810,7 +14710,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.4,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "king-of-seas",
@@ -9820,7 +14725,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "merchants-of-kaidan",
@@ -9830,7 +14740,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mousecraft",
@@ -9840,7 +14755,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chess-ultra",
@@ -9850,7 +14770,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "oniken-unstoppable-edition",
@@ -9860,7 +14785,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ikaruga",
@@ -9870,7 +14800,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-kings-bird",
@@ -9880,7 +14815,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "12-labours-of-hercules",
@@ -9890,7 +14830,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "phantasy-star-online-2",
@@ -9900,7 +14845,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "fe",
@@ -9910,7 +14860,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "thief-simulator",
@@ -9920,7 +14875,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-zelda",
@@ -9930,7 +14890,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "tohu",
@@ -9940,7 +14905,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "almost-there-the-platformer",
@@ -9950,7 +14920,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hackgu-last-recode",
@@ -9960,7 +14935,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.7,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "frederic-evil-strikes-back",
@@ -9970,7 +14950,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "aragami-2",
@@ -9980,7 +14965,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "if-found",
@@ -9990,7 +14980,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "horace",
@@ -10000,7 +14995,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "metal-unit",
@@ -10010,7 +15010,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tools-up",
@@ -10020,7 +15025,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "door-kickers-action-squad",
@@ -10030,7 +15040,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mega-man-11",
@@ -10040,7 +15055,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "remnants-of-naezith",
@@ -10050,7 +15070,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "deadbolt",
@@ -10060,7 +15085,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "hypnospace-outlaw",
@@ -10070,7 +15100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "retimed",
@@ -10080,7 +15115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dragon-quest-builders",
@@ -10090,7 +15130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "castlevania-anniversary-collection",
@@ -10100,7 +15145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "i-zombie",
@@ -10110,7 +15160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mitsurugi-kamui-hikae",
@@ -10120,7 +15175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "far-changing-tides",
@@ -10130,7 +15190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "layers-of-fear-2",
@@ -10140,7 +15205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "spy-chameleon",
@@ -10150,7 +15220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shantae-half-genie-hero",
@@ -10160,7 +15235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "heave-ho",
@@ -10170,7 +15250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "forgotton-anne",
@@ -10180,7 +15265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "slime-san",
@@ -10190,7 +15280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "a-boy-and-his-blob",
@@ -10200,7 +15295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "moto-racer-4",
@@ -10210,7 +15310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "in-between",
@@ -10220,7 +15325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "family-man",
@@ -10230,7 +15340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "tonight-we-riot",
@@ -10240,7 +15355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "soulblight",
@@ -10250,7 +15370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "neocab",
@@ -10260,7 +15385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "world-to-the-west",
@@ -10270,7 +15400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "new-super-luckys-tale",
@@ -10280,7 +15415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lego-the-incredibles",
@@ -10290,7 +15430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.8,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "guns-gore-cannoli",
@@ -10300,7 +15445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "passpartout-the-starving-artist",
@@ -10310,7 +15460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "flat-heroes",
@@ -10320,7 +15475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hook",
@@ -10330,7 +15490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "raiden-v-directors-cut",
@@ -10340,7 +15505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-journey-down-chapter-two",
@@ -10350,7 +15520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "road-to-ballhalla",
@@ -10360,7 +15535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nekopara-vol2",
@@ -10370,7 +15550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.1,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "there-is-no-game-wd",
@@ -10380,7 +15565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "crashlands",
@@ -10390,7 +15580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "darq",
@@ -10400,7 +15595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hover",
@@ -10410,7 +15610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.4,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "the-mooseman",
@@ -10420,7 +15625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cocoon-2",
@@ -10430,7 +15640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "doki-doki-literature-club-plus",
@@ -10440,7 +15655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "overcooked-all-you-can-eat",
@@ -10450,7 +15670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-vagrant",
@@ -10460,7 +15685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "crysis-3-remastered",
@@ -10470,7 +15700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "defense-grid-2",
@@ -10480,7 +15715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "crysis-2-remastered",
@@ -10490,7 +15730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.8,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "rocketsrocketsrockets",
@@ -10500,7 +15745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "project-starship",
@@ -10510,7 +15760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nba-2k21",
@@ -10520,7 +15775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bulb-boy",
@@ -10530,7 +15790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "marooners",
@@ -10540,7 +15805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "garage",
@@ -10550,7 +15820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-count-lucanor",
@@ -10560,7 +15835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "party-hard-2",
@@ -10570,7 +15850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "deltarune",
@@ -10580,7 +15865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "skully-2",
@@ -10590,7 +15880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cooking-simulator",
@@ -10600,7 +15895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bleed",
@@ -10610,7 +15910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hello-neighbor-hide-seek",
@@ -10620,7 +15925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "distraint-2",
@@ -10630,7 +15940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "rad-2",
@@ -10640,7 +15955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.1,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "say-no-more",
@@ -10650,7 +15970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "doom-1993",
@@ -10660,7 +15985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.7,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "five-nights-at-freddys-3",
@@ -10670,7 +16000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "saturday-morning-rpg",
@@ -10680,7 +16015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "prince-of-persia-the-lost-crown",
@@ -10690,7 +16030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lake",
@@ -10700,7 +16045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "lumo",
@@ -10710,7 +16060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "thoth",
@@ -10720,7 +16075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "farmers-dynasty",
@@ -10730,7 +16090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "world-of-horror",
@@ -10740,7 +16105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "steredenn",
@@ -10750,7 +16120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "steamworld-quest",
@@ -10760,7 +16135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "one-finger-death-punch-2-2",
@@ -10770,7 +16150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ghostbusters-the-video-game-remastered",
@@ -10780,7 +16165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "mudrunner",
@@ -10790,7 +16180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.4,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "puzzle-quest",
@@ -10800,7 +16195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "trover-saves-the-universe",
@@ -10810,7 +16210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "solar-flux",
@@ -10820,7 +16225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-way",
@@ -10830,7 +16240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-bomberman-r",
@@ -10840,7 +16255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "vigor-game-preview",
@@ -10850,7 +16270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "neon-drive",
@@ -10860,7 +16285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tangledeep",
@@ -10870,7 +16300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dream-daddy",
@@ -10880,7 +16315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "glass-masquerade",
@@ -10890,7 +16330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shing",
@@ -10900,7 +16345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "spoiler-alert",
@@ -10910,7 +16360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "scribblenauts-unmasked-a-dc-comics-adventure",
@@ -10920,7 +16375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "touhou-luna-nights",
@@ -10930,7 +16390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "epic-chef",
@@ -10940,7 +16405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "biped",
@@ -10950,7 +16420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nongunz-doppelganger-edition",
@@ -10960,7 +16435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "unholy-heights",
@@ -10970,7 +16450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hexologic",
@@ -10980,7 +16465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "prime-world-defenders",
@@ -10990,7 +16480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "crossing-souls",
@@ -11000,7 +16495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "yesterday-origins",
@@ -11010,7 +16510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "south-of-the-circle",
@@ -11020,7 +16525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "return-to-monkey-island",
@@ -11030,7 +16540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-amazing-american-circus",
@@ -11040,7 +16555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-mario-bros-2",
@@ -11050,7 +16570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "amnesia-memories",
@@ -11060,7 +16585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "deployment",
@@ -11070,7 +16600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "devil-may-cry-2",
@@ -11080,7 +16615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "subsurface-circular",
@@ -11090,7 +16630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-darkest-tales-into-the-nightmare",
@@ -11100,7 +16645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.1,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "battle-brothers",
@@ -11110,7 +16660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.8,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "monstrum",
@@ -11120,7 +16675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "onimusha-warlords",
@@ -11130,7 +16690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "mad-games-tycoon",
@@ -11140,7 +16705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "energy-cycle",
@@ -11150,7 +16720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "20xx",
@@ -11160,7 +16735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "blazblue-centralfiction",
@@ -11170,7 +16750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-four-kings-casino-and-slots",
@@ -11180,7 +16765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sky-light-awaits",
@@ -11190,7 +16780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "manifold-garden",
@@ -11200,7 +16795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "blazerush",
@@ -11210,7 +16810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-jackbox-party-pack-7",
@@ -11220,7 +16825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dispatch-2",
@@ -11230,7 +16840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "monster-energy-supercross-the-official-videogame",
@@ -11240,7 +16855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "moonscars",
@@ -11250,7 +16870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "record-of-lodoss-war-deedlit-in-wonder-labyrinth",
@@ -11260,7 +16885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "catan-universe",
@@ -11270,7 +16900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shadowgate",
@@ -11280,7 +16915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "huntdown",
@@ -11290,7 +16930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "carried-away",
@@ -11300,7 +16945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-touryst",
@@ -11310,7 +16960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "trials-of-mana",
@@ -11320,7 +16975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "v-rally-4",
@@ -11330,7 +16990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pankapu",
@@ -11340,7 +17005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "donkey-kong-country-tropical-freeze",
@@ -11350,7 +17020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "creaks",
@@ -11360,7 +17035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tinykin",
@@ -11370,7 +17050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "arcade-paradise",
@@ -11380,7 +17065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dynasty-warriors-9-with-bonus",
@@ -11390,7 +17080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "stikbold-a-dodgeball-adventure",
@@ -11400,7 +17095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lost-ember",
@@ -11410,7 +17110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sonic-frontiers",
@@ -11420,7 +17125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.6,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "have-a-nice-death",
@@ -11430,7 +17140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "minecraft-dungeons",
@@ -11440,7 +17155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.7,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "love",
@@ -11450,7 +17170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "smoke-and-sacrifice",
@@ -11460,7 +17185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sparkle-2",
@@ -11470,7 +17200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "lego-harry-potter-collection",
@@ -11480,7 +17215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "coromon",
@@ -11490,7 +17230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tokyo-xanadu-ex",
@@ -11500,7 +17245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "quest-of-dungeons",
@@ -11510,7 +17260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "circuits",
@@ -11520,7 +17275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "empire-of-sin",
@@ -11530,7 +17290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.4,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "tails-of-iron",
@@ -11540,7 +17305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sniper-elite-v2-remastered",
@@ -11550,7 +17320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "disney-dreamlight-valley",
@@ -11560,7 +17335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "lego-builders-journey",
@@ -11570,7 +17350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "verlet-swing",
@@ -11580,7 +17365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "corridor-z",
@@ -11590,7 +17380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "blasphemous-2",
@@ -11600,7 +17395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "riot-civil-unrest",
@@ -11610,7 +17410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "out-there-edition",
@@ -11620,7 +17425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "7-billion-humans",
@@ -11630,7 +17440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "king-oddball",
@@ -11640,7 +17455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ender-lilies-quietus-of-the-knights",
@@ -11650,7 +17470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shift-happens",
@@ -11660,7 +17485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "capcom-arcade-2nd-stadium",
@@ -11670,7 +17500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "big-pharma",
@@ -11680,7 +17515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "plateup",
@@ -11690,7 +17530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sally-face",
@@ -11700,7 +17545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "neverout",
@@ -11710,7 +17560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-mario-kart",
@@ -11720,7 +17575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.5,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "the-great-ace-attorney-chronicles",
@@ -11730,7 +17590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.8,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "alwas-awakening",
@@ -11740,7 +17605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "energy-balance",
@@ -11750,7 +17620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "west-of-loathing",
@@ -11760,7 +17635,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "remothered-tormented-fathers",
@@ -11770,7 +17650,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mega-man-x-legacy-collection",
@@ -11780,7 +17665,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cris-tales",
@@ -11790,7 +17680,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "knight-squad",
@@ -11800,7 +17695,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "trials-rising",
@@ -11810,7 +17710,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "secret-files-tunguska",
@@ -11820,7 +17725,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pandemic-2",
@@ -11830,7 +17740,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "spirit-of-the-north",
@@ -11840,7 +17755,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "city-of-brass",
@@ -11850,7 +17770,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "candle",
@@ -11860,7 +17785,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-lego-movie-2-videogame",
@@ -11870,7 +17800,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "rpg-maker-mv",
@@ -11880,7 +17815,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "p4au",
@@ -11890,7 +17830,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "skatebird",
@@ -11900,7 +17845,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-book-of-unwritten-tales-2",
@@ -11910,7 +17860,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "draculas-legacy",
@@ -11920,7 +17875,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "surfingers",
@@ -11930,7 +17890,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "megadimension-neptunia-vii",
@@ -11940,7 +17905,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-raven-remastered",
@@ -11950,7 +17920,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "just-dance-2017",
@@ -11960,7 +17935,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ms-splosion-man",
@@ -11970,7 +17950,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "nier-automata-game-of-the-yorha-edition",
@@ -11980,7 +17965,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ruined-king",
@@ -11990,7 +17980,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "five-nights-at-freddys-4",
@@ -12000,7 +17995,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "jydge",
@@ -12010,7 +18010,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tormented-souls",
@@ -12020,7 +18025,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.1,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "mutazione",
@@ -12030,7 +18040,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "asphalt-9-legends",
@@ -12040,7 +18055,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "street-fighter-30th-anniversary-collection",
@@ -12050,7 +18070,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ethan-meteor-hunter",
@@ -12060,7 +18085,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "what-the-golf",
@@ -12070,7 +18100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-mario-3d-world",
@@ -12080,7 +18115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "innerspace",
@@ -12090,7 +18130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.1,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ys-viii-lacrimosa-of-dana",
@@ -12100,7 +18145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "vambrace-cold-soul",
@@ -12110,7 +18160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "monster-slayers",
@@ -12120,7 +18175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "astebreed",
@@ -12130,7 +18190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "a-normal-lost-phone",
@@ -12140,7 +18205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "leisure-suit-larry-wet-dreams-dont-dry",
@@ -12150,7 +18220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "scott-pilgrim-vs-the-world-the-game-complete-editi",
@@ -12160,7 +18235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "contra-anniversary-collection",
@@ -12170,7 +18250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "warhammer-40000-space-wolf",
@@ -12180,7 +18265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "uurnog-uurnlimited",
@@ -12190,7 +18280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "webbed",
@@ -12200,7 +18295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dreamscaper-2",
@@ -12210,7 +18310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "chained-echoes",
@@ -12220,7 +18325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dark-devotion",
@@ -12230,7 +18340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "the-binding-of-isaac-afterbirth",
@@ -12240,7 +18355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "007-first-light",
@@ -12250,7 +18370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.5,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "hokko-life",
@@ -12260,7 +18385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "grow-song-of-the-evertree",
@@ -12270,7 +18400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.7,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "realmyst-masterpiece-edition",
@@ -12280,7 +18415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "enigmatis-2-the-mists-of-ravenwood",
@@ -12290,7 +18430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cuphead-the-delicious-last-course",
@@ -12300,7 +18445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-silver-case",
@@ -12310,7 +18460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "last-stop",
@@ -12320,7 +18475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "creature-in-the-well",
@@ -12330,7 +18490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "forma8",
@@ -12340,7 +18505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "stray-gods-the-roleplaying-musical",
@@ -12350,7 +18520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "crisis-core-final-fantasy-vii-reunion",
@@ -12360,7 +18535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.8,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "mortal-kombat-1-2023",
@@ -12370,7 +18550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.8,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "alba-a-wildlife-adventure",
@@ -12380,7 +18565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "guns-gore-cannoli-2",
@@ -12390,7 +18580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "strange-horticulture",
@@ -12400,7 +18595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fractured-minds",
@@ -12410,7 +18610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lumines-remastered",
@@ -12420,7 +18625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "we-the-revolution",
@@ -12430,7 +18640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "if-my-heart-had-wings",
@@ -12440,7 +18655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "disgaea-5-alliance-of-vengeance",
@@ -12450,7 +18670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "everspace-2",
@@ -12460,7 +18685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pine-2",
@@ -12470,7 +18700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "carcassonne-2",
@@ -12480,7 +18715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hopiko",
@@ -12490,7 +18730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "persona-3-portable",
@@ -12500,7 +18745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "star-renegades",
@@ -12510,7 +18760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "peace-death",
@@ -12520,7 +18775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "life-is-strange-remastered",
@@ -12530,7 +18790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "oxenfree-ii-lost-signals",
@@ -12540,7 +18805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "v-i-e-w-f-i-n-d-e-r",
@@ -12550,7 +18820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "double-dragon",
@@ -12560,7 +18835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ghost-10",
@@ -12570,7 +18850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "thea-the-awakening",
@@ -12580,7 +18865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "letter-quest-remastered-2",
@@ -12590,7 +18880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "hell-pie",
@@ -12600,7 +18895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "needy-girl-overdose",
@@ -12610,7 +18910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "captain-toad-treasure-tracker",
@@ -12620,7 +18925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "disc-room-2",
@@ -12630,7 +18940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "air-conflicts-pacific-carriers",
@@ -12640,7 +18955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "coffin-dodgers",
@@ -12650,7 +18970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "grand-theft-auto-vice-city-the-definitive-edition",
@@ -12660,7 +18985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "the-long-journey-home",
@@ -12670,7 +19000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "castlevania",
@@ -12680,7 +19015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-deer-god",
@@ -12690,7 +19030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "haven-park",
@@ -12700,7 +19045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "no-more-heroes",
@@ -12710,7 +19060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "unruly-heroes",
@@ -12720,7 +19075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "beacon-pines",
@@ -12730,7 +19090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nightmares-from-the-deep-2-the-sirens-call-2",
@@ -12740,7 +19105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nidhogg-2",
@@ -12750,7 +19120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "omega-strikers",
@@ -12760,7 +19135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "cosmic-star-heroine",
@@ -12770,7 +19150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "keen-dreams",
@@ -12780,7 +19165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "narcos-rise-of-the-cartels",
@@ -12790,7 +19180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.7,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "risky-rescue",
@@ -12800,7 +19195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "timespinner",
@@ -12810,7 +19210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ghost-song",
@@ -12820,7 +19225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "she-sees-red",
@@ -12830,7 +19240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "demons-tilt",
@@ -12840,7 +19255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "severed",
@@ -12850,7 +19270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "flinthook",
@@ -12860,7 +19285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "clannad",
@@ -12870,7 +19300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shady-part-of-me",
@@ -12880,7 +19315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chicory-a-colorful-tale",
@@ -12890,7 +19330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "agent-a-a-puzzle-in-disguise",
@@ -12900,7 +19345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "yu-gi-oh-legacy-of-the-duelist",
@@ -12910,7 +19360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dysmantle",
@@ -12920,7 +19375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.1,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "liberated",
@@ -12930,7 +19390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tiny-troopers-joint-ops",
@@ -12940,7 +19405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-complex",
@@ -12950,7 +19420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-bunker",
@@ -12960,7 +19435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "zaccaria-pinball",
@@ -12970,7 +19450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "brawlout",
@@ -12980,7 +19465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kingdom-rush-frontiers",
@@ -12990,7 +19480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chants-of-sennaar",
@@ -13000,7 +19495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "arcade-archives-donkey-kong",
@@ -13010,7 +19510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "saints-row-the-third-the-full-package",
@@ -13020,7 +19525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "dungeon-escape",
@@ -13030,7 +19540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "poi",
@@ -13040,7 +19555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fantasy-strike",
@@ -13050,7 +19570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cyber-shadow",
@@ -13060,7 +19585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "reigns-game-of-thrones",
@@ -13070,7 +19600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "think-of-the-children",
@@ -13080,7 +19615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "arise-3",
@@ -13090,7 +19630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "windjammers-2",
@@ -13100,7 +19645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lost-horizon",
@@ -13110,7 +19660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.1,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "yet-another-zombie-defense-hd",
@@ -13120,7 +19675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "speed-brawl",
@@ -13130,7 +19690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "behold-the-kickmen",
@@ -13140,7 +19705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cursed-to-golf-2",
@@ -13150,7 +19720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-bug-butcher",
@@ -13160,7 +19735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "laraan",
@@ -13170,7 +19750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "murder-by-numbers",
@@ -13180,7 +19765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "atelier-ryza-ever-darkness-the-secret-hideout",
@@ -13190,7 +19780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "puyo-puyo-tetris",
@@ -13200,7 +19795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-meat-boy-forever",
@@ -13210,7 +19810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sparkle-zero",
@@ -13220,7 +19825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.8,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-last-spell",
@@ -13230,7 +19840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-tianding",
@@ -13240,7 +19855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "9-years-of-shadows",
@@ -13250,7 +19870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tennis-world-tour-2",
@@ -13260,7 +19885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "my-memory-of-us",
@@ -13270,7 +19900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "invector",
@@ -13280,7 +19915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "conan-chop-chop",
@@ -13290,7 +19930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bloo-kid-2",
@@ -13300,7 +19945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "nekopara-vol3",
@@ -13310,7 +19960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "wayout",
@@ -13320,7 +19975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "the-park",
@@ -13330,7 +19990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.0,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "exit-the-gungeon",
@@ -13340,7 +20005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tesla-vs-lovecraft",
@@ -13350,7 +20020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kill-the-bad-guy",
@@ -13360,7 +20035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shin-megami-tensei-iii-nocturne-hd-remaster",
@@ -13370,7 +20050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.2,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "death-coming",
@@ -13380,7 +20065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "kings-bounty-ii",
@@ -13390,7 +20080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "zenge",
@@ -13400,7 +20095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "wwe-2k18",
@@ -13410,7 +20110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "rebel-galaxy-outlaw",
@@ -13420,7 +20125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "rogue-aces",
@@ -13430,7 +20140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "onigiri",
@@ -13440,7 +20155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "anno-mutationem",
@@ -13450,7 +20170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "monster-boy-and-the-cursed-kingdom",
@@ -13460,7 +20185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "wheels-of-aurelia",
@@ -13470,7 +20200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pirate-pop-plus",
@@ -13480,7 +20215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "yonder-the-cloud-catcher-chronicles",
@@ -13490,7 +20230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.2,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "tumbleseed",
@@ -13500,7 +20245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "outlast-whistleblower",
@@ -13510,7 +20260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "fly-oclock",
@@ -13520,7 +20275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bramble-the-mountain-king",
@@ -13530,7 +20290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "unexplored",
@@ -13540,7 +20305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sengoku",
@@ -13550,7 +20320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "north",
@@ -13560,7 +20335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "a-jugglers-tale",
@@ -13570,7 +20350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dungeon-rushers",
@@ -13580,7 +20365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rolld",
@@ -13590,7 +20380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dynasty-warriors-8-xtreme-legends-complete-edition",
@@ -13600,7 +20395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "its-spring-again",
@@ -13610,7 +20410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mega-man-legacy-collection-2-2",
@@ -13620,7 +20425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tales-of-vesperia",
@@ -13630,7 +20440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.5,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "windbound",
@@ -13640,7 +20455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "one-more-dungeon",
@@ -13650,7 +20470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bad-dream-coma",
@@ -13660,7 +20485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-wonderful-101-remastered",
@@ -13670,7 +20500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "blazblue-cross-tag-battle",
@@ -13680,7 +20515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "palia",
@@ -13690,7 +20530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "cozy-grove",
@@ -13700,7 +20545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "de-blob-2",
@@ -13710,7 +20560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "football-manager-2020-touch",
@@ -13720,7 +20575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "gungrave-gore",
@@ -13730,7 +20590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "stranger-things-3-the-game",
@@ -13740,7 +20605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "life-goes-on-done-to-death",
@@ -13750,7 +20620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sunblaze",
@@ -13760,7 +20635,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-longing",
@@ -13770,7 +20650,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "five-dates",
@@ -13780,7 +20665,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "star-wars-outlaws",
@@ -13790,7 +20680,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.3,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "star-wars-episode-i-racer-2",
@@ -13800,7 +20695,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "animal-well",
@@ -13810,7 +20710,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "boyfriend-dungeon",
@@ -13820,7 +20725,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "a-memoir-blue",
@@ -13830,7 +20740,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "akibas-trip-undead-undressed-2",
@@ -13840,7 +20755,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "nine-sols",
@@ -13850,7 +20770,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "super-toy-cars",
@@ -13860,7 +20785,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "beyond-a-steel-sky",
@@ -13870,7 +20800,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.1,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "lost-in-play",
@@ -13880,7 +20815,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "rabi-ribi",
@@ -13890,7 +20830,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "creepy-tale",
@@ -13900,7 +20845,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "blazing-beaks",
@@ -13910,7 +20860,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "eiyuden-chronicle-rising",
@@ -13920,7 +20875,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "daemon-x-machina",
@@ -13930,7 +20890,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-hong-kong-massacre",
@@ -13940,7 +20905,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pang-adventures",
@@ -13950,7 +20920,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "island-saver",
@@ -13960,7 +20935,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.6,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "beyond-blue",
@@ -13970,7 +20950,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pinball-fx",
@@ -13980,7 +20965,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "next-up-hero",
@@ -13990,7 +20980,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tokyo-dark",
@@ -14000,7 +20995,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "thymesia",
@@ -14010,7 +21010,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "zombillie",
@@ -14020,7 +21025,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kitten-squad",
@@ -14030,7 +21040,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bloodroots",
@@ -14040,7 +21055,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "warriors-orochi-3-ultimate",
@@ -14050,7 +21070,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "flynn-son-of-crimson",
@@ -14060,7 +21085,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "unsighted",
@@ -14070,7 +21100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dragon-quest-xi-s-echoes-of-an-elusive-age-definit",
@@ -14080,7 +21115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.3,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "epic-clicker-journey",
@@ -14090,7 +21130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "realpolitiks",
@@ -14100,7 +21145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "one-piece-pirate-warriors-4",
@@ -14110,7 +21160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "case-animatronics",
@@ -14120,7 +21175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "degrees-of-separation",
@@ -14130,7 +21190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lets-build-a-zoo",
@@ -14140,7 +21205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "life-is-strange-before-the-storm-remastered",
@@ -14150,7 +21220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "football-manager-2019",
@@ -14160,7 +21235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sakuna-of-rice-and-ruin",
@@ -14170,7 +21250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "omensight",
@@ -14180,7 +21265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tomb-raider-i-iii-remastered",
@@ -14190,7 +21280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.9,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "lacuna-a-sci-fi-noir-adventure",
@@ -14200,7 +21295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "digimon-story-cyber-sleuth-complete-edition",
@@ -14210,7 +21310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "zenith",
@@ -14220,7 +21325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "defunct",
@@ -14230,7 +21340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "songbringer",
@@ -14240,7 +21355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "half-dead",
@@ -14250,7 +21370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "1979-revolution-black-friday",
@@ -14260,7 +21385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "monster-hunter-stories-2-wings-of-ruin",
@@ -14270,7 +21400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "disjunction",
@@ -14280,7 +21415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pokemon-snap",
@@ -14290,7 +21430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "mahjong-deluxe-3",
@@ -14300,7 +21445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dodgeball-academia",
@@ -14310,7 +21460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "warhammer-40000-boltgun",
@@ -14320,7 +21475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nba-2k22",
@@ -14330,7 +21490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "card-shark",
@@ -14340,7 +21505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.6,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "ember",
@@ -14350,7 +21520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "neo-the-world-ends-with-you",
@@ -14360,7 +21535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "air-conflicts-secret-wars-2",
@@ -14370,7 +21550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-mahjong-huntress",
@@ -14380,7 +21565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "just-dance-2019",
@@ -14390,7 +21580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "garden-story",
@@ -14400,7 +21595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "shantae-half-genie-hero-ultimate-edition",
@@ -14410,7 +21610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "my-time-at-sandrock",
@@ -14420,7 +21625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.7,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "shadow-blade-reload",
@@ -14430,7 +21640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-wild-at-heart",
@@ -14440,7 +21655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "a-little-to-the-left",
@@ -14450,7 +21670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "phantom-brave-pc",
@@ -14460,7 +21685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "help-will-come-tomorrow",
@@ -14470,7 +21700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "trivial-pursuit-live",
@@ -14480,7 +21715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "actual-sunlight",
@@ -14490,7 +21730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-jackbox-party-pack-8",
@@ -14500,7 +21745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sinner-sacrifice-for-redemption",
@@ -14510,7 +21760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "steinsgate-elite",
@@ -14520,7 +21775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-house-in-fata-morgana",
@@ -14530,7 +21790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "battle-group-2",
@@ -14540,7 +21805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bloons-td-5",
@@ -14550,7 +21820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shin-megami-tensei-v",
@@ -14560,7 +21835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bomb-rush-cyberfunk",
@@ -14570,7 +21850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "suicide-guy",
@@ -14580,7 +21865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mimpi-dreams",
@@ -14590,7 +21880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "knights-and-bikes",
@@ -14600,7 +21895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mega-man-x-legacy-collection-2",
@@ -14610,7 +21910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "castlevania-advance-collection",
@@ -14620,7 +21925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "safety-first",
@@ -14630,7 +21940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "warhammer-quest",
@@ -14640,7 +21955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ohsir-the-hollywood-roast",
@@ -14650,7 +21970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "crash-drive-2",
@@ -14660,7 +21985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "leisure-suit-larry-wet-dreams-dry-twice",
@@ -14670,7 +22000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "resident-evil-zero",
@@ -14680,7 +22015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.9,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "summer-in-mara",
@@ -14690,7 +22030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "attack-on-titan-2",
@@ -14700,7 +22045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.2,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "mainlining",
@@ -14710,7 +22060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "littlewood",
@@ -14720,7 +22075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-spectrum-retreat",
@@ -14730,7 +22090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-heroes-trails-of-cold-steel-iii",
@@ -14740,7 +22105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.7,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-missing-jj-macfield-and-the-island-of-memories",
@@ -14750,7 +22120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "project-triangle-strategy",
@@ -14760,7 +22135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "my-friend-peppa-pig",
@@ -14770,7 +22150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "merchant-of-the-skies",
@@ -14780,7 +22165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "silver-chains",
@@ -14790,7 +22180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mana-spark",
@@ -14800,7 +22195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "riverbond",
@@ -14810,7 +22210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nba-2k-playgrounds-2",
@@ -14820,7 +22225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "starlink-battle-for-atlas-2",
@@ -14830,7 +22240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "akane",
@@ -14840,7 +22255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-plucky-squire",
@@ -14850,7 +22270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "demon-turf",
@@ -14860,7 +22285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-binding-of-isaac-repentance",
@@ -14870,7 +22300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.2,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-settlers-alliance",
@@ -14880,7 +22315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "this-strange-realm-of-mine",
@@ -14890,7 +22330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "swarmriders",
@@ -14900,7 +22345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "scheming-through-the-zombie-apocalypse-the-beginni",
@@ -14910,7 +22360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kirby-adventure",
@@ -14920,7 +22375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "death-mark",
@@ -14930,7 +22390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.7,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "octahedron",
@@ -14940,7 +22405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rad-rodgers",
@@ -14950,7 +22420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "my-brother-rabbit",
@@ -14960,7 +22435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "farm-together",
@@ -14970,7 +22450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "mosaic",
@@ -14980,7 +22465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "storyteller-2",
@@ -14990,7 +22480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "undead-horde",
@@ -15000,7 +22495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sword-art-online-hollow-realization-deluxe-edition",
@@ -15010,7 +22510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "football-manager-2022",
@@ -15020,7 +22525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dies-irae-amantes-amentes",
@@ -15030,7 +22540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "super-inefficient-golf",
@@ -15040,7 +22555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "i-am-setsuna",
@@ -15050,7 +22570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "when-the-past-was-around",
@@ -15060,7 +22585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "octopath-traveller-2",
@@ -15070,7 +22600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-house-of-da-vinci",
@@ -15080,7 +22615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "excitebike",
@@ -15090,7 +22630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "revita",
@@ -15100,7 +22645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "masquerada-songs-and-shadows",
@@ -15110,7 +22660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "wytchwood",
@@ -15120,7 +22675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "disney-speedstorm",
@@ -15130,7 +22690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "rise-of-insanity",
@@ -15140,7 +22705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "venba",
@@ -15150,7 +22720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "unto-the-end",
@@ -15160,7 +22735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "endling",
@@ -15170,7 +22750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "just-dance-2018",
@@ -15180,7 +22765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "asterix-obelix-xxl-romastered",
@@ -15190,7 +22780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "just-shapes-beats",
@@ -15200,7 +22795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "standby",
@@ -15210,7 +22810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chaoschild-2",
@@ -15220,7 +22825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.3,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-world-next-door",
@@ -15230,7 +22840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "garou-mark-of-the-wolves",
@@ -15240,7 +22855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "the-great-perhaps",
@@ -15250,7 +22870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "slay-the-princess",
@@ -15260,7 +22885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "power-rangers-battle-for-the-grid",
@@ -15270,7 +22900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bombing-busters",
@@ -15280,7 +22915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "jump-king",
@@ -15290,7 +22930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "state-of-anarchy-master-of-mayhem",
@@ -15300,7 +22945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pumped-bmx-pro",
@@ -15310,7 +22960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "wilmots-warehouse",
@@ -15320,7 +22975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "samurai-shodown-ii",
@@ -15330,7 +22990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "legend-of-kay-anniversary",
@@ -15340,7 +23005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bug-fables",
@@ -15350,7 +23020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ys-ix-monstrum-nox",
@@ -15360,7 +23035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "vaporum",
@@ -15370,7 +23050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pure-pool",
@@ -15380,7 +23065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-long-reach",
@@ -15390,7 +23080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "new-tales-from-the-borderlands",
@@ -15400,7 +23095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "hidden-through-time",
@@ -15410,7 +23110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "riptide-gp-renegade",
@@ -15420,7 +23125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "kill-la-kill-if",
@@ -15430,7 +23140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "young-souls",
@@ -15440,7 +23155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "evil-dead-the-game",
@@ -15450,7 +23170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.9,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "beholder-3",
@@ -15460,7 +23185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bot-vice",
@@ -15470,7 +23200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "panzer-dragoon-2",
@@ -15480,7 +23215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "bridge-constructor-the-walking-dead",
@@ -15490,7 +23230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "runbow",
@@ -15500,7 +23245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cinders",
@@ -15510,7 +23260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "roombo-first-blood",
@@ -15520,7 +23275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "strike-suit-zero-directors-cut",
@@ -15530,7 +23290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-almost-gone",
@@ -15540,7 +23305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shu",
@@ -15550,7 +23320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "de-blob",
@@ -15560,7 +23335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "gigantic-army",
@@ -15570,7 +23350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "minute-of-islands",
@@ -15580,7 +23365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ironcast",
@@ -15590,7 +23380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "asterix-obelix-xxl-2",
@@ -15600,7 +23395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "no-more-heroes-2-desperate-struggle",
@@ -15610,7 +23410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.9,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "souldiers",
@@ -15620,7 +23425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-next-penelope",
@@ -15630,7 +23440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "magicat",
@@ -15640,7 +23455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "spongebob-squarepants-the-cosmic-shake",
@@ -15650,7 +23470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "toby-the-secret-mine",
@@ -15660,7 +23485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "quest-hunter",
@@ -15670,7 +23500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "terratech",
@@ -15680,7 +23515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.2,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "reanimal",
@@ -15690,7 +23530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "tangle-tower",
@@ -15700,7 +23545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sky-force-reloaded",
@@ -15710,7 +23560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "alfred-hitchcock-vertigo",
@@ -15720,7 +23575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "my-hero-ones-justice",
@@ -15730,7 +23590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "castle-crashers-remastered",
@@ -15740,7 +23605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.2,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "outer-wilds-echoes-of-the-eye",
@@ -15750,7 +23620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "super-mario-all-stars-1993",
@@ -15760,7 +23635,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "reverse-crawl",
@@ -15770,7 +23650,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "wrc-8-fia-world-rally-championship",
@@ -15780,7 +23665,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tcheco-in-the-castle-of-lucio",
@@ -15790,7 +23680,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sparklite",
@@ -15800,7 +23695,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.9,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "supermarket-shriek",
@@ -15810,7 +23710,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "hive-jump",
@@ -15820,7 +23725,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-last-blade",
@@ -15830,7 +23740,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "axiom-verge-2",
@@ -15840,7 +23755,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "glass-masquerade-2-illusions",
@@ -15850,7 +23770,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "feather",
@@ -15860,7 +23785,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "chime-sharp",
@@ -15870,7 +23800,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "peglin",
@@ -15880,7 +23815,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "who-pressed-mute-on-uncle-marcus",
@@ -15890,7 +23830,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.9,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "children-of-zodiarcs",
@@ -15900,7 +23845,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "swordbreaker-the-game",
@@ -15910,7 +23860,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rpg-asdivine-hearts",
@@ -15920,7 +23875,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "zhong-guo-shi-jia-chang",
@@ -15930,7 +23890,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mega-man-zerozx-legacy-collection",
@@ -15940,7 +23905,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "football-manager-touch-2018",
@@ -15950,7 +23920,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "steinsgate-0",
@@ -15960,7 +23935,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "kingdom-hearts-melody-of-memory",
@@ -15970,7 +23950,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.3,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "slayaway-camp-butchers-cut",
@@ -15980,7 +23965,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "perception",
@@ -15990,7 +23980,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "neva-2",
@@ -16000,7 +23995,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "double-kick-heroes",
@@ -16010,7 +24010,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "skater-xl",
@@ -16020,7 +24025,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shut-eye",
@@ -16030,7 +24040,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "shantae-and-the-seven-sirens",
@@ -16040,7 +24055,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-friends-of-ringo-ishikawa",
@@ -16050,7 +24070,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "little-nightmares-iii",
@@ -16060,7 +24085,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "fear-effect-sedna",
@@ -16070,7 +24100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "animal-super-squad",
@@ -16080,7 +24115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "grand-theft-auto-the-trilogy-the-definitive-editio",
@@ -16090,7 +24130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "moero-chronicle-2",
@@ -16100,7 +24145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "archvale",
@@ -16110,7 +24160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "legrand-legacy",
@@ -16120,7 +24175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "snk-40th-anniversary-collection",
@@ -16130,7 +24190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "grandia-ii-anniversary-edition",
@@ -16140,7 +24205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-persistence",
@@ -16150,7 +24220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "anima-gate-of-memories",
@@ -16160,7 +24235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.6,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "lost-words-beyond-the-page",
@@ -16170,7 +24250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "another-lost-phone-lauras-story",
@@ -16180,7 +24265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sorry-james",
@@ -16190,7 +24280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dont-die-mr-robot",
@@ -16200,7 +24295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "golf-club-wasteland",
@@ -16210,7 +24310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.4,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "feudal-alloy",
@@ -16220,7 +24325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "my-hero-ultra-rumble",
@@ -16230,7 +24340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "opus-the-day-we-found-earth",
@@ -16240,7 +24355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "rollercoaster-tycoon-3-complete-edition",
@@ -16250,7 +24370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.0,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pixark",
@@ -16260,7 +24385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "underworld-ascendant",
@@ -16270,7 +24400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-castlevania-iv",
@@ -16280,7 +24415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "strikey-sisters",
@@ -16290,7 +24430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tchia",
@@ -16300,7 +24445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.8,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "twinkle-star-sprites",
@@ -16310,7 +24460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "just-dance-2020",
@@ -16320,7 +24475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-lions-song-2",
@@ -16330,7 +24490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.5,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "olija",
@@ -16340,7 +24505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "oninaki",
@@ -16350,7 +24520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.2,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "music-racer",
@@ -16360,7 +24535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "captain-tsubasa-rise-of-new-champions",
@@ -16370,7 +24550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "omg-zombies",
@@ -16380,7 +24565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "just-ignore-them",
@@ -16390,7 +24580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "one-night-stand",
@@ -16400,7 +24595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "demon-slayer-kimetsu-no-yaiba-the-hinokami-chronic",
@@ -16410,7 +24610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "keywe",
@@ -16420,7 +24625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "inversus",
@@ -16430,7 +24640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "skytime",
@@ -16440,7 +24655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tt-isle-of-man",
@@ -16450,7 +24670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.8,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "troubleshooter",
@@ -16460,7 +24685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "foregone",
@@ -16470,7 +24700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "no-more-heroes-3",
@@ -16480,7 +24715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "those-who-remain",
@@ -16490,7 +24730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.4,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "chromagun",
@@ -16500,7 +24745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bladed-fury",
@@ -16510,7 +24760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "bloodstained-curse-of-the-moon-2",
@@ -16520,7 +24775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "xeno-crisis-2",
@@ -16530,7 +24790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.7,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "lego-2k-drive",
@@ -16540,7 +24805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.3,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "operencia-the-stolen-sun",
@@ -16550,7 +24820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "umurangi-generation",
@@ -16560,7 +24835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "one-eyed-kutkh",
@@ -16570,7 +24850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "zombie-driver",
@@ -16580,7 +24865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nba-2k23",
@@ -16590,7 +24880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "typoman",
@@ -16600,7 +24895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "monument-valley-panoramic-edition",
@@ -16610,7 +24910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "irisfall",
@@ -16620,7 +24925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "xiii-remake",
@@ -16630,7 +24940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-25th-ward-the-silver-case",
@@ -16640,7 +24955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "lethis-path-of-progress",
@@ -16650,7 +24970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "astral-ascent-2",
@@ -16660,7 +24985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "yono-and-the-celestial-elephants",
@@ -16670,7 +25000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "job-the-leprechaun",
@@ -16680,7 +25015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cast-of-the-seven-godsends-redux",
@@ -16690,7 +25030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "space-warlord-organ-trading-simulator",
@@ -16700,7 +25045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "later-alligator",
@@ -16710,7 +25060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bad-dream-fever",
@@ -16720,7 +25075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "matchpoint-tennis-championships",
@@ -16730,7 +25090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "spells-secrets",
@@ -16740,7 +25105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mouse-3",
@@ -16750,7 +25120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "adams-venture-origins",
@@ -16760,7 +25135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "gods-will-fall",
@@ -16770,7 +25150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.3,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "gurgamoth",
@@ -16780,7 +25165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bear-and-breakfast",
@@ -16790,7 +25180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ice-climber",
@@ -16800,7 +25195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "grand-theft-auto-iii-the-definitive-edition",
@@ -16810,7 +25210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "neversong",
@@ -16820,7 +25225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hoa",
@@ -16830,7 +25240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ea-sports-fc-24",
@@ -16840,7 +25255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-mutant-alien-assault",
@@ -16850,7 +25270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "flashback-1992",
@@ -16860,7 +25285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "treadnauts",
@@ -16870,7 +25300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "pixel-gladiator",
@@ -16880,7 +25315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ben-10-power-trip",
@@ -16890,7 +25330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.6,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "the-eternal-castle-remastered",
@@ -16900,7 +25345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fuser",
@@ -16910,7 +25360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "bravely-default-ii",
@@ -16920,7 +25375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "7th-sector",
@@ -16930,7 +25390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "doom-ii-classic",
@@ -16940,7 +25405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "vampire-the-masquerade-swansong",
@@ -16950,7 +25420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "9-monkeys-of-shaolin",
@@ -16960,7 +25435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "mechanika",
@@ -16970,7 +25450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "samurai-jack-battle-through-time",
@@ -16980,7 +25465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "life-is-strange-double-exposure",
@@ -16990,7 +25480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "mighty-goose",
@@ -17000,7 +25495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "thief-of-thieves-season-one",
@@ -17010,7 +25510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ninja-gaiden-3",
@@ -17020,7 +25525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "inside-my-radio",
@@ -17030,7 +25540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "foretales",
@@ -17040,7 +25555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "sherlock-holmes-the-awakened-2",
@@ -17050,7 +25570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "children-of-silentown",
@@ -17060,7 +25585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "a-space-for-the-unbound",
@@ -17070,7 +25600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pikmin",
@@ -17080,7 +25615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "anarcute",
@@ -17090,7 +25630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "football-manager-2023",
@@ -17100,7 +25645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "edna-harvey-the-breakout-anniversary-edition",
@@ -17110,7 +25660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shape-of-the-world",
@@ -17120,7 +25675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "infernax",
@@ -17130,7 +25690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "happy-game-2",
@@ -17140,7 +25705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "my-big-sister",
@@ -17150,7 +25720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "atelier-ryza-2-lost-legends-the-secret-fairy",
@@ -17160,7 +25735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.4,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "risk",
@@ -17170,7 +25750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "shovel-knight-specter-of-torment",
@@ -17180,7 +25765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-red-lantern",
@@ -17190,7 +25780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "secret-files-2-puritas-cordis",
@@ -17200,7 +25795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "chenso-club",
@@ -17210,7 +25810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "clusterpuck-99",
@@ -17220,7 +25825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lost-sphear",
@@ -17230,7 +25840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "bury-me-my-love",
@@ -17240,7 +25855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kitaria-fables",
@@ -17250,7 +25870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "naruto-shippuden-ultimate-ninja-storm-trilogy",
@@ -17260,7 +25885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "dokuro",
@@ -17270,7 +25900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "storm-in-a-teacup",
@@ -17280,7 +25915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "doom-destiny",
@@ -17290,7 +25930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.9,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "eagle-island",
@@ -17300,7 +25945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "snakeybus",
@@ -17310,7 +25960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "necrobarista",
@@ -17320,7 +25975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "shakedown-hawaii",
@@ -17330,7 +25990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "ai-the-somnium-files-nirvana-initiative",
@@ -17340,7 +26005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "sea-salt",
@@ -17350,7 +26020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kaze-and-the-wild-masks",
@@ -17360,7 +26035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mundaun",
@@ -17370,7 +26050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "jack-move",
@@ -17380,7 +26065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "galaxy-of-pen-paper",
@@ -17390,7 +26080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "streets-of-red-devils-dare-deluxe-2",
@@ -17400,7 +26095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "graven-2",
@@ -17410,7 +26110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.8,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "batman-the-enemy-within-episode-1",
@@ -17420,7 +26125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "disgaea-4-complete",
@@ -17430,7 +26140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "helheim-hassle",
@@ -17440,7 +26155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "disney-classic-games-aladdin-and-the-lion-king",
@@ -17450,7 +26170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ministry-of-broadcast",
@@ -17460,7 +26185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "phogs",
@@ -17470,7 +26200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "yaga",
@@ -17480,7 +26215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "access-denied",
@@ -17490,7 +26230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "vigil-the-longest-night",
@@ -17500,7 +26245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "metamorphosis-2",
@@ -17510,7 +26260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "away-journey-to-the-unexpected",
@@ -17520,7 +26275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shadows-2-perfidia",
@@ -17530,7 +26290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "super-mario-bros-the-lost-levels",
@@ -17540,7 +26305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ace-of-seafood",
@@ -17550,7 +26320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.8,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "minecraft-legends",
@@ -17560,7 +26335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 11.1,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "the-mummy-demastered",
@@ -17570,7 +26350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "shuyan-saga",
@@ -17580,7 +26365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.6,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "use-your-words",
@@ -17590,7 +26380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "beasts-of-maravilla-island",
@@ -17600,7 +26395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "phantaruk",
@@ -17610,7 +26410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "a-robot-named-fight",
@@ -17620,7 +26425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "potion-permit",
@@ -17630,7 +26440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "baldurs-gate-dark-alliance",
@@ -17640,7 +26455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.8,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "red-death",
@@ -17650,7 +26470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "no-one-lives-under-the-lighthouse",
@@ -17660,7 +26485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "skullgirls-2nd-encore",
@@ -17670,7 +26500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tunche",
@@ -17680,7 +26515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "tennis-in-the-face",
@@ -17690,7 +26530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "demolish-build-2018",
@@ -17700,7 +26545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-heroes-trails-of-cold-steel-iv",
@@ -17710,7 +26560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.1,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "double-dragon-ii",
@@ -17720,7 +26575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "lego-bricktales",
@@ -17730,7 +26590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "secret-files-3",
@@ -17740,7 +26605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "jojos-bizarre-adventure-all-star-battle-r",
@@ -17750,7 +26620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "freaky-awesome",
@@ -17760,7 +26635,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kunai-2",
@@ -17770,7 +26650,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-last-faith",
@@ -17780,7 +26665,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "crush-your-enemies",
@@ -17790,7 +26680,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "stela",
@@ -17800,7 +26695,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "moncage",
@@ -17810,7 +26710,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-bards-tale-remastered-and-resnarkled",
@@ -17820,7 +26725,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "another-crabs-treasure",
@@ -17830,7 +26740,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "bertram-fiddle-episode-1",
@@ -17840,7 +26755,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "overland",
@@ -17850,7 +26770,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hell-is-other-demons",
@@ -17860,7 +26785,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sword-art-online-alicization-lycoris",
@@ -17870,7 +26800,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.7,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-low-road",
@@ -17880,7 +26815,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "super-star-path",
@@ -17890,7 +26830,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "insurmountable",
@@ -17900,7 +26845,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "bio-inc-redemption",
@@ -17910,7 +26860,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "melty-blood-type-lumina",
@@ -17920,7 +26875,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-infectious-madness-of-doctor-dekker",
@@ -17930,7 +26890,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "joggernauts",
@@ -17940,7 +26905,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "masters-of-anima",
@@ -17950,7 +26920,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "ovivo",
@@ -17960,7 +26935,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "nexomon-extinction",
@@ -17970,7 +26950,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "agatha-christie-hercule-poirot-the-first-cases",
@@ -17980,7 +26965,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "opus-rocket-of-whispers",
@@ -17990,7 +26980,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "risk-of-rain-returns",
@@ -18000,7 +26995,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "minecraft-story-mode-s2",
@@ -18010,7 +27010,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "draw-a-stickman-epic-2",
@@ -18020,7 +27025,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kathy-rain-directors-cut",
@@ -18030,7 +27040,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "little-orpheus",
@@ -18040,7 +27055,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mars-horizon",
@@ -18050,7 +27070,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "quell-memento",
@@ -18060,7 +27085,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "contra-rogue-corps",
@@ -18070,7 +27100,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "samurai-shodown-neogeo-collection",
@@ -18080,7 +27115,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "madison",
@@ -18090,7 +27130,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "my-hero-ones-justice-2",
@@ -18100,7 +27145,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.9,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "one-piece-odyssey",
@@ -18110,7 +27160,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.7,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "pikmin-3",
@@ -18120,7 +27175,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "little-witch-in-the-woods",
@@ -18130,7 +27190,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "deadly-premonition-2-a-blessing-in-disguise",
@@ -18140,7 +27205,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.4,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "little-kitty-big-city",
@@ -18150,7 +27220,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.0,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "fifa-23-2",
@@ -18160,7 +27235,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pikmin-2",
@@ -18170,7 +27250,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "monopoly",
@@ -18180,7 +27265,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "squidlit",
@@ -18190,7 +27280,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "source-of-madness",
@@ -18200,7 +27295,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "castaway-paradise",
@@ -18210,7 +27310,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.0,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "rogue-trooper-redux",
@@ -18220,7 +27325,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-bluecoats-north-south",
@@ -18230,7 +27340,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "super-monkey-ball-banana-mania",
@@ -18240,7 +27355,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "puyo-puyo-tetris-2",
@@ -18250,7 +27370,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "demetrios-the-big-cynical-adventure",
@@ -18260,7 +27385,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "thronefall",
@@ -18270,7 +27400,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fatal-fury-special",
@@ -18280,7 +27415,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "suicide-guy-sleepin-deeply",
@@ -18290,7 +27430,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "semblance",
@@ -18300,7 +27445,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "stormworks-build-and-rescue",
@@ -18310,7 +27460,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "has-been-heroes",
@@ -18320,7 +27475,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "western-1849-reloaded",
@@ -18330,7 +27490,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "croixleur-sigma",
@@ -18340,7 +27505,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "i-am-dead",
@@ -18350,7 +27520,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "windscape",
@@ -18360,7 +27535,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "melatonin",
@@ -18370,7 +27550,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "islets",
@@ -18380,7 +27565,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.6,
+  "spec": {
+   "cpu": "Intel Core i7-10700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "bohemian-killing",
@@ -18390,7 +27580,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "stern-pinball-arcade",
@@ -18400,7 +27595,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fatal-frame-project-zero-maiden-of-black-water",
@@ -18410,7 +27610,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "samurai-shodown",
@@ -18420,7 +27625,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.0,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "big-crown-showdown",
@@ -18430,7 +27640,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "double-cross",
@@ -18440,7 +27655,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "big-drunk-satanic-massacre",
@@ -18450,7 +27670,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "6180-the-moon",
@@ -18460,7 +27685,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "omen-exitio-plague",
@@ -18470,7 +27700,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "spectrum",
@@ -18480,7 +27715,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "undungeon-2",
@@ -18490,7 +27730,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dandy-ace",
@@ -18500,7 +27745,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "sunset-riders",
@@ -18510,7 +27760,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "airborne-kingdom",
@@ -18520,7 +27775,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "super-blood-hockey",
@@ -18530,7 +27790,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hypercharge-unboxed",
@@ -18540,7 +27805,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "arcade-spirits",
@@ -18550,7 +27820,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dungreed",
@@ -18560,7 +27835,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "secret-files-sam-peters",
@@ -18570,7 +27850,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.6,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "slice-dice-rice",
@@ -18580,7 +27865,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "astria-ascending",
@@ -18590,7 +27880,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "save-the-ninja-clan",
@@ -18600,7 +27895,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "lost-horizon-2",
@@ -18610,7 +27910,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "megaquarium",
@@ -18620,7 +27925,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "elliot-quest",
@@ -18630,7 +27940,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mars-or-die",
@@ -18640,7 +27955,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "mxgp3",
@@ -18650,7 +27970,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-king-of-fighters-2000",
@@ -18660,7 +27985,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "boomerang-x-2",
@@ -18670,7 +28000,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "robothorium",
@@ -18680,7 +28015,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dungeon-warfare",
@@ -18690,7 +28030,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-fall-part-2-unbound",
@@ -18700,7 +28045,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "paradox-soul",
@@ -18710,7 +28060,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "downward",
@@ -18720,7 +28075,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "balan-wonderworld",
@@ -18730,7 +28090,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1050 Ti (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "thank-goodness-youre-here",
@@ -18740,7 +28105,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 8.8,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "inertial-drift",
@@ -18750,7 +28120,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-alto-collection",
@@ -18760,7 +28135,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "police-simulator-patrol-officers",
@@ -18770,7 +28150,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.0,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "alex-kidd-in-miracle-world-dx",
@@ -18780,7 +28165,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "amnesia-collection",
@@ -18790,7 +28180,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.8,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "3000th-duel",
@@ -18800,7 +28195,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR5"
+  }
  },
  {
   "id": "tennis-world-tour",
@@ -18810,7 +28210,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.7,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "legend-of-mana",
@@ -18820,7 +28225,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "yu-gi-oh-legacy-of-the-duelist-link-evolution",
@@ -18830,7 +28240,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.7,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "once-upon-a-jester",
@@ -18840,7 +28255,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-exit-8",
@@ -18850,7 +28270,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "please-dont-touch-anything-3d",
@@ -18860,7 +28285,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chronos-before-the-ashes",
@@ -18870,7 +28300,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "super-mega-baseball-3",
@@ -18880,7 +28315,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "down-in-bermuda",
@@ -18890,7 +28330,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "chrono-cross-the-radical-dreamers-remaster",
@@ -18900,7 +28345,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.4,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "80s-overdrive",
@@ -18910,7 +28360,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "valkyrie-elysium",
@@ -18920,7 +28375,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 9.9,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5700X (8 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "lil-gator-game",
@@ -18930,7 +28390,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-station",
@@ -18940,7 +28405,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "the-aquatic-adventure-of-the-last-human",
@@ -18950,7 +28420,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nickelodeon-kart-racers-2-grand-prix",
@@ -18960,7 +28435,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "spirit-hunter-ng",
@@ -18970,7 +28450,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "fairy-fencer-f-advent-dark-force",
@@ -18980,7 +28465,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5700 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "flipping-death",
@@ -18990,7 +28480,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "nuts",
@@ -19000,7 +28495,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "heartslash",
@@ -19010,7 +28510,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "out-of-the-box",
@@ -19020,7 +28525,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fuga-melodies-of-steel",
@@ -19030,7 +28540,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 6.7,
+  "spec": {
+   "cpu": "Intel Core i5-9400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "aeterna-noctis",
@@ -19040,7 +28555,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "tiny-barbarian-dx",
@@ -19050,7 +28570,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "arkham-horror-mothers-embrace",
@@ -19060,7 +28585,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.8,
+  "spec": {
+   "cpu": "AMD Ryzen 5 7600 (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "coffee-crisis",
@@ -19070,7 +28600,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "no-thing",
@@ -19080,7 +28615,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-inner-world-the-last-wind-monk",
@@ -19090,7 +28630,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "wrc-9",
@@ -19100,7 +28645,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.0,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2070 (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "river-city-girls-2",
@@ -19110,7 +28660,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 10.1,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 Super (6 GB)",
+   "ram": "32 GB DDR4"
+  }
  },
  {
   "id": "tactics-ogre-reborn",
@@ -19120,7 +28675,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "cobra-kai-the-karate-kid-saga-continues",
@@ -19130,7 +28690,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-legend-of-dark-witch",
@@ -19140,7 +28705,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 14.7,
+  "spec": {
+   "cpu": "Intel Core i7-11700 (8 núcleos)",
+   "gpu": "AMD Radeon RX 6650 XT (8 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "bud-spencer-terence-hill-slaps-and-beans",
@@ -19150,7 +28720,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "el-shaddai",
@@ -19160,7 +28735,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 5 5500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "trine-5-a-clockwork-conspiracy",
@@ -19170,7 +28750,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "pillar",
@@ -19180,7 +28765,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "awe",
@@ -19190,7 +28780,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dark-nights-with-poe-and-munro",
@@ -19200,7 +28795,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 7.6,
+  "spec": {
+   "cpu": "AMD Ryzen 7 5800X (8 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 3050 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "dude-stop",
@@ -19210,7 +28810,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.0,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-caligula-effect-overdose",
@@ -19220,7 +28825,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "time-loader",
@@ -19230,7 +28840,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "dont-knock-twice",
@@ -19240,7 +28855,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "gonner2",
@@ -19250,7 +28870,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "voice-of-cards-the-isle-dragon-roars",
@@ -19260,7 +28885,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "undying-2",
@@ -19270,7 +28900,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.6,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "mugsters",
@@ -19280,7 +28915,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sonic-origins",
@@ -19290,7 +28930,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "labyrinth-city-pierre-the-maze-detective",
@@ -19300,7 +28945,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tandem-a-tale-of-shadows",
@@ -19310,7 +28960,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tomoyo-after-its-a-wonderful-life-english-edition",
@@ -19320,7 +28975,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "wrc-10-fia-world-rally-championship",
@@ -19330,7 +28990,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 13.2,
+  "spec": {
+   "cpu": "Intel Core i5-13400F (10 núcleos)",
+   "gpu": "AMD Radeon RX 6600 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-keep",
@@ -19340,7 +29005,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "getsufumaden-undying-moon",
@@ -19350,7 +29020,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dead-or-school",
@@ -19360,7 +29035,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "kirby-64-the-crystal-shards-2000",
@@ -19370,7 +29050,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-witchs-house-mv",
@@ -19380,7 +29065,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.4,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "digimon-survive",
@@ -19390,7 +29080,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 2.7,
+  "spec": {
+   "cpu": "AMD Ryzen 5 2600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5500 XT (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "gnomes-garden",
@@ -19400,7 +29095,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "out-of-line",
@@ -19410,7 +29110,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "megaton-rainfall",
@@ -19420,7 +29125,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dead-end-job",
@@ -19430,7 +29140,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "dragon-ball-sparking-zero",
@@ -19440,7 +29155,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "pesado",
-  "sizeGb": 11.0
+  "sizeGb": 12.3,
+  "spec": {
+   "cpu": "Intel Core i5-12400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce RTX 2060 (6 GB)",
+   "ram": "16 GB DDR5"
+  }
  },
  {
   "id": "ben-10",
@@ -19450,7 +29170,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.3,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1060 (6 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "ao-tennis-2",
@@ -19460,7 +29185,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.5,
+  "spec": {
+   "cpu": "Intel Core i5-11400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1650 (4 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "pressure-overdrive",
@@ -19470,7 +29200,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "galgun-2",
@@ -19480,7 +29215,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 7.3,
+  "spec": {
+   "cpu": "Intel Core i5-10400F (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 1660 (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "no-time-to-relax",
@@ -19490,7 +29230,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "sonic-colors-ultimate",
@@ -19500,7 +29245,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 750 Ti (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "hatsune-miku-project-diva-mega-mix-2",
@@ -19510,7 +29260,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "tallowmere",
@@ -19520,7 +29275,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.3,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "paw-patrol-on-a-roll",
@@ -19530,7 +29290,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "overboard-4",
@@ -19540,7 +29305,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.2,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "fateextella-link",
@@ -19550,7 +29320,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 5.2,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 570 (4 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "battle-worlds-kronos",
@@ -19560,7 +29335,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.4,
+  "spec": {
+   "cpu": "AMD Ryzen 5 3600 (6 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "banner-saga-trilogy",
@@ -19570,7 +29350,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "just-dance-2021",
@@ -19580,7 +29365,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "holy-potatoes-what-the-hell",
@@ -19590,7 +29380,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.5,
+  "spec": {
+   "cpu": "Intel Core i5-8400 (6 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "death-crown",
@@ -19600,7 +29395,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "metal-slug-4",
@@ -19610,7 +29410,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "golf-peaks",
@@ -19620,7 +29425,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.6,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "ib",
@@ -19630,7 +29440,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.4,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "woven",
@@ -19640,7 +29455,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.3,
+  "spec": {
+   "cpu": "Intel Core i3-10100F (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "baldis-basics-plus-android",
@@ -19650,7 +29470,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.1,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GTX 950 (2 GB)",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "skyscrappers",
@@ -19660,7 +29485,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 4.6,
+  "spec": {
+   "cpu": "AMD Ryzen 5 4500 (6 núcleos)",
+   "gpu": "AMD Radeon RX 5600 XT (6 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "the-house-of-the-dead-remake-2",
@@ -19670,7 +29500,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.8,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "red-bow",
@@ -19680,7 +29515,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.7,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3200G (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "car-mechanic-simulator",
@@ -19690,7 +29530,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "medio",
-  "sizeGb": 4.5
+  "sizeGb": 3.0,
+  "spec": {
+   "cpu": "Intel Core i3-12100F (4 núcleos)",
+   "gpu": "AMD Radeon RX 580 (8 GB)",
+   "ram": "16 GB DDR4"
+  }
  },
  {
   "id": "silt",
@@ -19700,7 +29545,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.8,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 8",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "musynx-tong-bu-yin-lu-miao-sai-ke",
@@ -19710,7 +29560,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 3100 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "gylt",
@@ -19720,7 +29575,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "NVIDIA GeForce GT 1030 (2 GB)",
+   "ram": "12 GB DDR4"
+  }
  },
  {
   "id": "steamburg",
@@ -19730,7 +29590,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 0.5,
+  "spec": {
+   "cpu": "AMD Ryzen 3 4100 (4 núcleos)",
+   "gpu": "AMD Radeon Vega 11",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "i-am-the-hero",
@@ -19740,7 +29605,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.9,
+  "spec": {
+   "cpu": "Intel Core i3-8100 (4 núcleos)",
+   "gpu": "Intel Iris Xe Graphics",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "metropolis-lux-obscura",
@@ -19750,7 +29620,12 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 2.1,
+  "spec": {
+   "cpu": "Intel Core i3-9100F (4 núcleos)",
+   "gpu": "Intel UHD Graphics 630",
+   "ram": "8 GB DDR4"
+  }
  },
  {
   "id": "the-cosmic-wheel-sisterhood",
@@ -19760,6 +29635,11 @@ export const switchCatalog: Game[] = [
   "badge": "Stars Pack",
   "showTitle": true,
   "weight": "leve",
-  "sizeGb": 1.2
+  "sizeGb": 1.0,
+  "spec": {
+   "cpu": "Intel Core i5-7500 (4 núcleos)",
+   "gpu": "AMD Radeon RX 550 (4 GB)",
+   "ram": "8 GB DDR4"
+  }
  }
 ];
