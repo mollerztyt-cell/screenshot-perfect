@@ -539,7 +539,7 @@ a:active {
 .vyron-mobile-sale-halo {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 68% 45%, rgb(133 64 247 / 24%), transparent 63%);
+  background: radial-gradient(ellipse at 62% 46%, rgb(133 64 247 / 28%), transparent 65%);
 }
 .vyron-mobile-sale-float {
   position: absolute;
@@ -555,12 +555,30 @@ a:active {
 }
 .vyron-mobile-sale-benefit {
   background: linear-gradient(135deg, rgb(28 21 39 / 76%), rgb(12 11 17 / 90%));
-  border-color: rgb(174 132 255 / 14%);
+  border-color: rgb(174 132 255 / 17%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 3%);
+  transition:
+    transform 230ms cubic-bezier(.22, 1, .36, 1),
+    border-color 200ms ease,
+    box-shadow 230ms ease;
 }
 .vyron-mobile-sale-icon {
-  background: linear-gradient(145deg, rgb(166 105 255 / 16%), rgb(130 68 239 / 5%));
-  border: 1px solid rgb(178 138 255 / 18%);
+  background: linear-gradient(145deg, rgb(166 105 255 / 19%), rgb(130 68 239 / 7%));
+  border: 1px solid rgb(178 138 255 / 22%);
   color: #c39aff;
+  transition: transform 230ms cubic-bezier(.22, 1, .36, 1), color 200ms ease, box-shadow 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vyron-mobile-sale-benefit:hover {
+    transform: translateY(-3px);
+    border-color: rgb(174 132 255 / 46%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%), 0 8px 28px rgb(120 63 220 / 14%);
+  }
+  .vyron-mobile-sale-benefit:hover .vyron-mobile-sale-icon {
+    transform: scale(1.08);
+    color: #e0cbff;
+    box-shadow: 0 0 16px rgb(151 86 255 / 18%);
+  }
 }
 @container vyron-mobile-sale (min-width: 720px) {
   .vyron-mobile-sale-benefits {
@@ -585,8 +603,8 @@ a:active {
   }
   .vyron-mobile-sale-art {
     position: absolute;
-    inset: -2.5rem -3rem -1.5rem auto;
-    width: 79%;
+    inset: -2.5rem 1.5rem -1.5rem auto;
+    width: 78%;
     aspect-ratio: auto;
     margin-top: 0;
   }
@@ -597,13 +615,14 @@ a:active {
   .vyron-mobile-sale-art-fade {
     background:
       linear-gradient(90deg, var(--background) 0%, transparent 45%),
+      linear-gradient(270deg, var(--background) 0%, transparent 6%),
       linear-gradient(to top, var(--background) 0%, transparent 25%);
   }
   .vyron-mobile-sale-float {
-    animation: vyron-mobile-sale-float 8s ease-in-out infinite;
+    animation: vyron-mobile-sale-float 6.8s ease-in-out infinite;
   }
   .vyron-mobile-sale-halo {
-    animation: vyron-mobile-sale-glow 8s ease-in-out infinite alternate;
+    animation: vyron-mobile-sale-glow 6.8s ease-in-out infinite alternate;
   }
 }
 @container vyron-mobile-sale (min-width: 1160px) {
@@ -613,10 +632,10 @@ a:active {
 }
 @keyframes vyron-mobile-sale-float {
   0%, 100% { transform: translate3d(0, 2px, 0); }
-  50% { transform: translate3d(0, -4px, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
 }
 @keyframes vyron-mobile-sale-glow {
-  from { opacity: .66; }
+  from { opacity: .58; }
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -625,7 +644,11 @@ a:active {
     animation: none;
   }
   .vyron-mobile-sale-cta,
-  .vyron-mobile-sale-cta:hover {
+  .vyron-mobile-sale-cta:hover,
+  .vyron-mobile-sale-benefit,
+  .vyron-mobile-sale-benefit:hover,
+  .vyron-mobile-sale-icon,
+  .vyron-mobile-sale-benefit:hover .vyron-mobile-sale-icon {
     transition: none;
     transform: none;
   }
