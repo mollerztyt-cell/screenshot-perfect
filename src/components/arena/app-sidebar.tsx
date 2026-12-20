@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ChevronsUpDown,
   UserCircle, Settings, Headphones, LogOut,
@@ -84,7 +84,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
         releaseTimer.current = window.setTimeout(() => {
           setPressed(false);
           releaseTimer.current = null;
-        }, 280);
+        }, 180);
       });
     });
   }
@@ -128,6 +128,43 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
 
 export function AppSidebar() {
   const pathname = useLocation({ select: (location) => location.pathname });
+  const navRef = useRef<HTMLElement>(null);
+  const [selection, setSelection] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
+
+  // One persistent indicator follows the active route. Layout offsets ignore
+  // press transforms, keeping the selection aligned even during a click.
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const active = nav.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
+    if (!active) {
+      setSelection(null);
+      return;
+    }
+    const measure = () => {
+      const next = {
+        top: active.offsetTop,
+        left: active.offsetLeft,
+        width: active.offsetWidth,
+        height: active.offsetHeight,
+      };
+      if (!next.width || !next.height) return;
+      setSelection((previous) =>
+        previous && previous.top === next.top && previous.left === next.left &&
+        previous.width === next.width && previous.height === next.height
+          ? previous : next,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    observer.observe(active);
+    for (const group of nav.children) {
+      if (!group.hasAttribute("data-vyron-selection")) observer.observe(group);
+    }
+    return () => observer.disconnect();
+  }, [pathname]);
+
   const isActive = (href: RoutePath) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
@@ -151,9 +188,18 @@ export function AppSidebar() {
       </div>
 
       <nav
+        ref={navRef}
         aria-label="Navegação principal"
-        className="no-scrollbar -mx-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-2"
+        data-selection-ready={selection ? "true" : undefined}
+        className="no-scrollbar relative -mx-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-2"
       >
+        {selection && (
+          <span
+            aria-hidden="true"
+            data-vyron-selection
+            style={selection}
+          />
+        )}
         <div className="flex flex-col gap-0.5">
           <p className="px-3 pb-1 text-xs font-medium text-muted-foreground">Jogar</p>
           {playNav.map((item) => (
