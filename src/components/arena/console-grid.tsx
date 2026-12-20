@@ -210,11 +210,18 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
     setNoticeOpen(false);
   }
 
+  const tier = /switch 2/i.test(title) || /playstation 5|xbox series/i.test(title)
+    ? { gpu: "RTX 3060 / RX 6700 XT ou superior", cpu: "8 núcleos modernos · Ryzen 7 5700X / Core i7-12700", ram: "16 GB · 32 GB recomendados", storage: "SSD" }
+    : /switch/i.test(title)
+      ? { gpu: "GTX 1650 / RX 580 ou superior · 4 GB de VRAM", cpu: "6 núcleos modernos · Ryzen 5 3600 / Core i5-10400", ram: "16 GB", storage: "SSD recomendado" }
+      : /playstation [34]|xbox( one| 360)?|wii ?u/i.test(title)
+        ? { gpu: "GTX 1050 Ti / RX 560 ou superior", cpu: "4 núcleos modernos · Ryzen 3 3100 / Core i3-10100", ram: "8 GB · 16 GB recomendados", storage: "SSD recomendado" }
+        : { gpu: "Gráficos integrados recentes ou placa dedicada simples", cpu: "2 núcleos modernos ou superior", ram: "4 GB · 8 GB recomendados", storage: "Qualquer unidade" };
   const requirements = [
-    { icon: Monitor, label: "Placa de vídeo", value: "RTX 3060 / RX 6700 XT ou superior", detected: "Modelo não detectado pelo navegador" },
-    { icon: Cpu, label: "Processador", value: "8 núcleos modernos · Ryzen 7 5700X / Core i7-12700", detected: threads ? threads + " threads disponíveis" : "Modelo não detectado pelo navegador" },
-    { icon: MemoryStick, label: "Memória", value: "16 GB · 32 GB recomendados", detected: ram ? "Estimativa limitada do navegador: " + ram + " GB" : "Capacidade não detectada" },
-    { icon: HardDrive, label: "Armazenamento", value: "SSD", detected: "Tipo de unidade não detectado pelo navegador" },
+    { icon: Monitor, label: "Placa de vídeo", value: tier.gpu, detected: "Modelo não detectado pelo navegador" },
+    { icon: Cpu, label: "Processador", value: tier.cpu, detected: threads ? threads + " threads disponíveis" : "Modelo não detectado pelo navegador" },
+    { icon: MemoryStick, label: "Memória", value: tier.ram, detected: ram ? "Estimativa limitada do navegador: " + ram + " GB" : "Capacidade não detectada" },
+    { icon: HardDrive, label: "Armazenamento", value: tier.storage, detected: "Tipo de unidade não detectado pelo navegador" },
   ];
 
   return (
@@ -360,7 +367,19 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
                   </section>
                   <section className="rounded-2xl bg-white/[.035] p-6">
                     <h3 className="text-xl font-bold">O que seu PC precisa</h3>
-                    <p className="mt-4 text-sm leading-relaxed text-white/65">Os requisitos específicos deste jogo ainda não foram cadastrados. A compatibilidade depende do hardware e do emulador utilizado.</p>
+                    <p className="mt-2 text-xs text-white/50">Referência pra rodar {title} no emulador com boa fluidez.</p>
+                    <div className="mt-4 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0d13]">
+                      {requirements.map(({ icon: Icon, label, value, detected }) => (
+                        <div key={label} className="grid grid-cols-[minmax(102px,32%)_1fr] items-center gap-3 px-3.5 py-2.5 sm:px-4">
+                          <div className="flex items-center gap-2.5 text-xs font-medium text-white/60"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-violet-500/10 ring-1 ring-violet-400/20"><Icon className="size-3.5 text-violet-300" /></span><span>{label}</span></div>
+                          <div>
+                            <p className="text-[13px] font-semibold leading-snug text-white/95">{value}</p>
+                            <p className="mt-1 text-[11px] leading-snug text-white/60"><span className="text-white/40">Seu PC: </span>{detected}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-3 text-[11px] leading-relaxed text-white/50">Jogos mais pesados do console podem pedir mais. A detecção completa do hardware chega com o aplicativo Windows.</p>
                   </section>
                 </div>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-12">
