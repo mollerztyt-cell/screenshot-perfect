@@ -218,16 +218,16 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
           onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-2-tile")?.focus(); }}
           className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-black text-white outline-none"
         >
-          <img src={switchBanner} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[42%] w-full object-cover object-[center_28%] opacity-75" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.22)_0%,rgba(0,0,0,.55)_24%,#000_44%)]" />
-          <header className="relative shrink-0 px-5 py-4 sm:px-9">
-            <div className="flex flex-wrap items-center gap-4">
-              <Dialog.Close aria-label="Voltar aos consoles" className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-400">
-                <ArrowLeft className="size-5" />
+          <img src={switchBanner} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_18%] opacity-90" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.05)_0%,rgba(0,0,0,.35)_22%,rgba(0,0,0,.85)_36%,#000_42%)]" />
+          <header className="relative shrink-0 px-5 pb-3 pt-[18px] sm:px-14">
+            <div className="flex flex-wrap items-center gap-3">
+              <Dialog.Close aria-label="Voltar aos consoles" className="grid size-9 shrink-0 place-items-center rounded-full bg-black/55 backdrop-blur hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-violet-400">
+                <ArrowLeft className="size-4" />
               </Dialog.Close>
               <div className="mr-auto flex flex-wrap items-center gap-x-3 gap-y-2">
-                <Dialog.Title className="text-xl font-bold tracking-tight drop-shadow sm:text-2xl">Nintendo Switch 2</Dialog.Title>
-                <span className="text-xs font-medium text-white/70">{switchGames.length} jogos</span>
+                <Dialog.Title className="text-xl font-bold tracking-tight drop-shadow">Nintendo Switch 2</Dialog.Title>
+                <span className="text-[11px] font-medium text-white/60">{switchGames.length} jogos</span>
                 <span className="flex items-center gap-1.5 rounded-full bg-black/45 py-1 pl-1 pr-3 text-xs font-semibold ring-1 ring-white/15 backdrop-blur">
                   <span className="grid size-5 place-items-center rounded-full bg-gradient-to-br from-fuchsia-500 to-pink-600"><Sparkles className="size-3" /></span>
                   Stars Pack
@@ -236,27 +236,27 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
                   <Info className="size-4" />
                 </button>
               </div>
-              <label className="relative min-w-44 grow sm:max-w-xs">
+              <label className="relative min-w-44 grow sm:max-w-[280px]">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/45" />
-                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" className="h-11 w-full rounded-xl border border-white/10 bg-black/55 pl-10 pr-3 text-sm backdrop-blur placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" className="h-9 w-full rounded-lg border border-white/10 bg-black/40 pl-9 pr-3 text-[13px] backdrop-blur placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-violet-500" />
               </label>
-              <div className="flex h-11 items-center rounded-xl border border-white/10 bg-black/30 text-sm" aria-label="Tamanho das capas">
-                <button type="button" aria-label="Menos colunas" disabled={columns <= 4} onClick={() => setColumns((n) => n - 1)} className="grid h-full w-9 place-items-center rounded-l-xl hover:bg-white/10 disabled:opacity-30"><Minus className="size-4" /></button>
-                <span className="w-7 text-center tabular-nums">{columns}</span>
-                <button type="button" aria-label="Mais colunas" disabled={columns >= 10} onClick={() => setColumns((n) => n + 1)} className="grid h-full w-9 place-items-center rounded-r-xl hover:bg-white/10 disabled:opacity-30"><Plus className="size-4" /></button>
+              <div className="flex h-9 items-center rounded-lg border border-white/10 bg-black/40 text-[13px] backdrop-blur" aria-label="Tamanho das capas">
+                <button type="button" aria-label="Menos colunas" disabled={columns <= 4} onClick={() => setColumns((n) => n - 1)} className="grid h-full w-7 place-items-center rounded-l-lg hover:bg-white/10 disabled:opacity-30"><Minus className="size-4" /></button>
+                <span className="w-6 text-center font-semibold tabular-nums">{columns}</span>
+                <button type="button" aria-label="Mais colunas" disabled={columns >= 10} onClick={() => setColumns((n) => n + 1)} className="grid h-full w-7 place-items-center rounded-r-lg hover:bg-white/10 disabled:opacity-30"><Plus className="size-4" /></button>
               </div>
             </div>
           </header>
-          <div data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-1 sm:px-9">
+          <div data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-2 sm:px-14">
             {games.length ? (
-              <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 10}px) / ${columns}))), 1fr))` }}>
+              <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 12}px) / ${columns}))), 1fr))` }}>
                 {games.map((game) => (
-                  <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-fuchsia-500/70 shadow-[0_10px_28px_-8px_rgba(217,70,239,.45)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
+                  <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-lg bg-[#171421] text-left ring-1 ring-fuchsia-500/80 shadow-[0_14px_34px_-10px_rgba(217,70,239,.65)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden">
                       <Image src={game.cover} alt="" fill className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none" />
                       {game.badge === "Stars Pack" && (
-                        <span aria-hidden="true" className="absolute right-2.5 top-0 flex h-9 w-6 items-start justify-center bg-gradient-to-b from-pink-500 to-fuchsia-600 pt-1.5 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
-                          <Sparkles className="size-3.5" />
+                        <span aria-hidden="true" className="absolute right-3 top-0 flex h-[34px] w-[22px] items-start justify-center bg-gradient-to-b from-pink-500 to-fuchsia-600 pt-1.5 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
+                          <Sparkles className="size-3" />
                         </span>
                       )}
                     </div>
@@ -344,7 +344,7 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
                 </div>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-12">
                   <div><p className="text-xs text-white/45">Disponibilidade no catálogo</p><p className="mt-1 font-semibold">{currentGame.badge}</p></div>
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
                     <Dialog.Close className="px-3 py-3 text-sm text-white/65 hover:text-white">Cancelar</Dialog.Close>
                     <button type="button" onClick={() => toast.info("A instalação ainda não está integrada nesta versão.")} className="rounded-xl bg-gradient-to-b from-[#ff526c] to-[#d60078] px-6 py-3.5 text-sm font-bold shadow-lg transition hover:brightness-110 active:scale-[.97]">{currentGame.badge === "Stars Pack" ? "Stars Pack · Ver disponibilidade" : "Ver disponibilidade"}</button>
                   </div>
