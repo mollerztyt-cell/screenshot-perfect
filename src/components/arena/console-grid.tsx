@@ -310,12 +310,44 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
 
       <Dialog.Root open={Boolean(currentGame)} onOpenChange={(open) => { if (!open) setSelectedGame(null); }}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/70" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[81] w-[min(440px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-violet-400/20 bg-[#15111e] p-6 text-white shadow-2xl outline-none">
-            <Dialog.Close aria-label="Fechar detalhes" className="absolute right-4 top-4 grid size-9 place-items-center rounded-lg hover:bg-white/10"><X className="size-5" /></Dialog.Close>
-            <Dialog.Title className="pr-10 text-lg font-bold">{currentGame?.title}</Dialog.Title>
-            <Dialog.Description className="mt-2 text-sm text-white/60">Nintendo Switch 2 · {currentGame?.badge}</Dialog.Description>
-            <p className="mt-4 text-sm text-white/65">Informações do catálogo. A inicialização deste título ainda não está integrada nesta interface.</p>
+          <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm" />
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[81] grid max-h-[calc(100dvh-32px)] w-[min(1180px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[24px] border border-white/10 bg-[#09080e] text-white shadow-2xl outline-none sm:grid-cols-[27%_1fr] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+            {currentGame && <>
+              <aside className="relative isolate flex min-h-52 items-center justify-center overflow-hidden p-8 sm:min-h-[580px]">
+                <img src={currentGame.cover} alt="" className="absolute inset-0 -z-20 size-full scale-110 object-cover opacity-55 blur-sm" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-transparent to-[#09080e]"/>
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#09080e] via-transparent to-black/20"/>
+                <img src={currentGame.cover} alt={currentGame.title} className="aspect-[2/3] w-full max-w-[200px] rounded-2xl object-cover shadow-2xl ring-1 ring-white/15"/>
+              </aside>
+              <div className="flex min-w-0 flex-col p-6 sm:p-9">
+                <Dialog.Close aria-label="Fechar detalhes" className="absolute right-5 top-5 grid size-9 place-items-center rounded-lg text-white/55 hover:bg-white/10 hover:text-white"><X className="size-4" /></Dialog.Close>
+                <p className="mb-1 pr-10 text-sm text-white/50">{currentGame.platform}</p>
+                <Dialog.Title className="pr-10 text-3xl font-bold tracking-tight">{currentGame.title}</Dialog.Title>
+                <Dialog.Description className="sr-only">Informações de armazenamento, requisitos e disponibilidade do jogo.</Dialog.Description>
+                <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
+                  <section className="rounded-2xl bg-white/[.035] p-6">
+                    <h3 className="flex items-center gap-2 text-xl font-bold text-amber-300"><HardDrive className="size-5"/> Espaço necessário</h3>
+                    <div className="mt-5 grid grid-cols-2 gap-4">
+                      <div><p className="text-xs text-white/50">O jogo precisa de</p><p className="mt-1 text-lg font-bold">Não informado</p></div>
+                      <div><p className="text-xs text-white/50">Espaço livre no PC</p><p className="mt-1 text-lg font-bold">Não detectado</p></div>
+                    </div>
+                    <div className="mt-5 h-2 rounded-full bg-white/10"/>
+                    <p className="mt-5 text-sm leading-relaxed text-white/55">O tamanho da instalação ainda não foi cadastrado. A leitura do disco depende da integração com o aplicativo Windows.</p>
+                  </section>
+                  <section className="rounded-2xl bg-white/[.035] p-6">
+                    <h3 className="text-xl font-bold">O que seu PC precisa</h3>
+                    <p className="mt-4 text-sm leading-relaxed text-white/65">Os requisitos específicos deste jogo ainda não foram cadastrados. A compatibilidade depende do hardware e do emulador utilizado.</p>
+                  </section>
+                </div>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-12">
+                  <div><p className="text-xs text-white/45">Disponibilidade no catálogo</p><p className="mt-1 font-semibold">{currentGame.badge}</p></div>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Dialog.Close className="px-3 py-3 text-sm text-white/65 hover:text-white">Cancelar</Dialog.Close>
+                    <button type="button" onClick={() => toast.info("A instalação ainda não está integrada nesta versão.")} className="rounded-xl bg-gradient-to-b from-[#ff526c] to-[#d60078] px-6 py-3.5 text-sm font-bold shadow-lg transition hover:brightness-110 active:scale-[.97]">{currentGame.badge === "Stars Pack" ? "Stars Pack · Ver disponibilidade" : "Ver disponibilidade"}</button>
+                  </div>
+                </div>
+              </div>
+            </>}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
