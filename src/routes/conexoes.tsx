@@ -95,7 +95,7 @@ function ConexoesPage() {
       const color = `rgb(${currentColor.map(Math.round).join(" ")})`;
       glowStops.forEach((stop) => stop.setAttribute("stop-color", color));
       orbitParticles.forEach((particle, i) => {
-        const angle = (elapsed / 11500 + i / orbitParticles.length) * Math.PI * 2;
+        const angle = (elapsed / 19000 + i / orbitParticles.length) * Math.PI * 2;
         const x = 455 * Math.cos(angle);
         const y = 302 * Math.sin(angle);
         particle.setAttribute("transform", `translate(${CX + x} ${CY + y})`);
@@ -117,8 +117,8 @@ function ConexoesPage() {
         signal.setAttribute("opacity", String(opacity));
       });
       const breath = (1 + Math.sin(elapsed / 5400 * Math.PI * 2)) / 2;
-      glow?.setAttribute("opacity", String(0.68 + 0.26 * breath));
-      if (logo) logo.style.opacity = String(0.93 + 0.07 * breath);
+      glow?.setAttribute("opacity", String(0.42 + 0.18 * breath));
+      if (logo) logo.style.opacity = String(1);
       frame = requestAnimationFrame(tick);
     };
 
@@ -158,10 +158,10 @@ function ConexoesPage() {
               rx={455}
               ry={302}
               fill="none"
-              stroke="rgb(168 122 255 / 0.25)"
-              strokeWidth={1.5}
+              stroke="rgb(168 122 255 / 0.16)"
+              strokeWidth={1}
             />
-            {[0, 1, 2].map((i) => (
+            {[0, 1].map((i) => (
               <g
                 key={i}
                 data-orbit-particle={i}
@@ -224,21 +224,21 @@ function ConexoesPage() {
             className="connections-center absolute isolate flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
             style={{ left: "50%", top: "50%", gap: "calc(var(--u) * 8)" }}
           >
-            <style>{`@keyframes vyron-aura-breathe { 0%,100% { transform: translate(-50%,-50%) scale(.88); opacity:.48; } 50% { transform: translate(-50%,-50%) scale(1.16); opacity:.88; } } @keyframes vyron-aura-orbit { to { transform: translate(-50%,-50%) rotate(360deg); } } .vyron-v-aura { animation: vyron-aura-breathe 5s ease-in-out infinite; } .vyron-v-orbit { animation: vyron-aura-orbit 15s linear infinite; }`}</style>
+            <style>{`@keyframes vyron-aura-breathe { 0%,100% { transform: translate(-50%,-50%) scale(.88); opacity:.48; } 50% { transform: translate(-50%,-50%) scale(1.16); opacity:.88; } } @keyframes vyron-aura-orbit { to { transform: translate(-50%,-50%) rotate(360deg); } } .vyron-v-aura { animation: vyron-aura-breathe 9s ease-in-out infinite; } .vyron-v-orbit { animation: vyron-aura-orbit 25s linear infinite; }`}</style>
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-              <div className="vyron-v-aura absolute left-1/2 top-[43%] aspect-square rounded-full" style={{width:"calc(var(--u) * 290)",background:"radial-gradient(circle, rgb(var(--core) / .45), rgb(var(--core) / .15) 40%, transparent 70%)",filter:"blur(12px)"}} />
+              <div className="vyron-v-aura absolute left-1/2 top-[43%] aspect-square rounded-full" style={{width:"calc(var(--u) * 290)",background:"radial-gradient(circle, rgb(var(--core) / .25), rgb(var(--core) / .08) 40%, transparent 70%)",filter:"blur(12px)"}} />
               <div className="vyron-v-orbit absolute left-1/2 top-[43%] aspect-square rounded-full" style={{width:"calc(var(--u) * 235)"}}>
-                {[0, 120, 240].map((angle) => <span key={angle} className="absolute left-1/2 top-1/2 size-1 rounded-full bg-violet-300 shadow-[0_0_9px_3px_#a855f7]" style={{transform:`rotate(${angle}deg) translateX(calc(var(--u) * 112))`}} />)}
+                {[0, 180].map((angle) => <span key={angle} className="absolute left-1/2 top-1/2 size-1 rounded-full bg-violet-300 shadow-[0_0_9px_3px_#a855f7]" style={{transform:`rotate(${angle}deg) translateX(calc(var(--u) * 112))`}} />)}
               </div>
             </div>
-            <svg aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[43%] -z-[1] -translate-x-1/2 -translate-y-1/2 mix-blend-screen" style={{width:"calc(var(--u) * 220)",height:"calc(var(--u) * 220)"}} viewBox="0 0 220 220">
+            <svg aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[43%] -z-[1] -translate-x-1/2 -translate-y-1/2 mix-blend-screen" style={{width:"calc(var(--u) * 220)",height:"calc(var(--u) * 220)",color:`rgb(${active?.glow ?? "154 72 255"})`,transition:"color 650ms ease"}} viewBox="0 0 220 220">
               <defs>
                 <filter id="vyron-nebula-flow" x="-40%" y="-40%" width="180%" height="180%">
                   <feTurbulence type="fractalNoise" baseFrequency=".024 .036" numOctaves="4" seed="12" result="noise">
-                    <animate attributeName="baseFrequency" values=".024 .036;.039 .022;.024 .036" dur="9s" repeatCount="indefinite" />
+                    <animate attributeName="baseFrequency" values=".024 .036;.039 .022;.024 .036" dur="16s" repeatCount="indefinite" />
                   </feTurbulence>
                   <feDisplacementMap in="SourceGraphic" in2="noise" scale="48" xChannelSelector="R" yChannelSelector="G">
-                    <animate attributeName="scale" values="35;65;35" dur="6s" repeatCount="indefinite" />
+                    <animate attributeName="scale" values="35;65;35" dur="12s" repeatCount="indefinite" />
                   </feDisplacementMap>
                   <feGaussianBlur stdDeviation="1.4" />
                 </filter>
@@ -247,10 +247,10 @@ function ConexoesPage() {
               </defs>
               <g mask="url(#vyron-nebula-mask)" filter="url(#vyron-nebula-flow)">
                 <g>
-                  <animateTransform attributeName="transform" type="rotate" from="0 110 110" to="360 110 110" dur="24s" repeatCount="indefinite"/>
-                  <path d="M45 112 Q65 48 110 70 T175 100 Q190 145 115 155 T45 112Z" fill="none" stroke="#8b35ed" strokeWidth="23" opacity=".65"/>
-                  <path d="M53 85 Q100 44 140 89 T160 145 Q110 177 65 133" fill="none" stroke="#c86bff" strokeWidth="7" opacity=".8"/>
-                  <path d="M65 70 Q110 95 147 65 M55 130 Q100 145 155 120" fill="none" stroke="#e4b2ff" strokeWidth="2.5" opacity=".8"/>
+                  <animateTransform attributeName="transform" type="rotate" from="0 110 110" to="360 110 110" dur="40s" repeatCount="indefinite"/>
+                  <path d="M45 112 Q65 48 110 70 T175 100 Q190 145 115 155 T45 112Z" fill="none" stroke="currentColor" strokeWidth="18" opacity=".38"/>
+                  <path d="M53 85 Q100 44 140 89 T160 145 Q110 177 65 133" fill="none" stroke="currentColor" strokeWidth="5" opacity=".55"/>
+                  <path d="M65 70 Q110 95 147 65 M55 130 Q100 145 155 120" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".45"/>
                 </g>
               </g>
             </svg>
@@ -262,8 +262,8 @@ function ConexoesPage() {
               priority
               className="core-logo relative z-[1] h-auto mix-blend-screen"
               style={{
-                width: "calc(var(--u) * 200)",
-                transform: active ? "scale(1.09)" : "scale(1)",
+                width: "calc(var(--u) * 230)",
+                transform: "scale(1)",
                 filter: active ? `drop-shadow(0 0 18px rgb(${active.glow} / 0.6))` : "none",
                 maskImage: "radial-gradient(ellipse 50% 50% at center, #000 62%, transparent 100%)",
                 WebkitMaskImage:
@@ -285,7 +285,7 @@ function ConexoesPage() {
                 data-node={n.id}
                 data-active={active?.id === n.id ? "true" : "false"}
                 className="store-li absolute"
-                style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%`, opacity: active && active.id !== n.id ? 0.69 : 1 }}
+                style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%`, opacity: active && active.id !== n.id ? 0.78 : 1, transition: "opacity 300ms ease" }}
               >
                 <StoreNode
                   node={n}
