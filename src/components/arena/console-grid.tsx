@@ -295,7 +295,7 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
             ) : (
               <div className="flex min-h-52 flex-col items-center justify-center gap-3 text-white/50"><Gamepad2 className="size-8" /><p>Nenhum jogo encontrado.</p></div>
             )}
-            {visibleCount >= games.length && <p className="pt-6 text-center text-[11px] text-white/35">Dados do catálogo: <a href="https://rawg.io" target="_blank" rel="noreferrer" className="underline hover:text-white/60">RAWG</a></p>}
+            {visibleCount >= games.length && /switch$/i.test(title) && <p className="pt-6 text-center text-[11px] text-white/35">Dados do catálogo: <a href="https://rawg.io" target="_blank" rel="noreferrer" className="underline hover:text-white/60">RAWG</a></p>}
             
           </div>
         </Dialog.Content>
