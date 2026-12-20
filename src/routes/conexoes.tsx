@@ -42,7 +42,7 @@ function segment(x: number, y: number) {
   const dx = x - CX;
   const dy = y - CY;
   const len = Math.hypot(dx, dy);
-  const start = 128;
+  const start = 115;
   const end = len - 70;
   return {
     x1: CX + (dx / len) * start,
@@ -112,8 +112,8 @@ function ConexoesPage() {
         const dx = link.x2 - link.x1;
         const dy = link.y2 - link.y1;
         const opacity = Math.min(1, phase * 9, (1 - phase) * 9);
-        signal.setAttribute("transform", `translate(${link.x1 + dx * phase} ${link.y1 + dy * phase}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`);
-        signal.setAttribute("opacity", String(opacity));
+        signal.setAttribute("transform", `translate(${link.x2 - dx * phase} ${link.y2 - dy * phase}) rotate(${Math.atan2(-dy, -dx) * 180 / Math.PI})`);
+        signal.setAttribute("opacity", String(opacity * 0.7));
       });
       const breath = (1 + Math.sin(elapsed / 5400 * Math.PI * 2)) / 2;
       glow?.setAttribute("opacity", String(0.42 + 0.18 * breath));
@@ -157,7 +157,7 @@ function ConexoesPage() {
               rx={455}
               ry={302}
               fill="none"
-              stroke="rgb(168 122 255 / 0.16)"
+              stroke="rgb(168 122 255 / 0.25)"
               strokeWidth={1}
             />
             {[0, 1].map((i) => (
@@ -183,15 +183,15 @@ function ConexoesPage() {
                   key={n.id}
                   data-link={n.id}
                   data-active={highlighted ? "true" : "false"}
-                  style={{ opacity: active && !highlighted ? 0.72 : 1, transition: "opacity 260ms ease" }}
+                  style={{ opacity: active && !highlighted ? 0.85 : 1, transition: "opacity 260ms ease" }}
                 >
                   <line
                     {...s}
-                    stroke="rgb(184 157 239 / 0.38)"
+                    stroke={color}
                     strokeWidth={1.6}
-                    strokeDasharray="1.5 7"
+                    strokeDasharray="2 5"
                     strokeLinecap="round"
-                    opacity={highlighted ? 0.15 : 1}
+                    opacity={highlighted ? 0.2 : 0.55}
                   />
                   <line
                     {...s}
@@ -207,6 +207,7 @@ function ConexoesPage() {
                     strokeLinecap="round"
                     style={{ opacity: highlighted ? 1 : 0, transition: "opacity 250ms ease", filter: `drop-shadow(0 0 2px ${color})` }}
                   />
+                  <circle cx={s.x1} cy={s.y1} r={highlighted ? 3 : 2} fill={color} opacity={highlighted ? 0.95 : 0.6} />
                   <g data-signal={i} transform={`translate(${s.x1} ${s.y1})`} opacity={0}>
                       <line x1={-32} x2={0} y1={0} y2={0} stroke={`url(#signal-tail-${n.id})`} strokeWidth={3} strokeLinecap="round" />
                       <circle r={8} fill={color} opacity={0.25} />
@@ -220,15 +221,15 @@ function ConexoesPage() {
 
           <div
             className="connections-center absolute isolate flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
-            style={{left:"50%",top:"50%",width:"calc(var(--u) * 256)",height:"calc(var(--u) * 256)"}}
+            style={{left:"50%",top:"50%",width:"calc(var(--u) * 230)",height:"calc(var(--u) * 230)"}}
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border border-white/[0.07]" />
-            <div className="relative flex aspect-square w-[90%] flex-col items-center justify-center rounded-full border bg-[radial-gradient(ellipse_at_35%_15%,#25232e_0%,#131219_45%,#09090c_85%)] shadow-[inset_0_1px_2px_#ffffff12,0_12px_35px_#0008]"
+            <div className="relative flex aspect-square w-[90%] flex-col items-center justify-center rounded-full border bg-[radial-gradient(ellipse_at_35%_15%,#181720_0%,#0e0e14_45%,#08080b_85%)] shadow-[inset_0_1px_2px_#ffffff12,0_12px_35px_#0008]"
               style={{borderColor:`rgb(${active?.glow ?? "154 72 255"} / .45)`,transition:"border-color 650ms ease",gap:"calc(var(--u) * 7)"}}>
-              <span className="select-none whitespace-nowrap font-semibold tracking-[0.20em] text-white" style={{fontSize:"max(19px, calc(var(--u) * 35))",paddingLeft:".20em"}}>VYRON</span>
+              <span className="select-none whitespace-nowrap font-bold tracking-[0.17em] text-white" style={{fontSize:"max(19px, calc(var(--u) * 35))",paddingLeft:".17em"}}>VYRON</span>
               <span className="select-none font-semibold tracking-[0.32em] text-violet-300" style={{fontSize:"max(8px, calc(var(--u) * 12))",paddingLeft:".32em"}}>COMFORT</span>
-              <p className="mt-1 whitespace-nowrap text-white/45" style={{fontSize:"max(9px, calc(var(--u) * 11))"}}>Suas lojas num lugar só</p>
             </div>
+            <p className="absolute top-full mt-3 whitespace-nowrap text-white/55" style={{fontSize:"max(11px, calc(var(--u) * 13))"}}>Suas lojas num lugar só</p>
           </div>
 
           <ul className="connections-nodes" aria-label="Lojas conectáveis">
