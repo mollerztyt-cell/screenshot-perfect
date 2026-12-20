@@ -13,12 +13,11 @@ export type Game = {
   cover: string;
   platform: string;
   badge: "Grátis" | "Stars Pack";
-  note?: string;
 };
 
 // Catálogo visual do Nintendo Switch 2 (sem download nesta versão).
 export const switch2Games: Game[] = [
-  { id: "aot3", title: "Attack on Titan 3", cover: switch2Covers["attack-on-titan-3"], platform: "Nintendo Switch 2", badge: "Stars Pack", note: "22d · ou agora com o Stars Pack" },
+  { id: "aot3", title: "Attack on Titan 3", cover: switch2Covers["attack-on-titan-3"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
   { id: "dk-bananza", title: "Donkey Kong Bananza", cover: switch2Covers["donkey-kong-bananza"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
   { id: "shrek-2-remastered", title: "Shrek 2 Remastered", cover: switch2Covers["shrek-2-remastered"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
   { id: "ff-resonance", title: "FINAL FANTASY RESONANCE", cover: switch2Covers["final-fantasy-resonance"], platform: "Nintendo Switch 2", badge: "Stars Pack" },

@@ -254,15 +254,9 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
                   <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-fuchsia-500/70 shadow-[0_10px_28px_-8px_rgba(217,70,239,.45)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden">
                       <Image src={game.cover} alt="" fill className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none" />
-                      {game.badge === "Stars Pack" && game.id !== "aot3" && game.id !== "ff-resonance" && (
+                      {game.badge === "Stars Pack" && game.id !== "ff-resonance" && (
                         <span aria-hidden="true" className="absolute right-2.5 top-0 flex h-9 w-6 items-start justify-center bg-gradient-to-b from-pink-500 to-fuchsia-600 pt-1.5 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
                           <Sparkles className="size-3.5" />
-                        </span>
-                      )}
-                      {game.note && (
-                        <span className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-fuchsia-600 px-2 py-1.5 text-[10px] font-bold leading-none text-white">
-                          <span className="rounded bg-black/35 px-1 py-0.5">22d</span>
-                          ou agora com o Stars Pack
                         </span>
                       )}
                     </div>
