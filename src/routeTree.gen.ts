@@ -21,6 +21,7 @@ import { Route as IndiqueRouteImport } from './routes/indique'
 import { Route as LojaRouteImport } from './routes/loja'
 import { Route as MeusJogosRouteImport } from './routes/meus-jogos'
 import { Route as MultiplayerRouteImport } from './routes/multiplayer'
+import { Route as PerfilRouteImport } from './routes/perfil'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +83,11 @@ const MultiplayerRoute = MultiplayerRouteImport.update({
   path: '/multiplayer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/loja': typeof LojaRoute
   '/meus-jogos': typeof MeusJogosRoute
   '/multiplayer': typeof MultiplayerRoute
+  '/perfil': typeof PerfilRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/loja': typeof LojaRoute
   '/meus-jogos': typeof MeusJogosRoute
   '/multiplayer': typeof MultiplayerRoute
+  '/perfil': typeof PerfilRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/loja': typeof LojaRoute
   '/meus-jogos': typeof MeusJogosRoute
   '/multiplayer': typeof MultiplayerRoute
+  '/perfil': typeof PerfilRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +150,7 @@ export interface FileRouteTypes {
     | '/loja'
     | '/meus-jogos'
     | '/multiplayer'
+    | '/perfil'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
     | '/loja'
     | '/meus-jogos'
     | '/multiplayer'
+    | '/perfil'
   id:
     | '__root__'
     | '/'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/loja'
     | '/meus-jogos'
     | '/multiplayer'
+    | '/perfil'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -184,6 +196,7 @@ export interface RootRouteChildren {
   LojaRoute: typeof LojaRoute
   MeusJogosRoute: typeof MeusJogosRoute
   MultiplayerRoute: typeof MultiplayerRoute
+  PerfilRoute: typeof PerfilRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MultiplayerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -288,6 +308,7 @@ const rootRouteChildren: RootRouteChildren = {
   LojaRoute: LojaRoute,
   MeusJogosRoute: MeusJogosRoute,
   MultiplayerRoute: MultiplayerRoute,
+  PerfilRoute: PerfilRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
