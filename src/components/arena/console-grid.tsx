@@ -186,18 +186,14 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
   }, [notice]);
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(384);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => { setVisibleCount(384); }, [search, title]);
-  useEffect(() => {
-    const node = sentinelRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting) setVisibleCount((n) => n + 384);
-    }, { root: scrollRef.current, rootMargin: "2400px" });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [visibleCount, search, title]);
+  function loadMoreIfNearEnd(event: { currentTarget: HTMLDivElement }) {
+    const el = event.currentTarget;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight < 2400) {
+      setVisibleCount((n) => n + 384);
+    }
+  }
   const [columns, setColumns] = useState(8);
   const [hideNotice, setHideNotice] = useState(false);
   const [selectedGame, setSelectedGame] = useState<string | null>(null);
@@ -259,7 +255,7 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
               </div>
             </div>
           </header>
-          <div ref={scrollRef} data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-3 sm:px-14">
+          <div ref={scrollRef} onScroll={loadMoreIfNearEnd} data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-3 sm:px-14">
             {games.length ? (
               <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 12}px) / ${columns}))), 1fr))` }}>
                 {games.slice(0, visibleCount).map((game) => (
@@ -282,7 +278,7 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
               <div className="flex min-h-52 flex-col items-center justify-center gap-3 text-white/50"><Gamepad2 className="size-8" /><p>Nenhum jogo encontrado.</p></div>
             )}
             {visibleCount >= games.length && <p className="pt-6 text-center text-[11px] text-white/35">Dados do catálogo: <a href="https://rawg.io" target="_blank" rel="noreferrer" className="underline hover:text-white/60">RAWG</a></p>}
-            {visibleCount < games.length && <div ref={sentinelRef} aria-hidden="true" className="h-1" />}
+            
           </div>
         </Dialog.Content>
       </Dialog.Portal>
