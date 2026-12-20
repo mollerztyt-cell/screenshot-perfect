@@ -74,8 +74,9 @@ export function StoreNode({
           width: "calc(var(--u) * 112)",
           height: "calc(var(--u) * 112)",
           borderRadius: "calc(var(--u) * 26)",
-          transform: active ? "scale(1.22)" : "scale(1)",
+          transform: active ? "scale(1.08)" : "scale(1)",
           transformOrigin: "center",
+          transition: "transform 300ms cubic-bezier(.2,.8,.2,1)",
         }}
       >
         <Image
