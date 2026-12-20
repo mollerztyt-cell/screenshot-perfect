@@ -42,7 +42,7 @@ function segment(x: number, y: number) {
   const dx = x - CX;
   const dy = y - CY;
   const len = Math.hypot(dx, dy);
-  const start = 95;
+  const start = 128;
   const end = len - 70;
   return {
     x1: CX + (dx / len) * start,
@@ -219,16 +219,16 @@ function ConexoesPage() {
           </svg>
 
           <div
-            className="connections-center absolute isolate flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
-            style={{ left: "50%", top: "50%", gap: "calc(var(--u) * 8)" }}
+            className="connections-center absolute isolate flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+            style={{left:"50%",top:"50%",width:"calc(var(--u) * 256)",height:"calc(var(--u) * 256)"}}
           >
-            <span className="select-none whitespace-nowrap font-black tracking-[0.18em] text-white" style={{fontSize:"max(24px, calc(var(--u) * 44))",paddingLeft:"0.18em"}}>VYRON</span>
-            <p
-              className="text-muted-foreground whitespace-nowrap"
-              style={{ fontSize: "max(12px, calc(var(--u) * 14))" }}
-            >
-              Suas lojas num lugar só
-            </p>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border border-dashed border-violet-300/15" />
+            <div className="relative flex aspect-square w-[90%] flex-col items-center justify-center rounded-full border bg-[radial-gradient(circle_at_50%_30%,#191321,#09090c_75%)]"
+              style={{borderColor:`rgb(${active?.glow ?? "154 72 255"} / .65)`,transition:"border-color 450ms ease",gap:"calc(var(--u) * 7)"}}>
+              <span className="select-none whitespace-nowrap font-black tracking-[0.14em] text-white" style={{fontSize:"max(19px, calc(var(--u) * 35))",paddingLeft:".14em"}}>VYRON</span>
+              <span className="select-none font-semibold tracking-[0.32em] text-violet-300" style={{fontSize:"max(8px, calc(var(--u) * 12))",paddingLeft:".32em"}}>COMFORT</span>
+            </div>
+            <p className="absolute top-full mt-3 whitespace-nowrap text-muted-foreground" style={{fontSize:"max(11px, calc(var(--u) * 13))"}}>Suas lojas num lugar só</p>
           </div>
 
           <ul className="connections-nodes" aria-label="Lojas conectáveis">
