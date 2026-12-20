@@ -185,16 +185,16 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
     if (notice) setNoticeOpen(!skipNotice);
   }, [notice]);
   const [search, setSearch] = useState("");
-  const [visibleCount, setVisibleCount] = useState(96);
+  const [visibleCount, setVisibleCount] = useState(384);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => { setVisibleCount(96); }, [search, title]);
+  useEffect(() => { setVisibleCount(384); }, [search, title]);
   useEffect(() => {
     const node = sentinelRef.current;
     if (!node) return;
     const observer = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting) setVisibleCount((n) => n + 96);
-    }, { root: scrollRef.current, rootMargin: "600px" });
+      if (entries[0]?.isIntersecting) setVisibleCount((n) => n + 384);
+    }, { root: scrollRef.current, rootMargin: "2400px" });
     observer.observe(node);
     return () => observer.disconnect();
   }, [visibleCount, search, title]);
@@ -282,7 +282,7 @@ function ConsoleLibrary({ title, games: libraryGames, notice, onClose }: { title
               <div className="flex min-h-52 flex-col items-center justify-center gap-3 text-white/50"><Gamepad2 className="size-8" /><p>Nenhum jogo encontrado.</p></div>
             )}
             {visibleCount >= games.length && <p className="pt-6 text-center text-[11px] text-white/35">Dados do catálogo: <a href="https://rawg.io" target="_blank" rel="noreferrer" className="underline hover:text-white/60">RAWG</a></p>}
-            {visibleCount < games.length && <div ref={sentinelRef} className="py-8 text-center text-xs text-white/40">Carregando mais jogos… {Math.min(visibleCount, games.length)} de {games.length}</div>}
+            {visibleCount < games.length && <div ref={sentinelRef} aria-hidden="true" className="h-1" />}
           </div>
         </Dialog.Content>
       </Dialog.Portal>
