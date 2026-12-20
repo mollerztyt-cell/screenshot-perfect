@@ -16,17 +16,17 @@ export const Route = createFileRoute("/celular")({
 const STEPS = [
   {
     title: "Vyron Mobile no Android",
-    description: "A experiência do seu PC na tela do celular.",
+    description: "Seus jogos de PC no Android.",
     icon: Smartphone,
   },
   {
     title: "Conexão pela sua rede",
-    description: "Seu PC roda o jogo. Wi-Fi 5 GHz é recomendado.",
+    description: "Conecte-se pela rede. Prefira Wi-Fi de 5 GHz.",
     icon: Wifi,
   },
   {
     title: "Jogue do seu jeito",
-    description: "Controles na tela ou um controle Bluetooth compatível.",
+    description: "Use a tela ou um controle Bluetooth.",
     icon: Gamepad2,
   },
 ];
@@ -67,9 +67,8 @@ function CelularPage() {
             <span className="vyron-mobile-sale-accent block">na palma da mão.</span>
           </h1>
 
-          <p className="mt-5 max-w-[28rem] text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Leve seus jogos de PC para o Android. O computador faz o trabalho pesado,
-            enquanto você joga do sofá ou da cama, com os mesmos saves.
+          <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Jogue seus jogos de PC no Android, de qualquer lugar da casa, com os mesmos saves.
           </p>
 
           <div className="mt-7 flex w-full max-w-[17rem] flex-col items-start gap-2.5">
@@ -120,8 +119,8 @@ function CelularPage() {
           const Icon = step.icon;
           return (
             <li key={step.title} className="vyron-mobile-sale-benefit flex min-w-0 items-start gap-4 rounded-2xl border p-5">
-              <div className="vyron-mobile-sale-icon flex size-11 shrink-0 items-center justify-center rounded-xl">
-                <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
+              <div className="vyron-mobile-sale-icon flex size-12 shrink-0 items-center justify-center rounded-xl">
+                <Icon className="size-6" strokeWidth={1.8} aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <span className="font-mono text-[10px] font-semibold tracking-widest text-gold">
