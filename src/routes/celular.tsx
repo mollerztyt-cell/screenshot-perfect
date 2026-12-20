@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Play, Gamepad2, LockKeyhole, Smartphone, Wifi } from "lucide-react";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
 
@@ -45,11 +45,12 @@ function CelularPage() {
                 <Play className="ml-0.5 size-3.5 fill-current" strokeWidth={0} aria-hidden="true" />
               </span>
               <span>Tutorial</span>
-              <span className="text-xs font-medium text-muted-foreground">2 min</span>
+              <span className="text-xs font-medium text-muted-foreground">1m 45s</span>
             </button>
           </DialogTrigger>
           <DialogContent className="w-[calc(100%-2rem)] max-w-[1040px] gap-4 rounded-3xl border-white/10 bg-[#0c0c0e] p-4 sm:p-6">
-            <DialogTitle className="pr-8 text-xl font-bold">Como jogar no celular <span className="ml-2 text-xs font-medium text-muted-foreground">Tutorial</span></DialogTitle>
+            <DialogTitle className="pr-8 text-xl font-bold">Como jogar no celular <span className="ml-2 text-xs font-medium text-muted-foreground">Referência externa</span></DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">Vídeo do Arena Launcher. Os QR Codes e links exibidos pertencem ao Arena, não à Vyron.</DialogDescription>
             <video controls autoPlay playsInline preload="metadata" className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black" src="/videos/tutorial-celular.mp4" onError={e=>{e.currentTarget.hidden=true;e.currentTarget.nextElementSibling?.classList.remove("hidden");}}/>
             <p className="hidden rounded-xl bg-white/5 p-5 text-sm text-muted-foreground">Vídeo temporariamente indisponível.</p>
           </DialogContent>
