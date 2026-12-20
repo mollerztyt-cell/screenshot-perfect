@@ -231,13 +231,36 @@ function ConexoesPage() {
                 {[0, 120, 240].map((angle) => <span key={angle} className="absolute left-1/2 top-1/2 size-1 rounded-full bg-violet-300 shadow-[0_0_9px_3px_#a855f7]" style={{transform:`rotate(${angle}deg) translateX(calc(var(--u) * 112))`}} />)}
               </div>
             </div>
+            <svg aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[43%] -z-[1] -translate-x-1/2 -translate-y-1/2 mix-blend-screen" style={{width:"calc(var(--u) * 220)",height:"calc(var(--u) * 220)"}} viewBox="0 0 220 220">
+              <defs>
+                <filter id="vyron-nebula-flow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".024 .036" numOctaves="4" seed="12" result="noise">
+                    <animate attributeName="baseFrequency" values=".024 .036;.039 .022;.024 .036" dur="9s" repeatCount="indefinite" />
+                  </feTurbulence>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="48" xChannelSelector="R" yChannelSelector="G">
+                    <animate attributeName="scale" values="35;65;35" dur="6s" repeatCount="indefinite" />
+                  </feDisplacementMap>
+                  <feGaussianBlur stdDeviation="1.4" />
+                </filter>
+                <radialGradient id="vyron-nebula-fade"><stop offset="0" stopColor="#fff" stopOpacity=".2"/><stop offset=".48" stopColor="#fff"/><stop offset="1" stopColor="#000"/></radialGradient>
+                <mask id="vyron-nebula-mask"><circle cx="110" cy="110" r="103" fill="url(#vyron-nebula-fade)"/></mask>
+              </defs>
+              <g mask="url(#vyron-nebula-mask)" filter="url(#vyron-nebula-flow)">
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" from="0 110 110" to="360 110 110" dur="24s" repeatCount="indefinite"/>
+                  <path d="M45 112 Q65 48 110 70 T175 100 Q190 145 115 155 T45 112Z" fill="none" stroke="#8b35ed" strokeWidth="23" opacity=".65"/>
+                  <path d="M53 85 Q100 44 140 89 T160 145 Q110 177 65 133" fill="none" stroke="#c86bff" strokeWidth="7" opacity=".8"/>
+                  <path d="M65 70 Q110 95 147 65 M55 130 Q100 145 155 120" fill="none" stroke="#e4b2ff" strokeWidth="2.5" opacity=".8"/>
+                </g>
+              </g>
+            </svg>
             <Image
               src="/images/vyron-logo-v.webp"
               alt="Vyron"
               width={200}
               height={150}
               priority
-              className="core-logo h-auto mix-blend-screen"
+              className="core-logo relative z-[1] h-auto mix-blend-screen"
               style={{
                 width: "calc(var(--u) * 200)",
                 transform: active ? "scale(1.09)" : "scale(1)",
