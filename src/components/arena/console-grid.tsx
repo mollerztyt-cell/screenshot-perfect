@@ -302,7 +302,7 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-black/10 px-6 py-3 sm:px-7">
               <label className="flex cursor-pointer items-center gap-2 text-xs text-white/75"><input type="checkbox" checked={hideNotice} onChange={(event) => setHideNotice(event.target.checked)} className="size-4 accent-violet-500" /> Não mostrar de novo</label>
-              <button type="button" onClick={acknowledge} className="rounded-xl border border-white/10 bg-[#c92d35] px-6 py-3 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(201,45,53,.14)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300">Entendi, vamos jogar</button>
+              <button type="button" onClick={acknowledge} className="rounded-xl border border-white/10 bg-[#c92d35] px-6 py-3 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(201,45,53,.14)] transition-[transform,box-shadow,filter] duration-[250ms] ease-out hover:scale-[1.03] hover:brightness-110 hover:shadow-[0_0_22px_rgba(201,45,53,.38)] active:scale-[.97] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300">Entendi, vamos jogar</button>
             </div>
           </Dialog.Content>
         </Dialog.Portal>
