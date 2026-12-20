@@ -225,7 +225,7 @@ function ConexoesPage() {
             style={{ left: "50%", top: "50%", gap: "calc(var(--u) * 8)" }}
           >
             <Image
-              src="/images/vyron-logo.png"
+              src="/images/vyron-logo-v.webp"
               alt="Vyron"
               width={200}
               height={150}
