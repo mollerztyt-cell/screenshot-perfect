@@ -15,6 +15,7 @@ const NOTICE_MS = 5000;
 
 function friendlyPadName(pad: PadState): string {
   if (pad.kind === "playstation") {
+    if (/\bVendor:\s*054c\b/i.test(pad.id) && /\bProduct:\s*09cc\b/i.test(pad.id)) return "PS4 Controller";
     if (/dualshock|\bps4\b/i.test(pad.id)) return "PS4 Controller";
     if (/dualsense|\bps5\b/i.test(pad.id)) return "PS5 Controller";
   }
