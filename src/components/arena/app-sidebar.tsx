@@ -140,7 +140,7 @@ export function AppSidebar() {
             aria-hidden="true"
           />
           <Image
-            src="/images/vyron-logo.png"
+            src="/images/vyron-logo-v.webp"
             alt=""
             width={84}
             height={84}
