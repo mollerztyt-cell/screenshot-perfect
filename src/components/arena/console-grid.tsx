@@ -196,9 +196,10 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
   const ram = typeof navigator !== "undefined" ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory : undefined;
 
   function acknowledge() {
-    if (hideNotice) {
-      try { localStorage.setItem(SWITCH_NOTICE_KEY, "1"); } catch { /* storage unavailable */ }
-    }
+    try {
+      if (hideNotice) localStorage.setItem(SWITCH_NOTICE_KEY, "1");
+      else localStorage.removeItem(SWITCH_NOTICE_KEY);
+    } catch { /* storage unavailable */ }
     setNoticeOpen(false);
   }
 
@@ -232,7 +233,7 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
                   <span className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-fuchsia-500 to-pink-600"><Sparkles className="size-3.5" /></span>
                   Stars Pack
                 </span>
-                <button id="switch-compatibility" type="button" aria-label="Compatibilidade" onClick={() => { setHideNotice(false); setNoticeOpen(true); }} className="grid size-8 place-items-center rounded-full border border-white/15 bg-black/35 text-white/80 backdrop-blur hover:bg-black/60">
+                <button id="switch-compatibility" type="button" aria-label="Compatibilidade" onClick={() => { try { setHideNotice(localStorage.getItem(SWITCH_NOTICE_KEY) === "1"); } catch { setHideNotice(false); } setNoticeOpen(true); }} className="grid size-8 place-items-center rounded-full border border-white/15 bg-black/35 text-white/80 backdrop-blur hover:bg-black/60">
                   <Info className="size-4" />
                 </button>
               </div>
@@ -275,9 +276,9 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
           <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/70 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
           <Dialog.Content
             onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-compatibility")?.focus(); }}
-            className="fixed left-1/2 top-1/2 z-[81] max-h-[calc(100dvh-28px)] w-[min(600px,calc(100vw-28px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[20px] border border-white/10 bg-[#121218] text-white shadow-[0_24px_90px_rgba(0,0,0,.65)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+            className="fixed left-1/2 top-1/2 z-[81] max-h-[calc(100dvh-28px)] w-[min(640px,calc(100vw-28px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[20px] border border-white/10 bg-[#121218] text-white shadow-[0_24px_90px_rgba(0,0,0,.65)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
-            <div className="relative isolate flex min-h-[166px] items-end overflow-hidden bg-[#29202d] px-6 pb-5 pt-12 sm:min-h-[220px]">
+            <div className="relative isolate flex min-h-[180px] items-end overflow-hidden bg-[#29202d] px-7 pb-6 pt-14 sm:min-h-[240px]">
               <img src={switchBanner} alt="" className="absolute inset-0 -z-20 size-full object-cover object-center" onError={(event) => { event.currentTarget.style.display = "none"; }} />
               <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,13,20,.38),transparent_75%),linear-gradient(0deg,#121218_0%,rgba(18,18,24,.48)_30%,transparent_72%)]" />
               <Dialog.Close aria-label="Fechar aviso" className="absolute right-3 top-3 grid size-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/85 hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-white"><X className="size-4" /></Dialog.Close>
@@ -292,8 +293,8 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
               <h3 className="mb-2 mt-4 text-[13px] font-bold text-white">Hardware recomendado</h3>
               <div className="divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0d13]">
                 {requirements.map(({ icon: Icon, label, value, detected }) => (
-                  <div key={label} className="grid grid-cols-[minmax(102px,30%)_1fr] gap-3 px-3.5 py-2 sm:px-4">
-                    <div className="flex items-start gap-2 pt-0.5 text-xs font-medium text-white/60"><Icon className="mt-0.5 size-3.5 shrink-0 text-violet-300/75" /><span>{label}</span></div>
+                  <div key={label} className="grid grid-cols-[minmax(102px,32%)_1fr] items-center gap-3 px-3.5 py-2.5 sm:px-4">
+                    <div className="flex items-center gap-2.5 text-xs font-medium text-white/60"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-violet-500/10 ring-1 ring-violet-400/20"><Icon className="size-3.5 text-violet-300" /></span><span>{label}</span></div>
                     <div>
                       <p className="text-[13px] font-semibold leading-snug text-white/95">{value}</p>
                       <p className="mt-1 text-[11px] leading-snug text-white/60"><span className="text-white/40">Seu PC: </span>{detected}</p>
@@ -303,9 +304,17 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-white/50">Os requisitos são uma referência ainda não validada pela Vyron. A detecção de hardware nesta versão é limitada; o desempenho pode variar.</p>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-black/10 px-6 py-3 sm:px-7">
-              <label className="flex cursor-pointer items-center gap-2 text-xs text-white/75"><input type="checkbox" checked={hideNotice} onChange={(event) => setHideNotice(event.target.checked)} className="size-4 accent-violet-500" /> Não mostrar de novo</label>
-              <button type="button" onClick={acknowledge} className="rounded-xl border border-white/10 bg-[#c92d35] px-6 py-3 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(201,45,53,.14)] transition-[transform,box-shadow,filter] duration-[250ms] ease-out hover:scale-[1.03] hover:brightness-110 hover:shadow-[0_0_22px_rgba(201,45,53,.38)] active:scale-[.97] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300">Entendi, vamos jogar</button>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-black/20 px-6 py-4 sm:px-7">
+              <div className="flex items-center gap-3">
+                <button type="button" role="switch" aria-checked={hideNotice} aria-label="Não mostrar de novo" onClick={() => setHideNotice((v) => !v)} className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${hideNotice ? "bg-gradient-to-r from-fuchsia-500 to-pink-500" : "bg-white/15 hover:bg-white/25"}`}>
+                  <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all duration-200 ${hideNotice ? "left-[22px]" : "left-0.5"}`} />
+                </button>
+                <div className="leading-tight">
+                  <p className="text-[13px] font-medium text-white/85">Não mostrar de novo</p>
+                  <p className="mt-0.5 text-[11px] text-white/45">Dá pra reativar no botão ⓘ da tela do Switch 2</p>
+                </div>
+              </div>
+              <button type="button" onClick={acknowledge} className="rounded-xl border border-white/10 bg-gradient-to-r from-[#e0245e] to-[#c92d35] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(201,45,53,.14)] transition-[transform,box-shadow,filter] duration-[250ms] ease-out hover:scale-[1.03] hover:brightness-110 hover:shadow-[0_0_22px_rgba(201,45,53,.38)] active:scale-[.97] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300">Entendi, vamos jogar</button>
             </div>
           </Dialog.Content>
         </Dialog.Portal>
