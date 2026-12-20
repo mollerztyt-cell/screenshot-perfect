@@ -480,7 +480,24 @@ a:active {
 
 /* Vyron Mobile storefront — informational sales page, no connection controls. */
 .vyron-mobile-sale {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.vyron-mobile-sale-toolbar,
+.vyron-mobile-sale-content {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.vyron-mobile-sale-content {
   container: vyron-mobile-sale / inline-size;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding-block: clamp(.5rem, 1.3dvh, 1.5rem);
 }
 .vyron-mobile-sale-hero {
   display: flex;
