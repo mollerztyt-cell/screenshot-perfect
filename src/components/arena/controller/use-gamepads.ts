@@ -75,6 +75,19 @@ type PadEvents = {
   onDisconnect?: (pad: PadState) => void;
 };
 
+// Keep connection identity across route unmounts. Native disconnect events
+// clear the identity even while the controller screen is closed.
+const connectedAcrossRoutes = new Map<number, string>();
+let trackingDisconnects = false;
+
+function ensureDisconnectTracking() {
+  if (trackingDisconnects) return;
+  trackingDisconnects = true;
+  window.addEventListener("gamepaddisconnected", (event) => {
+    connectedAcrossRoutes.delete(event.gamepad.index);
+  });
+}
+
 export function useGamepads(events: PadEvents) {
   const [pads, setPads] = useState<PadState[]>([]);
   const known = useRef(new Map<number, PadState>());
@@ -85,19 +98,22 @@ export function useGamepads(events: PadEvents) {
   });
 
   useEffect(() => {
+    ensureDisconnectTracking();
     let frame = 0;
     let lastKey = "";
     const poll = () => {
       const list = readPads();
       const present = new Set(list.map((p) => p.index));
       for (const pad of list) {
-        const isNew = !known.current.has(pad.index);
+        const isNew = connectedAcrossRoutes.get(pad.index) !== pad.id;
         known.current.set(pad.index, pad);
+        connectedAcrossRoutes.set(pad.index, pad.id);
         if (isNew) eventsRef.current.onConnect?.(pad);
       }
       for (const [index, pad] of known.current) {
         if (present.has(index)) continue;
         known.current.delete(index);
+        connectedAcrossRoutes.delete(index);
         eventsRef.current.onDisconnect?.(pad);
       }
 
