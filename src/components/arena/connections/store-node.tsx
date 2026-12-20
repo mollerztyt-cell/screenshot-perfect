@@ -90,18 +90,18 @@ export function StoreNode({
       {node.label === "bottom" && labels}
     </button>
     <dialog ref={dialog} aria-label={node.name + " no Vyron Comfort"} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }} className="fixed inset-0 m-auto w-[min(520px,calc(100vw-32px))] max-w-none overflow-hidden rounded-[20px] border border-white/5 bg-[#111015] p-0 text-white shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-[5px] open:animate-[vyron-dialog-in_240ms_cubic-bezier(.2,.8,.2,1)_both]">
-      <div className="relative isolate flex h-[158px] items-center justify-center gap-3">
+      <div className="relative isolate grid h-[158px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-10">
         <style>{`@keyframes vyron-dialog-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }`}</style>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{background: `radial-gradient(ellipse at 24% 15%, #8b45d52b, transparent 65%), radial-gradient(ellipse at 78% 20%, rgb(${node.glow} / .17), transparent 65%), linear-gradient(to bottom, #171522, #111015)`}} />
         <button type="button" aria-label="Fechar" onClick={() => dialog.current?.close()} className="absolute right-3 top-3 rounded-xl bg-black/40 p-2 hover:bg-black/70"><X className="size-4" /></button>
-        <Image src="/images/vyron-logo.png" alt="Vyron" width={126} height={100} priority className="h-[125px] w-[150px] shrink-0 object-contain mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_72%)]" />
-        <span className="h-px w-8 bg-gradient-to-r from-transparent to-violet-400" />
+        <Image src="/images/vyron-logo.png" alt="Vyron" width={160} height={145} priority className="h-[145px] w-[160px] max-w-full justify-self-center shrink-0 object-contain mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_72%)]" />
+        <div className="flex items-center justify-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-transparent to-violet-400" />
         <X className="size-5" />
-        <span className="h-px w-8 bg-gradient-to-r from-sky-400 to-transparent" />
-        <Image src={`/images/stores/${node.id}.png`} alt={node.name} width={82} height={82} priority className="size-[82px] shrink-0 rounded-[22px] object-cover" style={{boxShadow: `0 10px 35px rgb(${node.glow} / .48), 0 0 55px rgb(${node.glow} / .18)`}} />
+        <span className="h-px w-8 bg-gradient-to-r from-sky-400 to-transparent" /></div>
+        <Image src={`/images/stores/${node.id}.png`} alt={node.name} width={82} height={82} priority className="size-[82px] justify-self-center shrink-0 rounded-[22px] object-cover" style={{boxShadow: `0 10px 35px rgb(${node.glow} / .48), 0 0 55px rgb(${node.glow} / .18)`}} />
       </div>
       <div className="px-6 pb-6 pt-4">
-        <h2 className="text-xl font-bold tracking-tight">{node.name} no Vyron é do Comfort</h2>
+        <h2 className="text-xl font-bold tracking-tight">Desbloqueie {node.name} com Vyron Comfort</h2>
         <p className="mt-3 text-sm leading-relaxed text-white/50">{descriptions[node.id]}</p>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 px-6 py-5">
