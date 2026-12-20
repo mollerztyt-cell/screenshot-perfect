@@ -218,40 +218,40 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
           onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-2-tile")?.focus(); }}
           className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-black text-white outline-none"
         >
-          <img src={switchBanner} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_18%] opacity-90" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.05)_0%,rgba(0,0,0,.35)_22%,rgba(0,0,0,.85)_36%,#000_42%)]" />
-          <header className="relative shrink-0 px-5 pb-3 pt-[18px] sm:px-14">
+          <img src={switchBanner} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_18%] opacity-60" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.25)_0%,rgba(0,0,0,.55)_20%,rgba(0,0,0,.92)_34%,#000_40%)]" />
+          <header className="relative shrink-0 px-5 pb-4 pt-6 sm:px-14">
             <div className="flex flex-wrap items-center gap-3">
-              <Dialog.Close aria-label="Voltar aos consoles" className="grid size-9 shrink-0 place-items-center rounded-full bg-black/55 backdrop-blur hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-violet-400">
+              <Dialog.Close aria-label="Voltar aos consoles" className="grid size-10 shrink-0 place-items-center rounded-full bg-black/55 backdrop-blur hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-violet-400">
                 <ArrowLeft className="size-4" />
               </Dialog.Close>
               <div className="mr-auto flex flex-wrap items-center gap-x-3 gap-y-2">
-                <Dialog.Title className="text-xl font-bold tracking-tight drop-shadow">Nintendo Switch 2</Dialog.Title>
-                <span className="text-[11px] font-medium text-white/60">{switchGames.length} jogos</span>
-                <span className="flex items-center gap-1.5 rounded-full bg-black/45 py-1 pl-1 pr-3 text-xs font-semibold ring-1 ring-white/15 backdrop-blur">
-                  <span className="grid size-5 place-items-center rounded-full bg-gradient-to-br from-fuchsia-500 to-pink-600"><Sparkles className="size-3" /></span>
+                <Dialog.Title className="text-2xl font-bold tracking-tight drop-shadow">Nintendo Switch 2</Dialog.Title>
+                <span className="text-xs font-medium text-white/60">{switchGames.length} jogos</span>
+                <span className="flex items-center gap-2 rounded-lg bg-black/55 py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold ring-1 ring-white/10 backdrop-blur">
+                  <span className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-fuchsia-500 to-pink-600"><Sparkles className="size-3.5" /></span>
                   Stars Pack
                 </span>
                 <button id="switch-compatibility" type="button" aria-label="Compatibilidade" onClick={() => { setHideNotice(false); setNoticeOpen(true); }} className="grid size-8 place-items-center rounded-full border border-white/15 bg-black/35 text-white/80 backdrop-blur hover:bg-black/60">
                   <Info className="size-4" />
                 </button>
               </div>
-              <label className="relative min-w-44 grow sm:max-w-[280px]">
+              <label className="relative min-w-44 grow sm:max-w-[300px]">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/45" />
-                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" className="h-9 w-full rounded-lg border border-white/10 bg-black/40 pl-9 pr-3 text-[13px] backdrop-blur placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" className="h-10 w-full rounded-lg border border-white/10 bg-black/55 pl-10 pr-3 text-left text-sm backdrop-blur placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-violet-500" />
               </label>
-              <div className="flex h-9 items-center rounded-lg border border-white/10 bg-black/40 text-[13px] backdrop-blur" aria-label="Tamanho das capas">
+              <div className="flex h-10 items-center rounded-lg border border-white/10 bg-black/55 text-sm backdrop-blur" aria-label="Tamanho das capas">
                 <button type="button" aria-label="Menos colunas" disabled={columns <= 4} onClick={() => setColumns((n) => n - 1)} className="grid h-full w-7 place-items-center rounded-l-lg hover:bg-white/10 disabled:opacity-30"><Minus className="size-4" /></button>
                 <span className="w-6 text-center font-semibold tabular-nums">{columns}</span>
                 <button type="button" aria-label="Mais colunas" disabled={columns >= 10} onClick={() => setColumns((n) => n + 1)} className="grid h-full w-7 place-items-center rounded-r-lg hover:bg-white/10 disabled:opacity-30"><Plus className="size-4" /></button>
               </div>
             </div>
           </header>
-          <div data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-2 sm:px-14">
+          <div data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-3 sm:px-14">
             {games.length ? (
               <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 12}px) / ${columns}))), 1fr))` }}>
                 {games.map((game) => (
-                  <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-lg bg-[#171421] text-left ring-1 ring-fuchsia-500/80 shadow-[0_14px_34px_-10px_rgba(217,70,239,.65)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
+                  <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-lg bg-[#171421] text-left ring-1 ring-fuchsia-500/60 shadow-[0_12px_30px_-12px_rgba(217,70,239,.55)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden">
                       <Image src={game.cover} alt="" fill className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none" />
                       {game.badge === "Stars Pack" && (
