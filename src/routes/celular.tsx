@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, PlayCircle, Gamepad2, LockKeyhole, Smartphone, Wifi } from "lucide-react";
+import { ArrowRight, Play, Gamepad2, LockKeyhole, Smartphone, Wifi } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
@@ -33,7 +33,28 @@ const STEPS = [
 
 function CelularPage() {
   return (
-    <section className="vyron-mobile-sale relative isolate min-h-full overflow-hidden px-5 py-9 sm:px-8 lg:px-12 lg:py-11">
+    <section className="vyron-mobile-sale relative isolate min-h-full overflow-hidden px-5 pt-5 pb-9 sm:px-8 sm:pt-6 lg:px-12 lg:pb-11">
+      <div className="relative z-20 mb-2 flex items-center">
+        <Dialog>
+          <DialogTrigger asChild>
+            <button
+              type="button"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-card/75 py-1 pr-3 pl-1 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-sm shadow-primary/30">
+                <Play className="ml-0.5 size-3.5 fill-current" strokeWidth={0} aria-hidden="true" />
+              </span>
+              <span>Tutorial</span>
+              <span className="text-xs font-medium text-muted-foreground">2 min</span>
+            </button>
+          </DialogTrigger>
+          <DialogContent className="w-[calc(100%-2rem)] max-w-[1040px] gap-4 rounded-3xl border-white/10 bg-[#0c0c0e] p-4 sm:p-6">
+            <DialogTitle className="pr-8 text-xl font-bold">Como jogar no celular <span className="ml-2 text-xs font-medium text-muted-foreground">Tutorial</span></DialogTitle>
+            <video controls autoPlay playsInline preload="metadata" className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black" src="/videos/tutorial-celular.mp4" onError={e=>{e.currentTarget.hidden=true;e.currentTarget.nextElementSibling?.classList.remove("hidden");}}/>
+            <p className="hidden rounded-xl bg-white/5 p-5 text-sm text-muted-foreground">Vídeo temporariamente indisponível.</p>
+          </DialogContent>
+        </Dialog>
+      </div>
       <div className="vyron-mobile-sale-hero relative isolate">
         <div className="vyron-mobile-sale-copy relative z-10 flex flex-col items-start">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/8 px-3 py-1.5 font-mono text-[11px] font-bold tracking-widest text-gold shadow-[0_0_24px_-8px] shadow-gold/40">
@@ -72,14 +93,6 @@ function CelularPage() {
               <LockKeyhole className="size-3 shrink-0 opacity-70" aria-hidden="true" />
               <span>Requer <strong className="font-semibold text-foreground">Vyron Comfort</strong></span>
             </p>
-            <Dialog>
-              <DialogTrigger asChild><button type="button" className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold transition hover:bg-white/10"><PlayCircle className="size-5 text-violet-400"/> Assistir tutorial</button></DialogTrigger>
-              <DialogContent className="w-[calc(100%-2rem)] max-w-[1040px] gap-4 rounded-3xl border-white/10 bg-[#0c0c0e] p-4 sm:p-6">
-                <DialogTitle className="pr-8 text-xl font-bold">Como jogar no celular <span className="ml-2 text-xs font-medium text-muted-foreground">Tutorial</span></DialogTitle>
-                <video controls autoPlay playsInline preload="metadata" className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black" src="/videos/tutorial-celular.mp4" onError={e=>{e.currentTarget.hidden=true;e.currentTarget.nextElementSibling?.classList.remove("hidden");}}/>
-                <p className="hidden rounded-xl bg-white/5 p-5 text-sm text-muted-foreground">Vídeo temporariamente indisponível.</p>
-              </DialogContent>
-            </Dialog>
           </div>
         </div>
 
