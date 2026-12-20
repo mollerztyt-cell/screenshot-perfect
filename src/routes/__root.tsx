@@ -13,6 +13,10 @@ import { useEffect, type ReactNode } from "react";
 import { AppSidebar } from "@/components/arena/app-sidebar";
 import { Starfield } from "@/components/arena/starfield";
 import { Toaster } from "@/components/ui/sonner";
+import { toast } from "sonner";
+import { Gamepad2, Check } from "lucide-react";
+import { padKindLabel, useGamepads, rumble } from "@/components/arena/controller/use-gamepads";
+import { playConnectSound } from "@/components/arena/controller/connect-sound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
 
@@ -112,6 +116,26 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function GlobalControllerNotice() {
+  useGamepads({
+    onConnect: (pad) => {
+      void rumble(pad.index);
+      playConnectSound();
+      toast.custom(() => (
+        <div role="status" className="vyron-pad-slide flex w-[min(340px,calc(100vw-32px))] items-center gap-3 rounded-2xl border border-violet-400/30 bg-[#14101f] p-4 text-white shadow-2xl">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300"><Gamepad2 className="size-7" /></span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-bold">Controle conectado</p>
+            <p className="mt-1 truncate text-xs text-white/60">{padKindLabel[pad.kind]}</p>
+          </div>
+          <Check className="size-5 shrink-0 text-emerald-400" />
+        </div>
+      ), { position: "bottom-right", duration: 3500, id: "vyron-pad-" + pad.index });
+    },
+  });
+  return <style>{`@keyframes vyron-pad-slide-in { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } } .vyron-pad-slide { animation: vyron-pad-slide-in 420ms cubic-bezier(.2,.8,.2,1) both; } @media (prefers-reduced-motion: reduce) { .vyron-pad-slide { animation: none; } }`}</style>;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation({ select: (location) => location.pathname });
@@ -120,6 +144,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Starfield />
+      {pathname !== "/controle" && <GlobalControllerNotice />}
       <div className="relative flex h-dvh overflow-hidden">
         {!standaloneComfort && <AppSidebar />}
         <main
