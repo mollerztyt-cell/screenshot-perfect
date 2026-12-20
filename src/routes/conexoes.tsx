@@ -183,7 +183,7 @@ function ConexoesPage() {
                   key={n.id}
                   data-link={n.id}
                   data-active={highlighted ? "true" : "false"}
-                  style={{ opacity: active && !highlighted ? 0.43 : 1, transition: "opacity 260ms ease" }}
+                  style={{ opacity: active && !highlighted ? 0.72 : 1, transition: "opacity 260ms ease" }}
                 >
                   <line
                     {...s}
@@ -196,16 +196,16 @@ function ConexoesPage() {
                   <line
                     {...s}
                     stroke={color}
-                    strokeWidth={11}
+                    strokeWidth={5}
                     strokeLinecap="round"
-                    style={{ opacity: highlighted ? 0.27 : 0, transition: "opacity 250ms ease", filter: "blur(3px)" }}
+                    style={{ opacity: highlighted ? 0.12 : 0, transition: "opacity 250ms ease", filter: "blur(3px)" }}
                   />
                   <line
                     {...s}
                     stroke={color}
-                    strokeWidth={3}
+                    strokeWidth={1.6}
                     strokeLinecap="round"
-                    style={{ opacity: highlighted ? 1 : 0, transition: "opacity 250ms ease", filter: `drop-shadow(0 0 4px ${color})` }}
+                    style={{ opacity: highlighted ? 1 : 0, transition: "opacity 250ms ease", filter: `drop-shadow(0 0 2px ${color})` }}
                   />
                   <g data-signal={i} transform={`translate(${s.x1} ${s.y1})`} opacity={0}>
                       <line x1={-32} x2={0} y1={0} y2={0} stroke={`url(#signal-tail-${n.id})`} strokeWidth={3} strokeLinecap="round" />
@@ -222,13 +222,13 @@ function ConexoesPage() {
             className="connections-center absolute isolate flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
             style={{left:"50%",top:"50%",width:"calc(var(--u) * 256)",height:"calc(var(--u) * 256)"}}
           >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border border-dashed border-violet-300/15" />
-            <div className="relative flex aspect-square w-[90%] flex-col items-center justify-center rounded-full border bg-[radial-gradient(circle_at_50%_30%,#191321,#09090c_75%)]"
-              style={{borderColor:`rgb(${active?.glow ?? "154 72 255"} / .65)`,transition:"border-color 450ms ease",gap:"calc(var(--u) * 7)"}}>
-              <span className="select-none whitespace-nowrap font-black tracking-[0.14em] text-white" style={{fontSize:"max(19px, calc(var(--u) * 35))",paddingLeft:".14em"}}>VYRON</span>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border border-white/[0.07]" />
+            <div className="relative flex aspect-square w-[90%] flex-col items-center justify-center rounded-full border bg-[radial-gradient(ellipse_at_35%_15%,#25232e_0%,#131219_45%,#09090c_85%)] shadow-[inset_0_1px_2px_#ffffff12,0_12px_35px_#0008]"
+              style={{borderColor:`rgb(${active?.glow ?? "154 72 255"} / .45)`,transition:"border-color 650ms ease",gap:"calc(var(--u) * 7)"}}>
+              <span className="select-none whitespace-nowrap font-semibold tracking-[0.20em] text-white" style={{fontSize:"max(19px, calc(var(--u) * 35))",paddingLeft:".20em"}}>VYRON</span>
               <span className="select-none font-semibold tracking-[0.32em] text-violet-300" style={{fontSize:"max(8px, calc(var(--u) * 12))",paddingLeft:".32em"}}>COMFORT</span>
+              <p className="mt-1 whitespace-nowrap text-white/45" style={{fontSize:"max(9px, calc(var(--u) * 11))"}}>Suas lojas num lugar só</p>
             </div>
-            <p className="absolute top-full mt-3 whitespace-nowrap text-muted-foreground" style={{fontSize:"max(11px, calc(var(--u) * 13))"}}>Suas lojas num lugar só</p>
           </div>
 
           <ul className="connections-nodes" aria-label="Lojas conectáveis">
@@ -238,7 +238,7 @@ function ConexoesPage() {
                 data-node={n.id}
                 data-active={active?.id === n.id ? "true" : "false"}
                 className="store-li absolute"
-                style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%`, opacity: active && active.id !== n.id ? 0.78 : 1, transition: "opacity 300ms ease" }}
+                style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%`, opacity: active && active.id !== n.id ? 0.92 : 1, transition: "opacity 300ms ease" }}
               >
                 <StoreNode
                   node={n}
