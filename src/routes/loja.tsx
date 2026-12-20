@@ -220,14 +220,14 @@ function ComfortActivation() {
 
 function ComfortComparison() {
   const [position, setPosition] = useState(50);
-  const image = "/images/comfort-clarity.webp";
+  const image = "https://www.grandtheftauto.fr/img/babff495-41bd-4797-b634-0a9cfeb85dd7/002.jpg";
   return (
     <section aria-labelledby="comfort-comparison-title" className="space-y-4">
       <h2 id="comfort-comparison-title" className="text-2xl font-bold tracking-tight">Arraste e veja a diferença</h2>
       <div className="relative isolate aspect-[16/9] overflow-hidden rounded-[20px] bg-[#100c1d] focus-within:ring-2 focus-within:ring-primary sm:rounded-[20px]">
-        <Image src={image} alt="Cena original ilustrativa de uma rua costeira à noite" fill sizes="(min-width: 1440px) 1200px, 100vw" className="object-cover" />
+        <Image src={image} alt="Captura de GTA San Andreas em Los Santos" fill sizes="(min-width: 1440px) 1200px, 100vw" className="object-cover" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 " + (100 - position) + "% 0 0)" }}>
-          <Image src={image} alt="" fill sizes="(min-width: 1440px) 1200px, 100vw" className="object-cover blur-[2.5px] saturate-[.8] contrast-[.9]" />
+          <Image src={image} alt="" fill sizes="(min-width: 1440px) 1200px, 100vw" className="object-cover blur-[2px] saturate-[.9] contrast-[.94]" />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-3 z-10 flex justify-between sm:inset-x-5 sm:top-5">
           <span className="rounded-lg bg-black/75 px-3 py-2 text-xs font-semibold text-white">Sem Comfort</span>
@@ -240,7 +240,7 @@ function ComfortComparison() {
         </div>
         <input type="range" min={0} max={100} value={position} onChange={(event) => setPosition(Number(event.target.value))} aria-label="Divisão da comparação ilustrativa de nitidez" aria-valuetext={position + "% de imagem suavizada"} className="absolute inset-0 z-20 m-0 size-full cursor-ew-resize opacity-0" />
       </div>
-      <p className="text-xs text-muted-foreground">Imagem original ilustrativa com efeito visual simulado; não é uma captura de jogo nem um resultado medido do Comfort.</p>
+      <p className="text-xs text-muted-foreground">Captura de GTA San Andreas (GrandTheftAuto.fr). Comparação ilustrativa com efeito de nitidez simulado; não representa um resultado medido do Comfort.</p>
     </section>
   );
 }
