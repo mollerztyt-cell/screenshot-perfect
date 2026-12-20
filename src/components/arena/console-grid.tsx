@@ -203,10 +203,10 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
   }
 
   const requirements = [
-    { icon: Monitor, label: "Placa de vídeo", value: "RTX 3060 / RX 6700 XT ou superior", detected: "Modelo não detectado" },
-    { icon: Cpu, label: "Processador", value: "8 núcleos modernos · Ryzen 7 5700X / Core i7-12700", detected: threads ? threads + " threads disponíveis" : "Modelo não detectado" },
+    { icon: Monitor, label: "Placa de vídeo", value: "RTX 3060 / RX 6700 XT ou superior", detected: "Modelo não detectado pelo navegador" },
+    { icon: Cpu, label: "Processador", value: "8 núcleos modernos · Ryzen 7 5700X / Core i7-12700", detected: threads ? threads + " threads disponíveis" : "Modelo não detectado pelo navegador" },
     { icon: MemoryStick, label: "Memória", value: "16 GB · 32 GB recomendados", detected: ram ? "Estimativa limitada do navegador: " + ram + " GB" : "Capacidade não detectada" },
-    { icon: HardDrive, label: "Armazenamento", value: "SSD", detected: "Tipo de unidade não detectado" },
+    { icon: HardDrive, label: "Armazenamento", value: "SSD", detected: "Tipo de unidade não detectado pelo navegador" },
   ];
 
   return (
@@ -274,20 +274,20 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
             onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-compatibility")?.focus(); }}
             className="fixed left-1/2 top-1/2 z-[81] max-h-[calc(100dvh-28px)] w-[min(600px,calc(100vw-28px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[20px] border border-white/10 bg-[#121218] text-white shadow-[0_24px_90px_rgba(0,0,0,.65)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
-            <div className="relative isolate flex min-h-[166px] items-end overflow-hidden bg-[#29202d] px-6 pb-5 pt-12 sm:min-h-[192px]">
+            <div className="relative isolate flex min-h-[166px] items-end overflow-hidden bg-[#29202d] px-6 pb-5 pt-12 sm:min-h-[220px]">
               <img src={switchBanner} alt="" className="absolute inset-0 -z-20 size-full object-cover object-center" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-              <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,13,20,.78),rgba(15,13,20,.04)_80%),linear-gradient(0deg,#121218_0%,transparent_85%)]" />
+              <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,13,20,.38),transparent_75%),linear-gradient(0deg,#121218_0%,rgba(18,18,24,.48)_30%,transparent_72%)]" />
               <Dialog.Close aria-label="Fechar aviso" className="absolute right-3 top-3 grid size-9 place-items-center rounded-full border border-white/15 bg-black/40 text-white/85 hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-white"><X className="size-4" /></Dialog.Close>
               <div>
-                <span className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-amber-300/95 px-2.5 py-1 text-[10px] font-bold tracking-wider text-amber-950">BETA</span>
-                <Dialog.Title className="text-[26px] font-bold leading-tight tracking-tight sm:text-[29px]">Nintendo Switch 2</Dialog.Title>
+                <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-black/45 px-2.5 py-1 text-[10px] font-bold tracking-[.14em] text-amber-200 backdrop-blur-sm">BETA</span>
+                <Dialog.Title className="text-[26px] font-bold leading-tight tracking-tight drop-shadow-lg sm:text-[30px]">Nintendo Switch 2</Dialog.Title>
               </div>
             </div>
 
             <div className="px-6 pb-5 pt-2 sm:px-7">
               <Dialog.Description className="text-sm leading-[1.65] text-white/75">A compatibilidade com o Nintendo Switch 2 é <strong className="font-semibold text-white">experimental</strong>. Alguns jogos podem não abrir, travar ou apresentar desempenho abaixo do esperado, dependendo do seu PC e do emulador.</Dialog.Description>
-              <h3 className="mb-3 mt-5 text-[13px] font-bold text-white">Configuração de referência para jogar</h3>
-              <div className="divide-y divide-white/[0.06] overflow-hidden rounded-xl border border-white/[0.06] bg-[#0b0b10]">
+              <h3 className="mb-3 mt-5 text-[13px] font-bold text-white">Hardware recomendado</h3>
+              <div className="divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0d13]">
                 {requirements.map(({ icon: Icon, label, value, detected }) => (
                   <div key={label} className="grid grid-cols-[minmax(102px,30%)_1fr] gap-3 px-3.5 py-3 sm:px-4">
                     <div className="flex items-start gap-2 pt-0.5 text-xs font-medium text-white/60"><Icon className="mt-0.5 size-3.5 shrink-0 text-violet-300/75" /><span>{label}</span></div>
@@ -302,7 +302,7 @@ function SwitchLibrary({ noticeOpen, setNoticeOpen, onClose }: {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-black/10 px-6 py-4 sm:px-7">
               <label className="flex cursor-pointer items-center gap-2 text-xs text-white/75"><input type="checkbox" checked={hideNotice} onChange={(event) => setHideNotice(event.target.checked)} className="size-4 accent-violet-500" /> Não mostrar de novo</label>
-              <button type="button" onClick={acknowledge} className="rounded-lg bg-gradient-to-r from-[#b12d55] to-[#d43e5a] px-5 py-2.5 text-[13px] font-bold text-white shadow-[0_5px_18px_rgba(205,49,87,.25)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300">Entendi, vamos jogar</button>
+              <button type="button" onClick={acknowledge} className="rounded-xl border border-white/10 bg-[#c63c5d] px-6 py-3 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(205,49,87,.14)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300">Entendi, vamos jogar</button>
             </div>
           </Dialog.Content>
         </Dialog.Portal>
