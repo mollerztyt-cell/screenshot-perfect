@@ -23,6 +23,17 @@ function friendlyPadName(pad: PadState): string {
   return padKindLabel[pad.kind];
 }
 
+function padTitle(pad: PadState): string {
+  const friendly = friendlyPadName(pad);
+  if (friendly !== padKindLabel[pad.kind]) return friendly;
+  const clean = pad.id
+    .replace(/\s*\([^)]*(?:vendor|product)[^)]*\)\s*/gi, " ")
+    .replace(/\b(?:vendor|product)\s*:\s*[0-9a-f]+\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return clean && !/^(wireless controller|xbox)$/i.test(clean) ? clean : friendly;
+}
+
 export function GamepadTester() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [vibrationTest, setVibrationTest] = useState<{ key: string; state: "running" | "complete" | "unavailable" } | null>(null);
@@ -84,10 +95,17 @@ export function GamepadTester() {
       <section className="flex min-w-0 flex-col">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight">Controle</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Teste os botões e analógicos em tempo real.
-            </p>
+            <h1 className="text-4xl font-bold tracking-tight">{pad ? padTitle(pad) : "Controle"}</h1>
+            {pad ? (
+              <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-emerald-400">
+                <span className="size-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                Conectado
+              </p>
+            ) : (
+              <p className="mt-2 text-sm text-muted-foreground">
+                Teste os botões e analógicos em tempo real.
+              </p>
+            )}
           </div>
           <p
             role="status"
