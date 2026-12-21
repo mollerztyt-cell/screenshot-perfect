@@ -50,7 +50,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Resident Evil 3", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co22l7.jpg", false],
 ["Resident Evil: Village", "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/library_600x900.jpg?t=1776927117", false],
 ["Resident Evil 4", "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/254700/library_600x900.jpg?t=1768960618", false],
-["Resident Evil Re:Verse", "https://media.rawg.io/media/resize/640/-/games/d8d/d8dd3610968f15a78816494ecef9c562.jpg", true],
+["Resident Evil Re:Verse", "http://vgchartz.com/games/boxart/full_8228109AmericaFrontccc.jpeg", false],
 ["Resident Evil 9: Requiem", "https://images.squarespace-cdn.com/content/v1/6a8eff0edbb5970b0be7a23c/02b5e5a5-f62c-48f3-98d4-689c6d2815a3/RE9_blue.webp?format=1000w", false],
 ["Resident Evil 4 - Separate Ways", "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/12/mixcollage-26-dec-2024-06-14-am-5650.jpg?q=50&fit=crop&w=480&h=600&dpr=1.5", false],
 ["Resident Evil Village - Shadows of Rose", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocl9w.jpg", false],

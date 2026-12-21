@@ -139,7 +139,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Pengo", "https://images.launchbox-app.com/fcb50d7f-c70f-4407-a4b9-dfd87455791a.png", false],
 ["Congo Bongo", "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Congo%20Bongo%20%28USA%29.png", false],
 ["Frostbite", "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Frostbite%20%28USA%29.png", false],
-["Ghostbuster 2", "https://media.rawg.io/media/resize/640/-/screenshots/964/964f41e0c8a6a808ea131327450b8df5.jpg", true],
+["Ghostbuster 2", "https://images.stopgame.ru/uploads/images/534653/form/2019/09/20/r847x474/OMBpwKOGAuUs5Tg2itD8cw/1568972867.jpg", false, 0.135],
 ["Time Pilot (1982)", "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Time%20Pilot%20%28USA%29.png", false],
 ["James Bond 007", "https://images.launchbox-app.com/0f38e848-74f0-45af-8d15-0ec00578c73f.jpg", false],
 ["Custer's Revenge", "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Custer%27s%20Revenge%20%28USA%29.png", false],

@@ -36,7 +36,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Switchblade II", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ucq.jpg", false],
 ["Crystal Mines II", "https://images.igdb.com/igdb/image/upload/t_1080p/co3c9a.jpg", false],
 ["Dirty Larry: Renegade Cop", "https://images.launchbox-app.com/12a63448-69ab-4298-adb8-3128e426a8f4.png", false],
-["Relief Pitcher", "https://media.rawg.io/media/resize/640/-/screenshots/f73/f73d647b6e5b19f41bc2755d6a2be98a.jpg", true],
+["Relief Pitcher", "https://i.ebayimg.com/images/g/~XwAAeSwGGtoPOVk/s-l320.jpg", false],
 ["Scrapyard Dog", "https://images.igdb.com/igdb/image/upload/t_720p/ar23r8.png", false],
 ["Kung Food", "https://images.igdb.com/igdb/image/upload/t_cover_big/co9pgc.jpg", false],
 ["Ultra Vortek", "https://img.gamecompanies.com/games/pictures/b1661937-0d6a-4c00-b1ff-d2822fa0b1bepic.jpg?class=social", false],

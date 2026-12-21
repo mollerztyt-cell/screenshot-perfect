@@ -197,7 +197,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["STAR WARS: The Force Unleashed II", "https://images-na.ssl-images-amazon.com/images/I/81NjlAeQp%2BL._AC_SL3840_.jpg", false],
 ["LEGO Star Wars - The Complete Saga", "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32440/library_600x900.jpg?t=1604517910", false],
 ["Star Wars: Republic Commando", "https://iwant.games/wp-content/uploads/star-wars-republic-commando-thumb-400x600.jpg", false],
-["STAR WARS - The Force Unleashed Ultimate Sith Edition", "https://media.rawg.io/media/resize/640/-/games/b2d/b2db4496b084b235742cf6e9894bbf36.jpg", true],
+["STAR WARS - The Force Unleashed Ultimate Sith Edition", "https://m.media-amazon.com/images/I/71eWBotqfIL.jpg", false],
 ["LEGO Star Wars III - The Clone Wars", "https://now.estarland.com/images/products/hr/36086/023272342395.jpg", false],
 ["LEGO Star Wars: The Force Awakens", "https://www.Speedrun.com/static/game/76rnzed8/cover.png?v=1c60344", false],
 ["Star Wars: The Force Unleashed", "https://images.igdb.com/igdb/image/upload/t_cover_big/co25xx.jpg", false],

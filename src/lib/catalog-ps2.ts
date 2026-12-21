@@ -970,7 +970,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Garfield: Tale of Two Kitties", "https://media.retro.gold/Sony_-_PlayStation_2/Named_Boxarts/Garfield%202%20(Europe).png", false],
 ["Teenage Mutant Ninja Turtles: Smash-Up", "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/Teenage%20Mutant%20Ninja%20Turtles%20-%20Smash-Up%20%28USA%29%20%28En%2CFr%2CEs%29.png", false],
 ["Agent Hugo: RoboRumble", "https://www.video-games-museum.com/en/boxart/Playstation%202/54634_eu-Agent-Hugo-Roborumble.jpg", false],
-["Mercedes-Benz World Racing", "https://media.rawg.io/media/resize/640/-/games/857/8572e7e50c5701f93292090f3032312e.jpg", true],
+["Mercedes-Benz World Racing", "https://chollo.smythsys.es/102623-large_default/world-racing.jpg", false],
 [".hack//G.U. vol. 2//Reminisce", "http://evileyegames.com/img/gc/10432-12791-1-600x844.jpg", false],
 ["Devil Kings", "https://www.bolha.com/image-w920x690/ostale-igre-playstation/devil-kings-ps2-rabljeno-slika-60501479.jpg", false],
 ["Teen Titans", "http://www.gamersgoretro.com/cdn/shop/files/6ee9e6f7655080f3c21674e043f4cad15f2758a9_1752510926_Teen_20Titans_20_28USA_29.png?v=1755114885", false],

@@ -632,7 +632,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Classified: The Sentinel Crisis", "https://images.igdb.com/igdb/image/upload/t_cover_big/co3cx3.jpg", false],
 ["Castle of Shikigami", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9e6s.jpg", false],
 ["Strike Force Bowling", "https://assets.mydeal.com.au:443/46833/strike-force-bowling-sony-ps2-pal-complete-preowned-10268168_00.jpg?v=1721597319433&imgclass=dealpageimage", false],
-["Black Stone: Magic & Steel", "https://media.rawg.io/media/resize/640/-/screenshots/f89/f891b0359739c3b39bd96c1041baa7dc.jpg", true],
+["Black Stone: Magic & Steel", "https://www.picclickimg.com/GN0AAOSwZYRhfSVT/Black-Stone-Magic-Steel-Microsoft-Xbox-juego.webp", false],
 ["Legends of Wrestling", "https://raw.githubusercontent.com/libretro-thumbnails/Microsoft_-_Xbox/master/Named_Boxarts/Legends%20of%20Wrestling%20%28USA%29.png", false],
 ["Group S Challenge", "https://raw.githubusercontent.com/libretro-thumbnails/Microsoft_-_Xbox/master/Named_Boxarts/Group%20S%20Challenge%20%28USA%29.png", false],
 ["Wallace & Gromit: The Curse of the Were-Rabbit", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2ru2.jpg", false],
