@@ -5,9 +5,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Gem,
-  Plus,
   SkipForward,
-  Trash2,
   WandSparkles,
   X,
 } from "lucide-react";
@@ -162,7 +160,7 @@ export function ControllerMapping({ pad }: Props) {
   const [creating, setCreating] = useState(false);
   const [newProfileName, setNewProfileName] = useState("");
   const [profileError, setProfileError] = useState<string | null>(null);
-  const [confirmClear, setConfirmClear] = useState(false);
+  const [confirmClear, setConfirmClear] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const mappingRef = useRef<Record<string, MappedInput>>({});
@@ -311,17 +309,16 @@ export function ControllerMapping({ pad }: Props) {
 
   const changeProfile = (next: MappingProfile) => {
     setProfile(next);
-    setConfirmClear(false);
+    setConfirmClear(null);
     setMenuOpen(false);
     persist({ activeProfile: next });
   };
 
-  const clearProfileMapping = () => {
+  const clearProfileMapping = (name: MappingProfile) => {
     const nextMappings = { ...mappings };
-    delete nextMappings[profile];
+    delete nextMappings[name];
     setMappings(nextMappings);
-    setConfirmClear(false);
-    setMenuOpen(false);
+    setConfirmClear(null);
     persist({ profiles: nextMappings });
   };
 
@@ -374,7 +371,7 @@ export function ControllerMapping({ pad }: Props) {
             aria-label="Perfil de mapeamento"
             onClick={() => {
               setProfileError(null);
-              setConfirmClear(false);
+              setConfirmClear(null);
               setMenuOpen((value) => !value);
             }}
             className={cn(
@@ -445,94 +442,6 @@ export function ControllerMapping({ pad }: Props) {
                 );
               })}
 
-              <div className="my-1 border-t border-white/10" />
-
-              {creating && !atProfileLimit ? (
-                <div className="px-2.5 py-1.5">
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      autoFocus
-                      value={newProfileName}
-                      maxLength={24}
-                      placeholder="Nome do perfil"
-                      aria-label="Nome do novo perfil"
-                      onChange={(event) => setNewProfileName(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter") createProfile();
-                        if (event.key === "Escape") setCreating(false);
-                      }}
-                      className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/40 px-2.5 py-1.5 text-sm font-semibold text-white placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-[#8b3dff]"
-                    />
-                    <button
-                      type="button"
-                      onClick={createProfile}
-                      className="shrink-0 rounded-lg bg-gradient-to-r from-[#8b3dff] to-[#c13dff] px-3 py-1.5 text-sm font-bold text-white transition hover:brightness-110"
-                    >
-                      Criar
-                    </button>
-                  </div>
-                  <p className="mt-1.5 flex items-center gap-1 text-[11px] text-muted-foreground">
-                    <Gem className="size-3 text-[#c99aff]" aria-hidden="true" />
-                    Até {MAX_MAPPING_PROFILES} por controle, com o Vyron Comfort
-                  </p>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  role="menuitem"
-                  disabled={atProfileLimit}
-                  onClick={() => {
-                    setProfileError(null);
-                    setCreating(true);
-                  }}
-                  className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-[15px] text-white transition enabled:hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <Plus className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  <span className="flex-1">Criar perfil</span>
-                  <Gem className="size-3.5 shrink-0 text-[#c99aff]" aria-hidden="true" />
-                </button>
-              )}
-              {atProfileLimit && (
-                <p className="px-3.5 pb-1.5 text-[11px] text-muted-foreground">
-                  Limite de {MAX_MAPPING_PROFILES} perfis por controle atingido
-                </p>
-              )}
-              {profileError && (
-                <p role="alert" className="px-3.5 py-1 text-xs font-medium text-red-400">
-                  {profileError}
-                </p>
-              )}
-
-              {saved &&
-                (confirmClear ? (
-                  <div className="flex items-center gap-2 px-3.5 py-2 text-sm">
-                    <span className="flex-1 text-muted-foreground">Limpar mapeamento?</span>
-                    <button
-                      type="button"
-                      onClick={clearProfileMapping}
-                      className="font-semibold text-red-400 transition hover:text-red-300"
-                    >
-                      Confirmar
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmClear(false)}
-                      className="font-medium text-muted-foreground transition hover:text-white"
-                    >
-                      Cancelar
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => setConfirmClear(true)}
-                    className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-sm text-muted-foreground transition hover:bg-white/10 hover:text-white"
-                  >
-                    <Trash2 className="size-4 shrink-0" aria-hidden="true" />
-                    Limpar mapeamento
-                  </button>
-                ))}
             </div>
           )}
         </div>
@@ -543,6 +452,158 @@ export function ControllerMapping({ pad }: Props) {
           </p>
         )}
       </div>
+
+      <section
+        aria-label="Perfis deste controle"
+        className="mt-4 w-full max-w-[460px] rounded-3xl border border-white/10 bg-[#100f16] p-4 shadow-2xl"
+      >
+        <h2 className="text-[15px] font-bold text-white">Perfis deste controle</h2>
+
+        <div role="radiogroup" aria-label="Perfil ativo" className="mt-3 flex flex-col gap-2">
+          {profileNames.map((name) => {
+            const selected = name === profile;
+            const hasMapping = Boolean(mappings[name]);
+            const isCustom = !(MAPPING_PROFILES as readonly string[]).includes(name);
+            return (
+              <div
+                key={name}
+                className={cn(
+                  "flex items-center gap-3 rounded-2xl px-4 py-3.5 transition",
+                  selected ? "bg-white/[0.08]" : "bg-white/[0.03] hover:bg-white/[0.06]",
+                )}
+              >
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => changeProfile(name)}
+                  className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "size-5 shrink-0 rounded-full",
+                      selected
+                        ? "border-[5px] border-[#1f8fff]"
+                        : "border-2 border-white/25",
+                    )}
+                  />
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-2 text-base leading-tight font-bold text-white">
+                      <span className="truncate">{name}</span>
+                      {isCustom && (
+                        <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#8b3dff]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#c99aff]">
+                          <Gem className="size-3" aria-hidden="true" />
+                          Comfort
+                        </span>
+                      )}
+                    </span>
+                    <span className="mt-0.5 block text-sm text-muted-foreground">
+                      {hasMapping ? "Seu mapeamento" : "Sem mapeamento ainda"}
+                    </span>
+                  </span>
+                </button>
+
+                {hasMapping &&
+                  (confirmClear === name ? (
+                    <span className="flex shrink-0 items-center gap-2 text-sm">
+                      <button
+                        type="button"
+                        onClick={() => clearProfileMapping(name)}
+                        className="font-semibold text-red-400 transition hover:text-red-300"
+                      >
+                        Confirmar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmClear(null)}
+                        className="font-medium text-muted-foreground transition hover:text-white"
+                      >
+                        Cancelar
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmClear(name)}
+                      className="shrink-0 text-sm font-medium text-muted-foreground transition hover:text-white"
+                    >
+                      Limpar
+                    </button>
+                  ))}
+              </div>
+            );
+          })}
+        </div>
+
+        {creating && !atProfileLimit ? (
+          <div className="mt-2 rounded-2xl border border-[#8b3dff]/50 bg-[#8b3dff]/15 px-4 py-3.5">
+            <div className="flex items-center gap-2">
+              <Gem className="size-5 shrink-0 text-[#e6d5ff]" aria-hidden="true" />
+              <input
+                autoFocus
+                value={newProfileName}
+                maxLength={24}
+                placeholder="Nome do perfil"
+                aria-label="Nome do novo perfil"
+                onChange={(event) => setNewProfileName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") createProfile();
+                  if (event.key === "Escape") setCreating(false);
+                }}
+                className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/40 px-2.5 py-1.5 text-sm font-semibold text-white placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-[#8b3dff]"
+              />
+              <button
+                type="button"
+                onClick={createProfile}
+                className="shrink-0 rounded-lg bg-gradient-to-r from-[#8b3dff] to-[#c13dff] px-3 py-1.5 text-sm font-bold text-white transition hover:brightness-110"
+              >
+                Criar
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCreating(false);
+                  setProfileError(null);
+                }}
+                className="shrink-0 text-sm font-medium text-muted-foreground transition hover:text-white"
+              >
+                Cancelar
+              </button>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Até {MAX_MAPPING_PROFILES} por controle, com o Vyron Comfort
+            </p>
+          </div>
+        ) : (
+          <button
+            type="button"
+            disabled={atProfileLimit}
+            onClick={() => {
+              setProfileError(null);
+              setCreating(true);
+            }}
+            className="mt-2 flex w-full items-center gap-3 rounded-2xl border border-[#8b3dff]/50 bg-[#8b3dff]/15 px-4 py-3.5 text-left transition enabled:hover:bg-[#8b3dff]/25 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Gem className="size-5 shrink-0 text-[#e6d5ff]" aria-hidden="true" />
+            <span className="min-w-0">
+              <span className="block text-base leading-tight font-bold text-white">
+                Criar perfis
+              </span>
+              <span className="mt-0.5 block text-sm text-muted-foreground">
+                {atProfileLimit
+                  ? `Limite de ${MAX_MAPPING_PROFILES} perfis por controle atingido`
+                  : `Até ${MAX_MAPPING_PROFILES} por controle, com o Vyron Comfort`}
+              </span>
+            </span>
+          </button>
+        )}
+        {profileError && (
+          <p role="alert" className="mt-2 text-xs font-medium text-red-400">
+            {profileError}
+          </p>
+        )}
+      </section>
 
 
       {open && step && (
