@@ -18,7 +18,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Horizon Zero Dawn Remastered", "https://gmedia.playstation.com/is/image/SIEPDC/campaign-horizon-zero-dawn-remastered-packshot-ps5-tw-22may25?$1200px--t$", false, 0.135],
 ["Horizon Call of the Mountain", "https://cdn.displate.com/artwork/2026-03-17/300535794c12a12c425ac70c9c81743b_c75bee5bf0a03711020dab455cb44bfe.jpg?speedsize=w_480", false],
 ["Lego Horizon Adventures", "https://i.playground.ru/e/p9PRbseixclzoIaeqLXjUQ.jpeg", false],
-["Remnant 2 - The Dark Horizon", "https://kotaku.com/igdb/image/upload/t_cover_big/co8ur1.jpg", false],
+["Remnant 2 - The Dark Horizon", "https://images.igdb.com/igdb/image/upload/t_cover_big/co8ur1.jpg", false],
 ["The Legend of Heroes: Trails beyond the Horizon", "https://techbox.com.gr/images/detailed/12107/the-legend-of-heroes-trails-beyond-the-horizon-deluxe-edition-nintendo-switch-12226334.jpg", false, 0.08],
 ["Ratchet & Clank: Rift Apart", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2yso.jpg", false],
 ["Ghost of Tsushima", "https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg", false],

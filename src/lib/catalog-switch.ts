@@ -51,7 +51,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-legend-of-zelda-breath-of-the-wild-sequel",
   "title": "The Legend of Zelda: Tears of the Kingdom",
-  "cover": "http://www.nerdmania.co.uk/cdn/shop/products/TheLegendofZeldaTearsoftheKingdomNS.jpg?v=1681140522",
+  "cover": "https://gamingbolt.com/wp-content/uploads/2022/09/the-legend-of-zelda-tears-of-the-kingdom-box-image.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -282,7 +282,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "cadence-of-hyrule",
   "title": "Cadence of Hyrule",
-  "cover": "https://retroplace.com/pics/switch/packshots/185773--cadence-of-hyrule-crypt-of-the-necrodancer-featuring-the-legend-of-zelda.png",
+  "cover": "https://gammicks.s3.amazonaws.com/wp-content/uploads/2020/04/07124824/P0yv-1JywfE51dYHzTRribXmMip_BCbpKtdvljqBcw_390x400_1x-0.jpeg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -512,7 +512,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemon-quest",
   "title": "Pokémon Quest",
-  "cover": "https://cdn-products.eneba.com/resized-products/G1vFpMh35t2rxzpWJaaNcHg6sfT8E7qajx73903Z424_350x200_3x-0.png",
+  "cover": "https://driffle.com/_next/image?url=https%3A%2F%2Fstatic.driffle.com%2Ffit-in%2F720x512%2Fmedia-gallery%2Fproduction%2Ff64e9628-522f-4213-8a49-2dca16aa6b3d_pokemon.jpg&w=1080&q=75",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -543,7 +543,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "pikmin-4",
   "title": "Pikmin 4",
-  "cover": "https://static01.galaxus.com/productimages/1/8/8/1/5/0/4/7/8/4/1/4/4/0/4/4/8/8/3/36a0e6fa-d02f-4266-9ac3-fe8def0b6126_cropped.jpg_2880.avif",
+  "cover": "https://retrodelnorte.com/cdn/shop/files/thumb-pikmin-4.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -575,7 +575,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemon-mystery-dungeon-rescue-team-dx",
   "title": "Pokémon Mystery Dungeon: Rescue Team DX",
-  "cover": "https://www.japanzon.com/22158-product_large/nintendo-pokemon-fushigi-no-dungeon-kyuujotai-dx-nintendo-switch.jpg",
+  "cover": "https://accessiblegamesdatabase.com/wp-content/uploads/2021/09/pokemon-mystery-dungeon-rescue-team-dx.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -595,7 +595,6 @@ export const switchCatalog: Game[] = [
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 13.6,
   "spec": {
