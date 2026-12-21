@@ -1,8 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
+  Check,
   CheckCircle2,
+  ChevronsLeftRight,
   ChevronDown,
   Gem,
   Plus,
@@ -161,9 +164,8 @@ export function ControllerMapping({ pad }: Props) {
   const [stepIndex, setStepIndex] = useState(0);
   const [confirmClear, setConfirmClear] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [creating, setCreating] = useState(false);
-  const [newProfileName, setNewProfileName] = useState("");
-  const [createError, setCreateError] = useState<string | null>(null);
+  const [comfortOpen, setComfortOpen] = useState(false);
+  const [comparePosition, setComparePosition] = useState(50);
   const menuRef = useRef<HTMLDivElement>(null);
   const mappingRef = useRef<Record<string, MappedInput>>({});
   const armedRef = useRef(true);
@@ -282,23 +284,21 @@ export function ControllerMapping({ pad }: Props) {
   }, [advance, open, pad, stepIndex]);
 
   useEffect(() => {
-    if (!open && !done) return;
+    if (!open && !done && !comfortOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
         setDone(false);
+        setComfortOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [done, open]);
+  }, [comfortOpen, done, open]);
 
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
     setConfirmClear(null);
-    setCreating(false);
-    setNewProfileName("");
-    setCreateError(null);
   }, []);
 
   useEffect(() => {
@@ -323,32 +323,6 @@ export function ControllerMapping({ pad }: Props) {
     closeMenu();
   };
 
-  const createProfile = () => {
-    const name = newProfileName.trim();
-    if (!name) {
-      setCreateError("Dê um nome pro perfil.");
-      return;
-    }
-    if (REMOVED_PROFILES.has(name)) {
-      setCreateError("Esse nome não pode ser usado.");
-      return;
-    }
-    if (profileNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) {
-      setCreateError("Já existe um perfil com esse nome.");
-      return;
-    }
-    if (profileNames.length >= MAX_PROFILES) {
-      setCreateError(`Limite de ${MAX_PROFILES} perfis por controle.`);
-      return;
-    }
-    const nextNames = [...profileNames, name];
-    setProfileNames(nextNames);
-    setProfile(name);
-    persist({ activeProfile: name, profileNames: nextNames });
-    setCreating(false);
-    setNewProfileName("");
-    setCreateError(null);
-  };
 
   const clearMapping = (name: string) => {
     const nextMappings = { ...mappings };
@@ -363,11 +337,11 @@ export function ControllerMapping({ pad }: Props) {
     <>
       {/* Sem painel fixo: só botão de mapear + dropdown Perfil lado a lado.
           O popup "Perfis deste controle" abre ACIMA do dropdown ao clicar. */}
-      <div className="mt-6 ml-auto flex w-full max-w-[380px] flex-wrap items-center justify-between gap-3">
+      <div className="mt-4 flex w-full flex-wrap items-center justify-end gap-3">
         <button
           type="button"
           onClick={start}
-          className="flex shrink-0 items-center gap-2 rounded-2xl bg-[#1f8fff] px-5 py-3 text-[15px] font-bold whitespace-nowrap text-white shadow-[0_10px_30px_rgb(31_143_255/0.35)] transition hover:bg-[#3aa0ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f8fff]"
+          className="flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-[#1f8fff] px-6 text-[15px] font-bold whitespace-nowrap text-white shadow-[0_10px_30px_rgb(31_143_255/0.35)] transition hover:bg-[#3aa0ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f8fff]"
         >
           <WandSparkles className="size-5" aria-hidden="true" />
           {saved ? "Mapear de novo" : "Mapear botões"}
@@ -478,72 +452,120 @@ export function ControllerMapping({ pad }: Props) {
                   );
                 })}
 
-                {creating ? (
-                  <div className="rounded-xl border border-violet-400/30 bg-violet-500/10 px-3 py-2.5">
-                    <label htmlFor="vyron-new-profile" className="flex items-center gap-2 text-[15px] font-bold text-white">
-                      <Gem className="size-4 shrink-0 text-violet-300" aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    setComparePosition(50);
+                    setComfortOpen(true);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/10 px-3 py-2.5 text-left transition hover:bg-violet-500/15"
+                >
+                  <Gem className="size-5 shrink-0 text-violet-300" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1 text-[15px] leading-tight font-bold text-white">
+                      <Plus className="size-4" aria-hidden="true" />
                       Criar perfis
-                    </label>
-                    <div className="mt-2 flex items-center gap-2">
-                      <input
-                        id="vyron-new-profile"
-                        autoFocus
-                        value={newProfileName}
-                        maxLength={24}
-                        placeholder="Nome do perfil"
-                        onChange={(event) => {
-                          setNewProfileName(event.target.value);
-                          setCreateError(null);
-                        }}
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter") createProfile();
-                          if (event.key === "Escape") {
-                            event.stopPropagation();
-                            setCreating(false);
-                            setNewProfileName("");
-                            setCreateError(null);
-                          }
-                        }}
-                        className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/40 px-2.5 py-1.5 text-sm text-white outline-none placeholder:text-muted-foreground focus:border-violet-400/60"
-                      />
-                      <button
-                        type="button"
-                        onClick={createProfile}
-                        className="shrink-0 rounded-lg bg-violet-500 px-3 py-1.5 text-sm font-bold text-white transition hover:bg-violet-400"
-                      >
-                        Criar
-                      </button>
-                    </div>
-                    {createError && (
-                      <p role="alert" className="mt-1.5 text-xs text-red-400">{createError}</p>
-                    )}
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={profileNames.length >= MAX_PROFILES}
-                    onClick={() => setCreating(true)}
-                    className="flex w-full items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/10 px-3 py-2.5 text-left transition enabled:hover:bg-violet-500/15 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <Gem className="size-5 shrink-0 text-violet-300" aria-hidden="true" />
-                    <span className="min-w-0">
-                      <span className="flex items-center gap-1 text-[15px] leading-tight font-bold text-white">
-                        <Plus className="size-4" aria-hidden="true" />
-                        Criar perfis
-                      </span>
-                      <span className="block truncate text-[13px] leading-tight text-muted-foreground">
-                        {profileNames.length >= MAX_PROFILES
-                          ? `Limite de ${MAX_PROFILES} perfis atingido`
-                          : `Até ${MAX_PROFILES} por controle, com o Vyron Comfort`}
-                      </span>
                     </span>
-                  </button>
-                )}
+                    <span className="block truncate text-[13px] leading-tight text-muted-foreground">
+                      Até {MAX_PROFILES} por controle, com o Vyron Comfort
+                    </span>
+                  </span>
+                </button>
               </div>
             </div>
           )}
         </div>
       </div>
+
+      {comfortOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 px-4 py-6 backdrop-blur-sm" onClick={() => setComfortOpen(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Perfis de controle são do Vyron Comfort"
+            onClick={(event) => event.stopPropagation()}
+            className="relative w-full max-w-[560px] overflow-hidden rounded-3xl border border-white/10 bg-[#100f16] shadow-2xl"
+          >
+            <button
+              type="button"
+              aria-label="Fechar"
+              onClick={() => setComfortOpen(false)}
+              className="absolute top-3 right-3 z-20 rounded-full bg-black/50 p-1.5 text-white/80 transition hover:bg-black/70 hover:text-white"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+
+            <div className="relative isolate aspect-[16/8] overflow-hidden bg-[#100c1d]">
+              <img src="/images/gta-aprimorado.webp" alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover" draggable={false} />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }}>
+                <img src="/images/gta-original.webp" alt="" className="absolute top-0 left-0 h-1/4 w-1/4 origin-top-left scale-[4] object-cover [image-rendering:pixelated]" draggable={false} />
+              </div>
+              <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-lg bg-black/75 px-2.5 py-1.5 text-xs font-semibold text-white">Sem o Comfort</span>
+              <span className="pointer-events-none absolute top-3 right-3 z-10 rounded-lg bg-[#19112e]/85 px-2.5 py-1.5 text-xs font-semibold text-violet-200">Ultra</span>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white" style={{ left: `${comparePosition}%` }}>
+                <span className="absolute top-1/2 left-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#14111c] shadow-lg">
+                  <ChevronsLeftRight className="size-4" />
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={comparePosition}
+                onChange={(event) => setComparePosition(Number(event.target.value))}
+                aria-label="Divisão da comparação sem o Comfort e em Ultra"
+                className="absolute inset-0 z-10 m-0 size-full cursor-ew-resize opacity-0"
+              />
+            </div>
+
+            <div className="px-6 py-6 sm:px-8">
+              <h2 className="text-2xl font-extrabold tracking-tight text-white">Perfis de controle são do Vyron Comfort</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Até 5 mapeamentos por controle, salvos na sua conta: um para luta, outro para corrida, e cada console com o seu.
+              </p>
+              <ul className="mt-5 space-y-2.5 text-sm text-white/90">
+                {[
+                  "Baixo/Médio/Alto/Ultra em cada emulador",
+                  "Steam, Epic, EA, Ubisoft, Battle.net e Xbox no launcher",
+                  "Salas de Multiplayer pros amigos jogarem no seu PC",
+                  "Capa própria e foto animada no perfil",
+                  "Troca de PC grátis todo mês",
+                  "Atendimento e pedidos de jogo na frente",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 size-4 shrink-0 text-violet-300" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                <p className="leading-tight">
+                  <span className="block text-xl font-extrabold text-white">R$ 49,90</span>
+                  <span className="block text-xs text-muted-foreground">uma vez só, fica na licença</span>
+                </p>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setComfortOpen(false)}
+                    className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15"
+                  >
+                    Agora não
+                  </button>
+                  <Link
+                    to="/loja"
+                    search={{ produto: "comfort" }}
+                    onClick={() => setComfortOpen(false)}
+                    className="rounded-xl bg-gradient-to-r from-[#8b3dff] to-[#c13dff] px-4 py-2.5 text-sm font-bold text-white shadow-[0_10px_30px_rgb(139_61_255/0.4)] transition hover:brightness-110"
+                  >
+                    Ver o Vyron Comfort
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {open && step && (
         <div

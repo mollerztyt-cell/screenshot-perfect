@@ -33,8 +33,8 @@ export function PadDiagnostics({ pad }: { pad: PadState | undefined }) {
   const extraCount = Math.max(0, (pad?.values.length ?? 0) - labels.length);
   for (let i = 0; i < extraCount; i++) labels.push(`B${baseLabels.length + i + 1}`);
   return (
-    <section className="pad-diagnostics mt-5" aria-label="Diagnóstico de entradas">
-      <div className="mb-3 flex items-center justify-between gap-3">
+    <section className="pad-diagnostics mt-8" aria-label="Diagnóstico de entradas">
+      <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="text-base font-semibold tracking-tight">Diagnóstico em tempo real</h2>
         <span className={cn("pad-diagnostic-state text-xs font-medium", pad && "pad-diagnostic-live")}>
           <span aria-hidden="true" />

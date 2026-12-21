@@ -82,7 +82,7 @@ export function GamepadTester() {
     <div className="pad-tester min-h-full">
       <div className="pad-tester-layout">
       <section className="flex min-w-0 flex-col">
-        <header className="flex flex-wrap items-end justify-between gap-4">
+        <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-4xl font-bold tracking-tight">Controle</h1>
             <p className="mt-2 text-sm text-muted-foreground">
