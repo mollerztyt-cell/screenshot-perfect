@@ -5,10 +5,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-legend-of-zelda-breath-of-the-wild",
   "title": "The Legend of Zelda: Breath of the Wild",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/cc1/cc196a5ad763955d6532cdba236f730c.jpg",
+  "cover": "https://cdn.wikimg.net/en/zeldawiki/images/5/57/BotW_BR_Switch_Box_Art.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 10.1,
   "spec": {
@@ -50,10 +51,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-legend-of-zelda-breath-of-the-wild-sequel",
   "title": "The Legend of Zelda: Tears of the Kingdom",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/556/55684bfd048706f4266d331d70050b37.jpg",
+  "cover": "http://www.nerdmania.co.uk/cdn/shop/products/TheLegendofZeldaTearsoftheKingdomNS.jpg?v=1681140522",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 13.1,
   "spec": {
@@ -80,10 +82,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "fire-emblem-three-houses",
   "title": "Fire Emblem: Three Houses",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/530/53081dbd5003f990fa5312404ac3d71a.jpg",
+  "cover": "https://image.gminvent.fr/Sainthilaire/25654256",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 11.6,
   "spec": {
@@ -95,10 +98,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemon-2019",
   "title": "Pokémon Sword and Shield",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/82f/82f7b1424c5ee7eebee83faf694889c5.jpg",
+  "cover": "https://down-sg.img.susercontent.com/file/eb22c4586f1ef9307b043b9c7684e4a3",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "medio",
   "sizeGb": 5.3,
   "spec": {
@@ -140,10 +143,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemontm-lets-go-pikachu-eevee",
   "title": "Pokémon: Let's Go, Pikachu! and Eevee!",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/6a6/6a68e7e64bf02c9e9b0f090491df93e9.jpg",
+  "cover": "https://asst2game.ru/uploads/posts/2025-04%2Fpokemon-lets-go-pikachu-eevee-switch.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 5.7,
   "spec": {
@@ -170,10 +174,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "splatoon-2",
   "title": "Splatoon 2",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/24b/24b68f500fd138c3146d8856f0dd55b4.jpg",
+  "cover": "https://dinistore.mx/wp-content/uploads/2026/05/D_NQ_NP_2X_868186-MLA99501241788_112025-O.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 12.8,
   "spec": {
@@ -185,10 +189,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "xenoblade-chronicles-2",
   "title": "Xenoblade Chronicles 2",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/a9a/a9a6055569c986a04d066b310ea57ebb.jpg",
+  "cover": "https://www.retrofixgames.com/cdn/shop/products/xenoblade-chronicles-2-swivideo-games-games-switchretrofix-games-200140_800x.jpg?v=1750368004",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 7.4,
   "spec": {
@@ -245,10 +250,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "tetris-99",
   "title": "Tetris 99",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/d53/d539b82df1642578d33e57462536daf5.jpeg",
+  "cover": "https://media.4rgos.it/i/Argos/3104044_R_Z001A",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.4,
   "spec": {
@@ -275,10 +281,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "cadence-of-hyrule",
   "title": "Cadence of Hyrule",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/f67/f678872fd89487324cf1267cd2adba96.jpg",
+  "cover": "https://retroplace.com/pics/switch/packshots/185773--cadence-of-hyrule-crypt-of-the-necrodancer-featuring-the-legend-of-zelda.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 8.0,
   "spec": {
@@ -335,10 +342,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "xenoblade-chronicles-3",
   "title": "Xenoblade Chronicles 3",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/ae7/ae7cfc9a66232839112663899d2c8d8d.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/products/games/switch/xenoblade-chronicles-3/114560-nintendo-switch-xenoblade-chron-3-1200x675",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 9.2,
   "spec": {
@@ -350,10 +358,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemon-scarletviolet",
   "title": "Pokémon Scarlet and Violet",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/5ab/5abb8e4af55eb8c867410c3a740355b9.jpg",
+  "cover": "https://media.karousell.com/media/photos/products/2024/7/18/new_release_pokemon_scarlet_an_1721263474_e18579c5.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 2.5,
   "spec": {
@@ -380,10 +389,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "xenoblade-chronicles-2-torna-the-golden-country",
   "title": "Xenoblade Chronicles 2: Torna ~ The Golden Country",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/35b/35b514c99b084d6b14ceb37181113645.jpg",
+  "cover": "https://i.ebayimg.com/images/g/4dIAAOSwRMhjy~hK/s-l1600.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 10.9,
   "spec": {
@@ -395,10 +405,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemon-diamond-pearl-2021",
   "title": "Pokémon Brilliant Diamond, Shining Pearl",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/b35/b35a365997998da1d667b4dec99d0253.jpg",
+  "cover": "http://thornswarehouse.com/cdn/shop/files/8a7cbda7-3c4c-53d4-b656-a40f9483e944.png?v=1739489432",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "medio",
   "sizeGb": 4.2,
   "spec": {
@@ -485,10 +495,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "splatoon-3",
   "title": "Splatoon 3",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/360/360ac0a839ab0f0d9a70b35d38264cb0.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2022/08/Splatoon-3-Switch-NSP-Free-Download-Romslab-1.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 10.2,
   "spec": {
@@ -500,10 +511,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemon-quest",
   "title": "Pokémon Quest",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/0f6/0f6dc8b3c90a3db37362ff9de941a99d.jpg",
+  "cover": "https://cdn-products.eneba.com/resized-products/G1vFpMh35t2rxzpWJaaNcHg6sfT8E7qajx73903Z424_350x200_3x-0.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 4.6,
   "spec": {
@@ -530,10 +542,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "pikmin-4",
   "title": "Pikmin 4",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/274/2740b879e28df2ac3cdbc929a553863d.jpg",
+  "cover": "https://static01.galaxus.com/productimages/1/8/8/1/5/0/4/7/8/4/1/4/4/0/4/4/8/8/3/36a0e6fa-d02f-4266-9ac3-fe8def0b6126_cropped.jpg_2880.avif",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 4.9,
   "spec": {
@@ -561,10 +574,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemon-mystery-dungeon-rescue-team-dx",
   "title": "Pokémon Mystery Dungeon: Rescue Team DX",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/143/1434552d5c41d650a90ab3e166717156.jpg",
+  "cover": "https://www.japanzon.com/22158-product_large/nintendo-pokemon-fushigi-no-dungeon-kyuujotai-dx-nintendo-switch.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 3.3,
   "spec": {
@@ -576,10 +590,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "splatoon-2-octo-expansion",
   "title": "Splatoon 2: Octo Expansion",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/8a7/8a7e9776a4f72be09eff57c821391b96.jpg",
+  "cover": "https://world-of-ink.neocities.org/octo expansion cover.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 13.6,
   "spec": {
@@ -666,10 +681,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "1-2-switch",
   "title": "1-2-Switch",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/57f/57f52ac1794c3f290f630b939e1f2709.jpg",
+  "cover": "https://stat.ameba.jp/user_images/20170614/21/pinkle-rifure/8d/fe/j/o0750133413960765543.jpg?caw=800",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 5.8,
   "spec": {
@@ -711,10 +727,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "donkey-kong-bananza",
   "title": "Donkey Kong Bananza",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/db4/db4348b029d2cdaf826d7536bd75b71c.jpg",
+  "cover": "https://retroislandny.com/cdn/shop/files/Donkey-Kong-Bananza---Nintendo-Switch-2.jpg?v=1752174167",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 3.7,
   "spec": {
@@ -726,10 +743,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "mario-kart-world",
   "title": "Mario Kart World",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/1b8/1b8e007c36040ae1f5762a62ba2faeab.jpg",
+  "cover": "https://images.getprice.com.au/uploadimg/932/2124872710.jpeg?bg-color=ffffff&format=webp&fit=bounds&optimize=low&canvas=120,120&height=120&width=120",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 9.5,
   "spec": {
@@ -741,10 +759,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "warioware-get-it-together",
   "title": "WarioWare: Get It Together!",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/6bc/6bca5498348295582144f9fb3e105ba7.jpg",
+  "cover": "https://asst2game.ru/uploads/posts/2025-04/warioware-get-it-together-switch.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.4,
   "spec": {
@@ -756,10 +775,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "51-worldwide-classics",
   "title": "51 Worldwide Classics",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/f3d/f3dc7c7dad81845a15764517fc5f767f.jpg",
+  "cover": "https://store-jp.nintendo.com/dw/image/v2/BFGJ_PRD/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw93ed31bd/products/D70010000029715/squareHeroBanner/5b42a1522a037c649eb07fefa6e37a2ae99dd15dca25d6b09fb46c3caee77d25.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -771,10 +790,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "advance-wars-12-re-boot-camp",
   "title": "Advance Wars 1+2: Re-Boot Camp",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/9b8/9b89cf8ba9521fb402e9d7518ee7505a.jpg",
+  "cover": "https://gameroom.lv/89490/advance-wars-12-re-boot-camp.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 7.0,
   "spec": {
@@ -801,10 +821,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "bayonetta-origins-cereza-and-the-lost-demon",
   "title": "Bayonetta Origins: Cereza and the Lost Demon",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/aa7/aa7ecfe7f6dccc63e9e2cad73a40aaa8.jpg",
+  "cover": "https://i.ebayimg.com/images/g/d3oAAOSw5bhnkJFI/s-l1600.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 14.7,
   "spec": {
@@ -831,10 +852,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "nintendo-entertainment-system-nintendo-switch-onli",
   "title": "Nintendo Entertainment System - Nintendo Switch Online",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/d26/d26ddc869179c4e890de225f0054ff70.jpg",
+  "cover": "https://i2.ytimg.com/vi/eN-4uW7MUWQ/hqdefault.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "medio",
   "sizeGb": 4.3,
   "spec": {
@@ -891,10 +912,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "kirbys-return-to-dream-land-deluxe",
   "title": "Kirby’s Return to Dream Land Deluxe",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/adb/adb29ad3144e4cd9fb177e18e7162d26.jpg",
+  "cover": "https://www.shopto.net/userdata/dcshop/images/normal/ab/SWKI25_kirbs.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.4,
   "spec": {
@@ -936,10 +958,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemon-legends-z-a",
   "title": "Pokémon Legends: Z-A",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/845/84559a11f5ee0c73f23a4e3016cf7cba.jpg",
+  "cover": "https://www.incredible.co.za/api/catalog/product/p/o/poke__mon_legends_z_a_ecommerce_462b.png?store=incredibleconnection&image-type=image",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 6.2,
   "spec": {
@@ -1026,10 +1049,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "metroid-prime-4-beyond",
   "title": "Metroid Prime 4: Beyond",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/de7/de7678219604a2e47fae734699f4444c.jpeg",
+  "cover": "https://pbs.twimg.com/media/GnDxmWkX0AApHid.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 13.0,
   "spec": {
@@ -1041,10 +1064,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "collection-of-mana",
   "title": "Collection of Mana",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/ca2/ca2c65a551c73b99b2b928d2cc054c1f.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/ncom/en_US/games/switch/c/collection-of-mana-switch/boxart",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 6.2,
   "spec": {
@@ -1071,10 +1095,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "disgaea-5-complete",
   "title": "Disgaea 5 Complete",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/6f0/6f0ade7d9c2ca087c5699cd865a26912.jpg",
+  "cover": "https://mauricomputacion.com.ar/images/productos/18215.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 2.8,
   "spec": {
@@ -1101,10 +1126,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "luigis-mansion-2-hd",
   "title": "Luigi's Mansion 2 HD",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/86e/86e39dfe67534014c8cd1863469e55bd.jpg",
+  "cover": "https://s.pacn.ws/1/p/16v/luigis-mansion-2-hd-multilanguage-771553.10.jpg?v=sa5z26",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 8.2,
   "spec": {
@@ -1131,10 +1157,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "ninjala",
   "title": "Ninjala",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/5bd/5bdd3341ea76306ebe7a161d2981578a.jpg",
+  "cover": "https://store-jp.nintendo.com/dw/image/v2/BFGJ_PRD/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb54944f2/products/VM_HAC_P_AJL5A/heroBanner/e385f721ce76541e886dbb4359d776e0b64b1762cecb6a25bcab0098a33f78bf3d732515f591729200508d4f363e808e78ee08e35c58423ce0b01786d1fbc2f5.jpg?sw=1368&strip=false",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 3.8,
   "spec": {
@@ -2081,10 +2108,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "this-war-of-mine",
   "title": "This War of Mine",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/283/283e7e600366b0da7021883d27159b27.jpg",
+  "cover": "https://media.gamestop.com/i/gamestop/10175180/This-War-of-Mine-Complete-Edition",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 10.6,
   "spec": {
@@ -2261,10 +2289,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "star-wars-knights-of-the-old-republic-2",
   "title": "Star Wars: Knights of the Old Republic",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/6e0/6e0c19bb111bd4fa20cf0eb72a049519.jpg",
+  "cover": "https://cdn.dekudeals.com/images/f7764fd684e2b80d3c7f8f35be2b2fbe4b667b52/w500.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "medio",
   "sizeGb": 4.5,
   "spec": {
@@ -2564,10 +2592,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "to-the-moon",
   "title": "To the Moon",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/fae/faebf3c8cbf30db3f46bfbecf6ada3d6.jpg",
+  "cover": "https://www.retroplace.com/pics/switch/packshots/190232--to-the-moon.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -2654,10 +2683,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "stalker-shadow-of-chernobyl",
   "title": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/348/348640e78a7fcd4bb7dcad4fea014eeb.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/b_auto,c_pad,dpr_2.0,f_auto,q_auto,w_300/b_rgb:ffffff/v1/store/software/switch/70010000077870/ff69595d307738380b37a7f8ae723ec207a664aefe630de3fa1ddc26652ea34a",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 9.8,
   "spec": {
@@ -2804,10 +2833,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "kotor-ii",
   "title": "Star Wars: Knights of the Old Republic II – The Sith Lords",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/046/0464f4a36cd975a37c95b93b06058855.jpg",
+  "cover": "https://etrade.lt/cache/images/products/4/4834/star-wars-knights-of-the-old-republic-ii-the-sith-lords-nintendo-switch-1-0-625x625_0.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 7.4,
   "spec": {
@@ -2879,10 +2909,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "trine-enchanted-edition",
   "title": "Trine Enchanted Edition",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/e0f/e0f05a97ff926acf4c8f43e0849b6832.jpg",
+  "cover": "https://upload.axekin.com/uploads/games/625c89d6-69fc-4215-9303-22842d16bb73_cover.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -3240,10 +3271,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "deponia",
   "title": "Deponia",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/c2e/c2e6ad5c838d551aeff376f1f3d9d65e.jpg",
+  "cover": "https://www.nedgame.nl/nintendo-switch/deponia.5734567722.cover.jpg?1644438799",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.9,
   "spec": {
@@ -3421,10 +3453,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "stalker-clear-sky",
   "title": "S.T.A.L.K.E.R.: Clear Sky",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/68e/68e34eb2122fe9e23f634e0b5f5ea6ae.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70010000077875/1281b3d85b36abeecfea1eb4342b6b946c41b26e8145ef434f2c77444807b52e",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 8.1,
   "spec": {
@@ -3785,10 +3817,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "titan-quest",
   "title": "Titan Quest",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/910/910d547965a5c4928ca19112778a1b4f.jpg",
+  "cover": "https://www.nextn.es/wp-content/uploads/2017/12/1712-13-Titanquest-portada.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 4.5,
   "spec": {
@@ -3980,10 +4013,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "gothic-1",
   "title": "Gothic",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/e75/e75c54e5a9a2754bab181b2240472389.jpg",
+  "cover": "https://i.ebayimg.com/images/g/RxcAAOSwAGRlaydf/s-l1200.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 12.1,
   "spec": {
@@ -4087,10 +4121,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "factorio",
   "title": "Factorio",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/7e4/7e4e22b76da131e9690d5757555093c2.jpg",
+  "cover": "https://cdn.thegamesdb.net/images/thumb/boxart/front/130243-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 12.9,
   "spec": {
@@ -4343,10 +4378,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "persona-4-golden",
   "title": "Persona 4 Golden",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/b2c/b2c9c6115114c8f7d461b5430e8a7d4a.jpg",
+  "cover": "https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/193/19384/19384071.jpeg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 6.3,
   "spec": {
@@ -4631,10 +4667,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "baldurs-gate-enhanced-edition",
   "title": "Baldur's Gate: Enhanced Edition",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/313/3136687fb0b34490d082b7272a0868e2.jpg",
+  "cover": "https://cms.gameflycdn.com/proxy/gf/boxart/480w/5021854.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 9.4,
   "spec": {
@@ -4856,10 +4893,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "little-inferno",
   "title": "Little Inferno",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/d79/d794c9198ec994cc12ede5ebd4672623.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2023/03/Little-Inferno-Switch-NSP-Free-Download-Romslab-5.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -5433,10 +5471,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "chaos-on-deponia",
   "title": "Chaos on Deponia",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/6bc/6bc337100b6f6b7afb638bc0806c0b6d.jpg",
+  "cover": "https://images.vfl.ru/ii/1575104578/3e432af5/28749974.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -5523,10 +5562,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "ultimate-doom",
   "title": "Ultimate Doom",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/601/601a7eb90b02a424090f9a67dbc316d3.jpg",
+  "cover": "https://cdn.mobygames.com/covers/8044108-the-ultimate-doom-nintendo-switch-front-cover.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 11.6,
   "spec": {
@@ -5553,10 +5592,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-tiny-bang-story",
   "title": "The Tiny Bang Story",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/fb9/fb912e77c4295b0c47af632cd1b48522.jpeg",
+  "cover": "https://img-eshop.cdn.nintendo.net/i/76787177f06cc875bb360aeca7edac1bbbfe7fb4696e8218667e7df016844428.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
@@ -6204,10 +6243,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "world-of-tanks-blitz",
   "title": "World of Tanks Blitz",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/587/58785538b2d3a7226fa2c07d36e02b2b.jpeg",
+  "cover": "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/store/software/switch/70010000028919/1898db2a3c985b18a7e8dae2aeadbc4a885d4c53f76eadb94a5569ac753912f6",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 8.8,
   "spec": {
@@ -6264,10 +6303,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-elder-scrolls-legends",
   "title": "The Elder Scrolls: Legends",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/431/4317e294e88e4c9d77327693b15f499a.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3woi.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
@@ -6476,10 +6515,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "despotism-3k",
   "title": "Despotism 3k",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/eee/eeebf5eb9b8c8fbcbf3981268c2edd53.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Despotism3k_image800w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -6583,10 +6622,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "harveys-new-eyes",
   "title": "Edna & Harvey: Harvey's New Eyes",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/a8b/a8be747402ff458ca85fcca3038cd21c_8t0MBsj.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/b_auto,c_pad,dpr_2.0,f_auto,q_auto,w_300/b_rgb:ffffff/v1/store/software/switch/70010000018673/3489eb9df86941749f48ebbaee0ecaf8f5f19e9b8a126e54ecf815343a208de4",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.5,
   "spec": {
@@ -6660,10 +6699,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "relic-hunters-zero",
   "title": "Relic Hunters Zero",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/4b7/4b7e3a11b7c89ff12b3861e3a7b4b97c.jpg",
+  "cover": "https://www.todogamez.com/wp-content/uploads/2020/05/Descargar-Download-Juego-Nintendo-Switch-NSP-Mega-relic-hunters-zero-remix-nsp-switch-eshop-multi-espanol-CFW-ReinX-Full-NSP-CFW-RajNX-Backups-Nintendo-Switch-CFW-RajNX-todogamez.com_-320x480.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.8,
   "spec": {
@@ -6675,10 +6715,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "poly-bridge",
   "title": "Poly Bridge",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/2ac/2ac6f80402afe5afddcebb8d8b0780c4.jpeg",
+  "cover": "https://assets.nintendo.com/image/fetch/c_limit,f_auto,q_auto,w_440/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/026a59a84e7344dc9e05a052c11c7d73_1024",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 13.3,
   "spec": {
@@ -7473,10 +7513,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-dark-eye-chains-of-satinav",
   "title": "The Dark Eye: Chains of Satinav",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/a95/a95e293cd9403f3c99666addd3d76341_TkdqnQe.jpg",
+  "cover": "https://img.520switch.org/wp-content/uploads/img/3dm/202601_01_081411bdz7iz2d2drbpocg.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 12.8,
   "spec": {
@@ -8048,10 +8089,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "hard-west",
   "title": "Hard West",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/296/2965907923a45648d265b98a4fdf5942.jpg",
+  "cover": "http://images.vfl.ru/ii/1552149016/1cb40bd2/25696979.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 7.0,
   "spec": {
@@ -8078,10 +8120,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "yooka-laylee-and-the-impossible-lair",
   "title": "Yooka-Laylee and the Impossible Lair",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/be8/be8f734c9b6f063a454a55aeb6a3509e.jpg",
+  "cover": "https://nintendowire.com/wp-content/uploads/2019/10/Yooka-Laylee-Impossible-Lair-BoxArt-1000x1374.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.5,
   "spec": {
@@ -8274,10 +8317,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "cultist-simulator",
   "title": "Cultist Simulator",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/ec5/ec58c8b204da0d48448e7c2d148d0110.jpg",
+  "cover": "https://cdn.mobygames.com/3ec3b92c-ac09-11ed-8ce3-02420a000131.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -8990,10 +9033,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "dusk",
   "title": "DUSK",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/613/6131ede941efcfbb0858e80b2f4ec6bc.jpg",
+  "cover": "https://www.wog.ch/nas/cover_xl/sw/sw_duskus.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.3,
   "spec": {
@@ -9050,10 +9093,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-witcher-3-game-of-the-year",
   "title": "The Witcher 3 Wild Hunt - Complete Edition",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/52b/52be96c19be0d79eeb8664e4ca2aabd5.jpg",
+  "cover": "https://www.smartoys.be/catalog/images/products/5902367640477.PNG",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 9.4,
   "spec": {
@@ -9080,10 +9124,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "muse-dash",
   "title": "Muse Dash",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/6bf/6bf6786b23b4c04ebc06f9319b7b4109.jpg",
+  "cover": "https://s.pacn.ws/1/p/10e/muse-dash-limited-edition-english-655045.9.jpg?v=r9hhgn&width=800",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.4,
   "spec": {
@@ -9637,10 +9682,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "dorfromantik",
   "title": "Dorfromantik",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/b00/b00b7cc04dd09531b631ea4575696276.jpg",
+  "cover": "https://amazingtoys.cstatic.io/media/dd/b8/bb/1726160114/NSW_000618_6779166_OVP.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.5,
   "spec": {
@@ -9758,10 +9804,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "neighbours-from-hell-compilation",
   "title": "Neighbours from Hell Compilation",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/160/1609d2e78bc0a19bdbc38b6f53b28968_hFQ0k8h.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2021/12/Neighbours-back-From-Hell-Switch-NSP-Free-Download-Romslab-1.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.0,
   "spec": {
@@ -9788,10 +9835,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "super-crate-box",
   "title": "Super Crate Box",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/117/117a10346ff28d4489046dd5ec254083.jpeg",
+  "cover": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70010000019194/9c481044ea4ac0576fc476f60aab521c9b20e9939fb5ced36c41929671de5f84",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.5,
   "spec": {
@@ -9894,10 +9941,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "inmost",
   "title": "Inmost",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/13e/13e63111b49551ea3227cd74ff6c2105.jpg",
+  "cover": "https://images.launchbox-app.com/784ebac5-5579-4fef-9f23-6abcc0616c66.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 11.2,
   "spec": {
@@ -10061,10 +10109,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "stubbs-the-zombie-in-rebel-without-a-pulse",
   "title": "Stubbs the Zombie in Rebel Without a Pulse",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/2a7/2a78d5a02588ba925d87d4c76c7f0802.jpg",
+  "cover": "https://asst2game.ru/uploads/posts/2023-09/stubbs-the-zombie-in-rebel-without-a-pulse.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.2,
   "spec": {
@@ -10229,10 +10278,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-journey-down-chapter-one",
   "title": "The Journey Down: Chapter One",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/731/731305cd5dc5dd089fac2cbe33cb392b.jpeg",
+  "cover": "https://mygamerprofile.net/gameimages/9482/722457.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.5,
   "spec": {
@@ -10458,10 +10507,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "automachef",
   "title": "Automachef",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/d5c/d5c112af49a4ab121647c09e4eb98ce1.jpg",
+  "cover": "http://nxbrew.net/wp-content/uploads/2026/05/0100AA800DA42000.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.4,
   "spec": {
@@ -10473,10 +10523,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "zombie-night-terror",
   "title": "Zombie Night Terror",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/515/515916e3835e45b282ab8897b48e049e.jpg",
+  "cover": "https://www.playseatspain.com/uploads/media/images/396x396/zombie-night-terror-switch-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -10594,10 +10645,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "everhood",
   "title": "Everhood",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/8b8/8b845a7f481defa4dc8e4d8e5de59374.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/c_limit,f_auto,h_400,q_auto,w_600/v1/store/software/switch/70010000037698/Video/posters/ba96610f1caae312d03b69d8293b6c0a7ad36f0999a6431ccc6e6ec16f2ae290",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
@@ -10731,10 +10782,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "estranged-act-ii",
   "title": "Estranged: The Departure",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/2d7/2d7919cd02bc5023c3a5c5bcdbfcbb3d.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_720p/co4dh0.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.5,
   "spec": {
@@ -10944,10 +10995,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "hyperdimension-neptunia-re-birth-1",
   "title": "Hyperdimension Neptunia Re ; Birth1",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/56f/56f6a6aba11b73f49caf0ec1f8205b59.jpg",
+  "cover": "https://shop.game4fun.com.tw/Images/Product/NSW/AB/02/NSWAB0200823/NSWAB0200823_1.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 3.1,
   "spec": {
@@ -11064,10 +11116,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "sparkle-2-evo-2",
   "title": "Sparkle 2 Evo",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/0d3/0d3b915b3daf1aa6babaaa16301a155e.jpeg",
+  "cover": "https://store-images.s-microsoft.com/image/apps.9220.13854108357224577.2c5909e3-ac59-4e60-98b6-b0c4208a151d.a6f9a939-70fa-4990-8ebf-06e4de217b05?w=400&h=600",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 13.1,
   "spec": {
@@ -11184,10 +11236,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "caveblazers",
   "title": "Caveblazers",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/80c/80c10b0d78a4540899319c3b5ce8f760.jpg",
+  "cover": "https://uk.static.webuy.com/product_images/Gaming/Switch Software/604565504814_l.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -11274,10 +11327,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "megabyte-punch",
   "title": "Megabyte Punch",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/cf2/cf2947af6c3ef3793b5c3d5c686ca785.jpg",
+  "cover": "https://torfiles.ru/_ld/87/19665240.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -11289,10 +11343,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "dicey-dungeons",
   "title": "Dicey Dungeons",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/0e4/0e4d3e51d6366a64997d8a41749b6681.jpg",
+  "cover": "https://superraregames.com/cdn/shop/products/dicey-Cover.png?v=1685717177&width=713",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -11409,10 +11464,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "framed-collection",
   "title": "FRAMED Collection",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/c68/c689b61ea646f219c4609073eb41626f.jpg",
+  "cover": "https://img2.zhujiyou.com/tv/ns/nszmkjscb.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.2,
   "spec": {
@@ -11532,10 +11588,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "ys-origin",
   "title": "Ys Origin",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/514/514612786420f45c8a760342320a07cc.jpg",
+  "cover": "http://images.vfl.ru/ii/1601543536/782b6d98/31797532.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 2.8,
   "spec": {
@@ -11562,10 +11619,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "turmoil",
   "title": "Turmoil",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/544/544fbb0b70cff90a73b01d72bbd7185a.jpeg",
+  "cover": "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/store/software/switch/70010000022239/079b84a37a8b043f53a38b0cbeb18c37ea217165e45b41e062b293ab91833e72",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -12047,10 +12104,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "ape-out",
   "title": "Ape Out",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/b0a/b0a72481e578a70abb8940827ccf1d2d.jpg",
+  "cover": "https://images.launchbox-app.com/a7da8672-c9b9-4a97-ba2c-c0d427f027b1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -12062,10 +12120,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "bayonetta-2",
   "title": "Bayonetta 2",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/3d7/3d7c8e749b18cfc898c80016594981fe.jpg",
+  "cover": "https://cdn.dekudeals.com/images/f87c352f488f98d9e1b1a552150da62fd958f94d/w540.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 6.7,
   "spec": {
@@ -12077,10 +12136,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "barrier-x",
   "title": "BARRIER X",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/b14/b14a4b04dab77ca8e1e169f0ad411463.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70010000022383/125d706806ba3e2ee46c4e2602f13ed5157ecad4a77ee1f4d6e2da72b58d6f9b",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -12139,10 +12198,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "pathway",
   "title": "Pathway",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/5be/5bef7d4db9d5ba2e83d94160baf3dcbc.jpg",
+  "cover": "https://images.launchbox-app.com/fb1be32d-4a0e-4dce-929c-014f9d4064de.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
@@ -12199,10 +12259,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "florence",
   "title": "Florence",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/a52/a52908e971191d326caba0bf9857b856.jpg",
+  "cover": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/9d6004025b5a4a19a2ccac17406d791e_1024",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.0,
   "spec": {
@@ -12274,10 +12334,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-stillness-of-the-wind",
   "title": "The Stillness of the Wind",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/0ce/0cef0abb92096dc21bd1d41b41b72ac6.jpg",
+  "cover": "https://www.gamevicio.com/wp-content/uploads/2020/04/the-stillness-of-the-wind-cover-007467-2.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -12305,10 +12365,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "sludge-life",
   "title": "Sludge Life",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/3c3/3c32db726351c9604b1e8c549af2655d.jpg",
+  "cover": "https://img-eshop.cdn.nintendo.net/i/3d33c8c8a8b3e531f99e363dadb133ff679d9384889df3f411bbaf18475400de.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 6.9,
   "spec": {
@@ -12320,10 +12380,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "night-call",
   "title": "Night Call",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/aea/aeaccb51ac50d9e7f9c88d8119740ec1.jpg",
+  "cover": "https://img-eshop.cdn.nintendo.net/i/37477ec0c88fcdde950b4020f2eeeac1d2582fbbc9aba7189db5e26d030908ae.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -12350,10 +12410,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "guilty-gear-xx-accent-core-plus-r",
   "title": "Guilty Gear XX Accent Core Plus R",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/316/31651e0ec39c6718c5136ab624431e7f.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2025/02/GUILTY-GEAR-XX-ACCENT-CORE-PLUS-R-Switch-NSP-Free-Download-Romslab-1-333x500.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.0,
   "spec": {
@@ -12410,10 +12471,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "not-tonight",
   "title": "Not Tonight",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/617/6173ebd9a0ed696369e25a9066e57a68.jpg",
+  "cover": "https://cdn.thegamesdb.net/images/thumb/boxart/front/74956-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.0,
   "spec": {
@@ -12425,10 +12487,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "ravensword-shadowlands",
   "title": "Ravensword: Shadowlands",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/f19/f19ab9f5dce2738d0fec875b249f90fc.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_RavenswordShadowlands_image1600w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 8.9,
   "spec": {
@@ -12578,10 +12640,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-shrouded-isle",
   "title": "The Shrouded Isle",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/a8c/a8c8cf05e16b29bb86508d37f71c1b38.jpg",
+  "cover": "https://i.playground.ru/e/vezSnXT9ZhqP_jL3EjrsLw.jpeg?600-600",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.6,
   "spec": {
@@ -12698,10 +12760,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "wingspan",
   "title": "Wingspan",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/9b8/9b81f13454031d7e358b46a5c0aba521.jpg",
+  "cover": "https://www.proshop.dk/Images/1600x1200/3260296_2ff94439e851.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -12758,10 +12821,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "paratopic",
   "title": "Paratopic",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/596/596d821b3c0cd01b27773f07b99ff737.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/store/software/switch/70010000040596/c40bd88ff5d1aa2ebdbc4f7a00bffa8990e9e38db0f238fb2814d8b983a72711",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.6,
   "spec": {
@@ -12924,10 +12987,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "rampage-knights",
   "title": "Rampage Knights",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/9ca/9cab14d697c8faaec9b9fe0c05d85743.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RampageKnights_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.4,
   "spec": {
@@ -12954,10 +13017,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "moastray",
   "title": "MO:Astray",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/eca/eca5a3a8061951cbca3c38141448637e_3wfi7Pu.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70010000023421/80e49ba8536def03e7007ae1e5577452b1c10e175288b0ade0932717e10e4ad3",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.8,
   "spec": {
@@ -13029,10 +13092,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "lonks-adventure",
   "title": "Reventure",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/152/152d5ca2f4a9e05d82a65856529749be.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Reventure_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -13179,10 +13242,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "atom-rpg",
   "title": "Atom RPG",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/279/279929185f57fb8c64dc9e3e412ed344.jpg",
+  "cover": "https://asst2game.ru/uploads/posts/2024-12/atom-rpg-switch.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 3.7,
   "spec": {
@@ -13209,10 +13273,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "eastward",
   "title": "Eastward",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/cd3/cd3bf69db1093510cf1386b76564ea70.jpg",
+  "cover": "https://buytechtoday.com/cdn/shop/products/00058661.jpg?v=1696407896&width=800",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.9,
   "spec": {
@@ -13239,10 +13304,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "halcyon-6-starbase-commander",
   "title": "Halcyon 6: Starbase Commander",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/e40/e400df873b9e5ffb03f0abc3e5943b9d.jpg",
+  "cover": "https://img.opencritic.com/game/3254/o/40jcym52.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.6,
   "spec": {
@@ -13299,10 +13364,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "eternal-card-game",
   "title": "Eternal Card Game",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/fbd/fbdca928fdd7439cba68443cf4d8c6c1.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/store/software/switch/70010000008082/783e1608a8c4f6a473895b74c9b2d86e8308137ad06da4b417394de58f3f907d",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.4,
   "spec": {
@@ -13374,10 +13439,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "boomerang-fu",
   "title": "Boomerang Fu",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/8d8/8d84c9b411822404205342f53fb98285.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2021/12/Boomerang-Fu-Switch-NSP-Free-Download-Romslab-1-333x500.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -13420,10 +13486,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "youropa",
   "title": "Youropa",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/fee/feee3f23f3d9cd5518f280a60e5ebbb9.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Youropa_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -13435,10 +13501,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "ink",
   "title": "INK",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/213/213a68b31610ab16829d2707f0a6387e.jpg",
+  "cover": "https://gamex.vip/wp-content/uploads/010060300A67C000.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -13465,10 +13532,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "mable-the-wood",
   "title": "Mable & The Wood",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/21d/21d3c9b7a8c644310b12e29d41ea03c0.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000020117/0a7ecf40fab125a117497da84bd15086514f59536fb1700e47565efa665ca9ae",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.2,
   "spec": {
@@ -13480,10 +13547,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "totally-reliable-delivery-service",
   "title": "Totally Reliable Delivery Service",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/253/25378cb362ba095ccc1062fed2136ede.jpg",
+  "cover": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/c_scale,w_260/dpr_2.0/https://atum-img-lp1.cdn.nintendo.net/i/c/7eb97bda1c9842eda31494cbc7b22f7b_1024",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.6,
   "spec": {
@@ -13495,10 +13562,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "pico-park",
   "title": "PICO PARK",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/744/7448401d1e853956a4e1b30b256192a3.jpg",
+  "cover": "https://shop.1983.jp/shop/m_image/40853.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 6.3,
   "spec": {
@@ -13510,10 +13578,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "wrath-aeon-of-ruin",
   "title": "WRATH: Aeon of Ruin",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/15e/15edbe93b186beaf9cb0a741b13a4cf6.jpg",
+  "cover": "https://www.digihry.sk/obrazky/6ec183b1b312730cbad07842b33b4c40.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.5,
   "spec": {
@@ -13525,10 +13593,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "werewolf-the-apocalypse-heart-of-the-forest",
   "title": "Werewolf: The Apocalypse — Heart of the Forest",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/c87/c87402bf3b30f4cb2e3d45ba5840d69a.jpg",
+  "cover": "https://cdn.mobygames.com/covers/6633036-werewolf-the-apocalypse-heart-of-the-forest-nintendo-switch-fron.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -13540,10 +13608,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "ion-fury",
   "title": "Ion Fury",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/7f7/7f7c32fb264abbf14ea32b3ba41eae0a.jpg",
+  "cover": "https://images.launchbox-app.com/56cbb536-3f0f-4f1e-8041-1c0f489d2c45.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.6,
   "spec": {
@@ -13555,10 +13624,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "super-bit-blaster-xl",
   "title": "Super Bit Blaster XL",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/91b/91bce8927b7c380a9321aa84790478d1.jpg",
+  "cover": "https://download.linkneverdie.net/Assets/Imgs/Games/wallpaper41d54fd9-6c4e-4ab2-81c7-6db3d6c3f60bf6e55298-64c6-4cae-b7a3-fd51859bc933.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.8,
   "spec": {
@@ -13601,10 +13670,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "gato-roboto",
   "title": "Gato Roboto",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/266/2667b0dc1a9766cfc767172edc1255c5.jpg",
+  "cover": "https://cdn.myonlinestore.eu/ca90e079-c84e-4921-96f6-60e2e0d24e01/image/cache/article/a0d5bf7938dab5bb1f2ecb2ed2b9892035afd138.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.0,
   "spec": {
@@ -13616,10 +13686,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "as-far-as-the-eye",
   "title": "As Far As The Eye",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/669/669c93f06ad275c83d7c4d70c6dddb5b.jpg",
+  "cover": "https://gamex.vip/wp-content/uploads/010033A0144E6000.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -13631,10 +13702,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "millie",
   "title": "Millie",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/d58/d58563f2943a8a248e645f8a18568ca5.jpg",
+  "cover": "https://cdn.mobygames.com/covers/9643274-millie-nintendo-switch-front-cover.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.8,
   "spec": {
@@ -13646,10 +13717,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "afterparty",
   "title": "Afterparty",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/bdd/bdd4224a2daa519606f14e15be6977fc.jpg",
+  "cover": "https://www.playnin.com/images/products/826807424aterparty.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.4,
   "spec": {
@@ -13661,10 +13733,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "monster-loves-you",
   "title": "Monster Loves You!",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/8bc/8bcc440b3f1bf3ca7d81a25b28e3bd72.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2023/12/Monster-Loves-You-Too-Switch-NSP-Free-Download-Romslab-5-306x500.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.4,
   "spec": {
@@ -13691,10 +13764,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-jackbox-party-pack-5",
   "title": "The Jackbox Party Pack 5",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/5bf/5bfa95ccedfe3169021b26d6a836aa9f.jpg",
+  "cover": "https://images.g2a.com/360x600/1x1x1/the-jackbox-party-pack-5-nintendo-switch-nintendo-eshop-chiave-stati-uniti-i10000174540007/81228f832c1d487f85b13422",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -13706,10 +13780,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "ikenfell",
   "title": "Ikenfell",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/f56/f56c37a881bed123f3bd64b76f1a90c7.jpg",
+  "cover": "https://cms.gameflycdn.com/proxy/gf/boxart/480w/5031913.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -13721,10 +13796,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "tinboy",
   "title": "Tinboy",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/5ea/5ead0bb866e7bb6730aa710753bfc1c3.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co44ov.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -13736,10 +13811,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "five-nights-at-freddys-2",
   "title": "Five Nights at Freddy's 2",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/d15/d158c70eb8835a26a64509d29f42cc8d.jpeg",
+  "cover": "https://www.capitalvideogames.com/wp-content/uploads/2026/06/Five-Nights-at-Freddys-2-Nintendo-Switch.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.4,
   "spec": {
@@ -13766,10 +13842,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-coma-recut",
   "title": "The Coma: Recut",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/dc5/dc595cc6883458b42e0a5907cc6a3430.jpg",
+  "cover": "https://images.nintendolife.com/203db58740860/news2-1.original.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.2,
   "spec": {
@@ -13781,10 +13858,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "rover-mechanic-simulator",
   "title": "Rover Mechanic Simulator",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/f19/f194138b1e493d0d62a8421beb2575b6.jpg",
+  "cover": "https://pyramid.games/wp-content/uploads/2022/07/switch-rms-1.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.6,
   "spec": {
@@ -13796,10 +13874,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "lifeless-planet-premier-edition",
   "title": "Lifeless Planet Premier Edition",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/ee9/ee98dedd3426c4237383acbd612692ed.jpg",
+  "cover": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/ec8fcf15da7541f68e1f17c7c9796224_1024",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 13.7,
   "spec": {
@@ -13811,10 +13889,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "20-minutes-till-dawn",
   "title": "20 Minutes Till Dawn",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/b8a/b8a76e9c84fb8dbecebf83c4162c6553.jpg",
+  "cover": "https://retro.school/img/g/nintendo--switch/switch-20-minutes-till-dawn.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.6,
   "spec": {
@@ -13826,10 +13905,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "levelhead",
   "title": "Levelhead",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/29e/29e46c72cd5af32327116a049c1d6d5f.jpg",
+  "cover": "https://images.vfl.ru/ii/1588321864/c7155bf1/30380270.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.5,
   "spec": {
@@ -13841,10 +13920,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "path-of-giants",
   "title": "Path of Giants",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/981/981c3e9d9d931e64bc294eec9ebbeb6c.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_PathOfGiants_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -13856,10 +13935,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "unmetal",
   "title": "UnMetal",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/e8a/e8a2a4be92cca270d820cfd68c1f5d21.jpg",
+  "cover": "https://www.marioswitch.nl/Plaatjes/Box_origi/UnMetal.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.0,
   "spec": {
@@ -13886,10 +13966,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "bee-simulator",
   "title": "Bee Simulator",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/22d/22d403bb990198e28d02cace4581c688.jpg",
+  "cover": "https://tiermaker.com/images//media/template_images/2024/16674733/goty-2023-16674733/bee-simulator.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 7.4,
   "spec": {
@@ -13916,10 +13997,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "blazing-chrome",
   "title": "Blazing Chrome",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/650/650a77b1ea5632a4b99194ac7f082191.jpg",
+  "cover": "https://torfiles.ru/_ld/81/02259997.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.8,
   "spec": {
@@ -13946,10 +14028,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "himno",
   "title": "Himno",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/831/8317c1ed931bd92f1a1bcbf8d809c819.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000022502/1e91193f2c8240fe7f5e683b727bd2661d2f1f724e0d956edaab8b33bd57b157",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.5,
   "spec": {
@@ -13961,10 +14043,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "struggling",
   "title": "Struggling",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/ac6/ac662ae439dfa894da4abbc5e707b6b1.jpg",
+  "cover": "https://imagen.nextn.es/wp-content/uploads/2020/09/2009-08-Analisis-Struggling-Nintendo-Switch-Bookart-500x500.jpg?strip=all&sharp=1",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.6,
   "spec": {
@@ -13976,10 +14058,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "ohsir-the-insult-simulator",
   "title": "Oh...Sir!! The Insult Simulator",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/585/58523929abeb7fbfd9084884782a1284.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/ar_1:1,b_auto,c_pad,dpr_2.0,f_auto,q_auto,w_300/b_rgb:ffffff/v1/ncom/software/switch/70010000001372/3f69afb914e234c57b5c5de5c4f792dc8ce7e07999c19c85e27234dad55745ad",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.9,
   "spec": {
@@ -14006,10 +14088,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "atomicrops",
   "title": "Atomicrops",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/7da/7da01b56a37d5f6e7a2193bec2da398a.jpg",
+  "cover": "https://now.estarland.com/images/products/16/75816/Nintendo-Switch-Atomicrops-large-image.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
@@ -14021,10 +14104,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "toejam-earl-back-in-the-groove",
   "title": "ToeJam & Earl: Back in the Groove",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/b1b/b1b5f5a3c5705c3a322911551db0a42f.jpg",
+  "cover": "https://images.launchbox-app.com/4423b653-71bf-4ae1-a0f7-e5b9e7f6d874.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -14036,10 +14120,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "train-station-renovation",
   "title": "Train Station Renovation",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/36d/36d6d855e88b6afce42699b1dc41ce42.jpg",
+  "cover": "https://img-eshop.cdn.nintendo.net/i/426359100e8db9699e1aea31eee41e2ac933598029b5f3b3c0b4fd287610a6cf.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -14066,10 +14150,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "underhero",
   "title": "Underhero",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/fa8/fa88903fbc88f11a3d1e01763eb43c58.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/c_scale,w_500/store/software/switch/70010000023430/c3a06dba7807ad8b1ea1dddf8eb0ff57cb91765926ce36ec43658ae00942bddc",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -14081,10 +14165,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-last-campfire",
   "title": "The Last Campfire",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/cc6/cc61170cfe120e42d72a34c46b54b164.jpg",
+  "cover": "https://nxbrew.net/wp-content/uploads/2020/08/The-Last-Campfire-Switch-NSP.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.8,
   "spec": {
@@ -14096,10 +14181,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "dead-synchronicity-tomorrow-comes-today",
   "title": "Dead Synchronicity: Tomorrow Comes Today",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/a58/a581d36545d6da2217cb7068801ca651.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DeadSynchronicityTomorrowComesToday_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.9,
   "spec": {
@@ -14141,10 +14226,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "freddy-fazbears-pizzeria-simulator",
   "title": "Freddy Fazbear's Pizzeria Simulator",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/9da/9da2dffc794c58618685f62478a92a91.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_FreddyFazbearsPizzeriaSimulator_image800w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.8,
   "spec": {
@@ -14156,10 +14241,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "13-sentinels-aegis-rim",
   "title": "13 Sentinels: Aegis Rim",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/be8/be8896348e804287dfd44323bac7380e.jpg",
+  "cover": "https://asst2game.ru/uploads/posts/2026-07/13-sentinels-aegis-rim-switch.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 2.8,
   "spec": {
@@ -14171,10 +14257,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "wonder-boy-the-dragons-trap",
   "title": "Wonder Boy: The Dragon's Trap",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/c57/c57924c382278ee6c31a82c2e95fba0b.jpg",
+  "cover": "https://asst2game.ru/uploads/posts/2026-09%2Fwonder-boy-the-dragons-trap-switch.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.7,
   "spec": {
@@ -14202,10 +14289,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "fault-milestone-one",
   "title": "fault - milestone one",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/45b/45bed11eb22c8f78dffc798fdce10855.jpg",
+  "cover": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/25368707/f4bd71acb7ce41ddf95b1e90befd01e639f3baa3.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 7.0,
   "spec": {
@@ -14217,10 +14305,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "sparkle-3-genesis",
   "title": "Sparkle 3 Genesis",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/18b/18b81812829bc49465e4a6d97af596c6_RdH7DXE.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_1080p/co1rju.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 8.4,
   "spec": {
@@ -14232,10 +14320,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "morbid-the-seven-acolytes",
   "title": "Morbid: The Seven Acolytes",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/aa6/aa6aa25c310f1d5ed97964ec39868254.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MorbidTheSevenAcolytes_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.6,
   "spec": {
@@ -14247,10 +14335,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "boreal-blade",
   "title": "Boreal Blade",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/d5d/d5d3d40f3c4876aa6158c28678e51f6c.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000010456/9564a3dea78d4db96cbbcf008b3878e327b53b39ed15d7d00ac108a5cf9a5e89",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "medio",
   "sizeGb": 4.0,
   "spec": {
@@ -14262,10 +14350,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "super-daryl-deluxe",
   "title": "Super Daryl Deluxe",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/648/648b4d790f8a7531f07fe0f37995d1e5.jpg",
+  "cover": "https://ziperto.torrentbay.st/wp-content/uploads/2021/04/Super-Daryl-Deluxe-switch-Cover-Ziperto.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.2,
   "spec": {
@@ -14292,10 +14381,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "puss",
   "title": "PUSS!",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/00a/00a7cd04f8376da1144416bcd5adb3af.jpg",
+  "cover": "http://tracker.kurraz-soft.com/proxy/aHR0cDovL2ltYWdlcy52ZmwucnUvaWkvMTY0MTM1MDg1Mi8zODM5YTZhNC8zNzM5NzYyMy5wbmc%3D",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.5,
   "spec": {
@@ -14323,10 +14413,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "torchlight-iii",
   "title": "Torchlight III",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/10c/10ca05d82f1e1db800e6bc2314895383.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2021/10/Torchlight-III-Switch-NSP-Free-Download-Romslab-1.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 4.1,
   "spec": {
@@ -14338,10 +14429,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "ageless",
   "title": "Ageless",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/294/294835d466dfb67bea7c79e74c4da128.jpg",
+  "cover": "https://store-jp.nintendo.com/dw/image/v2/BFGJ_PRD/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw229ee4ac/products/D70010000032986/squareHeroBanner/50a0cf45c932ef9b356b06c0d5ecf8aa819d32eeb0074a940c8dd51ce622d99a.jpg?sw=346&strip=false",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.2,
   "spec": {
@@ -14368,10 +14459,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "nairi-tower-of-shirin",
   "title": "NAIRI: Tower of Shirin",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/e85/e850787163bad2c451cf0ac9b7f7ccd1.jpg",
+  "cover": "https://pro-fd.zol-img.com.cn/g7/M00/03/06/ChMkLGYDVdqIFZQeAAEj4nEOFj0AAcOkgEdGOoAASP6216.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.3,
   "spec": {
@@ -14383,10 +14475,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "12-labours-of-hercules-ii-the-cretan-bull",
   "title": "12 Labours of Hercules II: The Cretan Bull",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/57a/57aec519a5bcf354a99384eabda1f092.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/ncom/software/switch/70010000025481/b8105bf1dc6e2ea1aa52f800c5a071494ffe9b0b5b69e335bad6495b1b8a6747",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -14398,10 +14490,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "griftlands",
   "title": "Griftlands",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/81b/81bf6b3cb4851f135b90091ec8ac5445.jpg",
+  "cover": "http://images.vfl.ru/ii/1622961746/dadcfb4e/34729567.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
@@ -14443,10 +14536,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "swords-and-soldiers-2-shawarmageddon",
   "title": "Swords and Soldiers 2 Shawarmageddon",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/ea3/ea37bda027817ae6a52906227d03a332.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_1.5/c_scale,w_300//ncom/software/switch/70010000012980/795b9639899d4696e071984631a1b2ca1af6e2d0aff8ffff934924f5de668cb8",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -14458,10 +14551,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "scourgebringer",
   "title": "ScourgeBringer",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/e14/e140f042238c52917ed09d1f58581f78.jpg",
+  "cover": "https://i.ebayimg.com/00/s/MTYwMFg5ODM=/z/EUwAAOSwRy5jT6Ur/$_57.PNG?set_id=880000500F",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.8,
   "spec": {
@@ -14488,10 +14582,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "pool-panic",
   "title": "Pool Panic",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/a70/a70d84d401073fa8498ef7cc6ee0b36b.jpg",
+  "cover": "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/51b5d1a6fa804006bebacce22366abca_1024",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "medio",
   "sizeGb": 3.5,
   "spec": {
@@ -14503,10 +14597,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "valley",
   "title": "Valley",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/cbe/cbeaf7256ab2eec1c928cc0286fabc3b.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2022/08/Valley-Switch-Free-Download-Romslab-1-306x500.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 6.0,
   "spec": {
@@ -14518,10 +14613,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-little-acre",
   "title": "The Little Acre",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/62a/62a4d2bb30617e165fabf8db96aaecba.jpg",
+  "cover": "https://retro.school/img/g/nintendo--switch/switch-the-little-acre.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.8,
   "spec": {
@@ -14533,10 +14629,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "nine-parchments",
   "title": "Nine Parchments",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/4e8/4e816d620f393541e269c1dd9a575be5.jpg",
+  "cover": "https://img-eshop.cdn.nintendo.net/i/948c60845aa7e9f9ca1e36d334bd436a04d1bfaec1322ac6b78e1c1d5d702fd0.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.0,
   "spec": {
@@ -14578,10 +14674,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "vagante",
   "title": "Vagante",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/08a/08afdd7eaf0c355cb8944eeb11583fe7.jpg",
+  "cover": "https://shelf-lives.com/_next/image?url=%2Fapi%2Fshelf-lives%2Fbox-art%2F01a10179-5e07-72fc-b47b-5dcfdf19cbc0&w=2048&q=75&dpl=dpl_2nzHJkqra5V6LAGzPRGhxSK5gnA2",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.0,
   "spec": {
@@ -14593,10 +14690,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "death-road-to-canada",
   "title": "Death Road to Canada",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/e1c/e1c6229f98a42b082d911fdcf27615bd.jpeg",
+  "cover": "https://s.pacn.ws/1/p/wo/death-road-to-canada-588311.1.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -14608,10 +14706,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "undermine",
   "title": "UnderMine",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/1b5/1b5d958d5a1956319211822a0f2792e4.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2021/06/UnderMine-Switch-NSP-Free-Download-Romslab.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.6,
   "spec": {
@@ -14638,10 +14737,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "five-nights-at-freddys-sl",
   "title": "Five Nights at Freddy's: Sister Location",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/c6e/c6eb418beab0a064347be8b890dea33f.jpeg",
+  "cover": "https://dinosaur-game.io/data/image/game/five-nights-at-freddy-s-sister-location/five-nights-at-freddy-s-sister-location.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.4,
   "spec": {
@@ -14668,10 +14767,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "agony",
   "title": "Agony",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/cf9/cf9063729ff883ddf8c09ed45d3a72c6.jpg",
+  "cover": "https://viethoapro.com/api/game-image?path=%2Fswitch%2Fuploads%2Fimages%2Fanh_dai_dien%2F2024-08-01%2Fposter_sXIpq_hIzx5gaUf1dDqMD.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.0,
   "spec": {
@@ -14683,10 +14783,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "kero-blaster",
   "title": "Kero Blaster",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/5ce/5ce17393fdcd1a4356187e388fa21723.jpeg",
+  "cover": "https://assets.nintendo.com/image/upload/store/software/switch/70010000007782/Video/posters/475b2e8cddf830f3d0580bf75d1324d78d160fcf9dc00176a01d7948af855b14",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -14698,10 +14799,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "black-future-88",
   "title": "Black Future '88",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/431/431a2b297423a9f3928d2fc99cf96a10.jpg",
+  "cover": "https://s.pacn.ws/1/p/y3/black-future-eighty-eight-613601.8.png?v=q0wcis",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.0,
   "spec": {
@@ -14713,10 +14815,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "etherborn",
   "title": "Etherborn",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/637/6371815cb6af854220b1e2dd2e2af15f.jpg",
+  "cover": "https://shelf-lives.com/_next/image?url=%2Fapi%2Fshelf-lives%2Fbox-art%2F01a10179-56d4-707b-b64a-d79706124493&w=3840&q=75&dpl=dpl_2nzHJkqra5V6LAGzPRGhxSK5gnA2",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -14728,10 +14831,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-jackbox-party-pack-6",
   "title": "The Jackbox Party Pack 6",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/065/0650e7aec272521a46690827eedb2559.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70010000018675/5b83650e20ce17431083a96f1faed256d3a211f5487f037a19c2ef9566b16185",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.3,
   "spec": {
@@ -14743,10 +14846,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-end-is-nigh",
   "title": "The End Is Nigh",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/30a/30a059b8fc6b95526434f710ec67d5bd.jpg",
+  "cover": "https://cdn.thegamesdb.net/images/thumb/boxart/front/50196-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.9,
   "spec": {
@@ -14758,10 +14862,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "icey",
   "title": "ICEY",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/935/935c77e612cfeedcdffe02394c2ad343.jpg",
+  "cover": "https://asst2game.ru/uploads/posts/2026-06/icey-switch.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.8,
   "spec": {
@@ -14773,10 +14878,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "redeemer",
   "title": "Redeemer",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/372/3724c266c9d028a6cff791dd8df4b98e.jpg",
+  "cover": "https://gonintendo.com/uploads/story/promo_image/338999/Switch_Redeemer_EE_3D_pack_GAS.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.4,
   "spec": {
@@ -14803,10 +14909,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "god-eater-3",
   "title": "God Eater 3",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/18c/18c12ae1985e174ae9b82a11ce0cb6d5.jpg",
+  "cover": "https://nswpedia.com/wp-content/uploads/2024/03/GOD-EATER-3.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 5.4,
   "spec": {
@@ -14818,10 +14925,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "king-of-seas",
   "title": "King of Seas",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/558/558c830db14f8f928602a5406050e726.jpg",
+  "cover": "https://www.ntower.de/images/packshots/2c/24824-476-400-2cd128bfda6441659d8bcadae08fe2e2faa41e97.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 6.5,
   "spec": {
@@ -14833,10 +14940,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "merchants-of-kaidan",
   "title": "Merchants of Kaidan",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/045/04591a8f99662aa1336d41e6c3c819ad.jpeg",
+  "cover": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70010000016738/f52a720bb82ceb185b72b895653dcd14f7d0af772087e9c0f157e874076fd91f",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.5,
   "spec": {
@@ -14863,10 +14970,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "chess-ultra",
   "title": "Chess Ultra",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/413/4137847ceac2a680415f13a4526f72a6.jpg",
+  "cover": "https://www.shoppingin.eu/storage/product_images/5/0/1/6/4/8/8/1/3/7/2/3/2/chess_ultra_nintendo_switch.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.8,
   "spec": {
@@ -14878,10 +14986,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "oniken-unstoppable-edition",
   "title": "Oniken: Unstoppable Edition",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/e0a/e0a59a4ead52c705e23c3b3f69a533d1.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_OnikenUnstoppableEdition_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.2,
   "spec": {
@@ -14909,10 +15017,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-kings-bird",
   "title": "The King's Bird",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/43c/43cccc1b7c2402d7215e7c6645c1ec5f.jpg",
+  "cover": "https://img2.zhujiyou.com/tv/ns/nsgwdn.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.3,
   "spec": {
@@ -14924,10 +15033,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "12-labours-of-hercules",
   "title": "12 Labours of Hercules",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/a63/a635fcc9b1f8af84e539c35c79426bc6.jpg",
+  "cover": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000061471/53cea831cac287b815cebb9fb669b6899e61f91192c03aebb4eb0eb0c7343e3c",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.0,
   "spec": {
@@ -14939,10 +15048,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "phantasy-star-online-2",
   "title": "Phantasy Star Online 2",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/296/2960740723535b92b150d7c528b6c661.jpg",
+  "cover": "https://tshop.r10s.jp/book/cabinet/2411/4974365862411.jpg?downsize=600:*",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 7.5,
   "spec": {
@@ -14954,10 +15064,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "fe",
   "title": "Fe",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/80a/80a336506a4bd7921ea6f3f81ef7d98d.jpg",
+  "cover": "https://centrumher.eu/uploads/2022/december/original/Fire-Emblem-Engage-boxart.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 7.0,
   "spec": {
@@ -14969,10 +15080,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "thief-simulator",
   "title": "Thief Simulator",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/f3d/f3d20e1d997bdcf3cae0cb3caba8343b.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thiefsimulatormastermindedition/1x1_ThiefSimulatorMastermindEdition_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
@@ -14999,10 +15110,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "tohu",
   "title": "TOHU",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/53e/53e97e0a99e75fc213f52b89623d1d4c.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Tohu_image1600w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -15029,10 +15140,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "hackgu-last-recode",
   "title": ".hack//G.U. Last Recode",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/1e7/1e7a15446704ebf235ce49660d1db0a2.jpg",
+  "cover": "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/2KQAAOSwUsdiMRKb/$_3.JPG",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 5.7,
   "spec": {
@@ -15044,10 +15156,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "frederic-evil-strikes-back",
   "title": "Frederic: Evil Strikes Back",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/f6f/f6fd38e556ffc49b7b6e703bde2d6715.jpg",
+  "cover": "https://gamex.vip/wp-content/uploads/01000490067AE000.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -15089,10 +15202,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "horace",
   "title": "Horace",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/1bb/1bb3911534ae35629978664a1f32c219.jpg",
+  "cover": "https://www.rapidreviewsuk.com/wp-content/uploads/2020/12/SQ_NSwitchDS_Horace-500x380.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -15104,10 +15217,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "metal-unit",
   "title": "Metal Unit",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/1fc/1fc7cafb3e1a3e00724a30e2cb0f5370.jpg",
+  "cover": "https://cdn.thegamesdb.net/images/thumb/boxart/front/115186-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.5,
   "spec": {
