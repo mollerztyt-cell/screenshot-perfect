@@ -101,8 +101,6 @@ export function GamepadTester() {
           </p>
         </header>
 
-        <ControllerMapping pad={pad} />
-
         <div
           className="pad-test-stage relative mt-6 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl px-6 py-6"
           data-connected={pad ? "true" : "false"}
@@ -128,6 +126,11 @@ export function GamepadTester() {
           {celebrating && <ConnectedOverlay key={celebrating.key} pad={celebrating.pad} />}
           {lost && <DisconnectedNotice key={lost.key} pad={lost.pad} onClose={closeLost} />}
         </div>
+
+        {/* Embaixo do controle: só "Mapear botões" + dropdown Perfil.
+            O popup de perfis abre acima do dropdown ao clicar. */}
+        <ControllerMapping pad={pad} />
+
         <PadDiagnostics pad={pad} />
       </section>
 

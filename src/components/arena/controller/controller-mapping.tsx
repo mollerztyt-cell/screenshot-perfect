@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   ChevronDown,
+  Gem,
+  Plus,
   SkipForward,
   WandSparkles,
   X,
@@ -13,9 +15,10 @@ import { ControllerDiagram, type DiagramHighlight } from "./controller-diagram";
 import type { PadState } from "./use-gamepads";
 
 export const MAPPING_STORAGE_KEY = "vyron.controllerMapping";
-export const MAPPING_PROFILES = ["Padrão"] as const;
-/** Único perfil existente. */
-export type MappingProfile = (typeof MAPPING_PROFILES)[number];
+export const DEFAULT_PROFILE = "Padrão";
+export const MAX_PROFILES = 5;
+/** Nome do perfil: "Padrão" ou um criado pelo usuário (até 5 por controle). */
+export type MappingProfile = string;
 
 export type MappedInput =
   | { type: "button"; index: number }
@@ -32,6 +35,7 @@ export type ControllerMapping = {
 
 type StoredMappings = {
   activeProfile: MappingProfile;
+  profileNames: string[];
   profiles: Record<string, ControllerMapping | undefined>;
 };
 
@@ -91,19 +95,46 @@ export const MAPPING_STEPS: Step[] = [
   },
 ];
 
+const REMOVED_PROFILES = new Set(["Arcade", "Invertido"]);
+
 export function loadStoredMappings(): StoredMappings {
-  const fallback: StoredMappings = { activeProfile: "Padrão", profiles: {} };
+  const fallback: StoredMappings = {
+    activeProfile: DEFAULT_PROFILE,
+    profileNames: [DEFAULT_PROFILE],
+    profiles: {},
+  };
   try {
     const raw = localStorage.getItem(MAPPING_STORAGE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<StoredMappings>;
-    // Migração: só existe o perfil "Padrão" — qualquer outro perfil
-    // salvo (Arcade, Invertido, criados) é descartado.
-    const padrao = parsed.profiles?.["Padrão"];
-    return {
-      activeProfile: "Padrão",
-      profiles: padrao ? { "Padrão": { ...padrao, profile: "Padrão" } } : {},
-    };
+    // Migração: "Arcade"/"Invertido" não existem mais — descarta os dois
+    // (nome e mapeamento) e mantém "Padrão" + perfis criados pelo usuário.
+    const names: string[] = [DEFAULT_PROFILE];
+    for (const name of parsed.profileNames ?? []) {
+      if (
+        typeof name === "string" &&
+        name.trim() &&
+        !REMOVED_PROFILES.has(name) &&
+        !names.includes(name) &&
+        names.length < MAX_PROFILES
+      ) {
+        names.push(name);
+      }
+    }
+    const profiles: Record<string, ControllerMapping | undefined> = {};
+    for (const [name, mapping] of Object.entries(parsed.profiles ?? {})) {
+      if (!mapping || REMOVED_PROFILES.has(name)) continue;
+      if (!names.includes(name)) {
+        if (names.length >= MAX_PROFILES) continue;
+        names.push(name);
+      }
+      profiles[name] = { ...mapping, profile: name };
+    }
+    const activeProfile =
+      parsed.activeProfile && names.includes(parsed.activeProfile)
+        ? parsed.activeProfile
+        : DEFAULT_PROFILE;
+    return { activeProfile, profileNames: names, profiles };
   } catch {
     return fallback;
   }
@@ -122,13 +153,17 @@ type Props = {
 };
 
 export function ControllerMapping({ pad }: Props) {
-  const profile: MappingProfile = "Padrão";
+  const [profile, setProfile] = useState<MappingProfile>(DEFAULT_PROFILE);
+  const [profileNames, setProfileNames] = useState<string[]>([DEFAULT_PROFILE]);
   const [mappings, setMappings] = useState<Record<string, ControllerMapping | undefined>>({});
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
-  const [confirmClear, setConfirmClear] = useState(false);
+  const [confirmClear, setConfirmClear] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [newProfileName, setNewProfileName] = useState("");
+  const [createError, setCreateError] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const mappingRef = useRef<Record<string, MappedInput>>({});
   const armedRef = useRef(true);
@@ -138,19 +173,22 @@ export function ControllerMapping({ pad }: Props) {
 
   useEffect(() => {
     const stored = loadStoredMappings();
-    // Grava de volta já migrado (só "Padrão") no localStorage.
+    // Grava de volta já migrado (sem Arcade/Invertido) no localStorage.
     persistMappings(stored);
+    setProfile(stored.activeProfile);
+    setProfileNames(stored.profileNames);
     setMappings(stored.profiles);
   }, []);
 
   const persist = useCallback(
     (next: Partial<StoredMappings>) => {
       persistMappings({
-        activeProfile: "Padrão",
+        activeProfile: next.activeProfile ?? profile,
+        profileNames: next.profileNames ?? profileNames,
         profiles: next.profiles ?? mappings,
       });
     },
-    [mappings],
+    [mappings, profile, profileNames],
   );
 
   const step = MAPPING_STEPS[stepIndex];
@@ -255,13 +293,21 @@ export function ControllerMapping({ pad }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [done, open]);
 
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    setConfirmClear(null);
+    setCreating(false);
+    setNewProfileName("");
+    setCreateError(null);
+  }, []);
+
   useEffect(() => {
     if (!menuOpen) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+      if (!menuRef.current?.contains(event.target as Node)) closeMenu();
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") closeMenu();
     };
     document.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKey);
@@ -269,21 +315,54 @@ export function ControllerMapping({ pad }: Props) {
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKey);
     };
-  }, [menuOpen]);
+  }, [closeMenu, menuOpen]);
 
-  const clearMapping = () => {
+  const selectProfile = (name: string) => {
+    setProfile(name);
+    persist({ activeProfile: name });
+    closeMenu();
+  };
+
+  const createProfile = () => {
+    const name = newProfileName.trim();
+    if (!name) {
+      setCreateError("Dê um nome pro perfil.");
+      return;
+    }
+    if (REMOVED_PROFILES.has(name)) {
+      setCreateError("Esse nome não pode ser usado.");
+      return;
+    }
+    if (profileNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) {
+      setCreateError("Já existe um perfil com esse nome.");
+      return;
+    }
+    if (profileNames.length >= MAX_PROFILES) {
+      setCreateError(`Limite de ${MAX_PROFILES} perfis por controle.`);
+      return;
+    }
+    const nextNames = [...profileNames, name];
+    setProfileNames(nextNames);
+    setProfile(name);
+    persist({ activeProfile: name, profileNames: nextNames });
+    setCreating(false);
+    setNewProfileName("");
+    setCreateError(null);
+  };
+
+  const clearMapping = (name: string) => {
     const nextMappings = { ...mappings };
-    delete nextMappings[profile];
+    delete nextMappings[name];
     setMappings(nextMappings);
-    setConfirmClear(false);
-    setMenuOpen(false);
+    setConfirmClear(null);
     persist({ profiles: nextMappings });
   };
 
 
   return (
     <>
-      {/* Só botão de mapear + dropdown Perfil (único perfil: Padrão). */}
+      {/* Sem painel fixo: só botão de mapear + dropdown Perfil lado a lado.
+          O popup "Perfis deste controle" abre ACIMA do dropdown ao clicar. */}
       <div className="mt-6 ml-auto flex w-full max-w-[380px] flex-wrap items-center justify-between gap-3">
         <button
           type="button"
@@ -296,13 +375,10 @@ export function ControllerMapping({ pad }: Props) {
         <div ref={menuRef} className="relative">
           <button
             type="button"
-            aria-haspopup="menu"
+            aria-haspopup="dialog"
             aria-expanded={menuOpen}
             aria-label="Perfil de mapeamento"
-            onClick={() => {
-              setConfirmClear(false);
-              setMenuOpen((value) => !value);
-            }}
+            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
             className={cn(
               "relative block h-[48px] min-w-[148px] rounded-2xl border bg-[#14131c] pr-10 pl-3.5 text-left transition",
               menuOpen ? "border-[#1f8fff]" : "border-white/15 hover:border-white/30",
@@ -311,7 +387,7 @@ export function ControllerMapping({ pad }: Props) {
             <span className="block text-[11px] leading-tight font-medium text-muted-foreground">
               Perfil
             </span>
-            <span className="block truncate text-base leading-tight font-bold text-white">
+            <span className="block max-w-[140px] truncate text-base leading-tight font-bold text-white">
               {profile}
             </span>
             <ChevronDown
@@ -325,63 +401,148 @@ export function ControllerMapping({ pad }: Props) {
 
           {menuOpen && (
             <div
-              role="menu"
-              aria-label="Perfil de mapeamento"
-              className="absolute top-[calc(100%+6px)] right-0 z-40 w-60 overflow-hidden rounded-xl border border-white/15 bg-[#17161f] py-1 shadow-2xl"
+              role="dialog"
+              aria-label="Perfis deste controle"
+              className="absolute right-0 bottom-[calc(100%+8px)] z-40 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-[#100f16] p-3.5 shadow-2xl"
             >
-              <div
-                role="menuitemradio"
-                aria-checked="true"
-                className="flex w-full items-center gap-2 bg-[#b9d9f7] px-3.5 py-2 text-left text-[15px] font-semibold text-black"
-              >
-                <span className="min-w-0 flex-1 truncate">{profile}</span>
-                {saved && (
-                  <span
-                    aria-label="Com mapeamento salvo"
-                    className="size-1.5 shrink-0 rounded-full bg-[#1f8fff]"
-                  />
-                )}
-              </div>
-              {saved &&
-                (confirmClear ? (
-                  <div className="flex items-center gap-3 px-3.5 py-2 text-sm">
-                    <span className="min-w-0 flex-1 text-muted-foreground">
-                      Limpar mapeamento?
-                    </span>
-                    <button
-                      type="button"
-                      onClick={clearMapping}
-                      className="shrink-0 font-semibold text-red-400 transition hover:text-red-300"
+              <h3 className="px-1 text-sm font-bold text-white">Perfis deste controle</h3>
+              <div className="mt-2.5 space-y-2">
+                {profileNames.map((name) => {
+                  const selected = name === profile;
+                  const hasMapping = Boolean(mappings[name]);
+                  return (
+                    <div
+                      key={name}
+                      className={cn(
+                        "flex items-center gap-3 rounded-xl px-3 py-2.5",
+                        selected ? "bg-white/10" : "bg-white/[0.04]",
+                      )}
                     >
-                      Confirmar
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmClear(false)}
-                      className="shrink-0 font-medium text-muted-foreground transition hover:text-white"
-                    >
-                      Cancelar
-                    </button>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        aria-label={`Selecionar perfil ${name}`}
+                        onClick={() => selectProfile(name)}
+                        className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "flex size-[18px] shrink-0 items-center justify-center rounded-full border-2",
+                            selected ? "border-[#1f8fff]" : "border-white/30",
+                          )}
+                        >
+                          {selected && <span className="size-2 rounded-full bg-[#1f8fff]" />}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="flex items-center gap-1.5 truncate text-[15px] leading-tight font-bold text-white">
+                            {name}
+                            {name !== DEFAULT_PROFILE && (
+                              <Gem className="size-3.5 shrink-0 text-violet-300" aria-label="Vyron Comfort" />
+                            )}
+                          </span>
+                          <span className="block truncate text-[13px] leading-tight text-muted-foreground">
+                            {hasMapping ? "Seu mapeamento" : "Sem mapeamento ainda"}
+                          </span>
+                        </span>
+                      </button>
+                      {hasMapping &&
+                        (confirmClear === name ? (
+                          <span className="flex shrink-0 items-center gap-2.5 text-sm">
+                            <button
+                              type="button"
+                              onClick={() => clearMapping(name)}
+                              className="font-semibold text-red-400 transition hover:text-red-300"
+                            >
+                              Confirmar
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmClear(null)}
+                              className="font-medium text-muted-foreground transition hover:text-white"
+                            >
+                              Cancelar
+                            </button>
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmClear(name)}
+                            className="shrink-0 text-sm font-semibold text-white/80 transition hover:text-white"
+                          >
+                            Limpar
+                          </button>
+                        ))}
+                    </div>
+                  );
+                })}
+
+                {creating ? (
+                  <div className="rounded-xl border border-violet-400/30 bg-violet-500/10 px-3 py-2.5">
+                    <label htmlFor="vyron-new-profile" className="flex items-center gap-2 text-[15px] font-bold text-white">
+                      <Gem className="size-4 shrink-0 text-violet-300" aria-hidden="true" />
+                      Criar perfis
+                    </label>
+                    <div className="mt-2 flex items-center gap-2">
+                      <input
+                        id="vyron-new-profile"
+                        autoFocus
+                        value={newProfileName}
+                        maxLength={24}
+                        placeholder="Nome do perfil"
+                        onChange={(event) => {
+                          setNewProfileName(event.target.value);
+                          setCreateError(null);
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter") createProfile();
+                          if (event.key === "Escape") {
+                            event.stopPropagation();
+                            setCreating(false);
+                            setNewProfileName("");
+                            setCreateError(null);
+                          }
+                        }}
+                        className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/40 px-2.5 py-1.5 text-sm text-white outline-none placeholder:text-muted-foreground focus:border-violet-400/60"
+                      />
+                      <button
+                        type="button"
+                        onClick={createProfile}
+                        className="shrink-0 rounded-lg bg-violet-500 px-3 py-1.5 text-sm font-bold text-white transition hover:bg-violet-400"
+                      >
+                        Criar
+                      </button>
+                    </div>
+                    {createError && (
+                      <p role="alert" className="mt-1.5 text-xs text-red-400">{createError}</p>
+                    )}
                   </div>
                 ) : (
                   <button
                     type="button"
-                    role="menuitem"
-                    onClick={() => setConfirmClear(true)}
-                    className="w-full px-3.5 py-2 text-left text-sm text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                    disabled={profileNames.length >= MAX_PROFILES}
+                    onClick={() => setCreating(true)}
+                    className="flex w-full items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/10 px-3 py-2.5 text-left transition enabled:hover:bg-violet-500/15 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Limpar mapeamento
+                    <Gem className="size-5 shrink-0 text-violet-300" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-1 text-[15px] leading-tight font-bold text-white">
+                        <Plus className="size-4" aria-hidden="true" />
+                        Criar perfis
+                      </span>
+                      <span className="block truncate text-[13px] leading-tight text-muted-foreground">
+                        {profileNames.length >= MAX_PROFILES
+                          ? `Limite de ${MAX_PROFILES} perfis atingido`
+                          : `Até ${MAX_PROFILES} por controle, com o Vyron Comfort`}
+                      </span>
+                    </span>
                   </button>
-                ))}
+                )}
+              </div>
             </div>
           )}
         </div>
-        {saved && (
-          <p role="status" className="w-full text-right text-xs text-muted-foreground">
-            Mapeamento salvo{saved.padId ? "" : " (simulado)"} — vale pra todos os
-            emuladores.
-          </p>
-        )}
       </div>
 
       {open && step && (
