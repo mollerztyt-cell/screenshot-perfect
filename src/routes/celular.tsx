@@ -4,6 +4,7 @@ import { ArrowRight, Play, CloudOff, Gamepad2, LockKeyhole, MonitorPlay, Save, S
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
+import { MOBILE_HERO_IMAGE } from "@/lib/mobile-hero-image";
 
 export const Route = createFileRoute("/celular")({
   component: CelularPage,
@@ -117,7 +118,7 @@ function CelularPage() {
               <div className="vyron-mobile-sale-float">
                 <div className="vyron-mobile-sale-stage">
                   <Image
-                    src="/images/mobile-hands-cinematic.webp"
+                    src={MOBILE_HERO_IMAGE}
                     alt=""
                     fill
                     priority
