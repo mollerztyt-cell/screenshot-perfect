@@ -207,7 +207,7 @@ function MeusJogosPage() {
                 <img
                   src={g.cover}
                   alt=""
-                  className="h-24 w-[72px] shrink-0 rounded-xl object-cover"
+                  className="h-24 w-auto shrink-0 rounded-[10px] object-contain"
                   loading="lazy"
                 />
                 <div className="min-w-0 flex-1">
@@ -240,12 +240,12 @@ function MeusJogosPage() {
                   <img
                     src={g.cover}
                     alt={g.title}
-                    className="aspect-[3/4] w-full rounded-2xl object-cover transition duration-200 group-hover:shadow-[0_0_28px_rgba(147,51,234,.65)] group-hover:ring-2 group-hover:ring-violet-400 group-focus-within:ring-2 group-focus-within:ring-violet-400"
+                    className="h-auto w-full rounded-[10px] object-contain transition duration-200 group-hover:shadow-[0_0_28px_rgba(147,51,234,.65)] group-hover:ring-2 group-hover:ring-violet-400 group-focus-within:ring-2 group-focus-within:ring-violet-400"
                     loading="lazy"
                   />
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-black/45 via-transparent to-black/35 opacity-0 transition duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+                    className="pointer-events-none absolute inset-0 rounded-[10px] bg-gradient-to-b from-black/45 via-transparent to-black/35 opacity-0 transition duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
                   />
                   <button
                     type="button"
