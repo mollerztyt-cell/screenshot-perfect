@@ -16,7 +16,9 @@ import { ControllerDiagram, type DiagramHighlight } from "./controller-diagram";
 import type { PadState } from "./use-gamepads";
 
 export const MAPPING_STORAGE_KEY = "vyron.controllerMapping";
-export const MAPPING_PROFILES = ["Padrão", "Arcade", "Invertido"] as const;
+export const MAPPING_PROFILES = ["Padrão"] as const;
+/** Perfis padrão antigos, removidos: somem do dropdown e do storage. */
+const REMOVED_PROFILES = ["arcade", "invertido"];
 export const MAX_MAPPING_PROFILES = 5;
 /** Nome do perfil: um dos padrões ou um criado pelo usuário. */
 export type MappingProfile = string;
@@ -107,20 +109,31 @@ export function loadStoredMappings(): StoredMappings {
     const raw = localStorage.getItem(MAPPING_STORAGE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<StoredMappings>;
-    const profiles = parsed.profiles ?? {};
-    // Migração: registros antigos não tinham profileNames — parte dos
-    // padrões e soma qualquer perfil com mapeamento já salvo.
+    // Migração: "Arcade" e "Invertido" deixaram de existir — apaga os
+    // mapeamentos deles e, se um deles era o ativo, volta pra "Padrão".
+    const profiles: Record<string, ControllerMapping | undefined> = {};
+    for (const [name, mapping] of Object.entries(parsed.profiles ?? {})) {
+      if (!REMOVED_PROFILES.includes(name.trim().toLowerCase())) profiles[name] = mapping;
+    }
+    // Registros antigos não tinham profileNames — parte dos padrões e
+    // soma qualquer perfil com mapeamento já salvo.
     const names: string[] = [];
     for (const name of [...(parsed.profileNames ?? MAPPING_PROFILES), ...Object.keys(profiles)]) {
       const clean = typeof name === "string" ? name.trim() : "";
-      if (clean && !names.some((n) => n.toLowerCase() === clean.toLowerCase())) names.push(clean);
+      if (
+        clean &&
+        !REMOVED_PROFILES.includes(clean.toLowerCase()) &&
+        !names.some((n) => n.toLowerCase() === clean.toLowerCase())
+      ) {
+        names.push(clean);
+      }
     }
+    if (!names.some((n) => n.toLowerCase() === "padrão")) names.unshift("Padrão");
     const profileNames = names.slice(0, MAX_MAPPING_PROFILES);
-    if (profileNames.length === 0) profileNames.push("Padrão");
     const activeProfile =
       parsed.activeProfile && profileNames.includes(parsed.activeProfile)
         ? parsed.activeProfile
-        : profileNames[0]!;
+        : "Padrão";
     return { activeProfile, profileNames, profiles };
   } catch {
     return fallback;
@@ -160,6 +173,8 @@ export function ControllerMapping({ pad }: Props) {
 
   useEffect(() => {
     const stored = loadStoredMappings();
+    // Grava de volta já migrado (sem Arcade/Invertido) no localStorage.
+    persistMappings(stored);
     setProfile(stored.activeProfile);
     setProfileNames(stored.profileNames);
     setMappings(stored.profiles);
@@ -316,7 +331,10 @@ export function ControllerMapping({ pad }: Props) {
       setProfileError("Dê um nome pro perfil.");
       return;
     }
-    if (profileNames.some((n) => n.toLowerCase() === name.toLowerCase())) {
+    if (
+      REMOVED_PROFILES.includes(name.toLowerCase()) ||
+      profileNames.some((n) => n.toLowerCase() === name.toLowerCase())
+    ) {
       setProfileError("Já existe um perfil com esse nome.");
       return;
     }
