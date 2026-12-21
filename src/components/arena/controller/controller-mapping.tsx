@@ -526,23 +526,37 @@ export function ControllerMapping({ pad }: Props) {
           description="Até 5 mapeamentos por controle, salvos na sua conta: um para luta, outro para corrida, e cada console com o seu."
           onClose={() => setComfortOpen(false)}
           header={
-              <div className="relative isolate aspect-video overflow-hidden bg-[#100c1d]">
-              <img src={COMFORT_COMPARE_IMAGE} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
+              <div
+                className="relative isolate aspect-video touch-none overflow-hidden bg-[#100c1d] select-none"
+                role="slider"
+                tabIndex={0}
+                aria-label="Divisão da comparação sem o Comfort e em Ultra"
+                aria-valuemin={8}
+                aria-valuemax={92}
+                aria-valuenow={Math.round(comparePosition)}
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowLeft") setComparePosition((p) => Math.max(8, p - 2));
+                  if (event.key === "ArrowRight") setComparePosition((p) => Math.min(92, p + 2));
+                }}
+                onPointerDown={(event) => {
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  setComparePosition(Math.min(92, Math.max(8, ((event.clientX - rect.left) / rect.width) * 100)));
+                }}
+                onPointerMove={(event) => {
+                  if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  setComparePosition(Math.min(92, Math.max(8, ((event.clientX - rect.left) / rect.width) * 100)));
+                }}
+              >
+              {/* Imagem travada: só a divisória (clip) se move, nada de pan/zoom. */}
+              <img src={COMFORT_COMPARE_IMAGE} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="pointer-events-none absolute inset-0 size-full object-cover object-center" draggable={false} />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }}>
                 <PixelatedImage src={COMFORT_COMPARE_IMAGE} />
               </div>
               <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
               <span className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-white/90 shadow-[0_0_8px_rgb(0_0_0/0.4)]" style={{ left: `${comparePosition}%` }} />
-              <input
-                type="range"
-                min={8}
-                max={92}
-                value={comparePosition}
-                onChange={(event) => setComparePosition(Number(event.target.value))}
-                aria-label="Divisão da comparação sem o Comfort e em Ultra"
-                className="absolute inset-0 z-10 m-0 size-full cursor-ew-resize opacity-0"
-              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 cursor-ew-resize bg-white/90 shadow-[0_0_8px_rgb(0_0_0/0.4)]" style={{ left: `${comparePosition}%` }} />
             </div>
           }
         />
