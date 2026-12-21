@@ -12,11 +12,28 @@ export const Route = createFileRoute("/multiplayer")({
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/arena/image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
-import { ArrowRight, Check, Gamepad2, Gem, Globe, KeyRound, Lock, Play, Plus, RefreshCw, Search, Users, X } from "lucide-react";
+import { ArrowRight, ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, Gamepad2, Gem, Globe, KeyRound, Lock, Mic, MicOff, Play, Plus, Power, RefreshCw, Search, Send, ShieldCheck, SlidersHorizontal, Speaker, Users, Volume2, X } from "lucide-react";
 import { currentUser, rooms } from "@/lib/data";
 import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 
 type LocalRoom = (typeof rooms)[number] & { name?: string };
+
+type RoomSettings = {
+  access: "code" | "public";
+  players: number;
+  image: string;
+  fps: number;
+  locked: boolean;
+  fullscreen: boolean;
+};
+
+type ActiveRoom = {
+  id: string;
+  name: string;
+  game: InstalledGame;
+  code: string;
+  settings: RoomSettings;
+};
 
 function MultiplayerPage() {
   const { comfort } = Route.useSearch();
@@ -27,6 +44,7 @@ function MultiplayerPage() {
   const [createOpen, setCreateOpen] = useState(false);
   const [roomList, setRoomList] = useState<LocalRoom[]>(rooms);
   const [tutorialOpen, setTutorialOpen] = useState(false);
+  const [activeRoom, setActiveRoom] = useState<ActiveRoom | null>(null);
   const [tutorialSrc, setTutorialSrc] = useState<string | null>(null);
 
   const [tutorialError, setTutorialError] = useState(false);
@@ -67,6 +85,41 @@ function MultiplayerPage() {
     setRefreshing(true);
     refreshTimer.current = setTimeout(() => setRefreshing(false), 800);
   };
+
+  if (activeRoom) {
+    return (
+      <>
+        <RoomScreen
+          room={activeRoom}
+          onTutorial={openTutorial}
+          onExit={() => {
+            setRoomList((list) => list.filter((r) => r.id !== activeRoom.id));
+            setActiveRoom(null);
+          }}
+          onUpdate={(next) => {
+            setActiveRoom(next);
+            setRoomList((list) =>
+              list.map((r) =>
+                r.id === next.id
+                  ? { ...r, name: next.name, game: next.game.title, cover: next.game.cover, max: next.settings.players, private: next.settings.access === "code" }
+                  : r,
+              ),
+            );
+          }}
+        />
+        {tutorialOpen && (
+        <TutorialModal
+          src={tutorialSrc}
+          error={tutorialError}
+          onClose={() => setTutorialOpen(false)}
+          onRetry={openTutorial}
+        />
+      )}
+
+      </>
+    );
+  }
+
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden">
       <div
@@ -82,8 +135,6 @@ function MultiplayerPage() {
         aria-hidden="true"
       />
 
-      {/* z-20: a section central (relative z-10, depois no DOM) cobria este painel
-          e interceptava os cliques do chip Tutorial e dos cards de sala. */}
       <aside className="relative z-20 flex w-full max-w-[540px] flex-col gap-10 px-8 pt-6 lg:absolute lg:top-0 lg:left-0">
         <button
           type="button"
@@ -106,10 +157,7 @@ function MultiplayerPage() {
               onClick={refreshRooms}
               className="text-muted-foreground transition hover:text-foreground"
             >
-              <RefreshCw
-                className={`size-4 ${refreshing ? "animate-spin" : ""}`}
-                aria-hidden="true"
-              />
+              <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
             </button>
           </h2>
 
@@ -120,17 +168,8 @@ function MultiplayerPage() {
               {roomList.map((room, index) => {
                 const full = room.players >= room.max;
                 return (
-                  <li
-                    key={room.id}
-                    className="flex items-center gap-4 rounded-2xl border border-white/5 bg-black/55 p-2.5 shadow-[0_18px_45px_-24px_rgb(0_0_0/0.9)] backdrop-blur"
-                  >
-                    <Image
-                      src={room.cover}
-                      alt={`Capa de ${room.game}`}
-                      width={60}
-                      height={76}
-                      className="h-[76px] w-[60px] shrink-0 rounded-lg object-cover"
-                    />
+                  <li key={room.id} className="flex items-center gap-4 rounded-2xl border border-white/5 bg-black/55 p-2.5 shadow-[0_18px_45px_-24px_rgb(0_0_0/0.9)] backdrop-blur">
+                    <Image src={room.cover} alt={`Capa de ${room.game}`} width={60} height={76} className="h-[76px] w-[60px] shrink-0 rounded-lg object-cover" />
                     <div className="min-w-0 flex-1">
                       <p className="flex min-w-0 items-center gap-2 text-[17px] leading-tight font-bold">
                         <span className="truncate">{room.name ?? `Sala de ${room.host}`}</span>
@@ -150,11 +189,7 @@ function MultiplayerPage() {
                       <p className="mt-2.5 flex items-center gap-1.5 text-[13px] font-semibold text-white/45">
                         <span
                           aria-hidden="true"
-                          className={`flex size-[18px] shrink-0 items-center justify-center rounded-full text-[9px] font-black text-white ${
-                            index % 2 === 0
-                              ? "bg-gradient-to-br from-violet-500 to-indigo-800"
-                              : "bg-gradient-to-br from-amber-500 to-rose-800"
-                          }`}
+                          className={`flex size-[18px] shrink-0 items-center justify-center rounded-full text-[9px] font-black text-white ${index % 2 === 0 ? "bg-gradient-to-br from-violet-500 to-indigo-800" : "bg-gradient-to-br from-amber-500 to-rose-800"}`}
                         >
                           {room.host.charAt(0)}
                         </span>
@@ -197,9 +232,7 @@ function MultiplayerPage() {
             <div className="flex size-[120px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]">
               {currentUser.initial}
             </div>
-            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">
-              P1
-            </span>
+            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
           </div>
           <p className="mt-5 text-base font-bold">
             {currentUser.name}
@@ -231,11 +264,7 @@ function MultiplayerPage() {
               placeholder="Código"
               className="w-[168px] bg-transparent px-4 text-lg font-semibold placeholder:text-muted-foreground focus:outline-none"
             />
-            <button
-              type="submit"
-              aria-label="Entrar na sala"
-              className="flex w-[52px] items-center justify-center border-l border-border transition hover:bg-secondary"
-            >
+            <button type="submit" aria-label="Entrar na sala" className="flex w-[52px] items-center justify-center border-l border-border transition hover:bg-secondary">
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </form>
@@ -243,59 +272,16 @@ function MultiplayerPage() {
       </section>
 
       {tutorialOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-          onClick={() => setTutorialOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Tutorial do Multiplayer"
-        >
-          <div
-            className="relative w-full max-w-3xl rounded-2xl border border-white/10 bg-[#0c0c10] p-3 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              aria-label="Fechar tutorial"
-              onClick={() => setTutorialOpen(false)}
-              className="absolute -top-3 -right-3 z-10 flex size-9 items-center justify-center rounded-full border border-white/15 bg-[#1a1a20] text-white transition hover:bg-[#26262e]"
-            >
-              <X className="size-4" aria-hidden="true" />
-            </button>
-            {tutorialSrc ? (
-              <video
-                controls
-                autoPlay
-                playsInline
-                className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black"
-                src={tutorialSrc}
-              />
-            ) : tutorialError ? (
-              <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-xl bg-black text-sm text-white/60">
-                Não consegui carregar o tutorial.
-                <button
-                  type="button"
-                  onClick={openTutorial}
-                  className="rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground transition hover:brightness-110"
-                >
-                  Tentar de novo
-                </button>
-              </div>
-            ) : (
-              <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-black text-sm text-white/60">
-                Carregando tutorial…
-              </div>
-            )}
-          </div>
-        </div>
+        <TutorialModal src={tutorialSrc} error={tutorialError} onClose={() => setTutorialOpen(false)} onRetry={openTutorial} />
       )}
 
       {createOpen && (
         <CreateRoomModal
           onClose={() => setCreateOpen(false)}
-          onCreate={(room) => {
+          onCreate={(room, active) => {
             setRoomList((list) => [room, ...list]);
             setCreateOpen(false);
+            setActiveRoom(active);
           }}
         />
       )}
@@ -362,7 +348,7 @@ function Segmented<T extends string | number>({
             onClick={() => onChange(option.value)}
             className={`flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[15px] font-extrabold tracking-[-0.02em] transition-all duration-200 active:scale-[0.98] ${
               selected
-                ? "bg-[linear-gradient(180deg,rgb(255_255_255/0.17),rgb(255_255_255/0.1))] text-white shadow-[0_6px_18px_rgb(0_0_0/0.5),inset_0_1px_0_rgb(255_255_255/0.22)] ring-1 ring-white/15"
+                ? "bg-violet-500/25 text-white shadow-[0_6px_18px_rgb(0_0_0/0.5),inset_0_1px_0_rgb(255_255_255/0.18)] ring-1 ring-violet-400/45"
                 : "text-white/35 hover:bg-white/[0.05] hover:text-white/85"
             }`}
           >
@@ -391,7 +377,7 @@ function CreateRoomModal({
   onCreate,
 }: {
   onClose: () => void;
-  onCreate: (room: LocalRoom) => void;
+  onCreate: (room: LocalRoom, active: ActiveRoom) => void;
 }) {
   const defaultName = `Sala de ${currentUser.name}`;
   const [name, setName] = useState("");
@@ -417,17 +403,30 @@ function CreateRoomModal({
 
   const create = () => {
     if (!selected) return;
-    onCreate({
-      id: `sala-${currentUser.name}-${Date.now()}`,
-      name: name.trim() || defaultName,
-      host: currentUser.name,
-      tag: currentUser.tag,
-      game: selected.title,
-      cover: selected.cover,
-      players: 1,
-      max: players,
-      private: access === "code",
-    });
+    const id = `sala-${currentUser.name}-${Date.now()}`;
+    const roomName = name.trim() || defaultName;
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const code = Array.from({ length: 6 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join("");
+    onCreate(
+      {
+        id,
+        name: roomName,
+        host: currentUser.name,
+        tag: currentUser.tag,
+        game: selected.title,
+        cover: selected.cover,
+        players: 1,
+        max: players,
+        private: access === "code",
+      },
+      {
+        id,
+        name: roomName,
+        game: selected,
+        code,
+        settings: { access, players, image, fps, locked: false, fullscreen: false },
+      },
+    );
   };
 
   return (
@@ -621,6 +620,575 @@ function CreateRoomModal({
         </button>
         {!selected && (
           <p className="relative mt-2.5 text-center text-[13px] text-sm font-semibold text-white/45">Escolha um jogo pra abrir a sala.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TutorialModal({
+  src,
+  error,
+  onClose,
+  onRetry,
+}: {
+  src: string | null;
+  error: boolean;
+  onClose: () => void;
+  onRetry: () => void;
+}) {
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Tutorial do Multiplayer"
+    >
+      <div
+        className="relative w-full max-w-3xl rounded-2xl border border-white/10 bg-[#0c0c10] p-3 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          aria-label="Fechar tutorial"
+          onClick={onClose}
+          className="absolute -top-3 -right-3 z-10 flex size-9 items-center justify-center rounded-full border border-white/15 bg-[#1a1a20] text-white transition hover:bg-[#26262e]"
+        >
+          <X className="size-4" aria-hidden="true" />
+        </button>
+        {src ? (
+          <video controls autoPlay playsInline className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black" src={src} />
+        ) : error ? (
+          <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-xl bg-black text-sm text-white/60">
+            Não consegui carregar o tutorial.
+            <button type="button" onClick={onRetry} className="rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground transition hover:brightness-110">
+              Tentar de novo
+            </button>
+          </div>
+        ) : (
+          <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-black text-sm text-white/60">
+            Carregando tutorial…
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+type DeviceOption = { name: string; detail: string; now?: string };
+
+const MIC_OPTIONS: DeviceOption[] = [
+  { name: "Padrão do Windows", detail: "ATK N9 PRO dongle", now: "Agora: ATK N9 PRO dongle" },
+  { name: "ATK N9 PRO dongle", detail: "Microphone" },
+];
+
+const OUTPUT_OPTIONS: DeviceOption[] = [
+  { name: "Padrão do Windows", detail: "ATK N9 PRO dongle", now: "Agora: ATK N9 PRO dongle" },
+  { name: "Realtek Digital Output", detail: "Realtek(R) Audio" },
+  { name: "PHP FTV", detail: "NVIDIA High Definition Audio" },
+  { name: "ATK N9 PRO dongle", detail: "Alto-falantes" },
+];
+
+function DeviceSelect({
+  label,
+  icon,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  icon: React.ReactNode;
+  options: DeviceOption[];
+  value: string;
+  onChange: (name: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const selected = options.find((o) => o.name === value) ?? options[0];
+  return (
+    <div>
+      <p className="mb-2 text-sm font-bold text-white/55">{label}</p>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className={`flex w-full items-center gap-3 rounded-2xl border bg-black/50 px-3.5 py-3 text-left transition ${open ? "border-violet-400/70 shadow-[0_0_0_3px_rgb(167_139_250/0.14)]" : "border-white/10 hover:border-white/25"}`}
+      >
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">{icon}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-extrabold text-white">{selected.name}</span>
+          <span className="block truncate text-[13px] font-semibold text-white/45">{selected.detail}</span>
+        </span>
+        {open ? <ChevronUp className="size-4 shrink-0 text-white/50" aria-hidden="true" /> : <ChevronDown className="size-4 shrink-0 text-white/50" aria-hidden="true" />}
+      </button>
+      {open && (
+        <div className="mt-2 flex flex-col gap-1 rounded-2xl border border-white/10 bg-black/60 p-1.5">
+          {options.map((option) => {
+            const active = option.name === value;
+            return (
+              <button
+                key={option.name}
+                type="button"
+                onClick={() => {
+                  onChange(option.name);
+                  setOpen(false);
+                }}
+                className={`flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition ${active ? "bg-violet-500/15" : "hover:bg-white/[0.06]"}`}
+              >
+                <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${active ? "bg-primary text-primary-foreground" : "bg-violet-500/15 text-violet-300"}`}>{icon}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-extrabold text-white">{option.name}</span>
+                  <span className="block truncate text-[13px] font-semibold text-white/45">{option.now ?? option.detail}</span>
+                </span>
+                {active && <Check className="size-5 shrink-0 text-violet-300" strokeWidth={3} aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: boolean) => void; label: string }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={value}
+      aria-label={label}
+      onClick={() => onChange(!value)}
+      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ${value ? "bg-primary" : "bg-white/15"}`}
+    >
+      <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all duration-200 ${value ? "left-6" : "left-1"}`} />
+    </button>
+  );
+}
+
+function RoomScreen({
+  room,
+  onExit,
+  onUpdate,
+  onTutorial,
+}: {
+  room: ActiveRoom;
+  onExit: () => void;
+  onUpdate: (room: ActiveRoom) => void;
+  onTutorial: () => void;
+}) {
+  const [micOn, setMicOn] = useState(false);
+  const [panel, setPanel] = useState<"mic" | "settings" | null>(null);
+  const [swapOpen, setSwapOpen] = useState(false);
+  const [codeVisible, setCodeVisible] = useState(true);
+  const [copied, setCopied] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [micDevice, setMicDevice] = useState(MIC_OPTIONS[0].name);
+  const [outputDevice, setOutputDevice] = useState(OUTPUT_OPTIONS[0].name);
+  const [messages, setMessages] = useState<{ id: number; text: string }[]>([]);
+  const [draft, setDraft] = useState("");
+  const settings = room.settings;
+
+  const patch = (partial: Partial<RoomSettings>) =>
+    onUpdate({ ...room, settings: { ...settings, ...partial } });
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(room.code);
+    } catch {
+      // Clipboard unavailable: still show feedback.
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1600);
+  };
+
+  const testSound = () => {
+    try {
+      const ctx = new AudioContext();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = 660;
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+      osc.onended = () => void ctx.close();
+    } catch {
+      // Audio unavailable in this browser.
+    }
+  };
+
+  const sendMessage = () => {
+    const text = draft.trim();
+    if (!text) return;
+    setMessages((list) => [...list, { id: Date.now(), text }]);
+    setDraft("");
+  };
+
+  return (
+    <div className="relative flex min-h-dvh overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_60%_at_42%_38%,_color-mix(in_oklch,var(--color-primary)_42%,transparent)_0%,_color-mix(in_oklch,var(--color-primary)_16%,transparent)_48%,_transparent_82%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,_color-mix(in_oklch,var(--color-foreground)_4%,transparent)_0px,_color-mix(in_oklch,var(--color-foreground)_4%,transparent)_1px,_transparent_1px,_transparent_14px)] [mask-image:linear-gradient(to_bottom,black_0%,black_60%,transparent_95%)]"
+        aria-hidden="true"
+      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent" aria-hidden="true" />
+
+      <button
+        type="button"
+        onClick={onTutorial}
+        className="absolute left-8 top-6 z-20 flex cursor-pointer items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-1.5 text-sm font-bold backdrop-blur transition hover:bg-background/80"
+      >
+        <span className="flex size-7 items-center justify-center rounded-full bg-primary">
+          <Play className="size-3 fill-current" aria-hidden="true" />
+        </span>
+        Tutorial <span className="text-xs font-medium text-muted-foreground">1 min</span>
+      </button>
+
+      <main className="relative z-10 flex min-w-0 flex-1 flex-col items-center justify-center px-6 py-14">
+        <h1 className="text-center text-4xl font-black tracking-[-0.03em] text-white">{room.name}</h1>
+
+        <div className="mt-8 flex w-full max-w-[560px] items-center gap-5 rounded-[22px] border border-white/[0.07] bg-black/55 p-4 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.9)] backdrop-blur">
+          <Image src={room.game.cover} alt={`Capa de ${room.game.title}`} width={92} height={118} className="h-[118px] w-[92px] shrink-0 rounded-xl object-cover" />
+          <div className="min-w-0">
+            <p className="text-[11px] font-black uppercase tracking-[0.14em] text-white/40">Jogo da sala</p>
+            <p className="mt-1.5 truncate text-[22px] font-black leading-tight tracking-[-0.02em] text-white">{room.game.title}</p>
+            <div className="mt-3.5 flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => setStarted(true)}
+                className="flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-base font-extrabold text-primary-foreground shadow-[0_12px_36px_-10px_var(--color-primary)] transition hover:brightness-110 active:scale-[0.98]"
+              >
+                <Play className="size-4 fill-current" aria-hidden="true" /> {started ? "Jogando" : "Jogar"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSwapOpen(true)}
+                className="flex h-11 items-center gap-2 rounded-xl bg-white/[0.09] px-5 text-base font-extrabold text-white transition hover:bg-white/[0.15] active:scale-[0.98]"
+              >
+                <ArrowLeftRight className="size-4" aria-hidden="true" /> Trocar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-wrap items-start justify-center gap-10 sm:gap-14">
+          <div className="flex w-[130px] flex-col items-center">
+            <div className="relative">
+              <div className="flex size-[116px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black text-white ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]">
+                {currentUser.initial}
+              </div>
+              <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
+              <span className={`absolute bottom-1 right-0 flex size-8 items-center justify-center rounded-full ring-2 ring-background ${micOn ? "bg-emerald-400 text-black" : "bg-[#1c1c22] text-white/70"}`}>
+                {micOn ? <Mic className="size-4" aria-hidden="true" /> : <MicOff className="size-4" aria-hidden="true" />}
+              </span>
+            </div>
+            <p className="mt-5 text-base font-bold text-white">
+              {currentUser.name}
+              <span className="font-medium text-white/45">#{currentUser.tag}</span>
+            </p>
+            <p className="mt-1.5 text-sm text-white/50">Você</p>
+          </div>
+
+          {Array.from({ length: Math.max(0, settings.players - 1) }).map((_, i) => (
+            <button key={i} type="button" onClick={copyCode} className="group flex w-[130px] flex-col items-center" aria-label="Convidar amigo">
+              <span className="flex size-[116px] items-center justify-center rounded-full border-2 border-white/15 text-white/40 transition group-hover:border-violet-400/50 group-hover:text-violet-300">
+                <Plus className="size-6" aria-hidden="true" />
+              </span>
+              <span className="mt-5 text-sm font-semibold text-white/50 transition group-hover:text-white/80">Convidar</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-12 flex items-center gap-2 rounded-2xl border border-white/[0.07] bg-black/55 p-2 backdrop-blur">
+          {room.code.split("").map((letter, i) => (
+            <span key={i} className="flex size-11 items-center justify-center rounded-xl bg-white/[0.08] text-xl font-black text-white">
+              {codeVisible ? letter : "•"}
+            </span>
+          ))}
+          <button
+            type="button"
+            aria-label={codeVisible ? "Ocultar código" : "Mostrar código"}
+            onClick={() => setCodeVisible((v) => !v)}
+            className="ml-1 flex size-10 items-center justify-center rounded-xl text-white/55 transition hover:bg-white/[0.08] hover:text-white"
+          >
+            {codeVisible ? <Eye className="size-5" aria-hidden="true" /> : <EyeOff className="size-5" aria-hidden="true" />}
+          </button>
+          <button type="button" onClick={copyCode} className="flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-extrabold text-white/70 transition hover:bg-white/[0.08] hover:text-white">
+            {copied ? <Check className="size-4 text-emerald-300" strokeWidth={3} aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+            {copied ? "Copiado" : "Copiar"}
+          </button>
+        </div>
+
+        <p className="mt-7 flex items-center gap-2.5 text-[15px] font-semibold text-white/55">
+          <span className={`size-2 rounded-full ${started ? "bg-emerald-400" : "bg-white/40"}`} aria-hidden="true" />
+          {started ? "Jogo aberto — boa partida!" : "Abra um jogo pra começar"}
+        </p>
+
+        <div className="relative mt-9 flex items-end gap-10">
+          {panel === "settings" && (
+            <div className="absolute bottom-[calc(100%+18px)] left-1/2 z-30 w-[min(560px,92vw)] -translate-x-[72%] rounded-[22px] border border-white/10 bg-[#0b0b0f]/95 p-5 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur">
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] pb-4">
+                <div>
+                  <p className="text-[17px] font-black text-white">Quem entra</p>
+                  <p className="mt-0.5 text-sm font-semibold text-white/45">{settings.access === "code" ? "Na lista, mas só entra com o código." : "Qualquer um entra pela lista de salas."}</p>
+                </div>
+                <div className="w-[248px] shrink-0">
+                  <Segmented
+                    ariaLabel="Quem entra"
+                    value={settings.access}
+                    onChange={(access) => patch({ access })}
+                    options={[
+                      { value: "code", label: (<><KeyRound className="size-4 shrink-0" aria-hidden="true" /> Com código</>) },
+                      { value: "public", label: (<><Globe className="size-4 shrink-0" aria-hidden="true" /> Pública</>) },
+                    ]}
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
+                <div>
+                  <p className="text-[17px] font-black text-white">Jogadores</p>
+                  <p className="mt-0.5 text-sm font-semibold text-white/45">Contando com você.</p>
+                </div>
+                <div className="w-[196px] shrink-0">
+                  <Segmented ariaLabel="Jogadores" value={settings.players} onChange={(players) => patch({ players })} options={[2, 3, 4].map((n) => ({ value: n, label: n }))} />
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
+                <div>
+                  <p className="text-[17px] font-black text-white">Trancar a sala</p>
+                  <p className="mt-0.5 text-sm font-semibold text-white/45">Ninguém novo entra.</p>
+                </div>
+                <Toggle label="Trancar a sala" value={settings.locked} onChange={(locked) => patch({ locked })} />
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
+                <div>
+                  <p className="text-[17px] font-black text-white">Imagem</p>
+                  <p className="mt-0.5 max-w-[250px] text-sm font-semibold text-white/45">{IMAGE_NOTES[settings.image]}</p>
+                </div>
+                <div className="w-[220px] shrink-0">
+                  <Segmented ariaLabel="Imagem" value={settings.image} onChange={(image) => patch({ image })} options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))} />
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
+                <div>
+                  <p className="text-[17px] font-black text-white">Quadros</p>
+                  <p className="mt-0.5 text-sm font-semibold text-white/45">{FPS_NOTES[settings.fps]}</p>
+                </div>
+                <div className="w-[196px] shrink-0">
+                  <Segmented ariaLabel="Quadros por segundo" value={settings.fps} onChange={(fps) => patch({ fps })} options={[15, 30, 60].map((n) => ({ value: n, label: n }))} />
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-4 pt-4">
+                <div>
+                  <p className="text-[17px] font-black text-white">Mostrar a tela inteira</p>
+                  <p className="mt-0.5 text-sm font-semibold text-white/45">Pra jogo aberto fora do launcher.</p>
+                </div>
+                <Toggle label="Mostrar a tela inteira" value={settings.fullscreen} onChange={(fullscreen) => patch({ fullscreen })} />
+              </div>
+            </div>
+          )}
+
+          {panel === "mic" && (
+            <div className="absolute bottom-[calc(100%+18px)] left-1/2 z-30 flex w-[min(420px,92vw)] -translate-x-1/2 flex-col gap-5 rounded-[22px] border border-white/10 bg-[#0b0b0f]/95 p-5 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur">
+              <DeviceSelect label="Microfone" icon={<Mic className="size-5" aria-hidden="true" />} options={MIC_OPTIONS} value={micDevice} onChange={setMicDevice} />
+              <DeviceSelect label="Ouvir em" icon={<Speaker className="size-5" aria-hidden="true" />} options={OUTPUT_OPTIONS} value={outputDevice} onChange={setOutputDevice} />
+              <button type="button" onClick={testSound} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-white/[0.07] text-sm font-extrabold text-white/75 transition hover:bg-white/[0.12] hover:text-white active:scale-[0.99]">
+                <Volume2 className="size-4" aria-hidden="true" /> Tocar um som de teste
+              </button>
+            </div>
+          )}
+
+          <div className="flex flex-col items-center gap-2.5">
+            <button
+              type="button"
+              aria-expanded={panel === "settings"}
+              onClick={() => setPanel(panel === "settings" ? null : "settings")}
+              className={`flex size-14 items-center justify-center rounded-full transition active:scale-95 ${panel === "settings" ? "bg-primary text-primary-foreground shadow-[0_12px_36px_-10px_var(--color-primary)]" : "bg-black/60 text-white backdrop-blur hover:bg-black/80"}`}
+            >
+              <SlidersHorizontal className="size-6" aria-hidden="true" />
+            </button>
+            <span className={`text-sm font-bold ${panel === "settings" ? "text-violet-300" : "text-white/60"}`}>Ajustes</span>
+          </div>
+
+          <div className="flex flex-col items-center gap-2.5">
+            <div className="relative">
+              <button
+                type="button"
+                aria-pressed={micOn}
+                aria-label={micOn ? "Desligar microfone" : "Ligar microfone"}
+                onClick={() => setMicOn((v) => !v)}
+                className={`flex size-[72px] items-center justify-center rounded-full transition active:scale-95 ${micOn ? "bg-emerald-400 text-black shadow-[0_16px_44px_-12px_rgb(52_211_153/0.8)]" : "bg-black/70 text-white backdrop-blur hover:bg-black/85"}`}
+              >
+                {micOn ? <Mic className="size-8" aria-hidden="true" /> : <MicOff className="size-8" aria-hidden="true" />}
+              </button>
+              <button
+                type="button"
+                aria-label="Escolher microfone e saída de som"
+                aria-expanded={panel === "mic"}
+                onClick={() => setPanel(panel === "mic" ? null : "mic")}
+                className={`absolute -bottom-1 -right-2 flex size-8 items-center justify-center rounded-full ring-2 ring-background transition active:scale-95 ${panel === "mic" ? "bg-primary text-primary-foreground" : "bg-[#1c1c22] text-white"}`}
+              >
+                <ChevronUp className={`size-4 transition-transform duration-200 ${panel === "mic" ? "rotate-180" : ""}`} strokeWidth={3} aria-hidden="true" />
+              </button>
+            </div>
+            <span className={`text-sm font-bold ${micOn ? "text-emerald-300" : "text-white/60"}`}>{micOn ? "Microfone ligado" : "Microfone"}</span>
+          </div>
+
+          <div className="flex flex-col items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onExit}
+              aria-label="Encerrar sala"
+              className="flex size-14 items-center justify-center rounded-full bg-black/60 text-red-400 backdrop-blur transition hover:bg-red-500/20 active:scale-95"
+            >
+              <Power className="size-6" aria-hidden="true" />
+            </button>
+            <span className="text-sm font-bold text-white/60">Encerrar</span>
+          </div>
+        </div>
+      </main>
+
+      <aside className="relative z-10 m-4 ml-0 hidden w-[350px] shrink-0 flex-col rounded-[22px] border border-white/[0.07] bg-black/55 backdrop-blur lg:flex">
+        <h2 className="px-5 pt-5 text-lg font-black text-white">Chat</h2>
+        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-5 py-4">
+          {messages.length === 0 ? (
+            <p className="m-auto text-sm font-semibold text-white/40">Diga oi pra sala.</p>
+          ) : (
+            messages.map((message) => (
+              <div key={message.id} className="flex items-start gap-2.5">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-xs font-black text-white">{currentUser.initial}</span>
+                <div className="min-w-0">
+                  <p className="text-[13px] font-extrabold text-white">
+                    {currentUser.name}
+                    <span className="font-medium text-white/40">#{currentUser.tag}</span>
+                  </p>
+                  <p className="break-words text-sm font-medium leading-snug text-white/75">{message.text}</p>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+        <form
+          className="flex items-center gap-2 px-4 pb-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            sendMessage();
+          }}
+        >
+          <input
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder="Mensagem"
+            aria-label="Mensagem do chat"
+            maxLength={500}
+            className="h-11 min-w-0 flex-1 rounded-xl border border-white/[0.07] bg-white/[0.06] px-4 text-sm font-semibold text-white outline-none transition placeholder:text-white/40 focus:border-violet-400/60"
+          />
+          <button type="submit" aria-label="Enviar mensagem" className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-white/70 transition hover:bg-primary hover:text-primary-foreground active:scale-95">
+            <Send className="size-4" aria-hidden="true" />
+          </button>
+        </form>
+        <p className="flex items-center justify-center gap-1.5 px-4 pb-4 text-center text-[11px] font-semibold text-white/35">
+          <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
+          O chat fica gravado e a equipe do Vyron pode ler.
+        </p>
+      </aside>
+
+      {swapOpen && (
+        <SwapGameModal
+          currentId={room.game.id}
+          onClose={() => setSwapOpen(false)}
+          onPick={(game) => {
+            onUpdate({ ...room, game });
+            setStarted(false);
+            setSwapOpen(false);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function SwapGameModal({
+  currentId,
+  onClose,
+  onPick,
+}: {
+  currentId: string;
+  onClose: () => void;
+  onPick: (game: InstalledGame) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [games, setGames] = useState<InstalledGame[]>([]);
+
+  useEffect(() => {
+    setGames(loadInstalledGames());
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const visible = games.filter((g) => g.title.toLowerCase().includes(query.trim().toLowerCase()));
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true" aria-label="Trocar o jogo">
+      <div
+        className="rise-in relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[980px] flex-col overflow-y-auto rounded-[24px] border border-white/[0.12] bg-[#0e0e12] p-6 shadow-[0_50px_140px_-24px_rgb(0_0_0/0.95)] sm:p-7"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <h2 className="text-[26px] font-black tracking-[-0.03em] text-white">Trocar o jogo</h2>
+          <button type="button" aria-label="Fechar" onClick={onClose} className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white">
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-lg font-black tracking-[-0.02em] text-white">Qual jogo agora?</h3>
+          <div className="flex h-11 w-full max-w-[300px] items-center gap-2.5 rounded-[14px] border border-violet-400/50 bg-black/55 px-4 shadow-[0_0_0_3px_rgb(167_139_250/0.12)] transition focus-within:border-violet-400/80">
+            <Search className="size-[18px] shrink-0 text-white/45" strokeWidth={2.5} aria-hidden="true" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar"
+              aria-label="Buscar jogo instalado"
+              className="w-full bg-transparent text-base font-bold text-white outline-none placeholder:text-white/40"
+            />
+          </div>
+        </div>
+
+        {visible.length === 0 ? (
+          <p className="mt-6 text-base font-semibold text-white/55">Nenhum jogo instalado com esse nome.</p>
+        ) : (
+          <div className="mt-5 flex flex-wrap gap-5">
+            {visible.map((game) => {
+              const active = game.id === currentId;
+              return (
+                <button key={game.id} type="button" aria-pressed={active} onClick={() => onPick(game)} className="group w-[140px] text-left transition-transform duration-300 hover:-translate-y-1.5 active:scale-[0.98]">
+                  <span className="relative block">
+                    <Image
+                      src={game.cover}
+                      alt={`Capa de ${game.title}`}
+                      width={140}
+                      height={178}
+                      className={`h-[178px] w-[140px] rounded-[14px] object-cover transition-all duration-300 ${active ? "shadow-[0_24px_60px_-14px_rgb(0_0_0/0.9)] ring-[3px] ring-primary ring-offset-2 ring-offset-[#0e0e12]" : "opacity-80 ring-1 ring-white/10 group-hover:opacity-100"}`}
+                    />
+                    {active && (
+                      <span className="absolute right-2.5 top-2.5 flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_24px_-4px_rgb(0_0_0/0.8)] ring-[3px] ring-[#0e0e12]">
+                        <Check className="size-4" strokeWidth={4} aria-hidden="true" />
+                      </span>
+                    )}
+                  </span>
+                  <span className={`mt-2.5 block truncate text-sm leading-tight ${active ? "font-black text-white" : "font-bold text-white/60 group-hover:text-white/90"}`}>{game.title}</span>
+                </button>
+              );
+            })}
+          </div>
         )}
       </div>
     </div>
