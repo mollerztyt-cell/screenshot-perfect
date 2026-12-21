@@ -10,6 +10,9 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
       aria-label={emulator.name}
     >
       <Image
+        onError={(e) => {
+          e.currentTarget.hidden = true;
+        }}
         key={`art-${emulator.id}`}
         src={`/images/emulators/hero-${emulator.id}.png`}
         alt=""

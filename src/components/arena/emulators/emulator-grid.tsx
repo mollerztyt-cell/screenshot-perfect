@@ -34,7 +34,16 @@ export function EmulatorGrid({ items, selectedId, onSelect }: Props) {
                     : "ring-transparent group-hover:ring-foreground/25 group-focus-visible:ring-ring",
                 )}
               >
+                <span
+                  className="absolute inset-0 flex items-center justify-center p-3 text-center text-sm font-black"
+                  style={{ backgroundColor: emu.heroColor }}
+                >
+                  {emu.name}
+                </span>
                 <Image
+                  onError={(e) => {
+                    e.currentTarget.hidden = true;
+                  }}
                   src={`/images/emulators/cover-${emu.id}.png`}
                   alt=""
                   fill
