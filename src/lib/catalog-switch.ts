@@ -7486,10 +7486,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "12-is-better-than-6",
   "title": "12 is Better Than 6",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/985/985dc43fe4fd5f0a7ae2a725673d6ac6.jpg",
+  "cover": "https://www.softflix.com/_next/image?url=https%3A%2F%2Fcdn.genbadigital.io%2Fcommon%2Faa0fdae0-cd33-4e43-bd9f-29ad72a7303c%2F6bc4a766-d687-4d17-9109-9255e8251c68%2F12isBetterThan6Art.png&w=3840&q=75",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -12884,10 +12884,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "eliza",
   "title": "Eliza",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/edc/edc4b653284260cc551fce181b010cc1.jpg",
+  "cover": "https://s13emagst.akamaized.net/products/41121/41120381/images/res_3a6b4679a64820231348a9c5fe281c8d.png?width=720&height=720&hash=42F58CBB32850234CF02CA4CE817ACBA",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.4,
   "spec": {
@@ -15129,10 +15129,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "almost-there-the-platformer",
   "title": "Almost There: The Platformer",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/98a/98a2a281f8744ec2c93175b19184a0d4.jpg",
+  "cover": "https://cdn.gamesauce.cn/assets/games/covers/26332.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.7,
   "spec": {
@@ -16192,10 +16192,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "say-no-more",
   "title": "Say No! More",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/7c8/7c8ecc5d3a86557ad38c94a09a581eae.jpg",
+  "cover": "https://squarefaction.ru/files/game/17216/cover/say-no-more_9037c8d6.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
@@ -16691,10 +16691,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "hexologic",
   "title": "Hexologic",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/d22/d2267db471f0e035cc5ab27208ebe50e.jpg",
+  "cover": "https://m.media-amazon.com/images/I/819Dz55DSSL.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -17407,10 +17407,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "love",
   "title": "LOVE",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/1da/1dae2a2131797f98ca6f21d39910df04.jpg",
+  "cover": "https://static.inven.co.kr/column/2019/12/27/news/i15179717854.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -19747,10 +19747,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "chants-of-sennaar",
   "title": "Chants of Sennaar",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/5e9/5e9ce1121cbc4f30cb54cec20820df04.jpg",
+  "cover": "https://media.playright.dk/cover/132/499/166981-chants-of-sennaar-eu@240x480min.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -22855,10 +22856,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "when-the-past-was-around",
   "title": "When The Past Was Around",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/44b/44bcdd0bc6073f706d17c98ac0b4b896.jpg",
+  "cover": "https://ywh.strategyga.com/zmdld/new.html?_=%2Fwhd%7Ehykbh5%2Fpaygame%2F20250104%2F852899cd05efbed29212a5356776578c%23MqJY7QDcZLrfbl1HzcQlv3S4Sek%3D",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
@@ -22916,10 +22917,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "revita",
   "title": "Revita",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/532/532e98b7e313a038efee09bacb490876.jpg",
+  "cover": "https://toycity.gr/shop/image/cache/catalog/products/enarxis02/091489-500x500.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.7,
   "spec": {
@@ -24166,10 +24167,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "zhong-guo-shi-jia-chang",
   "title": "中国式家长 / Chinese Parents",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/a38/a38f1c95fc5b134974a083087dc06052.jpg",
+  "cover": "https://file02.es.c01.co/v2/upload/5BD5D55C87E4DA45/202107/4616548935457480917.jpg_322x260_q90.ashx",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -26523,10 +26524,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "access-denied",
   "title": "Access Denied",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/c8d/c8d4aa4a85a53dfe447a30d852a1b782.jpg",
+  "cover": "https://music.zobrak.net/singles/access_denied/access_denied.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.6,
   "spec": {
@@ -26583,10 +26584,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "shadows-2-perfidia",
   "title": "Shadows 2: Perfidia",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/b16/b16386e9d1262751b5e30053e9e8e09b.jpg",
+  "cover": "https://cdn.pji.nu/product/standard/800/15726571.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.0,
   "spec": {
@@ -26977,10 +26978,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "crush-your-enemies",
   "title": "Crush Your Enemies",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/787/7872b4775703ce47c05cbd4f4dc48541.jpg",
+  "cover": "https://romslab.com/wp-content/uploads/2025/02/Crush-Your-Enemies-Switch-NSP-Free-Download-Romslab-1-333x500.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
@@ -28204,10 +28205,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "save-the-ninja-clan",
   "title": "Save the Ninja Clan",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/0ca/0ca003d668203284fd6a593dd9925ff4.jpg",
+  "cover": "https://imagedelivery.net/JAV112JY973Crznn4xb8Sg/3d36a2bb-1418-497c-c349-e30b95ea2100/public",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.0,
   "spec": {
@@ -29400,10 +29401,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "digimon-survive",
   "title": "Digimon Survive",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/566/566024ad65f27af6e2c2acfadb14c33a.jpg",
+  "cover": "https://game.jinlizhijia.top/api/proxy/image?url=https%3A%2F%2Fcdn2.steamgriddb.com%2Fgrid%2F91bdf279df253c6f281316d5a14468e4.png&w=560",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "medio",
   "sizeGb": 2.7,
   "spec": {
@@ -29672,10 +29673,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "banner-saga-trilogy",
   "title": "Banner Saga Trilogy",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/687/68704d4931b100550993fc858729396e.jpg",
+  "cover": "https://image.api.playstation.com/cdn/UP0134/CUSA11054_00/ZNLEH6rBlkTBNHS9yvodlGr4KP0EVvbR.png?w=620&thumb=false",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.6,
   "spec": {
