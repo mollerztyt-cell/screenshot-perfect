@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { playConnectSound, unlockAudio } from "./controller/connect-sound";
 import { ConnectedOverlay } from "./controller/connected-overlay";
 import { ControllerDiagram } from "./controller/controller-diagram";
+import { ControllerMapping } from "./controller/controller-mapping";
 import { PadDiagnostics } from "./controller/pad-diagnostics";
 import { DisconnectedNotice } from "./controller/disconnected-notice";
 import { padKindLabel, rumble, useGamepads, type PadState } from "./controller/use-gamepads";
@@ -99,6 +100,8 @@ export function GamepadTester() {
             {pad ? "Conectado" : "Esperando controle"}
           </p>
         </header>
+
+        <ControllerMapping pad={pad} />
 
         <div
           className="pad-test-stage relative mt-6 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl px-6 py-6"

@@ -12,9 +12,20 @@ const IDLE = "#6b637a";
 const ACTIVE = "var(--color-primary)";
 const SHELL = "M128 56 h264 q82 0 106 112 l14 112 q10 84 -56 84 q-42 0 -76 -62 l-36 -58 h-168 l-36 58 q-34 62 -76 62 q-66 0 -56 -84 l14 -112 q24 -112 106 -112 z";
 
-type Props = { pad: PadState | undefined; className?: string };
+export type DiagramHighlight =
+  | { type: "button"; index: number }
+  | { type: "axis"; stick: "left" | "right"; direction: "left" | "right" | "up" | "down" };
 
-export function ControllerDiagram({ pad, className }: Props) {
+type Props = {
+  pad: PadState | undefined;
+  className?: string;
+  highlight?: DiagramHighlight | undefined;
+  onHighlightClick?: (() => void) | undefined;
+};
+
+const HIGHLIGHT = "#2e9bff";
+
+export function ControllerDiagram({ pad, className, highlight, onHighlightClick }: Props) {
   const kind = pad?.kind ?? "generic";
   const asymmetric = kind === "xbox" || kind === "nintendo";
   const shell = kind === "playstation" ? "M128 56 Q90 56 66 105 L20 265 Q-2 353 57 365 Q91 374 126 320 L177 245 H343 L394 320 Q429 374 463 365 Q522 353 500 265 L454 105 Q430 56 392 56 Z" : kind === "xbox" ? "M128 56 Q260 38 392 56 Q465 58 487 151 L510 281 Q526 357 466 361 Q430 362 394 302 L350 244 H170 L126 302 Q90 362 54 361 Q-6 357 10 281 L33 151 Q55 58 128 56 Z" : kind === "nintendo" ? "M128 56 H392 Q470 56 490 146 L507 282 Q516 350 462 355 Q425 355 388 296 L351 244 H169 L132 296 Q95 355 58 355 Q4 350 13 282 L30 146 Q50 56 128 56 Z" : SHELL;
@@ -23,6 +34,9 @@ export function ControllerDiagram({ pad, className }: Props) {
   const stroke = (active: boolean) => (active ? ACTIVE : IDLE);
   const axis = (i: number) => (pad?.axes[i] ?? 0) * 13;
   const labels = faceLabels[pad?.kind ?? "generic"];
+  const hl = (i: number) => highlight?.type === "button" && highlight.index === i;
+  const hlFill = (i: number, fallback: string) => (hl(i) ? HIGHLIGHT : fallback);
+  const hlClass = (i: number) => (hl(i) ? "animate-pulse" : undefined);
   const shoulderLabels = pad?.kind === "playstation" ? ["L2", "R2", "L1", "R1"] : pad?.kind === "nintendo" ? ["ZL", "ZR", "L", "R"] : ["LT", "RT", "LB", "RB"];
 
   const face = [
@@ -91,7 +105,7 @@ export function ControllerDiagram({ pad, className }: Props) {
           <g key={t.i}>
             <text x={t.x + 55} y="-2" textAnchor="middle" fontSize="10" fontWeight="600" fill="#a8a3b5">{t.label}</text>
             <rect x={t.x} y="6" width="110" height="12" rx="6" fill="#24222e" stroke="#4e495d" />
-            <rect x={t.x} y="6" width={110 * v(t.i)} height="12" rx="6" fill={ACTIVE} data-pad-lit={v(t.i) > 0.02 ? "true" : "false"} />
+            <rect x={t.x} y="6" width={hl(t.i) ? 110 : 110 * v(t.i)} height="12" rx="6" fill={hl(t.i) ? HIGHLIGHT : ACTIVE} className={hlClass(t.i)} data-pad-lit={v(t.i) > 0.02 || hl(t.i) ? "true" : "false"} />
           </g>
         ))}
 
@@ -100,7 +114,7 @@ export function ControllerDiagram({ pad, className }: Props) {
           fill="none"
           strokeWidth="6"
           strokeLinecap="round"
-          stroke={stroke(on(4))}
+          stroke={hl(4) ? HIGHLIGHT : stroke(on(4))}
           data-pad-lit={on(4) ? "true" : "false"}
         />
         <path
@@ -108,7 +122,7 @@ export function ControllerDiagram({ pad, className }: Props) {
           fill="none"
           strokeWidth="6"
           strokeLinecap="round"
-          stroke={stroke(on(5))}
+          stroke={hl(5) ? HIGHLIGHT : stroke(on(5))}
           data-pad-lit={on(5) ? "true" : "false"}
         />
 
@@ -143,9 +157,9 @@ export function ControllerDiagram({ pad, className }: Props) {
             width="22"
             height="22"
             rx="4"
-            fill={on(d.i) ? ACTIVE : "url(#pad-key)"}
+            fill={hlFill(d.i, on(d.i) ? ACTIVE : "url(#pad-key)")}
             data-pad-lit={on(d.i) ? "true" : "false"}
-            stroke={on(d.i) ? "#b995ff" : "#4e4859"}
+            stroke={hl(d.i) ? "#bfe2ff" : on(d.i) ? "#b995ff" : "#4e4859"}
             strokeWidth=".65"
           />
         ))}
@@ -158,7 +172,7 @@ export function ControllerDiagram({ pad, className }: Props) {
           width="24"
           height="10"
           rx="5"
-          fill={on(8) ? ACTIVE : "#565062"}
+          fill={hlFill(8, on(8) ? ACTIVE : "#565062")}
           data-pad-lit={on(8) ? "true" : "false"}
         />
         <rect
@@ -167,16 +181,16 @@ export function ControllerDiagram({ pad, className }: Props) {
           width="24"
           height="10"
           rx="5"
-          fill={on(9) ? ACTIVE : "#565062"}
+          fill={hlFill(9, on(9) ? ACTIVE : "#565062")}
           data-pad-lit={on(9) ? "true" : "false"}
         />
         <circle
           cx="260"
           cy="168"
           r="12"
-          fill={on(16) ? ACTIVE : "#1a1823"}
+          fill={hlFill(16, on(16) ? ACTIVE : "#1a1823")}
           data-pad-lit={on(16) ? "true" : "false"}
-          stroke={stroke(on(16))}
+          stroke={hl(16) ? "#bfe2ff" : stroke(on(16))}
           strokeWidth="2"
         />
         <circle cx="260" cy="168" r="4" fill={pad ? "#a975ff" : "#6a6577"} style={{ filter: pad ? "drop-shadow(0 0 4px #a975ff)" : undefined }} />
@@ -184,7 +198,7 @@ export function ControllerDiagram({ pad, className }: Props) {
         {face.map((b) => (
           <g key={b.i}>
             <circle cx={b.cx} cy={b.cy + 1.5} r="17.4" fill="#100e17" stroke="#514858" strokeOpacity=".75" />
-            <circle cx={b.cx} cy={b.cy} r="15" data-pad-lit={on(b.i) ? "true" : "false"} fill={on(b.i) ? ACTIVE : "url(#pad-key)"} stroke={on(b.i) ? "#c6a2ff" : "#71677c"} strokeWidth="1.1" />
+            <circle cx={b.cx} cy={b.cy} r="15" data-pad-lit={on(b.i) ? "true" : "false"} fill={hlFill(b.i, on(b.i) ? ACTIVE : "url(#pad-key)")} stroke={hl(b.i) ? "#bfe2ff" : on(b.i) ? "#c6a2ff" : "#71677c"} className={hlClass(b.i)} strokeWidth="1.1" />
             <path d={`M${b.cx - 10} ${b.cy - 6} Q${b.cx} ${b.cy - 16} ${b.cx + 10} ${b.cy - 6}`} fill="none" stroke="#e3d3fa" strokeOpacity={on(b.i) ? ".35" : ".18"} strokeWidth="1" strokeLinecap="round" />
             <text
               x={b.cx}
@@ -192,7 +206,7 @@ export function ControllerDiagram({ pad, className }: Props) {
               textAnchor="middle"
               fontSize="14"
               fontWeight="700"
-              fill={on(b.i) ? "var(--color-primary-foreground)" : kind === "xbox" ? ({0:"#72d77e",1:"#ff7777",2:"#79b9ff",3:"#f5d56a"} as Record<number,string>)[b.i] : "#e8e0ed"}
+              fill={hl(b.i) || on(b.i) ? "#ffffff" : kind === "xbox" ? ({0:"#72d77e",1:"#ff7777",2:"#79b9ff",3:"#f5d56a"} as Record<number,string>)[b.i] : "#e8e0ed"}
             >
               {b.label}
             </text>
@@ -219,7 +233,7 @@ export function ControllerDiagram({ pad, className }: Props) {
               cx={s.cx + axis(s.x)}
               cy={226 + axis(s.y)}
               r="20"
-              fill={on(s.press) ? ACTIVE : "url(#pad-stick)"}
+              fill={hlFill(s.press, on(s.press) ? ACTIVE : "url(#pad-stick)")}
               data-pad-lit={on(s.press) || Math.abs(axis(s.x)) + Math.abs(axis(s.y)) > 1 ? "true" : "false"}
               stroke={Math.abs(axis(s.x)) + Math.abs(axis(s.y)) > 1 ? ACTIVE : IDLE}
               strokeWidth="2"
@@ -228,6 +242,27 @@ export function ControllerDiagram({ pad, className }: Props) {
             <circle cx={s.cx + axis(s.x)} cy={226 + axis(s.y)} r="12.5" fill="none" stroke="#d8c4ee" strokeOpacity=".1" />
           </g>
         ))}
+        {highlight && (() => {
+          const pos: Record<number, [number, number, number]> = {
+            0: [392, 172, 24], 1: [422, 142, 24], 2: [362, 142, 24], 3: [392, 112, 24],
+            4: [147, 42, 34], 5: [373, 42, 34], 6: [147, 12, 40], 7: [373, 12, 40],
+            8: [226, 127, 22], 9: [294, 127, 22], 11: [324, 226, 40],
+            12: [asymmetric ? 196 : 129, asymmetric ? 207 : 123, 22], 13: [asymmetric ? 196 : 129, asymmetric ? 247 : 163, 22], 14: [asymmetric ? 176 : 109, asymmetric ? 227 : 143, 22], 15: [asymmetric ? 216 : 149, asymmetric ? 227 : 143, 22],
+            16: [260, 168, 22],
+          };
+          const stickPos = highlight.type === "axis"
+            ? (() => { const cx = highlight.stick === "left" ? (asymmetric ? 129 : 196) : 324; const cy = highlight.stick === "left" && asymmetric ? 142 : 226; const dx = highlight.direction === "left" ? -26 : highlight.direction === "right" ? 26 : 0; const dy = highlight.direction === "up" ? -26 : highlight.direction === "down" ? 26 : 0; return [cx + dx, cy + dy, 26] as const; })()
+            : null;
+          const target = stickPos ?? (highlight.type === "button" ? (highlight.index === 10 ? [asymmetric ? 129 : 196, asymmetric ? 142 : 226, 40] as const : pos[highlight.index]) : null);
+          if (!target) return null;
+          const [cx, cy, r] = target;
+          return (
+            <g className="animate-pulse" onClick={onHighlightClick} style={onHighlightClick ? { cursor: "pointer" } : undefined} role={onHighlightClick ? "button" : undefined} aria-label={onHighlightClick ? "Simular botão destacado" : undefined}>
+              <circle cx={cx} cy={cy} r={r} fill={HIGHLIGHT} fillOpacity="0.28" stroke={HIGHLIGHT} strokeWidth="2.5" />
+              <circle cx={cx} cy={cy} r={r + 7} fill="none" stroke={HIGHLIGHT} strokeOpacity="0.45" strokeWidth="2" />
+            </g>
+          );
+        })()}
       </g>
     </svg>
   );

@@ -1,0 +1,397 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CheckCircle2, ChevronDown, SkipForward, WandSparkles, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ControllerDiagram, type DiagramHighlight } from "./controller-diagram";
+import type { PadState } from "./use-gamepads";
+
+export const MAPPING_STORAGE_KEY = "vyron.controllerMapping";
+export const MAPPING_PROFILES = ["Padrão", "Arcade", "Invertido"] as const;
+export type MappingProfile = (typeof MAPPING_PROFILES)[number];
+
+export type MappedInput =
+  | { type: "button"; index: number }
+  | { type: "axis"; index: number; sign: 1 | -1 }
+  | null;
+
+export type ControllerMapping = {
+  profile: MappingProfile;
+  padId: string | null;
+  kind: PadState["kind"] | null;
+  mapping: Record<string, MappedInput>;
+  updatedAt: string;
+};
+
+type StoredMappings = {
+  activeProfile: MappingProfile;
+  profiles: Partial<Record<MappingProfile, ControllerMapping>>;
+};
+
+type Step = {
+  id: string;
+  name: string;
+  icon: string;
+  highlight: DiagramHighlight;
+  /** Standard-mapping index expected when simulating without a pad. */
+  simulated: Exclude<MappedInput, null>;
+};
+
+const btn = (index: number): DiagramHighlight => ({ type: "button", index });
+const simBtn = (index: number): Exclude<MappedInput, null> => ({ type: "button", index });
+
+// 20 passos: ação, ombros/gatilhos, direcionais, cliques dos analógicos,
+// Select/Start/Home e os eixos dos analógicos (horizontal/vertical do
+// esquerdo + horizontal do direito identificam os dois pares de eixos).
+export const MAPPING_STEPS: Step[] = [
+  { id: "face-bottom", name: "Botão de baixo", icon: "✕", highlight: btn(0), simulated: simBtn(0) },
+  { id: "face-right", name: "Botão da direita", icon: "○", highlight: btn(1), simulated: simBtn(1) },
+  { id: "face-left", name: "Botão da esquerda", icon: "□", highlight: btn(2), simulated: simBtn(2) },
+  { id: "face-top", name: "Botão de cima", icon: "△", highlight: btn(3), simulated: simBtn(3) },
+  { id: "l1", name: "L1", icon: "L1", highlight: btn(4), simulated: simBtn(4) },
+  { id: "r1", name: "R1", icon: "R1", highlight: btn(5), simulated: simBtn(5) },
+  { id: "l2", name: "L2", icon: "L2", highlight: btn(6), simulated: simBtn(6) },
+  { id: "r2", name: "R2", icon: "R2", highlight: btn(7), simulated: simBtn(7) },
+  { id: "dpad-up", name: "Direcional para cima", icon: "↑", highlight: btn(12), simulated: simBtn(12) },
+  { id: "dpad-down", name: "Direcional para baixo", icon: "↓", highlight: btn(13), simulated: simBtn(13) },
+  { id: "dpad-left", name: "Direcional para a esquerda", icon: "←", highlight: btn(14), simulated: simBtn(14) },
+  { id: "dpad-right", name: "Direcional para a direita", icon: "→", highlight: btn(15), simulated: simBtn(15) },
+  { id: "l3", name: "Clique do analógico esquerdo (L3)", icon: "L3", highlight: btn(10), simulated: simBtn(10) },
+  { id: "r3", name: "Clique do analógico direito (R3)", icon: "R3", highlight: btn(11), simulated: simBtn(11) },
+  { id: "select", name: "Select", icon: "−", highlight: btn(8), simulated: simBtn(8) },
+  { id: "start", name: "Start", icon: "+", highlight: btn(9), simulated: simBtn(9) },
+  { id: "home", name: "Home", icon: "⌂", highlight: btn(16), simulated: simBtn(16) },
+  {
+    id: "left-stick-left",
+    name: "Analógico esquerdo para a esquerda",
+    icon: "←",
+    highlight: { type: "axis", stick: "left", direction: "left" },
+    simulated: { type: "axis", index: 0, sign: -1 },
+  },
+  {
+    id: "left-stick-up",
+    name: "Analógico esquerdo para cima",
+    icon: "↑",
+    highlight: { type: "axis", stick: "left", direction: "up" },
+    simulated: { type: "axis", index: 1, sign: -1 },
+  },
+  {
+    id: "right-stick-right",
+    name: "Analógico direito para a direita",
+    icon: "→",
+    highlight: { type: "axis", stick: "right", direction: "right" },
+    simulated: { type: "axis", index: 2, sign: 1 },
+  },
+];
+
+export function loadStoredMappings(): StoredMappings {
+  try {
+    const raw = localStorage.getItem(MAPPING_STORAGE_KEY);
+    if (!raw) return { activeProfile: "Padrão", profiles: {} };
+    const parsed = JSON.parse(raw) as Partial<StoredMappings>;
+    const activeProfile = MAPPING_PROFILES.includes(parsed.activeProfile as MappingProfile)
+      ? (parsed.activeProfile as MappingProfile)
+      : "Padrão";
+    return { activeProfile, profiles: parsed.profiles ?? {} };
+  } catch {
+    return { activeProfile: "Padrão", profiles: {} };
+  }
+}
+
+function saveMapping(mapping: ControllerMapping) {
+  const stored = loadStoredMappings();
+  stored.activeProfile = mapping.profile;
+  stored.profiles[mapping.profile] = mapping;
+  try {
+    localStorage.setItem(MAPPING_STORAGE_KEY, JSON.stringify(stored));
+  } catch {
+    // Storage cheio/bloqueado: o fluxo visual continua, só não persiste.
+  }
+}
+
+type Props = {
+  pad: PadState | undefined;
+};
+
+export function ControllerMapping({ pad }: Props) {
+  const [profile, setProfile] = useState<MappingProfile>("Padrão");
+  const [saved, setSaved] = useState<ControllerMapping | null>(null);
+  const [open, setOpen] = useState(false);
+  const [done, setDone] = useState(false);
+  const [stepIndex, setStepIndex] = useState(0);
+  const mappingRef = useRef<Record<string, MappedInput>>({});
+  const armedRef = useRef(true);
+  const prevButtonsRef = useRef<boolean[]>([]);
+
+  useEffect(() => {
+    const stored = loadStoredMappings();
+    setProfile(stored.activeProfile);
+    setSaved(stored.profiles[stored.activeProfile] ?? null);
+  }, []);
+
+  const step = MAPPING_STEPS[stepIndex];
+
+  const finish = useCallback(
+    (mapping: Record<string, MappedInput>) => {
+      const result: ControllerMapping = {
+        profile,
+        padId: pad?.id ?? null,
+        kind: pad?.kind ?? null,
+        mapping,
+        updatedAt: new Date().toISOString(),
+      };
+      saveMapping(result);
+      setSaved(result);
+      setOpen(false);
+      setDone(true);
+    },
+    [pad, profile],
+  );
+
+  const advance = useCallback(
+    (input: MappedInput) => {
+      const current = MAPPING_STEPS[stepIndex];
+      if (!current) return;
+      mappingRef.current = { ...mappingRef.current, [current.id]: input };
+      armedRef.current = false;
+      if (stepIndex + 1 >= MAPPING_STEPS.length) {
+        finish(mappingRef.current);
+      } else {
+        setStepIndex(stepIndex + 1);
+      }
+    },
+    [finish, stepIndex],
+  );
+
+  const start = () => {
+    mappingRef.current = {};
+    armedRef.current = false;
+    prevButtonsRef.current = [];
+    setStepIndex(0);
+    setDone(false);
+    setOpen(true);
+  };
+
+  // Escuta o controle de verdade enquanto o assistente está aberto.
+  useEffect(() => {
+    if (!open) return;
+    let frame = 0;
+    const poll = () => {
+      frame = requestAnimationFrame(poll);
+      const gamepad =
+        (pad ? navigator.getGamepads?.()[pad.index] : null) ??
+        Array.from(navigator.getGamepads?.() ?? []).find((p) => p) ??
+        null;
+      if (!gamepad) {
+        armedRef.current = true;
+        return;
+      }
+      const pressed = gamepad.buttons.map((b) => b.pressed || b.value > 0.5);
+      const axesNeutral = gamepad.axes.every((a) => Math.abs(a) < 0.35);
+      if (!armedRef.current) {
+        // Espera soltar tudo pra um aperto não vazar pro próximo passo.
+        if (!pressed.some(Boolean) && axesNeutral) armedRef.current = true;
+        prevButtonsRef.current = pressed;
+        return;
+      }
+      const current = MAPPING_STEPS[stepIndex];
+      if (!current) return;
+      const usedButtons = new Set(
+        Object.values(mappingRef.current)
+          .filter((m): m is { type: "button"; index: number } => m?.type === "button")
+          .map((m) => m.index),
+      );
+      if (current.highlight.type === "axis") {
+        const axisIndex = gamepad.axes.findIndex((a) => Math.abs(a) > 0.6);
+        if (axisIndex >= 0) {
+          advance({ type: "axis", index: axisIndex, sign: (gamepad.axes[axisIndex] ?? 0) > 0 ? 1 : -1 });
+        }
+      } else {
+        const pressedIndex = pressed.findIndex(
+          (isPressed, i) => isPressed && !prevButtonsRef.current[i] && !usedButtons.has(i),
+        );
+        if (pressedIndex >= 0) advance({ type: "button", index: pressedIndex });
+      }
+      prevButtonsRef.current = pressed;
+    };
+    frame = requestAnimationFrame(poll);
+    return () => cancelAnimationFrame(frame);
+  }, [advance, open, pad, stepIndex]);
+
+  useEffect(() => {
+    if (!open && !done) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        setDone(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [done, open]);
+
+  const changeProfile = (next: MappingProfile) => {
+    setProfile(next);
+    const stored = loadStoredMappings();
+    stored.activeProfile = next;
+    try {
+      localStorage.setItem(MAPPING_STORAGE_KEY, JSON.stringify(stored));
+    } catch {
+      // idem saveMapping
+    }
+    setSaved(stored.profiles[next] ?? null);
+  };
+
+  return (
+    <>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={start}
+          className="flex items-center gap-2.5 rounded-2xl bg-[#1f8fff] px-6 py-3.5 text-base font-bold text-white shadow-[0_10px_30px_rgb(31_143_255/0.35)] transition hover:bg-[#3aa0ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f8fff]"
+        >
+          <WandSparkles className="size-5" aria-hidden="true" />
+          Mapear botões
+        </button>
+        <label className="relative block">
+          <span className="pointer-events-none absolute top-1.5 left-4 text-[11px] font-medium text-muted-foreground">
+            Perfil
+          </span>
+          <select
+            aria-label="Perfil de mapeamento"
+            value={profile}
+            onChange={(event) => changeProfile(event.target.value as MappingProfile)}
+            className="h-[52px] appearance-none rounded-2xl border border-white/15 bg-[#14131c] pr-11 pl-4 pt-4 text-base font-bold text-white focus-visible:outline-2 focus-visible:outline-[#1f8fff]"
+          >
+            {MAPPING_PROFILES.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            className="pointer-events-none absolute top-1/2 right-3.5 size-5 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+        </label>
+        {saved && (
+          <p role="status" className="text-sm text-muted-foreground">
+            Mapeamento salvo no perfil {saved.profile}
+            {saved.padId ? "" : " (simulado)"} — vale pra todos os emuladores.
+          </p>
+        )}
+      </div>
+
+      {open && step && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mapear botões do controle"
+          className="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-black px-6 py-8 [background-image:radial-gradient(circle,rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:26px_26px]"
+        >
+          <button
+            type="button"
+            aria-label="Cancelar mapeamento"
+            onClick={() => setOpen(false)}
+            className="absolute top-5 right-5 rounded-full p-2 text-muted-foreground transition hover:bg-white/10 hover:text-white"
+          >
+            <X className="size-6" aria-hidden="true" />
+          </button>
+
+          <div className="flex w-full max-w-3xl items-center gap-4">
+            <div
+              className="flex flex-1 gap-1.5"
+              role="progressbar"
+              aria-valuemin={1}
+              aria-valuemax={MAPPING_STEPS.length}
+              aria-valuenow={stepIndex + 1}
+              aria-label={`Passo ${stepIndex + 1} de ${MAPPING_STEPS.length}`}
+            >
+              {MAPPING_STEPS.map((s, i) => (
+                <span
+                  key={s.id}
+                  className={cn(
+                    "h-1.5 flex-1 rounded-full",
+                    i <= stepIndex ? "bg-[#2e9bff]" : "bg-white/15",
+                  )}
+                />
+              ))}
+            </div>
+            <span className="text-sm font-bold tabular-nums">
+              {stepIndex + 1}/{MAPPING_STEPS.length}
+            </span>
+          </div>
+
+          <div className="flex w-full max-w-[680px] flex-1 items-center justify-center py-8">
+            <ControllerDiagram
+              pad={pad}
+              highlight={step.highlight}
+              onHighlightClick={pad ? undefined : () => advance(step.simulated)}
+              className="w-full"
+            />
+          </div>
+
+          <div className="flex flex-col items-center text-center">
+            <p className="flex items-center gap-3.5 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <span
+                aria-hidden="true"
+                className="flex size-12 items-center justify-center rounded-xl bg-[#1f8fff] text-xl font-bold text-white"
+              >
+                {step.icon}
+              </span>
+              {step.name}
+            </p>
+            <p className="mt-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
+              <span className="size-2 animate-pulse rounded-full bg-[#2e9bff]" aria-hidden="true" />
+              {pad
+                ? "Aperte o que está piscando"
+                : "Sem controle conectado: clique no botão que está piscando pra simular"}
+            </p>
+            <button
+              type="button"
+              onClick={() => advance(null)}
+              className="mt-5 flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold transition hover:bg-white/15"
+            >
+              <SkipForward className="size-4" aria-hidden="true" />
+              Não tenho esse botão
+            </button>
+          </div>
+        </div>
+      )}
+
+      {done && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-6 backdrop-blur-sm">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Controle ensinado"
+            className="relative w-full max-w-md rounded-3xl border border-white/10 bg-[#100f16] px-8 py-10 text-center shadow-2xl"
+          >
+            <button
+              type="button"
+              aria-label="Fechar"
+              onClick={() => setDone(false)}
+              className="absolute top-4 right-4 rounded-full p-1.5 text-muted-foreground transition hover:bg-white/10 hover:text-white"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+            <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-emerald-400/15">
+              <CheckCircle2 className="size-9 text-emerald-400" aria-hidden="true" />
+            </span>
+            <h2 className="mt-6 text-3xl font-extrabold tracking-tight">Controle ensinado</h2>
+            <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Agora ele vale pra todos os emuladores. Pode abrir o jogo.
+            </p>
+            <button
+              type="button"
+              onClick={() => setDone(false)}
+              className="mt-8 rounded-2xl bg-gradient-to-r from-[#8b3dff] to-[#c13dff] px-10 py-3.5 text-base font-bold text-white shadow-[0_10px_30px_rgb(139_61_255/0.4)] transition hover:brightness-110"
+            >
+              Pronto
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
