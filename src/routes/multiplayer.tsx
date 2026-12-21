@@ -491,7 +491,7 @@ function CreateRoomModal({
 
         <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-lg font-black tracking-[-0.03em] text-white">Qual jogo?</h3>
-          <div className="flex h-10 w-full max-w-[280px] items-center gap-2.5 rounded-[14px] border border-white/10 bg-black/55 px-4 shadow-[inset_0_2px_10px_rgb(0_0_0/0.45)] transition-all duration-200 focus-within:border-primary/60 focus-within:bg-black/75 focus-within:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_14%,transparent)]">
+          <div className="flex h-10 w-full max-w-[220px] items-center gap-2.5 rounded-[14px] border border-white/10 bg-black/55 px-4 shadow-[inset_0_2px_10px_rgb(0_0_0/0.45)] transition-all duration-200 focus-within:border-primary/60 focus-within:bg-black/75 focus-within:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_14%,transparent)]">
             <Search className="size-[18px] shrink-0 text-white/45" strokeWidth={2.5} aria-hidden="true" />
             <input
               value={query}
@@ -530,7 +530,7 @@ function CreateRoomModal({
                     className={`h-[148px] w-[116px] rounded-[14px] object-cover transition-all duration-300 ${
                       active
                         ? "scale-[1.03] shadow-[0_24px_60px_-14px_var(--color-primary)] ring-[3px] ring-primary ring-offset-2 ring-offset-[#101016]"
-                        : "opacity-50 saturate-[0.8] ring-1 ring-white/10 group-hover:opacity-100 group-hover:shadow-[0_18px_44px_-16px_rgb(0_0_0/0.9)] group-hover:saturate-100"
+                        : "opacity-75 saturate-[0.95] ring-1 ring-white/10 group-hover:opacity-100 group-hover:shadow-[0_18px_44px_-16px_rgb(0_0_0/0.9)] group-hover:saturate-100"
                     }`}
                   />
                   {active && (
@@ -540,11 +540,11 @@ function CreateRoomModal({
                   )}
                   </span>
                   <span
-                    className={`mt-2.5 block truncate text-sm leading-tight tracking-[-0.015em] transition-colors duration-200 ${active ? "font-black text-white" : "font-bold text-white/40 group-hover:text-white/80"}`}
+                    className={`mt-2.5 block truncate text-sm leading-tight tracking-[-0.015em] transition-colors duration-200 ${active ? "font-black text-white" : "font-bold text-white/60 group-hover:text-white/90"}`}
                   >
                     {game.title}
                   </span>
-                  <span className={`mt-1 block truncate text-[11px] font-black uppercase tracking-[0.12em] transition-colors duration-200 ${active ? "text-primary-foreground/70" : "text-white/25 group-hover:text-white/45"}`}>
+                  <span className={`mt-1 block truncate text-[11px] font-black uppercase tracking-[0.12em] transition-colors duration-200 ${active ? "text-primary-foreground/70" : "text-white/40 group-hover:text-white/60"}`}>
                     {game.console}
                   </span>
                 </button>
@@ -579,9 +579,9 @@ function CreateRoomModal({
                 },
               ]}
             />
-            <p className="mt-3 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">
+            <p className="mt-3 min-h-10 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">
               {access === "code"
-                ? "Aparece na lista, mas só entra quem tiver o código."
+                ? "Só entra quem tiver o código."
                 : "Qualquer um entra pela lista de salas."}
             </p>
           </div>
@@ -594,7 +594,7 @@ function CreateRoomModal({
               onChange={setPlayers}
               options={[2, 3, 4].map((n) => ({ value: n, label: n }))}
             />
-            <p className="mt-3 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">Contando com você.</p>
+            <p className="mt-3 min-h-10 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">Contando com você.</p>
           </div>
 
           <div className="rounded-[18px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-4 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] ">
@@ -605,7 +605,7 @@ function CreateRoomModal({
               onChange={setImage}
               options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))}
             />
-            <p className="mt-3 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">{IMAGE_NOTES[image]}</p>
+            <p className="mt-3 min-h-10 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">{IMAGE_NOTES[image]}</p>
           </div>
 
           <div className="rounded-[18px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-4 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] ">
@@ -616,7 +616,7 @@ function CreateRoomModal({
               onChange={setFps}
               options={[15, 30, 60].map((n) => ({ value: n, label: n }))}
             />
-            <p className="mt-3 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">{FPS_NOTES[fps]}</p>
+            <p className="mt-3 min-h-10 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">{FPS_NOTES[fps]}</p>
           </div>
         </div>
 
