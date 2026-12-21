@@ -1,5 +1,7 @@
+import { useState } from "react";
 import Image from "@/components/arena/image";
 import { Gamepad2 } from "lucide-react";
+import { hasAsset } from "@/lib/assets";
 import type { Emulator } from "@/lib/emulators";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +23,14 @@ function EmulatorCard({
   active: boolean;
   onSelect: (id: string) => void;
 }) {
+  const [artFailed, setArtFailed] = useState(false);
+  const coverPath = `/images/emulators/cover-${emu.id}.png`;
+  // Remote icon art, else the local Lovable cover when the manifest has one.
+  // No source at all (e.g. Genesis Plus GX) renders the clean fallback only,
+  // never a broken <img>.
+  const artSrc = emu.art ?? (hasAsset(coverPath) ? coverPath : null);
+  const showArt = artSrc !== null && !artFailed;
+
   return (
     <li>
       <button
@@ -38,35 +48,45 @@ function EmulatorCard({
               : "ring-1 ring-white/10 group-hover:ring-2 group-hover:ring-white/35 group-focus-visible:ring-2 group-focus-visible:ring-ring",
           )}
         >
-          <span
-            className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center"
-            style={{
-              background: `radial-gradient(circle at 50% 32%, ${emu.heroColor} 0%, #000 135%)`,
-            }}
-          >
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
-              <Gamepad2 className="size-7 text-white/80" aria-hidden="true" />
+          {showArt ? (
+            <>
+              <span
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background: `radial-gradient(circle at 50% 32%, ${emu.heroColor} 0%, #000 135%)`,
+                }}
+              />
+              <Image
+                onError={() => setArtFailed(true)}
+                src={artSrc}
+                alt=""
+                fill
+                sizes="150px"
+                className={cn(
+                  emu.art
+                    ? "object-contain p-4 transition duration-300"
+                    : "object-cover transition duration-300",
+                  active ? "brightness-100" : "brightness-90 group-hover:brightness-105",
+                )}
+              />
+            </>
+          ) : (
+            <span
+              className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center"
+              style={{
+                background: `radial-gradient(circle at 50% 32%, ${emu.heroColor} 0%, #000 135%)`,
+              }}
+            >
+              <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
+                <Gamepad2 className="size-7 text-white/80" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-black text-balance">{emu.name}</span>
+              <span className="text-[10px] font-semibold tracking-wide text-white/60 uppercase">
+                {emu.consoles[0]?.name}
+              </span>
             </span>
-            <span className="text-sm font-black text-balance">{emu.name}</span>
-            <span className="text-[10px] font-semibold tracking-wide text-white/60 uppercase">
-              {emu.consoles[0]?.name}
-            </span>
-          </span>
-          <Image
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-            src={emu.art ?? `/images/emulators/cover-${emu.id}.png`}
-            alt=""
-            fill
-            sizes="150px"
-            className={cn(
-              emu.art
-                ? "bg-black/40 object-contain p-4 transition duration-300"
-                : "object-cover transition duration-300",
-              active ? "brightness-100" : "brightness-90 group-hover:brightness-105",
-            )}
-          />
+          )}
           {!installed ? (
             <span className="absolute top-2 left-2 z-10 rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] leading-none font-bold text-white shadow">
               {emu.size}

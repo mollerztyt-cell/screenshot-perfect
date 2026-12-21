@@ -1,4 +1,6 @@
+import { useState } from "react";
 import Image from "@/components/arena/image";
+import { hasAsset } from "@/lib/assets";
 import type { Emulator } from "@/lib/emulators";
 import { ToastButton } from "@/components/arena/toast-button";
 
@@ -11,6 +13,14 @@ export function EmulatorHero({
   emulator: Emulator;
   installed: boolean;
 }) {
+  const [failedFor, setFailedFor] = useState<string | null>(null);
+  const artFailed = failedFor === emulator.id;
+  const heroPath = `/images/emulators/hero-${emulator.id}.png`;
+  const logoPath = `/images/emulators/logo-${emulator.id}.png`;
+  const bgSrc = emulator.art ?? (hasAsset(heroPath) ? heroPath : null);
+  const showLogo = emulator.logo !== null && hasAsset(logoPath) && !artFailed;
+  const showArtIcon = !showLogo && emulator.art !== undefined && !artFailed;
+
   return (
     <section
       className="relative flex min-h-80 shrink-0 overflow-hidden rounded-3xl"
@@ -19,54 +29,53 @@ export function EmulatorHero({
       }}
       aria-label={emulator.name}
     >
-      <Image
-        onError={(e) => {
-          e.currentTarget.style.display = "none";
-        }}
-        key={`art-${emulator.id}`}
-        src={emulator.art ?? `/images/emulators/hero-${emulator.id}.png`}
-        alt=""
-        fill
-        priority
-        sizes="(min-width: 1280px) 70vw, 100vw"
-        className={
-          emulator.art
-            ? "emu-hero-art object-contain object-right p-10 opacity-80 [mask-image:linear-gradient(to_right,transparent,black_45%)]"
-            : "emu-hero-art object-cover object-right"
-        }
-      />
+      {bgSrc !== null && !artFailed ? (
+        <Image
+          onError={() => setFailedFor(emulator.id)}
+          key={`art-${emulator.id}`}
+          src={bgSrc}
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1280px) 70vw, 100vw"
+          className={
+            emulator.art
+              ? "emu-hero-art object-contain object-right p-10 opacity-80 [mask-image:linear-gradient(to_right,transparent,black_45%)]"
+              : "emu-hero-art object-cover object-right"
+          }
+        />
+      ) : null}
 
       <div
         key={emulator.id}
         className="rise-in relative z-10 flex flex-col justify-end gap-6 p-8 mix-blend-lighten"
       >
-        {emulator.logo ? (
+        {showLogo && emulator.logo ? (
           <Image
-            src={`/images/emulators/logo-${emulator.id}.png`}
+            src={logoPath}
             alt={emulator.name}
             width={emulator.logo.width}
             height={emulator.logo.height}
             className="max-w-full object-contain object-left"
             style={{ height: Math.min(emulator.logo.height, 80), width: "auto" }}
+            onError={() => setFailedFor(emulator.id)}
           />
-        ) : emulator.art ? (
+        ) : showArtIcon ? (
           <div className="flex items-center gap-4">
             <Image
-              src={emulator.art}
+              src={emulator.art!}
               alt=""
               width={80}
               height={80}
               className="size-20 rounded-2xl bg-black/30 object-contain p-1.5 shadow-2xl"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
+              onError={() => setFailedFor(emulator.id)}
             />
             <h2 className="text-6xl font-black tracking-tight text-balance">{emulator.name}</h2>
           </div>
         ) : (
           <h2 className="text-6xl font-black tracking-tight text-balance">{emulator.name}</h2>
         )}
-        {emulator.logo ? <h2 className="sr-only">{emulator.name}</h2> : null}
+        {showLogo ? <h2 className="sr-only">{emulator.name}</h2> : null}
 
         {installed ? (
           <div className="flex flex-wrap items-center gap-3">

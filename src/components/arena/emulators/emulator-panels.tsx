@@ -2,6 +2,7 @@
 
 import Image from "@/components/arena/image";
 import { useState } from "react";
+import { hasAsset } from "@/lib/assets";
 import { graphicsPresets, type Emulator, type EmulatorSetting } from "@/lib/emulators";
 import { cn } from "@/lib/utils";
 import { ToastButton } from "@/components/arena/toast-button";
@@ -256,19 +257,18 @@ export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
             key={c.id}
             className={cn("flex items-center", many ? "h-20 justify-center" : "h-20 px-4")}
           >
-            <span className="hidden text-center text-sm font-bold">{c.name}</span>
-            <Image
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-                e.currentTarget.previousElementSibling?.classList.remove("hidden");
-              }}
-              src={`/images/emulators/console-${c.id}.png`}
-              alt={c.name}
-              title={c.name}
-              width={c.width}
-              height={c.height}
-              className="h-auto max-h-full w-auto max-w-full mix-blend-lighten"
-            />
+            {hasAsset(`/images/emulators/console-${c.id}.png`) ? (
+              <Image
+                src={`/images/emulators/console-${c.id}.png`}
+                alt={c.name}
+                title={c.name}
+                width={c.width}
+                height={c.height}
+                className="h-auto max-h-full w-auto max-w-full mix-blend-lighten"
+              />
+            ) : (
+              <span className="text-center text-sm font-bold">{c.name}</span>
+            )}
           </li>
         ))}
       </ul>
