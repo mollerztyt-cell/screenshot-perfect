@@ -444,8 +444,8 @@ function CreateRoomModal({
       >
         <div className="relative flex items-start justify-between gap-4">
           <div>
-            <p className="mb-2 flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-primary-foreground/90">
-              <Gem className="size-3.5" aria-hidden="true" /> Vyron Comfort
+            <p className="mb-2 flex w-fit items-center gap-1.5 rounded-full border border-violet-400/35 bg-violet-500/10 px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-violet-300">
+              <Gem className="size-3.5 text-violet-300" aria-hidden="true" /> Vyron Comfort
             </p>
             <h2 className="text-[30px] font-black leading-none tracking-[-0.04em] text-white">Abrir sala</h2>
             <p className="mt-1.5 max-w-[560px] text-[15px] font-semibold leading-snug tracking-[-0.015em] text-white/55">
@@ -471,7 +471,7 @@ function CreateRoomModal({
           onChange={(e) => setName(e.target.value)}
           placeholder={defaultName}
           maxLength={48}
-          className="relative mt-5 h-[52px] min-h-[52px] w-full shrink-0 rounded-2xl border border-white/15 bg-black/60 px-5 text-[17px] font-extrabold tracking-[-0.02em] text-white shadow-[inset_0_2px_12px_rgb(0_0_0/0.5)] outline-none transition-all duration-200 placeholder:font-bold placeholder:text-white/35 focus:border-white/35 focus:bg-black/75"
+          className="relative mt-5 h-[52px] min-h-[52px] w-full shrink-0 rounded-2xl border border-white/15 bg-black/60 px-5 text-[17px] font-extrabold tracking-[-0.02em] text-white shadow-[inset_0_2px_12px_rgb(0_0_0/0.5)] outline-none transition-all duration-200 placeholder:font-bold placeholder:text-white/35 focus:border-violet-400/70 focus:bg-black/75 focus:shadow-[0_0_0_3px_rgb(167_139_250/0.14),inset_0_2px_12px_rgb(0_0_0/0.5)]"
         />
 
         <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3">
