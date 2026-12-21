@@ -9,7 +9,7 @@ export const Route = createFileRoute("/multiplayer")({
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/arena/image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
-import { ArrowRight, Gamepad2, Gem, Lock, Play, Plus, RefreshCw, Users } from "lucide-react";
+import { ArrowRight, Gamepad2, Gem, Globe, Lock, Play, Plus, RefreshCw, Users } from "lucide-react";
 import { currentUser, rooms } from "@/lib/data";
 
 function MultiplayerPage() {
@@ -93,10 +93,15 @@ function MultiplayerPage() {
                     <div className="min-w-0 flex-1">
                       <p className="flex min-w-0 items-center gap-2 text-[17px] leading-tight font-bold">
                         <span className="truncate">Sala de {room.host}</span>
-                        {room.private && (
+                        {room.private ? (
                           <span className="flex shrink-0 items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-white/55">
                             <Lock className="size-2.5" aria-hidden="true" />
                             Privada
+                          </span>
+                        ) : (
+                          <span className="flex shrink-0 items-center gap-1 rounded bg-emerald-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+                            <Globe className="size-2.5" aria-hidden="true" />
+                            Pública
                           </span>
                         )}
                       </p>
@@ -122,7 +127,11 @@ function MultiplayerPage() {
                       <button
                         type="button"
                         disabled={full}
-                        className="h-9 w-[86px] rounded-[10px] bg-white/[0.07] text-sm font-bold text-white/70 transition enabled:hover:bg-white/[0.12] enabled:hover:text-white disabled:cursor-not-allowed"
+                        className={
+                          full
+                            ? "h-9 w-[86px] cursor-not-allowed rounded-[10px] bg-white/[0.07] text-sm font-bold text-white/70"
+                            : "h-9 w-[86px] rounded-[10px] bg-primary text-sm font-bold text-primary-foreground shadow-[0_8px_28px_-8px_var(--color-primary)] transition hover:brightness-110"
+                        }
                       >
                         {full ? "Cheia" : "Entrar"}
                       </button>

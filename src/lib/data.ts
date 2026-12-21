@@ -399,6 +399,16 @@ export const rooms: Room[] = [
     max: 2,
     private: true,
   },
+  {
+    id: "sala-rafa",
+    host: "Rafa",
+    tag: "2048",
+    game: "Super Smash Bros. Ultimate",
+    cover: switchCovers["super-smash-bros-ultimate"],
+    players: 2,
+    max: 4,
+    private: false,
+  },
 ];
 
 export const tiers = [
