@@ -15,6 +15,7 @@ import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { ArrowRight, Bell, ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, Gamepad2, Gem, Globe, KeyRound, LoaderCircle, Lock, Mic, MicOff, Play, Plus, Power, RefreshCw, Search, Send, ShieldCheck, SlidersHorizontal, Speaker, Users, Volume2, X } from "lucide-react";
 import { currentUser, rooms } from "@/lib/data";
 import { exampleResidentEvil4, loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
+import { readVoiceConfig, RoomVoiceClient, type VoiceStatus } from "@/lib/voice-signaling";
 
 type LocalRoom = (typeof rooms)[number] & { name?: string };
 
@@ -886,10 +887,65 @@ function RoomScreen({
   const [speaking, setSpeaking] = useState(false);
   const [micLevel, setMicLevel] = useState(0);
   const [activeMicLabel, setActiveMicLabel] = useState<string | null>(null);
-  // Captura local real do microfone. O stream fica guardado aqui pronto pra
-  // entrar num RTCPeerConnection (addTrack) quando existir servidor de
-  // sinalização WebRTC — por enquanto nada é transmitido pra sala.
+  // Captura local real do microfone. O stream entra no cliente WebRTC da
+  // sala (voice-signaling) — mas só existe transmissão se houver servidor
+  // de sinalização configurado (VITE_VYRON_SIGNALING_URL). Sem URL, nada
+  // conecta e a tela diz isso, sem fingir que a voz chega nos outros.
   const localMicStreamRef = useRef<MediaStream | null>(null);
+  const voiceRef = useRef<RoomVoiceClient | null>(null);
+  const remoteAudioRef = useRef(new Map<string, HTMLAudioElement>());
+  const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("unconfigured");
+  const [voicePeers, setVoicePeers] = useState(0);
+  const [voiceDetail, setVoiceDetail] = useState<string | null>(null);
+
+  useEffect(() => {
+    const config = readVoiceConfig();
+    if (!config.signalingUrl) {
+      setVoiceStatus("unconfigured");
+      return;
+    }
+    const client = new RoomVoiceClient({
+      config,
+      room: room.code,
+      peerId: `${currentUser.name}#${currentUser.tag}-${Math.random().toString(36).slice(2, 8)}`,
+      name: `${currentUser.name}#${currentUser.tag}`,
+      onStatus: (status, peerCount, detail) => {
+        setVoiceStatus(status);
+        setVoicePeers(peerCount);
+        setVoiceDetail(detail ?? null);
+      },
+      onRemoteStream: (peerId, stream) => {
+        const existing = remoteAudioRef.current.get(peerId);
+        if (!stream) {
+          existing?.pause();
+          existing?.remove();
+          remoteAudioRef.current.delete(peerId);
+          return;
+        }
+        const audio = existing ?? document.createElement("audio");
+        audio.autoplay = true;
+        audio.srcObject = stream;
+        if (!existing) {
+          audio.style.display = "none";
+          document.body.appendChild(audio);
+          remoteAudioRef.current.set(peerId, audio);
+        }
+        void audio.play().catch(() => {});
+      },
+    });
+    voiceRef.current = client;
+    if (localMicStreamRef.current) client.setLocalStream(localMicStreamRef.current);
+    client.connect();
+    return () => {
+      client.close();
+      if (voiceRef.current === client) voiceRef.current = null;
+      for (const audio of remoteAudioRef.current.values()) {
+        audio.pause();
+        audio.remove();
+      }
+      remoteAudioRef.current.clear();
+    };
+  }, [room.code]);
   const micAudioCtxRef = useRef<AudioContext | null>(null);
   const micSourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
   const micRafRef = useRef<number | null>(null);
@@ -897,6 +953,7 @@ function RoomScreen({
   const micGenerationRef = useRef(0);
 
   const stopMic = () => {
+    voiceRef.current?.setLocalStream(null);
     micGenerationRef.current += 1;
     if (micRafRef.current !== null) cancelAnimationFrame(micRafRef.current);
     micRafRef.current = null;
@@ -917,6 +974,7 @@ function RoomScreen({
   // Encerra a captura ao sair da tela da sala (desmontar o componente).
   useEffect(() => {
     return () => {
+      voiceRef.current?.setLocalStream(null);
       micGenerationRef.current += 1;
       if (micRafRef.current !== null) cancelAnimationFrame(micRafRef.current);
       micSourceRef.current?.disconnect();
@@ -931,6 +989,7 @@ function RoomScreen({
       return;
     }
     const generation = ++micGenerationRef.current;
+    voiceRef.current?.setLocalStream(null);
     // Troca de dispositivo com o mic ligado: encerra a captura anterior.
     if (micRafRef.current !== null) cancelAnimationFrame(micRafRef.current);
     micRafRef.current = null;
@@ -998,6 +1057,7 @@ function RoomScreen({
         return;
       }
       localMicStreamRef.current = stream;
+      voiceRef.current?.setLocalStream(stream);
       const track = stream.getAudioTracks()[0];
       setActiveMicLabel(track?.label || null);
       track?.addEventListener("ended", () => {
@@ -1337,11 +1397,19 @@ function RoomScreen({
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.08]" aria-hidden="true">
                     <div className={`h-full rounded-full transition-[width] duration-100 ${speaking ? "bg-emerald-300" : "bg-emerald-500/70"}`} style={{ width: `${Math.round(micLevel * 100)}%` }} />
                   </div>
-                  <p className="mt-2 text-[12px] font-semibold leading-snug text-white/40">
-                    Seu microfone já é capturado aqui. A transmissão pra sala entra quando o servidor de voz (WebRTC) estiver ligado.
-                  </p>
                 </div>
               )}
+              <p className="text-[12px] font-semibold leading-snug text-white/40">
+                {voiceStatus === "unconfigured" &&
+                  "Seu microfone já é capturado aqui. A transmissão pra sala entra quando o servidor de voz (WebRTC) estiver ligado."}
+                {voiceStatus === "connecting" && (voiceDetail ?? "Conectando no servidor de voz…")}
+                {voiceStatus === "connected" &&
+                  (voicePeers > 0
+                    ? `Voz da sala conectada · ${voicePeers} ${voicePeers === 1 ? "pessoa" : "pessoas"} na chamada.`
+                    : "Voz da sala conectada · esperando alguém entrar.")}
+                {voiceStatus === "error" && (voiceDetail ?? "Não consegui conectar no servidor de voz.")}
+                {voiceStatus === "closed" && "Voz da sala desligada."}
+              </p>
               <DeviceSelect label="Ouvir em" icon={<Speaker className="size-5" aria-hidden="true" />} options={OUTPUT_OPTIONS} value={outputDevice} onChange={setOutputDevice} />
               <button type="button" onClick={testSound} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-white/[0.07] text-sm font-extrabold text-white/75 transition hover:bg-white/[0.12] hover:text-white active:scale-[0.99]">
                 <Volume2 className="size-4" aria-hidden="true" /> Tocar um som de teste
