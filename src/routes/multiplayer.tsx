@@ -33,8 +33,10 @@ type ActiveRoom = {
   game: InstalledGame;
   code: string;
   settings: RoomSettings;
-  /** "guest" quando entrou por convite: o dono é o P1 e você é o P2. */
+  /** "guest" quando entrou por convite, pela lista ou por código: o dono é o P1 e você é o P2. */
   role?: "host" | "guest";
+  /** Dono da sala quando você é convidado (sem isso, o dono é você). */
+  host?: { name: string; tag: string };
 };
 
 function MultiplayerPage() {
@@ -48,6 +50,45 @@ function MultiplayerPage() {
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [activeRoom, setActiveRoom] = useState<ActiveRoom | null>(null);
   const [invite, setInvite] = useState<number | null>(null);
+  const [joinCode, setJoinCode] = useState("");
+  const [codeError, setCodeError] = useState(false);
+
+  const makeCode = () => {
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    return Array.from({ length: 6 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join("");
+  };
+
+  // Entrar numa sala da lista: você vira convidado (P2), o dono continua P1.
+  const joinListedRoom = (room: LocalRoom) => {
+    setActiveRoom({
+      id: room.id,
+      name: room.name ?? `Sala de ${room.host}`,
+      game: { id: `${room.id}-game`, title: room.game, console: "", cover: room.cover },
+      code: makeCode(),
+      settings: { access: room.private ? "code" : "public", players: room.max, image: "4K", fps: 60, locked: false, fullscreen: false },
+      role: "guest",
+      host: { name: room.host, tag: room.tag },
+    });
+  };
+
+  // Sem servidor ainda, um código de 6 letras entra na sala simulada,
+  // do mesmo jeito que o "Simular convite". Código curto só avisa.
+  const joinByCode = () => {
+    const code = joinCode.trim().toUpperCase();
+    if (code.length !== 6) {
+      setCodeError(true);
+      return;
+    }
+    setCodeError(false);
+    setActiveRoom({
+      id: `codigo-${code}`,
+      name: `Sala de ${currentUser.name}`,
+      game: exampleResidentEvil4(),
+      code,
+      settings: { access: "code", players: 4, image: "4K", fps: 60, locked: false, fullscreen: false },
+      role: "guest",
+    });
+  };
   const [tutorialSrc, setTutorialSrc] = useState<string | null>(null);
 
   const [tutorialError, setTutorialError] = useState(false);
@@ -96,11 +137,15 @@ function MultiplayerPage() {
           room={activeRoom}
           onTutorial={openTutorial}
           onExit={() => {
-            setRoomList((list) => list.filter((r) => r.id !== activeRoom.id));
+            // Convidado só sai: a sala continua na lista. Dono encerrando tira da lista.
+            if (activeRoom.role !== "guest") {
+              setRoomList((list) => list.filter((r) => r.id !== activeRoom.id));
+            }
             setActiveRoom(null);
           }}
           onUpdate={(next) => {
             setActiveRoom(next);
+            if (next.role === "guest") return;
             setRoomList((list) =>
               list.map((r) =>
                 r.id === next.id
@@ -206,6 +251,7 @@ function MultiplayerPage() {
                       <button
                         type="button"
                         disabled={full}
+                        onClick={() => joinListedRoom(room)}
                         className={
                           full
                             ? "h-9 w-[86px] cursor-not-allowed rounded-[10px] bg-white/[0.07] text-sm font-bold text-white/70"
@@ -258,19 +304,35 @@ function MultiplayerPage() {
             </span>
           </button>
           <span className="text-sm text-muted-foreground">ou</span>
-          <form className="flex h-[52px] overflow-hidden rounded-xl border border-border bg-background/80">
-            <label htmlFor="room-code" className="sr-only">
-              Código da sala
-            </label>
-            <input
-              id="room-code"
-              placeholder="Código"
-              className="w-[168px] bg-transparent px-4 text-lg font-semibold placeholder:text-muted-foreground focus:outline-none"
-            />
-            <button type="submit" aria-label="Entrar na sala" className="flex w-[52px] items-center justify-center border-l border-border transition hover:bg-secondary">
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
-          </form>
+          <div className="flex flex-col items-center gap-2">
+            <form
+              className={`flex h-[52px] overflow-hidden rounded-xl border bg-background/80 transition ${codeError ? "border-red-400/70 shadow-[0_0_0_3px_rgb(248_113_113/0.15)]" : "border-border"}`}
+              onSubmit={(e) => {
+                e.preventDefault();
+                joinByCode();
+              }}
+            >
+              <label htmlFor="room-code" className="sr-only">
+                Código da sala
+              </label>
+              <input
+                id="room-code"
+                value={joinCode}
+                onChange={(e) => {
+                  setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6));
+                  setCodeError(false);
+                }}
+                placeholder="Código"
+                maxLength={6}
+                autoComplete="off"
+                className="w-[168px] bg-transparent px-4 text-lg font-bold uppercase tracking-[0.18em] placeholder:font-semibold placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground focus:outline-none"
+              />
+              <button type="submit" aria-label="Entrar na sala" className="flex w-[52px] items-center justify-center border-l border-border transition hover:bg-secondary active:scale-95">
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </button>
+            </form>
+            {codeError && <p className="text-[13px] font-bold text-red-300">O código tem 6 letras.</p>}
+          </div>
         </div>
       </section>
 
@@ -355,11 +417,13 @@ function Segmented<T extends string | number>({
   onChange,
   options,
   ariaLabel,
+  disabled = false,
 }: {
   value: T;
   onChange: (value: T) => void;
   options: { value: T; label: React.ReactNode }[];
   ariaLabel: string;
+  disabled?: boolean;
 }) {
   return (
     <div
@@ -375,12 +439,13 @@ function Segmented<T extends string | number>({
             type="button"
             role="radio"
             aria-checked={selected}
+            disabled={disabled}
             onClick={() => onChange(option.value)}
             className={`flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[15px] font-extrabold tracking-[-0.02em] transition-all duration-200 active:scale-[0.98] ${
               selected
                 ? "bg-violet-500/25 text-white shadow-[0_6px_18px_rgb(0_0_0/0.5),inset_0_1px_0_rgb(255_255_255/0.18)] ring-1 ring-violet-400/45"
                 : "text-white/35 hover:bg-white/[0.05] hover:text-white/85"
-            }`}
+            } ${disabled ? "cursor-not-allowed opacity-50" : ""}`}
           >
             {option.label}
           </button>
@@ -780,15 +845,16 @@ function DeviceSelect({
   );
 }
 
-function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: boolean) => void; label: string }) {
+function Toggle({ value, onChange, label, disabled = false }: { value: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={value}
       aria-label={label}
+      disabled={disabled}
       onClick={() => onChange(!value)}
-      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ${value ? "bg-primary" : "bg-white/15"}`}
+      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ${value ? "bg-primary" : "bg-white/15"} ${disabled ? "cursor-not-allowed opacity-50" : ""}`}
     >
       <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all duration-200 ${value ? "left-6" : "left-1"}`} />
     </button>
@@ -818,6 +884,8 @@ function RoomScreen({
   const [messages, setMessages] = useState<{ id: number; text: string }[]>([]);
   const [draft, setDraft] = useState("");
   const settings = room.settings;
+  const isGuest = room.role === "guest";
+  const host = room.host ?? { name: currentUser.name, tag: currentUser.tag };
 
   const patch = (partial: Partial<RoomSettings>) =>
     onUpdate({ ...room, settings: { ...settings, ...partial } });
@@ -913,13 +981,13 @@ function RoomScreen({
             <div className="flex w-[130px] flex-col items-center">
               <div className="relative">
                 <div className="flex size-[116px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black text-white ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]">
-                  {currentUser.initial}
+                  {host.name.charAt(0).toUpperCase()}
                 </div>
                 <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
               </div>
               <p className="mt-5 text-base font-bold text-white">
-                {currentUser.name}
-                <span className="font-medium text-white/45">#{currentUser.tag}</span>
+                {host.name}
+                <span className="font-medium text-white/45">#{host.tag}</span>
               </p>
               <p className="mt-1.5 text-sm text-white/50">Dono da sala</p>
             </div>
@@ -985,6 +1053,11 @@ function RoomScreen({
         <div className="relative mt-9 flex items-end gap-10">
           {panel === "settings" && (
             <div className="absolute bottom-[calc(100%+18px)] left-1/2 z-30 w-[min(560px,92vw)] -translate-x-[72%] rounded-[22px] border border-white/10 bg-[#0b0b0f]/95 p-5 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur">
+              {isGuest && (
+                <p className="mb-4 rounded-xl bg-white/[0.06] px-3.5 py-2.5 text-[13px] font-bold text-white/60">
+                  Você está de convidado — só {host.name}, o dono da sala, muda os ajustes.
+                </p>
+              )}
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] pb-4">
                 <div>
                   <p className="text-[17px] font-black text-white">Quem entra</p>
@@ -992,6 +1065,7 @@ function RoomScreen({
                 </div>
                 <div className="w-[248px] shrink-0">
                   <Segmented
+                    disabled={isGuest}
                     ariaLabel="Quem entra"
                     value={settings.access}
                     onChange={(access) => patch({ access })}
@@ -1008,7 +1082,7 @@ function RoomScreen({
                   <p className="mt-0.5 text-sm font-semibold text-white/45">Contando com você.</p>
                 </div>
                 <div className="w-[196px] shrink-0">
-                  <Segmented ariaLabel="Jogadores" value={settings.players} onChange={(players) => patch({ players })} options={[2, 3, 4].map((n) => ({ value: n, label: n }))} />
+                  <Segmented disabled={isGuest} ariaLabel="Jogadores" value={settings.players} onChange={(players) => patch({ players })} options={[2, 3, 4].map((n) => ({ value: n, label: n }))} />
                 </div>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
@@ -1016,7 +1090,7 @@ function RoomScreen({
                   <p className="text-[17px] font-black text-white">Trancar a sala</p>
                   <p className="mt-0.5 text-sm font-semibold text-white/45">Ninguém novo entra.</p>
                 </div>
-                <Toggle label="Trancar a sala" value={settings.locked} onChange={(locked) => patch({ locked })} />
+                <Toggle disabled={isGuest} label="Trancar a sala" value={settings.locked} onChange={(locked) => patch({ locked })} />
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
                 <div>
@@ -1024,7 +1098,7 @@ function RoomScreen({
                   <p className="mt-0.5 max-w-[250px] text-sm font-semibold text-white/45">{IMAGE_NOTES[settings.image]}</p>
                 </div>
                 <div className="w-[220px] shrink-0">
-                  <Segmented ariaLabel="Imagem" value={settings.image} onChange={(image) => patch({ image })} options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))} />
+                  <Segmented disabled={isGuest} ariaLabel="Imagem" value={settings.image} onChange={(image) => patch({ image })} options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))} />
                 </div>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
@@ -1033,7 +1107,7 @@ function RoomScreen({
                   <p className="mt-0.5 text-sm font-semibold text-white/45">{FPS_NOTES[settings.fps]}</p>
                 </div>
                 <div className="w-[196px] shrink-0">
-                  <Segmented ariaLabel="Quadros por segundo" value={settings.fps} onChange={(fps) => patch({ fps })} options={[15, 30, 60].map((n) => ({ value: n, label: n }))} />
+                  <Segmented disabled={isGuest} ariaLabel="Quadros por segundo" value={settings.fps} onChange={(fps) => patch({ fps })} options={[15, 30, 60].map((n) => ({ value: n, label: n }))} />
                 </div>
               </div>
               <div className="flex items-center justify-between gap-4 pt-4">
@@ -1041,7 +1115,7 @@ function RoomScreen({
                   <p className="text-[17px] font-black text-white">Mostrar a tela inteira</p>
                   <p className="mt-0.5 text-sm font-semibold text-white/45">Pra jogo aberto fora do launcher.</p>
                 </div>
-                <Toggle label="Mostrar a tela inteira" value={settings.fullscreen} onChange={(fullscreen) => patch({ fullscreen })} />
+                <Toggle disabled={isGuest} label="Mostrar a tela inteira" value={settings.fullscreen} onChange={(fullscreen) => patch({ fullscreen })} />
               </div>
             </div>
           )}
