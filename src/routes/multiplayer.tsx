@@ -9,11 +9,30 @@ export const Route = createFileRoute("/multiplayer")({
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/arena/image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
-import { ArrowRight, Gamepad2, Gem, Globe, Lock, Play, Plus, RefreshCw, Users } from "lucide-react";
+import { ArrowRight, Gamepad2, Gem, Globe, Lock, Play, Plus, RefreshCw, Users, X } from "lucide-react";
 import { currentUser, rooms } from "@/lib/data";
 
 function MultiplayerPage() {
   const [comfortOpen, setComfortOpen] = useState(false);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
+  const [tutorialSrc, setTutorialSrc] = useState<string | null>(null);
+
+  const openTutorial = async () => {
+    setTutorialOpen(true);
+    if (!tutorialSrc) {
+      const mod = await import("@/lib/tutorial-multiplayer-video");
+      setTutorialSrc(mod.tutorialMultiplayerVideo);
+    }
+  };
+
+  useEffect(() => {
+    if (!tutorialOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setTutorialOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [tutorialOpen]);
   const [refreshing, setRefreshing] = useState(false);
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -47,7 +66,8 @@ function MultiplayerPage() {
       <aside className="relative z-10 flex w-full max-w-[540px] flex-col gap-10 px-8 pt-6 lg:absolute lg:top-0 lg:left-0">
         <button
           type="button"
-          className="flex w-fit items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-1.5 text-sm font-bold backdrop-blur transition hover:bg-background/80"
+          onClick={openTutorial}
+          className="flex w-fit cursor-pointer items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-1.5 text-sm font-bold backdrop-blur transition hover:bg-background/80"
         >
           <span className="flex size-7 items-center justify-center rounded-full bg-primary">
             <Play className="size-3 fill-current" aria-hidden="true" />
@@ -200,6 +220,43 @@ function MultiplayerPage() {
           </form>
         </div>
       </section>
+
+      {tutorialOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setTutorialOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Tutorial do Multiplayer"
+        >
+          <div
+            className="relative w-full max-w-3xl rounded-2xl border border-white/10 bg-[#0c0c10] p-3 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              aria-label="Fechar tutorial"
+              onClick={() => setTutorialOpen(false)}
+              className="absolute -top-3 -right-3 z-10 flex size-9 items-center justify-center rounded-full border border-white/15 bg-[#1a1a20] text-white transition hover:bg-[#26262e]"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+            {tutorialSrc ? (
+              <video
+                controls
+                autoPlay
+                playsInline
+                className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black"
+                src={tutorialSrc}
+              />
+            ) : (
+              <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-black text-sm text-white/60">
+                Carregando tutorial…
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {comfortOpen && (
         <ComfortUpsellModal
