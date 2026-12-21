@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   ChevronDown,
-  Gem,
   SkipForward,
   WandSparkles,
   X,
@@ -15,11 +14,8 @@ import type { PadState } from "./use-gamepads";
 
 export const MAPPING_STORAGE_KEY = "vyron.controllerMapping";
 export const MAPPING_PROFILES = ["Padrão"] as const;
-/** Perfis padrão antigos, removidos: somem do dropdown e do storage. */
-const REMOVED_PROFILES = ["arcade", "invertido"];
-export const MAX_MAPPING_PROFILES = 5;
-/** Nome do perfil: um dos padrões ou um criado pelo usuário. */
-export type MappingProfile = string;
+/** Único perfil existente. */
+export type MappingProfile = (typeof MAPPING_PROFILES)[number];
 
 export type MappedInput =
   | { type: "button"; index: number }
@@ -36,8 +32,6 @@ export type ControllerMapping = {
 
 type StoredMappings = {
   activeProfile: MappingProfile;
-  /** Todos os perfis existentes (mesmo os ainda sem mapeamento salvo). */
-  profileNames: MappingProfile[];
   profiles: Record<string, ControllerMapping | undefined>;
 };
 
@@ -98,41 +92,18 @@ export const MAPPING_STEPS: Step[] = [
 ];
 
 export function loadStoredMappings(): StoredMappings {
-  const fallback: StoredMappings = {
-    activeProfile: "Padrão",
-    profileNames: [...MAPPING_PROFILES],
-    profiles: {},
-  };
+  const fallback: StoredMappings = { activeProfile: "Padrão", profiles: {} };
   try {
     const raw = localStorage.getItem(MAPPING_STORAGE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<StoredMappings>;
-    // Migração: "Arcade" e "Invertido" deixaram de existir — apaga os
-    // mapeamentos deles e, se um deles era o ativo, volta pra "Padrão".
-    const profiles: Record<string, ControllerMapping | undefined> = {};
-    for (const [name, mapping] of Object.entries(parsed.profiles ?? {})) {
-      if (!REMOVED_PROFILES.includes(name.trim().toLowerCase())) profiles[name] = mapping;
-    }
-    // Registros antigos não tinham profileNames — parte dos padrões e
-    // soma qualquer perfil com mapeamento já salvo.
-    const names: string[] = [];
-    for (const name of [...(parsed.profileNames ?? MAPPING_PROFILES), ...Object.keys(profiles)]) {
-      const clean = typeof name === "string" ? name.trim() : "";
-      if (
-        clean &&
-        !REMOVED_PROFILES.includes(clean.toLowerCase()) &&
-        !names.some((n) => n.toLowerCase() === clean.toLowerCase())
-      ) {
-        names.push(clean);
-      }
-    }
-    if (!names.some((n) => n.toLowerCase() === "padrão")) names.unshift("Padrão");
-    const profileNames = names.slice(0, MAX_MAPPING_PROFILES);
-    const activeProfile =
-      parsed.activeProfile && profileNames.includes(parsed.activeProfile)
-        ? parsed.activeProfile
-        : "Padrão";
-    return { activeProfile, profileNames, profiles };
+    // Migração: só existe o perfil "Padrão" — qualquer outro perfil
+    // salvo (Arcade, Invertido, criados) é descartado.
+    const padrao = parsed.profiles?.["Padrão"];
+    return {
+      activeProfile: "Padrão",
+      profiles: padrao ? { "Padrão": { ...padrao, profile: "Padrão" } } : {},
+    };
   } catch {
     return fallback;
   }
@@ -151,16 +122,12 @@ type Props = {
 };
 
 export function ControllerMapping({ pad }: Props) {
-  const [profile, setProfile] = useState<MappingProfile>("Padrão");
-  const [profileNames, setProfileNames] = useState<MappingProfile[]>([...MAPPING_PROFILES]);
+  const profile: MappingProfile = "Padrão";
   const [mappings, setMappings] = useState<Record<string, ControllerMapping | undefined>>({});
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
-  const [creating, setCreating] = useState(false);
-  const [newProfileName, setNewProfileName] = useState("");
-  const [profileError, setProfileError] = useState<string | null>(null);
-  const [confirmClear, setConfirmClear] = useState<string | null>(null);
+  const [confirmClear, setConfirmClear] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const mappingRef = useRef<Record<string, MappedInput>>({});
@@ -171,22 +138,19 @@ export function ControllerMapping({ pad }: Props) {
 
   useEffect(() => {
     const stored = loadStoredMappings();
-    // Grava de volta já migrado (sem Arcade/Invertido) no localStorage.
+    // Grava de volta já migrado (só "Padrão") no localStorage.
     persistMappings(stored);
-    setProfile(stored.activeProfile);
-    setProfileNames(stored.profileNames);
     setMappings(stored.profiles);
   }, []);
 
   const persist = useCallback(
     (next: Partial<StoredMappings>) => {
       persistMappings({
-        activeProfile: next.activeProfile ?? profile,
-        profileNames: next.profileNames ?? profileNames,
+        activeProfile: "Padrão",
         profiles: next.profiles ?? mappings,
       });
     },
-    [mappings, profile, profileNames],
+    [mappings],
   );
 
   const step = MAPPING_STEPS[stepIndex];
@@ -307,305 +271,117 @@ export function ControllerMapping({ pad }: Props) {
     };
   }, [menuOpen]);
 
-  const changeProfile = (next: MappingProfile) => {
-    setProfile(next);
-    setConfirmClear(null);
-    setMenuOpen(false);
-    persist({ activeProfile: next });
-  };
-
-  const clearProfileMapping = (name: MappingProfile) => {
+  const clearMapping = () => {
     const nextMappings = { ...mappings };
-    delete nextMappings[name];
+    delete nextMappings[profile];
     setMappings(nextMappings);
-    setConfirmClear(null);
+    setConfirmClear(false);
+    setMenuOpen(false);
     persist({ profiles: nextMappings });
   };
 
-  const createProfile = () => {
-    const name = newProfileName.trim().slice(0, 24);
-    if (!name) {
-      setProfileError("Dê um nome pro perfil.");
-      return;
-    }
-    if (
-      REMOVED_PROFILES.includes(name.toLowerCase()) ||
-      profileNames.some((n) => n.toLowerCase() === name.toLowerCase())
-    ) {
-      setProfileError("Já existe um perfil com esse nome.");
-      return;
-    }
-    if (profileNames.length >= MAX_MAPPING_PROFILES) {
-      setProfileError(`Limite de ${MAX_MAPPING_PROFILES} perfis por controle.`);
-      return;
-    }
-    const nextNames = [...profileNames, name];
-    setProfileNames(nextNames);
-    setProfile(name);
-    setCreating(false);
-    setNewProfileName("");
-    setProfileError(null);
-    setMenuOpen(false);
-    persist({ activeProfile: name, profileNames: nextNames });
-  };
-
-
-  const atProfileLimit = profileNames.length >= MAX_MAPPING_PROFILES;
 
   return (
     <>
-      {/* Painel compacto no canto superior direito; embaixo, botão à
-          esquerda e dropdown Perfil à direita, na mesma largura. */}
-      <div className="mt-6 ml-auto flex w-full max-w-[380px] flex-col gap-3">
-        <section
-          aria-label="Perfis deste controle"
-          className="w-full rounded-2xl border border-white/10 bg-[#100f16] p-3.5 shadow-2xl"
+      {/* Só botão de mapear + dropdown Perfil (único perfil: Padrão). */}
+      <div className="mt-6 ml-auto flex w-full max-w-[380px] flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={start}
+          className="flex shrink-0 items-center gap-2 rounded-2xl bg-[#1f8fff] px-5 py-3 text-[15px] font-bold whitespace-nowrap text-white shadow-[0_10px_30px_rgb(31_143_255/0.35)] transition hover:bg-[#3aa0ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f8fff]"
         >
-          <h2 className="text-sm font-bold text-white">Perfis deste controle</h2>
-
-          <div role="radiogroup" aria-label="Perfil ativo" className="mt-2.5 flex flex-col gap-1.5">
-            {profileNames.map((name) => {
-              const selected = name === profile;
-              const hasMapping = Boolean(mappings[name]);
-              const isCustom = !(MAPPING_PROFILES as readonly string[]).includes(name);
-              return (
-                <div
-                  key={name}
-                  className={cn(
-                    "flex items-center gap-2.5 rounded-xl px-3 py-2.5 transition",
-                    selected ? "bg-white/[0.08]" : "bg-white/[0.03] hover:bg-white/[0.06]",
-                  )}
-                >
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    onClick={() => changeProfile(name)}
-                    className="flex min-w-0 flex-1 items-center gap-3 text-left"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "size-5 shrink-0 rounded-full",
-                        selected
-                          ? "border-[5px] border-[#1f8fff]"
-                          : "border-2 border-white/25",
-                      )}
-                    />
-                    <span className="min-w-0">
-                      <span className="flex items-center gap-2 text-[15px] leading-tight font-bold text-white">
-                        <span className="truncate">{name}</span>
-                        {isCustom && (
-                          <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#8b3dff]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#c99aff]">
-                            <Gem className="size-3" aria-hidden="true" />
-                            Comfort
-                          </span>
-                        )}
-                      </span>
-                      <span className="mt-0.5 block text-[13px] text-muted-foreground">
-                        {hasMapping ? "Seu mapeamento" : "Sem mapeamento ainda"}
-                      </span>
-                    </span>
-                  </button>
-
-                  {hasMapping &&
-                    (confirmClear === name ? (
-                      <span className="flex shrink-0 items-center gap-2 text-sm">
-                        <button
-                          type="button"
-                          onClick={() => clearProfileMapping(name)}
-                          className="font-semibold text-red-400 transition hover:text-red-300"
-                        >
-                          Confirmar
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmClear(null)}
-                          className="font-medium text-muted-foreground transition hover:text-white"
-                        >
-                          Cancelar
-                        </button>
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmClear(name)}
-                        className="shrink-0 text-sm font-medium text-muted-foreground transition hover:text-white"
-                      >
-                        Limpar
-                      </button>
-                    ))}
-                </div>
-              );
-            })}
-          </div>
-
-          {creating && !atProfileLimit ? (
-            <div className="mt-1.5 rounded-xl border border-[#8b3dff]/50 bg-[#8b3dff]/15 px-3 py-2.5">
-              <div className="flex items-center gap-2">
-                <Gem className="size-5 shrink-0 text-[#e6d5ff]" aria-hidden="true" />
-                <input
-                  autoFocus
-                  value={newProfileName}
-                  maxLength={24}
-                  placeholder="Nome do perfil"
-                  aria-label="Nome do novo perfil"
-                  onChange={(event) => setNewProfileName(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") createProfile();
-                    if (event.key === "Escape") setCreating(false);
-                  }}
-                  className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/40 px-2.5 py-1.5 text-sm font-semibold text-white placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-[#8b3dff]"
-                />
-                <button
-                  type="button"
-                  onClick={createProfile}
-                  className="shrink-0 rounded-lg bg-gradient-to-r from-[#8b3dff] to-[#c13dff] px-3 py-1.5 text-sm font-bold text-white transition hover:brightness-110"
-                >
-                  Criar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCreating(false);
-                    setProfileError(null);
-                  }}
-                  className="shrink-0 text-sm font-medium text-muted-foreground transition hover:text-white"
-                >
-                  Cancelar
-                </button>
-              </div>
-              <p className="mt-2 text-[13px] text-muted-foreground">
-                Até {MAX_MAPPING_PROFILES} por controle, com o Vyron Comfort
-              </p>
-            </div>
-          ) : (
-            <button
-              type="button"
-              disabled={atProfileLimit}
-              onClick={() => {
-                setProfileError(null);
-                setCreating(true);
-              }}
-              className="mt-1.5 flex w-full items-center gap-2.5 rounded-xl border border-[#8b3dff]/50 bg-[#8b3dff]/15 px-3 py-2.5 text-left transition enabled:hover:bg-[#8b3dff]/25 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Gem className="size-5 shrink-0 text-[#e6d5ff]" aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="block text-[15px] leading-tight font-bold text-white">
-                  Criar perfis
-                </span>
-                <span className="mt-0.5 block text-[13px] text-muted-foreground">
-                  {atProfileLimit
-                    ? `Limite de ${MAX_MAPPING_PROFILES} perfis por controle atingido`
-                    : `Até ${MAX_MAPPING_PROFILES} por controle, com o Vyron Comfort`}
-                </span>
-              </span>
-            </button>
-          )}
-          {profileError && (
-            <p role="alert" className="mt-2 text-xs font-medium text-red-400">
-              {profileError}
-            </p>
-          )}
-        </section>
-        <div className="flex flex-wrap items-center justify-between gap-3">
+          <WandSparkles className="size-5" aria-hidden="true" />
+          {saved ? "Mapear de novo" : "Mapear botões"}
+        </button>
+        <div ref={menuRef} className="relative">
           <button
             type="button"
-            onClick={start}
-            className="flex shrink-0 items-center gap-2 rounded-2xl bg-[#1f8fff] px-5 py-3 text-[15px] font-bold whitespace-nowrap text-white shadow-[0_10px_30px_rgb(31_143_255/0.35)] transition hover:bg-[#3aa0ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f8fff]"
-          >
-            <WandSparkles className="size-5" aria-hidden="true" />
-            {saved ? "Mapear de novo" : "Mapear botões"}
-          </button>
-          <div ref={menuRef} className="relative">
-            <button
-              type="button"
-              aria-haspopup="menu"
-              aria-expanded={menuOpen}
-              aria-label="Perfil de mapeamento"
-              onClick={() => {
-                setProfileError(null);
-                setConfirmClear(null);
-                setMenuOpen((value) => !value);
-              }}
-              className={cn(
-                "relative block h-[48px] min-w-[148px] rounded-2xl border bg-[#14131c] pr-10 pl-3.5 text-left transition",
-                menuOpen ? "border-[#1f8fff]" : "border-white/15 hover:border-white/30",
-              )}
-            >
-              <span className="block text-[11px] leading-tight font-medium text-muted-foreground">
-                Perfil
-              </span>
-              <span className="block truncate text-base leading-tight font-bold text-white">
-                {profile}
-              </span>
-              <ChevronDown
-                className={cn(
-                  "pointer-events-none absolute top-1/2 right-3.5 size-5 -translate-y-1/2 text-muted-foreground transition-transform",
-                  menuOpen && "rotate-180",
-                )}
-                aria-hidden="true"
-              />
-            </button>
-
-            {menuOpen && (
-              <div
-                role="menu"
-                aria-label="Perfis de mapeamento"
-                className="absolute top-[calc(100%+6px)] right-0 z-40 w-60 overflow-hidden rounded-xl border border-white/15 bg-[#17161f] py-1 shadow-2xl"
-              >
-                {profileNames.map((name) => {
-                  const selected = name === profile;
-                  const isCustom = !(MAPPING_PROFILES as readonly string[]).includes(name);
-                  return (
-                    <button
-                      key={name}
-                      type="button"
-                      role="menuitemradio"
-                      aria-checked={selected}
-                      onClick={() => changeProfile(name)}
-                      className={cn(
-                        "flex w-full items-center gap-2 px-3.5 py-2 text-left text-[15px] transition",
-                        selected
-                          ? "bg-[#b9d9f7] font-semibold text-black"
-                          : "text-white hover:bg-white/10",
-                      )}
-                    >
-                      <span className="min-w-0 flex-1 truncate">{name}</span>
-                      {isCustom && (
-                        <span
-                          className={cn(
-                            "flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold",
-                            selected ? "bg-[#8b3dff]/25 text-[#5b21b6]" : "bg-[#8b3dff]/20 text-[#c99aff]",
-                          )}
-                        >
-                          <Gem className="size-3" aria-hidden="true" />
-                          Comfort
-                        </span>
-                      )}
-                      {mappings[name] && (
-                        <span
-                          aria-label="Com mapeamento salvo"
-                          className={cn(
-                            "size-1.5 shrink-0 rounded-full",
-                            selected ? "bg-[#1f8fff]" : "bg-emerald-400",
-                          )}
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-
-              </div>
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            aria-label="Perfil de mapeamento"
+            onClick={() => {
+              setConfirmClear(false);
+              setMenuOpen((value) => !value);
+            }}
+            className={cn(
+              "relative block h-[48px] min-w-[148px] rounded-2xl border bg-[#14131c] pr-10 pl-3.5 text-left transition",
+              menuOpen ? "border-[#1f8fff]" : "border-white/15 hover:border-white/30",
             )}
-          </div>
-          {saved && (
-            <p role="status" className="w-full text-right text-xs text-muted-foreground">
-              Mapeamento salvo no perfil {saved.profile}
-              {saved.padId ? "" : " (simulado)"} — vale pra todos os emuladores.
-            </p>
+          >
+            <span className="block text-[11px] leading-tight font-medium text-muted-foreground">
+              Perfil
+            </span>
+            <span className="block truncate text-base leading-tight font-bold text-white">
+              {profile}
+            </span>
+            <ChevronDown
+              className={cn(
+                "pointer-events-none absolute top-1/2 right-3.5 size-5 -translate-y-1/2 text-muted-foreground transition-transform",
+                menuOpen && "rotate-180",
+              )}
+              aria-hidden="true"
+            />
+          </button>
+
+          {menuOpen && (
+            <div
+              role="menu"
+              aria-label="Perfil de mapeamento"
+              className="absolute top-[calc(100%+6px)] right-0 z-40 w-60 overflow-hidden rounded-xl border border-white/15 bg-[#17161f] py-1 shadow-2xl"
+            >
+              <div
+                role="menuitemradio"
+                aria-checked="true"
+                className="flex w-full items-center gap-2 bg-[#b9d9f7] px-3.5 py-2 text-left text-[15px] font-semibold text-black"
+              >
+                <span className="min-w-0 flex-1 truncate">{profile}</span>
+                {saved && (
+                  <span
+                    aria-label="Com mapeamento salvo"
+                    className="size-1.5 shrink-0 rounded-full bg-[#1f8fff]"
+                  />
+                )}
+              </div>
+              {saved &&
+                (confirmClear ? (
+                  <div className="flex items-center gap-3 px-3.5 py-2 text-sm">
+                    <span className="min-w-0 flex-1 text-muted-foreground">
+                      Limpar mapeamento?
+                    </span>
+                    <button
+                      type="button"
+                      onClick={clearMapping}
+                      className="shrink-0 font-semibold text-red-400 transition hover:text-red-300"
+                    >
+                      Confirmar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmClear(false)}
+                      className="shrink-0 font-medium text-muted-foreground transition hover:text-white"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => setConfirmClear(true)}
+                    className="w-full px-3.5 py-2 text-left text-sm text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                  >
+                    Limpar mapeamento
+                  </button>
+                ))}
+            </div>
           )}
         </div>
+        {saved && (
+          <p role="status" className="w-full text-right text-xs text-muted-foreground">
+            Mapeamento salvo{saved.padId ? "" : " (simulado)"} — vale pra todos os
+            emuladores.
+          </p>
+        )}
       </div>
 
       {open && step && (
