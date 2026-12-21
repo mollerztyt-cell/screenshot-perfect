@@ -576,14 +576,14 @@ a:active {
   inset: 0;
   animation: vyron-mobile-sale-float 6.8s ease-in-out infinite;
 }
-/* Exact cover-sized box for the 1600x892 hero image, so the touch overlay
+/* Exact cover-sized box for the 2880x1600 hero image, so the touch overlay
    percentages always land on the phone screen in the image. */
 .vyron-mobile-sale-stage {
   position: absolute;
   top: 50%;
   right: 0;
-  width: max(100cqw, 179.37cqh);
-  aspect-ratio: 1600 / 892;
+  width: max(100cqw, 180cqh);
+  aspect-ratio: 2880 / 1600;
   transform: translateY(-50%);
 }
 .vyron-mobile-sale-photo {
