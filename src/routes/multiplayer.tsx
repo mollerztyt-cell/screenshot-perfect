@@ -779,6 +779,7 @@ function RoomScreen({
   const [micOn, setMicOn] = useState(false);
   const [panel, setPanel] = useState<"mic" | "settings" | null>(null);
   const [swapOpen, setSwapOpen] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
   const [codeVisible, setCodeVisible] = useState(true);
   const [copied, setCopied] = useState(false);
   const [started, setStarted] = useState(false);
@@ -894,7 +895,7 @@ function RoomScreen({
           </div>
 
           {Array.from({ length: Math.max(0, settings.players - 1) }).map((_, i) => (
-            <button key={i} type="button" onClick={copyCode} className="group flex w-[130px] flex-col items-center" aria-label="Convidar amigo">
+            <button key={i} type="button" onClick={() => setInviteOpen(true)} className="group flex w-[130px] flex-col items-center" aria-label="Convidar amigo">
               <span className="flex size-[116px] items-center justify-center rounded-full border-2 border-white/15 text-white/40 transition group-hover:border-violet-400/50 group-hover:text-violet-300">
                 <Plus className="size-6" aria-hidden="true" />
               </span>
@@ -1097,6 +1098,8 @@ function RoomScreen({
         </p>
       </aside>
 
+      {inviteOpen && <InviteModal code={room.code} onClose={() => setInviteOpen(false)} />}
+
       {swapOpen && (
         <SwapGameModal
           currentId={room.game.id}
@@ -1190,6 +1193,136 @@ function SwapGameModal({
             })}
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
+  const [query, setQuery] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [invited, setInvited] = useState<string[]>([]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  // Amigos de exemplo: donos das salas abertas (sem o próprio usuário).
+  const friends = rooms
+    .filter((r) => r.host !== currentUser.name)
+    .map((r) => ({ name: r.host, tag: r.tag }))
+    .filter((f, i, list) => list.findIndex((x) => x.name === f.name && x.tag === f.tag) === i);
+
+  const term = query.trim().toLowerCase();
+  const visible = term
+    ? friends.filter((f) => `${f.name}#${f.tag}`.toLowerCase().includes(term))
+    : [];
+
+  const copyRoomCode = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      // Clipboard unavailable: still show feedback.
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1600);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Convidar"
+    >
+      <div
+        className="rise-in relative flex w-full max-w-[560px] flex-col rounded-[24px] border border-white/[0.12] bg-[#0e0e12] p-6 shadow-[0_50px_140px_-24px_rgb(0_0_0/0.95)] sm:p-7"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <h2 className="text-[26px] font-black tracking-[-0.03em] text-white">Convidar</h2>
+          <button
+            type="button"
+            aria-label="Fechar"
+            onClick={onClose}
+            className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white"
+          >
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="mt-5 flex h-14 items-center gap-3 rounded-2xl border border-white/10 bg-black/55 px-4 transition focus-within:border-violet-400/80 focus-within:shadow-[0_0_0_3px_rgb(167_139_250/0.14)]">
+          <Search className="size-5 shrink-0 text-white/45" strokeWidth={2.5} aria-hidden="true" />
+          <input
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="nome#tag"
+            aria-label="Buscar amigo pelo nome e tag"
+            className="w-full bg-transparent text-base font-bold text-white outline-none placeholder:text-white/40"
+          />
+        </div>
+
+        <div className="flex min-h-[180px] flex-col justify-center py-6">
+          {visible.length === 0 ? (
+            <p className="mx-auto max-w-[420px] text-center text-[15px] font-semibold leading-relaxed text-white/45">
+              Nenhum amigo on-line agora. Procure pelo nome#tag: só aparece quem está com o launcher aberto.
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {visible.map((friend) => {
+                const key = `${friend.name}#${friend.tag}`;
+                const done = invited.includes(key);
+                return (
+                  <li
+                    key={key}
+                    className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.04] px-4 py-3"
+                  >
+                    <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-800 text-sm font-black text-white">
+                      {friend.name.charAt(0).toUpperCase()}
+                      <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-emerald-400 ring-2 ring-[#0e0e12]" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-base font-extrabold text-white">
+                      {friend.name}
+                      <span className="font-semibold text-white/40">#{friend.tag}</span>
+                    </span>
+                    <button
+                      type="button"
+                      disabled={done}
+                      onClick={() => setInvited((list) => [...list, key])}
+                      className={`flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-4 text-sm font-extrabold transition active:scale-[0.98] ${
+                        done
+                          ? "bg-emerald-400/15 text-emerald-300"
+                          : "bg-primary text-primary-foreground hover:brightness-110"
+                      }`}
+                    >
+                      {done && <Check className="size-4" strokeWidth={3} aria-hidden="true" />}
+                      {done ? "Convidado" : "Convidar"}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={copyRoomCode}
+          className="mx-auto flex h-11 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-5 text-sm font-extrabold text-white/80 transition hover:bg-white/[0.1] hover:text-white active:scale-[0.98]"
+        >
+          {copied ? (
+            <Check className="size-4 text-emerald-300" strokeWidth={3} aria-hidden="true" />
+          ) : (
+            <Copy className="size-4" aria-hidden="true" />
+          )}
+          {copied ? "Código copiado" : "Copiar o código da sala"}
+        </button>
       </div>
     </div>
   );
