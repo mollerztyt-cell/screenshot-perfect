@@ -55,7 +55,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Metal Gear Solid 2: Sons of Liberty", "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/Metal%20Gear%20Solid%202%20-%20Sons%20of%20Liberty%20%28USA%29.png", false],
 ["Metal Gear Solid 2: Substance", "https://five.acgimg.net/images/2024/04/11/202441224431.webp", false],
 ["Metal Gear Solid 3: Subsistence", "https://asst2game.ru/uploads/posts/2024-01/metal-gear-solid-3-subsistence-ps2.webp", false],
-["Resident Evil 4 (2005)", "https://images.launchbox-app.com/r2_2621fdea-720f-4ef0-81a5-ee7cd8b03f38.png", false],
+["Resident Evil 4 (2005)", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg", false],
 ["Resident Evil Code: Veronica X HD", "https://asst2game.ru/uploads/posts/2023-08/biohazard-code-veronica.webp", false],
 ["Resident Evil Code: Veronica", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Dreamcast/master/Named_Boxarts/Resident%20Evil%20-%20Code%20-%20Veronica%20%28USA%29%20%28Disc%201%29.png", false],
 ["Resident Evil Outbreak", "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/Resident%20Evil%20-%20Outbreak%20%28USA%29%20%28v1.01%29.png", false],

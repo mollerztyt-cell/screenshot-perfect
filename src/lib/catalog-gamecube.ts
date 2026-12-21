@@ -43,7 +43,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Mario Power Tennis", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5y6s.jpg", false],
 ["Mario Superstar Baseball", "http://media.gameshop.se/wp-content/uploads/2019/09/26131936/34570.jpg", false],
 ["Dance Dance Revolution Mario Mix", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_GameCube/master/Named_Boxarts/Dance%20Dance%20Revolution%20-%20Mario%20Mix%20%28USA%29%20%28Rev%201%29.png", false],
-["Resident Evil 4 (2005)", "https://images.launchbox-app.com/r2_2621fdea-720f-4ef0-81a5-ee7cd8b03f38.png", false],
+["Resident Evil 4 (2005)", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg", false],
 ["Hitman 2: Silent Assassin", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2ivd.jpg", false],
 ["Tomb Raider: Legend", "https://images.launchbox-app.com/r2_decd02d6-4aff-4f03-96ed-5a3cae0d1958.jpg", false],
 ["Star Wars Jedi Knight II: Jedi Outcast", "https://images.launchbox-app.com/2965c91b-7d76-4a1f-baf1-57039c50eca5.jpg", false],
