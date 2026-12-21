@@ -394,7 +394,7 @@ function CreateRoomModal({
   onCreate: (room: LocalRoom) => void;
 }) {
   const defaultName = `Sala de ${currentUser.name}`;
-  const [name, setName] = useState(defaultName);
+  const [name, setName] = useState("");
   const [query, setQuery] = useState("");
   const [games, setGames] = useState<InstalledGame[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -470,6 +470,7 @@ function CreateRoomModal({
           id="room-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
+          placeholder={defaultName}
           maxLength={48}
           className="relative mt-6 h-[52px] w-full rounded-2xl border border-primary/60 bg-black/50 px-5 text-[17px] font-bold tracking-[-0.015em] text-white shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_10%,transparent)] outline-none transition-all duration-200 placeholder:text-white/30 focus:border-primary focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_18%,transparent),0_10px_36px_-14px_var(--color-primary)]"
         />
