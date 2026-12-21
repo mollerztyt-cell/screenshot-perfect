@@ -542,3 +542,25 @@ export const graphicsPresets = [
   { id: "alto", label: "Alto", description: "Pra placas dedicadas. Visual nítido." },
   { id: "ultra", label: "Ultra", description: "O máximo. Exige uma GPU forte." },
 ];
+
+export const INSTALLED_EMULATORS_STORAGE_KEY = "vyron.installedEmulators";
+
+/** Installed emulator ids persisted by the Windows app. Empty in the web prototype. */
+export function loadInstalledEmulatorIds(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(INSTALLED_EMULATORS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const known = new Set(emulators.map((e) => e.id));
+    return parsed.filter((id): id is string => typeof id === "string" && known.has(id));
+  } catch {
+    return [];
+  }
+}
+
+/** Demo state, only shown with ?demo=1 so the installed layout can be previewed. */
+export function demoInstalledEmulatorIds(): string[] {
+  return ["pcsx2"];
+}

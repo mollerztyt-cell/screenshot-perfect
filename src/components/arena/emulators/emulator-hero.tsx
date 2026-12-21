@@ -2,7 +2,15 @@ import Image from "@/components/arena/image";
 import type { Emulator } from "@/lib/emulators";
 import { ToastButton } from "@/components/arena/toast-button";
 
-export function EmulatorHero({ emulator }: { emulator: Emulator }) {
+const windowsOnly = "Disponível no app Windows";
+
+export function EmulatorHero({
+  emulator,
+  installed,
+}: {
+  emulator: Emulator;
+  installed: boolean;
+}) {
   return (
     <section
       className="relative flex min-h-80 shrink-0 overflow-hidden rounded-3xl"
@@ -30,7 +38,7 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
 
       <div
         key={emulator.id}
-        className="rise-in relative z-10 flex flex-col justify-center gap-5 p-8 mix-blend-lighten"
+        className="rise-in relative z-10 flex flex-col justify-end gap-6 p-8 mix-blend-lighten"
       >
         {emulator.logo ? (
           <Image
@@ -59,17 +67,49 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
           <h2 className="text-6xl font-black tracking-tight text-balance">{emulator.name}</h2>
         )}
         {emulator.logo ? <h2 className="sr-only">{emulator.name}</h2> : null}
-        <ToastButton
-          message={`Instalando o ${emulator.name}`}
-          description={`Download de ${emulator.size} iniciado.`}
-          className="w-fit rounded-xl bg-foreground px-6 py-3 text-sm font-bold text-background transition hover:opacity-90"
-        >
-          Instalar o {emulator.name}
-        </ToastButton>
-        <p className="max-w-sm text-xs leading-relaxed text-foreground">
-          Não precisa instalar antes: ele é baixado sozinho na primeira vez que você abre um jogo
-          que precisa dele.
-        </p>
+
+        {installed ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <ToastButton
+              message={windowsOnly}
+              description={`Abrir o ${emulator.name} pelo Vyron chega com o app Windows.`}
+              className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-black transition hover:opacity-90"
+            >
+              Abrir o {emulator.name}
+            </ToastButton>
+            <ToastButton
+              message={windowsOnly}
+              description="A pasta do emulador abre pelo app Windows."
+              className="rounded-xl bg-white/15 px-6 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/25"
+            >
+              Abrir pasta
+            </ToastButton>
+            <ToastButton
+              message={windowsOnly}
+              description={`Desinstalar o ${emulator.name} pelo Vyron chega com o app Windows.`}
+              className="rounded-xl px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+            >
+              Desinstalar
+            </ToastButton>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-3">
+            <ToastButton
+              message={windowsOnly}
+              description={`Instalar o ${emulator.name} pelo Vyron chega com o app Windows.`}
+              className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-black transition hover:opacity-90"
+            >
+              Instalar
+            </ToastButton>
+            <span className="rounded-xl bg-white/10 px-4 py-3 text-sm font-bold text-white/80">
+              {emulator.size}
+            </span>
+            <p className="w-full max-w-sm text-xs leading-relaxed text-foreground/80">
+              Não precisa instalar antes: ele é baixado sozinho na primeira vez que você abre um
+              jogo que precisa dele.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

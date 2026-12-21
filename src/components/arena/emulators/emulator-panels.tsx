@@ -128,13 +128,107 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   );
 }
 
-export function AdjustmentsPanel({ emulator }: { emulator: Emulator }) {
+function AdjustmentRow({
+  label,
+  description,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  description: string;
+  options: { id: string; label: string }[];
+  value: string;
+  onChange: (id: string) => void;
+}) {
   return (
-    <section className={panel}>
-      <h3 className="text-lg font-bold">Ajustes</h3>
-      <p className="mt-3 text-sm text-muted-foreground">
-        Instale o {emulator.name} para ver e mudar os ajustes dele.
-      </p>
+    <div className="flex flex-col gap-3 border-b border-border py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <div className="min-w-0">
+        <p className="text-sm font-bold">{label}</p>
+        <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
+          {description}
+        </p>
+      </div>
+      <Segmented
+        label={label}
+        options={options}
+        value={value}
+        onChange={onChange}
+        className="w-full shrink-0 sm:w-auto"
+      />
+    </div>
+  );
+}
+
+const onOff = [
+  { id: "on", label: "Ligado" },
+  { id: "off", label: "Desligado" },
+];
+
+export function AdjustmentsPanel({
+  emulator,
+  installed,
+}: {
+  emulator: Emulator;
+  installed: boolean;
+}) {
+  const [renderer, setRenderer] = useState("d3d11");
+  const [vsync, setVsync] = useState("on");
+  const [showFps, setShowFps] = useState("off");
+  const [fastBoot, setFastBoot] = useState("on");
+  const consoleName = emulator.consoles[0]?.name ?? "console";
+
+  return (
+    <section className={panel} aria-labelledby="ajustes-title">
+      <div className="flex items-center justify-between gap-4">
+        <h3 id="ajustes-title" className="text-lg font-bold">
+          Ajustes
+        </h3>
+        <span className="text-right text-xs text-muted-foreground">
+          Salvo · vale ao abrir pelo launcher
+        </span>
+      </div>
+      {installed ? (
+        <div>
+          <AdjustmentRow
+            label="Renderizador"
+            description="Troque se o jogo fechar sozinho ou a imagem sair errada."
+            options={[
+              { id: "vulkan", label: "Vulkan" },
+              { id: "d3d11", label: "D3D11" },
+              { id: "d3d12", label: "D3D12" },
+              { id: "opengl", label: "OpenGL" },
+            ]}
+            value={renderer}
+            onChange={setRenderer}
+          />
+          <AdjustmentRow
+            label="VSync"
+            description="Evita a imagem cortada. Desligado pode dar um pouco mais de velocidade."
+            options={onOff}
+            value={vsync}
+            onChange={setVsync}
+          />
+          <AdjustmentRow
+            label="Mostrar FPS"
+            description="Mostra os quadros por segundo no canto da tela, durante o jogo."
+            options={onOff}
+            value={showFps}
+            onChange={setShowFps}
+          />
+          <AdjustmentRow
+            label="Início rápido"
+            description={`Pula a tela de abertura do ${consoleName}.`}
+            options={onOff}
+            value={fastBoot}
+            onChange={setFastBoot}
+          />
+        </div>
+      ) : (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Instale o {emulator.name} para ver e mudar os ajustes dele.
+        </p>
+      )}
     </section>
   );
 }

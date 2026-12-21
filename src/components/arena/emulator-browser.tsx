@@ -1,8 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { emulators } from "@/lib/emulators";
+import {
+  demoInstalledEmulatorIds,
+  emulators,
+  loadInstalledEmulatorIds,
+} from "@/lib/emulators";
 import { EmulatorGrid } from "@/components/arena/emulators/emulator-grid";
 import { EmulatorHero } from "@/components/arena/emulators/emulator-hero";
 import {
@@ -11,9 +15,20 @@ import {
   GraphicsPanel,
 } from "@/components/arena/emulators/emulator-panels";
 
-export function EmulatorBrowser() {
+export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState(emulators[0]?.id ?? "");
+  const [selectedId, setSelectedId] = useState(demo ? "pcsx2" : (emulators[0]?.id ?? ""));
+  const [installedIds, setInstalledIds] = useState<string[]>(() =>
+    demo ? demoInstalledEmulatorIds() : [],
+  );
+
+  useEffect(() => {
+    const ids = demo ? demoInstalledEmulatorIds() : loadInstalledEmulatorIds();
+    setInstalledIds(ids);
+    if (ids.length > 0) setSelectedId(ids[0]!);
+  }, [demo]);
+
+  const installed = useMemo(() => new Set(installedIds), [installedIds]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -26,6 +41,7 @@ export function EmulatorBrowser() {
   }, [query]);
 
   const selected = emulators.find((e) => e.id === selectedId) ?? emulators[0]!;
+  const installedCount = installedIds.length;
 
   return (
     <div className="flex flex-col gap-6 p-6 xl:h-dvh xl:flex-row xl:overflow-hidden xl:pb-0">
@@ -33,6 +49,13 @@ export function EmulatorBrowser() {
         <h1 className="text-5xl font-black tracking-tight">Emuladores</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           <b className="text-foreground">{emulators.length}</b> emuladores
+          {installedCount > 0 ? (
+            <>
+              {" · "}
+              <b className="text-emerald-400">{installedCount}</b>{" "}
+              {installedCount === 1 ? "instalado" : "instalados"}
+            </>
+          ) : null}
         </p>
         <div className="relative mt-4">
           <label htmlFor="emu-search" className="sr-only">
@@ -47,26 +70,43 @@ export function EmulatorBrowser() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar emulador ou console"
-            className="h-10 w-full rounded-xl bg-card pr-3 pl-10 text-sm placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:outline-none"
+            className="h-11 w-full rounded-xl bg-card pr-3 pl-10 text-sm placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:outline-none"
           />
         </div>
-        <EmulatorGrid items={filtered} selectedId={selected.id} onSelect={setSelectedId} />
+        <EmulatorGrid
+          items={filtered}
+          installedIds={installed}
+          selectedId={selected.id}
+          onSelect={setSelectedId}
+        />
       </div>
 
       <div className="no-scrollbar flex flex-1 flex-col gap-4 pb-6 xl:min-h-0 xl:overflow-y-auto">
-        <EmulatorHero emulator={selected} />
+        <EmulatorHero emulator={selected} installed={installed.has(selected.id)} />
 
         {selected.settings ? (
           <div className="grid items-start gap-4 lg:grid-cols-2">
             <GraphicsPanel key={selected.id} emulator={selected} />
             <div className="flex flex-col gap-4">
-              {selected.hasAdjustments ? <AdjustmentsPanel emulator={selected} /> : null}
+              {selected.hasAdjustments ? (
+                <AdjustmentsPanel
+                  key={`adj-${selected.id}`}
+                  emulator={selected}
+                  installed={installed.has(selected.id)}
+                />
+              ) : null}
               <ConsolesPanel emulator={selected} />
             </div>
           </div>
         ) : (
           <div className="flex flex-col gap-4">
-            {selected.hasAdjustments ? <AdjustmentsPanel emulator={selected} /> : null}
+            {selected.hasAdjustments ? (
+              <AdjustmentsPanel
+                key={`adj-${selected.id}`}
+                emulator={selected}
+                installed={installed.has(selected.id)}
+              />
+            ) : null}
             <ConsolesPanel emulator={selected} />
           </div>
         )}
