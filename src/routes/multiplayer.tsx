@@ -442,21 +442,6 @@ function CreateRoomModal({
         className="rise-in relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[940px] flex-col overflow-y-auto rounded-[24px] lg:overflow-hidden [&>*]:shrink-0 border border-white/[0.12] bg-[linear-gradient(165deg,#191922_0%,#101016_48%,#0a0a0e_100%)] p-6 antialiased shadow-[0_50px_140px_-24px_rgb(0_0_0/0.95),inset_0_1px_0_rgb(255_255_255/0.1)] [text-rendering:optimizeLegibility] sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-[radial-gradient(ellipse_42%_100%_at_50%_0%,_color-mix(in_oklch,var(--color-primary)_4%,transparent)_0%,_transparent_55%)]"
-        />
-        {selected && (
-          <Image
-            key={selected.id}
-            src={selected.cover}
-            alt=""
-            aria-hidden="true"
-            width={420}
-            height={420}
-            className="pointer-events-none absolute -top-24 right-[-60px] size-[420px] rounded-full object-cover opacity-[0.03] blur-3xl saturate-100 transition-opacity duration-500"
-          />
-        )}
         <div className="relative flex items-start justify-between gap-4">
           <div>
             <p className="mb-2 flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-primary-foreground/90">
