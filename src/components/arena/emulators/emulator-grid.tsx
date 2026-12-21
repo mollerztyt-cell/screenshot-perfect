@@ -36,7 +36,9 @@ export function EmulatorGrid({ items, selectedId, onSelect }: Props) {
               >
                 <span
                   className="absolute inset-0 flex items-center justify-center p-3 text-center text-sm font-black"
-                  style={{ backgroundColor: emu.heroColor }}
+                  style={{
+                    background: `linear-gradient(160deg, ${emu.heroColor}, #000 130%)`,
+                  }}
                 >
                   {emu.name}
                 </span>
@@ -44,7 +46,7 @@ export function EmulatorGrid({ items, selectedId, onSelect }: Props) {
                   onError={(e) => {
                     e.currentTarget.hidden = true;
                   }}
-                  src={`/images/emulators/cover-${emu.id}.png`}
+                  src={emu.art ?? `/images/emulators/cover-${emu.id}.png`}
                   alt=""
                   fill
                   sizes="150px"

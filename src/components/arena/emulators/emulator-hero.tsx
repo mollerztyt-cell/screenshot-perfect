@@ -6,7 +6,9 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
   return (
     <section
       className="relative flex min-h-80 shrink-0 overflow-hidden rounded-3xl"
-      style={{ backgroundColor: emulator.heroColor }}
+      style={{
+        background: `linear-gradient(120deg, ${emulator.heroColor} 30%, #000 140%)`,
+      }}
       aria-label={emulator.name}
     >
       <Image
@@ -14,12 +16,16 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
           e.currentTarget.hidden = true;
         }}
         key={`art-${emulator.id}`}
-        src={`/images/emulators/hero-${emulator.id}.png`}
+        src={emulator.art ?? `/images/emulators/hero-${emulator.id}.png`}
         alt=""
         fill
         priority
         sizes="(min-width: 1280px) 70vw, 100vw"
-        className="emu-hero-art object-cover object-right"
+        className={
+          emulator.art
+            ? "emu-hero-art object-cover object-right opacity-70 [mask-image:linear-gradient(to_right,transparent,black_55%)]"
+            : "emu-hero-art object-cover object-right"
+        }
       />
 
       <div
@@ -35,6 +41,20 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
             className="max-w-full object-contain object-left"
             style={{ height: Math.min(emulator.logo.height, 80), width: "auto" }}
           />
+        ) : emulator.art ? (
+          <div className="flex items-center gap-4">
+            <Image
+              src={emulator.art}
+              alt=""
+              width={80}
+              height={80}
+              className="size-20 rounded-2xl object-cover shadow-2xl"
+              onError={(e) => {
+                e.currentTarget.hidden = true;
+              }}
+            />
+            <h2 className="text-6xl font-black tracking-tight text-balance">{emulator.name}</h2>
+          </div>
         ) : (
           <h2 className="text-6xl font-black tracking-tight text-balance">{emulator.name}</h2>
         )}

@@ -12,6 +12,7 @@ export type Emulator = {
   size: string;
   heroColor: string;
   logo: { width: number; height: number } | null;
+  art?: string;
   consoles: ConsoleLogo[];
   totalConsoles?: number;
   settings: EmulatorSetting[] | null;
@@ -100,6 +101,7 @@ export const emulators: Emulator[] = [
     size: "61,5 MB",
     heroColor: "#372b03",
     logo: null,
+    art: "https://github.com/azahar-emu.png?size=512",
     consoles: [consoles["3ds"]],
     settings: [
       { label: "Resolução interna", value: "1× · 240p" },
@@ -294,6 +296,7 @@ export const emulators: Emulator[] = [
     size: "12,4 MB",
     heroColor: "#1a0f0f",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.mesen/resources/icon.png",
     consoles: [retroById.nes],
     settings: [
       { label: "Filtro de vídeo", value: "Nenhum" },
@@ -308,6 +311,7 @@ export const emulators: Emulator[] = [
     size: "18,2 MB",
     heroColor: "#14101f",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.snes9x/resources/icon.png",
     consoles: [retroById.snes],
     settings: [
       { label: "Filtro de vídeo", value: "Nenhum" },
@@ -322,6 +326,7 @@ export const emulators: Emulator[] = [
     size: "21,7 MB",
     heroColor: "#0d1a12",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.mgba/resources/icon.png",
     consoles: [retroById.gba],
     settings: [
       { label: "Filtro de vídeo", value: "Nenhum" },
@@ -336,6 +341,7 @@ export const emulators: Emulator[] = [
     size: "24,9 MB",
     heroColor: "#0a1420",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.melonds/resources/icon.png",
     consoles: [retroById.nds],
     settings: [
       { label: "Resolução interna", value: "2× · 384p", tone: "accent" },
@@ -350,6 +356,7 @@ export const emulators: Emulator[] = [
     size: "38,6 MB",
     heroColor: "#101826",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.flycast/resources/icon.png",
     consoles: [retroById.dreamcast, extraConsoles.naomi, extraConsoles.atomiswave],
     settings: [
       { label: "Resolução interna", value: "2× · 960p", tone: "accent" },
@@ -364,6 +371,7 @@ export const emulators: Emulator[] = [
     size: "16,3 MB",
     heroColor: "#16121c",
     logo: null,
+    art: "https://github.com/mednafen.png?size=512",
     consoles: [retroById.saturn, extraConsoles.pcengine],
     settings: [
       { label: "Filtro de vídeo", value: "Nenhum" },
@@ -392,6 +400,7 @@ export const emulators: Emulator[] = [
     size: "9,8 MB",
     heroColor: "#121a10",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.sameboy/resources/icon.png",
     consoles: [retroById.gameboy, retroById.gbc],
     settings: [
       { label: "Correção de cor", value: "Ligado", tone: "on" },
@@ -427,6 +436,7 @@ export const emulators: Emulator[] = [
     size: "312,8 MB",
     heroColor: "#1c1410",
     logo: null,
+    art: "https://github.com/mamedev.png?size=512",
     consoles: [extraConsoles.arcade],
     settings: [
       { label: "Filtro de vídeo", value: "Nenhum" },
@@ -441,6 +451,7 @@ export const emulators: Emulator[] = [
     size: "46,2 MB",
     heroColor: "#1a1016",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.fbneo/resources/icon.png",
     consoles: [extraConsoles.arcade],
     settings: [
       { label: "Filtro de vídeo", value: "Nenhum" },
@@ -455,6 +466,7 @@ export const emulators: Emulator[] = [
     size: "11,6 MB",
     heroColor: "#201410",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.stella/resources/icon.png",
     consoles: [extraConsoles.atari2600],
     settings: [
       { label: "Filtro de TV", value: "Desligado", tone: "off" },
@@ -496,6 +508,7 @@ export const emulators: Emulator[] = [
     size: "3,2 MB",
     heroColor: "#1c1808",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.pokemini/resources/icon.png",
     consoles: [extraConsoles.pokemonmini],
     settings: [
       { label: "Filtro de vídeo", value: "Nenhum" },
@@ -509,6 +522,7 @@ export const emulators: Emulator[] = [
     size: "13,7 MB",
     heroColor: "#0c1a1a",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.opera/resources/icon.png",
     consoles: [extraConsoles["3do"]],
     settings: [
       { label: "Alta resolução", value: "Desligado", tone: "off" },
