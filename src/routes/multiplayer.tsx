@@ -6,7 +6,7 @@ export const Route = createFileRoute("/multiplayer")({
     pageHead("Multiplayer", "Abra uma sala ou entre com um código para jogar com seus amigos."),
 });
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "@/components/arena/image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { ArrowRight, Gamepad2, Gem, Lock, Play, Plus, RefreshCw, Users } from "lucide-react";
@@ -14,6 +14,21 @@ import { currentUser, rooms } from "@/lib/data";
 
 function MultiplayerPage() {
   const [comfortOpen, setComfortOpen] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (refreshTimer.current) clearTimeout(refreshTimer.current);
+    },
+    [],
+  );
+
+  const refreshRooms = () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    refreshTimer.current = setTimeout(() => setRefreshing(false), 800);
+  };
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden">
       <div
@@ -29,7 +44,7 @@ function MultiplayerPage() {
         aria-hidden="true"
       />
 
-      <aside className="relative z-10 flex w-full max-w-md flex-col gap-10 px-8 pt-6 lg:absolute lg:top-0 lg:left-0">
+      <aside className="relative z-10 flex w-full max-w-[540px] flex-col gap-10 px-8 pt-6 lg:absolute lg:top-0 lg:left-0">
         <button
           type="button"
           className="flex w-fit items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-1.5 text-sm font-bold backdrop-blur transition hover:bg-background/80"
@@ -46,9 +61,14 @@ function MultiplayerPage() {
             <button
               type="button"
               aria-label="Atualizar salas"
+              aria-busy={refreshing}
+              onClick={refreshRooms}
               className="text-muted-foreground transition hover:text-foreground"
             >
-              <RefreshCw className="size-4" aria-hidden="true" />
+              <RefreshCw
+                className={`size-4 ${refreshing ? "animate-spin" : ""}`}
+                aria-hidden="true"
+              />
             </button>
           </h2>
 
@@ -56,36 +76,64 @@ function MultiplayerPage() {
             <p className="text-sm text-muted-foreground">Nenhuma sala aberta agora.</p>
           ) : (
             <ul className="flex flex-col gap-3">
-              {rooms.map((room) => (
-                <li
-                  key={room.id}
-                  className="flex items-center gap-4 rounded-2xl border border-border bg-card/70 p-3 backdrop-blur"
-                >
-                  <Image
-                    src={room.cover}
-                    alt=""
-                    width={60}
-                    height={76}
-                    className="h-20 w-[60px] rounded-lg object-cover"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 font-bold">
-                      <span className="truncate">Sala de {room.host}</span>
-                      {room.private && (
-                        <span className="flex items-center gap-1 rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                          <Lock className="size-2.5" aria-hidden="true" />
-                          Privada
+              {rooms.map((room, index) => {
+                const full = room.players >= room.max;
+                return (
+                  <li
+                    key={room.id}
+                    className="flex items-center gap-4 rounded-2xl border border-white/5 bg-black/55 p-2.5 shadow-[0_18px_45px_-24px_rgb(0_0_0/0.9)] backdrop-blur"
+                  >
+                    <Image
+                      src={room.cover}
+                      alt={`Capa de ${room.game}`}
+                      width={60}
+                      height={76}
+                      className="h-[76px] w-[60px] shrink-0 rounded-lg object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="flex min-w-0 items-center gap-2 text-[17px] leading-tight font-bold">
+                        <span className="truncate">Sala de {room.host}</span>
+                        {room.private && (
+                          <span className="flex shrink-0 items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-white/55">
+                            <Lock className="size-2.5" aria-hidden="true" />
+                            Privada
+                          </span>
+                        )}
+                      </p>
+                      <p className="mt-1 truncate text-sm text-white/45">{room.game}</p>
+                      <p className="mt-2.5 flex items-center gap-1.5 text-[13px] font-semibold text-white/45">
+                        <span
+                          aria-hidden="true"
+                          className={`flex size-[18px] shrink-0 items-center justify-center rounded-full text-[9px] font-black text-white ${
+                            index % 2 === 0
+                              ? "bg-gradient-to-br from-violet-500 to-indigo-800"
+                              : "bg-gradient-to-br from-amber-500 to-rose-800"
+                          }`}
+                        >
+                          {room.host.charAt(0)}
                         </span>
-                      )}
-                    </p>
-                    <p className="truncate text-sm text-muted-foreground">{room.game}</p>
-                  </div>
-                  <span className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
-                    <Users className="size-3" aria-hidden="true" />
-                    {room.players}/{room.max}
-                  </span>
-                </li>
-              ))}
+                        <span className="truncate">
+                          {room.host}
+                          <span className="font-medium text-white/35">#{room.tag}</span>
+                        </span>
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 flex-col items-end gap-2 self-stretch py-0.5">
+                      <button
+                        type="button"
+                        disabled={full}
+                        className="h-9 w-[86px] rounded-[10px] bg-white/[0.07] text-sm font-bold text-white/70 transition enabled:hover:bg-white/[0.12] enabled:hover:text-white disabled:cursor-not-allowed"
+                      >
+                        {full ? "Cheia" : "Entrar"}
+                      </button>
+                      <span className="mt-auto flex items-center gap-1 pr-1 text-xs font-semibold text-white/45">
+                        <Users className="size-3.5" aria-hidden="true" />
+                        {room.players}/{room.max}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
