@@ -10081,10 +10081,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "plants-vs-zombies-battle-for-neighborville",
   "title": "Plants vs. Zombies: Battle for Neighborville",
-  "cover": "https://mikrotech.co.za/wp-content/uploads/2024/10/plants-vs-zombies-battle-for-neighborville_cover_original.jpg",
+  "cover": "https://cdn.mall.adeptmind.ai/https%3A%2F%2Fmedia.gamestop.com%2Fi%2Fgamestop%2F11118955%2FPlants-vs.-Zombies-Battle-for-Neighborville-Complete-Edition---Nintendo-Switch_large.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.7,
   "spec": {
@@ -10280,7 +10281,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-journey-down-chapter-one",
   "title": "The Journey Down: Chapter One",
-  "cover": "https://mygamerprofile.net/gameimages/9482/722457.webp",
+  "cover": "https://cdn.kanobu.ru/games/1a2574ae-f048-4bc3-b8cf-d995167153ec.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -10356,7 +10357,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "slain-back-from-hell",
   "title": "Slain: Back from Hell",
-  "cover": "https://resources.budgetgaming.nl/boxarts/120519_kopen_slain_back_from_hell_switch_kopen.jpg",
+  "cover": "http://retromtl.com/cdn/shop/products/71PFHdRWSXL._AC_SY550.jpg?v=1588105018",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -11238,7 +11239,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "caveblazers",
   "title": "Caveblazers",
-  "cover": "https://uk.static.webuy.com/product_images/Gaming/Switch Software/604565504814_l.jpg",
+  "cover": "https://viethoapro.com/api/game-image?path=%2Fswitch%2Fuploads%2Fimages%2Fanh_dai_dien%2F2024-08-02%2Fposter_8yAKb_aWg1P30JUfrjcre.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -11466,11 +11467,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "framed-collection",
   "title": "FRAMED Collection",
-  "cover": "https://img2.zhujiyou.com/tv/ns/nszmkjscb.jpg",
+  "cover": "https://cdn.dekudeals.com/images/59438561df20d102cb4acb806f55171080079f1a/w500.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.2,
   "spec": {
@@ -11544,7 +11544,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "team-sonic-racing",
   "title": "Team Sonic Racing",
-  "cover": "https://nintendowire.com/wp-content/uploads/2018/05/TeamSonicRacing1-840x1120.jpg",
+  "cover": "https://images.static-bluray.com/products/36/2925_1_large.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -12762,7 +12762,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "wingspan",
   "title": "Wingspan",
-  "cover": "https://www.proshop.dk/Images/1600x1200/3260296_2ff94439e851.png",
+  "cover": "https://www.tradergames.fr/540498-home_default/wingspan-special-edition-switch-euro-new-game-in-englishfrancaisdeesitpt.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -13626,7 +13626,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "super-bit-blaster-xl",
   "title": "Super Bit Blaster XL",
-  "cover": "https://download.linkneverdie.net/Assets/Imgs/Games/wallpaper41d54fd9-6c4e-4ab2-81c7-6db3d6c3f60bf6e55298-64c6-4cae-b7a3-fd51859bc933.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1o81.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -13641,11 +13641,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "chicken-police",
   "title": "Chicken Police – Paint it RED!",
-  "cover": "https://uvejuegos.com/img/caratulas/65365/peque_Chiken-Police---Paint-it-Red!-sw.jpg",
+  "cover": "https://i.ebayimg.com/00/s/MTAyNFg2MTY=/z/nkcAAeSwNKlqW1XK/$_1.PNG?set_id=8800005007",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 6.4,
   "spec": {
@@ -13673,7 +13672,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "gato-roboto",
   "title": "Gato Roboto",
-  "cover": "https://cdn.myonlinestore.eu/ca90e079-c84e-4921-96f6-60e2e0d24e01/image/cache/article/a0d5bf7938dab5bb1f2ecb2ed2b9892035afd138.jpg",
+  "cover": "https://pnpdistribution.com/i/GATO-ROBOTO-SW-N.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -13720,11 +13719,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "afterparty",
   "title": "Afterparty",
-  "cover": "https://www.playnin.com/images/products/826807424aterparty.jpg",
+  "cover": "https://cms.gameflycdn.com/proxy/gf/boxart/480w/5028392.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.4,
   "spec": {
@@ -14046,7 +14044,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "struggling",
   "title": "Struggling",
-  "cover": "https://imagen.nextn.es/wp-content/uploads/2020/09/2009-08-Analisis-Struggling-Nintendo-Switch-Bookart-500x500.jpg?strip=all&sharp=1",
+  "cover": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Struggling_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -14168,7 +14166,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-last-campfire",
   "title": "The Last Campfire",
-  "cover": "https://nxbrew.net/wp-content/uploads/2020/08/The-Last-Campfire-Switch-NSP.jpg",
+  "cover": "https://i.pinimg.com/236x/fb/70/7d/fb707deccdf0bce54a2ba02bc87c324a.jpg?nii=t",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -14353,7 +14351,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "super-daryl-deluxe",
   "title": "Super Daryl Deluxe",
-  "cover": "https://ziperto.torrentbay.st/wp-content/uploads/2021/04/Super-Daryl-Deluxe-switch-Cover-Ziperto.jpg",
+  "cover": "https://torfiles.ru/_ld/78/81409693.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -14384,7 +14382,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "puss",
   "title": "PUSS!",
-  "cover": "http://tracker.kurraz-soft.com/proxy/aHR0cDovL2ltYWdlcy52ZmwucnUvaWkvMTY0MTM1MDg1Mi8zODM5YTZhNC8zNzM5NzYyMy5wbmc%3D",
+  "cover": "https://romslab.com/wp-content/uploads/2025/12/PUSS-Switch-NSP-Free-Download-Romslab-1-1-306x500.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -14677,7 +14675,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "vagante",
   "title": "Vagante",
-  "cover": "https://shelf-lives.com/_next/image?url=%2Fapi%2Fshelf-lives%2Fbox-art%2F01a10179-5e07-72fc-b47b-5dcfdf19cbc0&w=2048&q=75&dpl=dpl_2nzHJkqra5V6LAGzPRGhxSK5gnA2",
+  "cover": "https://techbox.com.gr/images/detailed/11974/vagante-limited-run-import-nintendo-switch-12093365.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -14740,7 +14738,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "five-nights-at-freddys-sl",
   "title": "Five Nights at Freddy's: Sister Location",
-  "cover": "https://dinosaur-game.io/data/image/game/five-nights-at-freddy-s-sister-location/five-nights-at-freddy-s-sister-location.png",
+  "cover": "https://granny-games.com/data/image/game/five-nights-at-freddys-sister-location.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -14818,11 +14816,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "etherborn",
   "title": "Etherborn",
-  "cover": "https://shelf-lives.com/_next/image?url=%2Fapi%2Fshelf-lives%2Fbox-art%2F01a10179-56d4-707b-b64a-d79706124493&w=3840&q=75&dpl=dpl_2nzHJkqra5V6LAGzPRGhxSK5gnA2",
+  "cover": "http://acgamesonline.com/cdn/shop/products/ps4_etherborn_592x720_c1046b8a-bbc9-4425-a4ed-96a9895620c8_1200x1200.jpg?v=1734208418",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
+  "cropTop": 0.2,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -14928,10 +14926,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "king-of-seas",
   "title": "King of Seas",
-  "cover": "https://www.ntower.de/images/packshots/2c/24824-476-400-2cd128bfda6441659d8bcadae08fe2e2faa41e97.jpg",
+  "cover": "https://emumovies.com/storage/downloads/screenshots/monthly_2026_04/KingofSeas.thumb.png.0a331eafe97eced6d6b99ba53cd568f8.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.16,
   "weight": "pesado",
   "sizeGb": 6.5,
   "spec": {
@@ -14973,7 +14972,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "chess-ultra",
   "title": "Chess Ultra",
-  "cover": "https://www.shoppingin.eu/storage/product_images/5/0/1/6/4/8/8/1/3/7/2/3/2/chess_ultra_nintendo_switch.webp",
+  "cover": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6460/6460765_sd.jpg;maxHeight=414;maxWidth=400?format=webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -15020,11 +15019,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-kings-bird",
   "title": "The King's Bird",
-  "cover": "https://img2.zhujiyou.com/tv/ns/nsgwdn.jpg",
+  "cover": "https://cdn.dekudeals.com/images/29e1b32f6d8f3b2f11f0de1d89044eec1e3fb7c6/w540.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.3,
   "spec": {
@@ -15128,7 +15126,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "almost-there-the-platformer",
   "title": "Almost There: The Platformer",
-  "cover": "https://cdn.gamesauce.cn/assets/games/covers/26332.webp",
+  "cover": "https://cdn.thegamesdb.net/images/thumb/boxart/front/86312-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -15236,7 +15234,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "tools-up",
   "title": "Tools Up!",
-  "cover": "http://tracker.kurraz-soft.com/proxy/aHR0cDovL2ltYWdlcy52ZmwucnUvaWkvMTU3NTQ0MzQyOC9hZGU5NWI5ZS8yODc5NTU3OC5wbmc%3D",
+  "cover": "https://cf.shopee.tw/file/tw-11134207-7r98u-lse2b4gdeuvm08",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -15434,10 +15432,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "spy-chameleon",
   "title": "Spy Chameleon - RGB Agent",
-  "cover": "https://img2.zhujiyou.com/tv/ns/nstkbsl.jpg",
+  "cover": "https://images.g2a.com/360x600/1x1x1/spy-chameleon-rgb-agent-xbox-one-xbox-live-cheie-united-states-i10000047591003/5f0f02997e696c58a01341b4",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.18,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -15570,7 +15569,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "tonight-we-riot",
   "title": "Tonight We Riot",
-  "cover": "https://nxbrew.net/wp-content/uploads/2020/05/Tonight-We-Riot-Switch-NSP.jpg",
+  "cover": "https://cdn.thegamesdb.net/images/thumb/boxart/front/85641-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -15630,10 +15629,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "new-super-luckys-tale",
   "title": "New Super Lucky's Tale",
-  "cover": "https://bars-files.ru/_ld/501/51030890.png",
+  "cover": "https://cms.gameflycdn.com/proxy/gf/boxart/480w/5022050.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -15645,10 +15645,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "lego-the-incredibles",
   "title": "LEGO The Incredibles",
-  "cover": "https://www.reference-gaming.com/assets/media/product/109182/lego-the-incredibles-code-in-a-box.jpg",
+  "cover": "https://content1.rozetka.com.ua/goods/images/original/12621146.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 9.8,
   "spec": {
@@ -15750,7 +15751,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "road-to-ballhalla",
   "title": "Road to Ballhalla",
-  "cover": "https://madloader.com/wp-content/uploads/2019/03/Road-to-Ballhalla-Cover.jpg",
+  "cover": "https://retro.school/img/g/nintendo--switch/switch-road-to-ballhalla.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -15780,7 +15781,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "there-is-no-game-wd",
   "title": "There Is No Game: Wrong Dimension",
-  "cover": "https://www.limitedgamenews.com/wp-content/uploads/2021/12/there-is-no-game-wrong-dimension-standard-edition-physical-retail-release-limited-run-games-nintendo-switch-cover-www.limitedgamenews.com_.jpg?fit=647%2C1200&ssl=1",
+  "cover": "https://commondatastorage.googleapis.com/images.pricecharting.com/8ebaf9ff39e9553a85e0fc08d86a40837ae0dfd3c489835a1aa447f143c90547/1600.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -16116,7 +16117,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "cooking-simulator",
   "title": "Cooking Simulator",
-  "cover": "https://gifty.market/api/catalogue/logo-assets/9e68888f-5a6f-476b-859a-83177826bb59/file?exp=1793822400&sig=89e81774ec9cad68f36442b991ba0d714696bf0bfaf28b7b1059246cc1db7c88",
+  "cover": "https://gbaz.me/ufile/admin/V-4312-8744.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -16131,7 +16132,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "bleed",
   "title": "Bleed",
-  "cover": "https://madloader.com/wp-content/uploads/2018/11/Bleed.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Bleed_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -16327,10 +16328,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "world-of-horror",
   "title": "World of Horror",
-  "cover": "https://nerdy-score.s3.us-east-1.amazonaws.com/box-art/nintendo-switch/thumb/world-of-horror-g1785691158004.webp",
+  "cover": "https://cdn.pji.nu/product/standard/800/12147493.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.0,
   "spec": {
@@ -16342,10 +16344,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "steredenn",
   "title": "Steredenn",
-  "cover": "https://shelf-lives.com/_next/image?url=%2Fapi%2Fshelf-lives%2Fbox-art%2F01a10179-5c64-74ba-adb0-8cf98fab2f73&w=2048&q=75&dpl=dpl_2nzHJkqra5V6LAGzPRGhxSK5gnA2",
+  "cover": "http://maponusgaming.co.uk/wp-content/uploads/2025/04/Steredenn-Binary-Stars-PS5.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -16403,10 +16406,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "mudrunner",
   "title": "MudRunner",
-  "cover": "https://gamefaqs.gamespot.com/a/box/1/4/2/685142_front.jpg",
+  "cover": "https://cdn.awsli.com.br/2500x2500/2835/2835417/produto/399727601/mud-runner-ps4-twkocr2c3w.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 4.4,
   "spec": {
@@ -16433,10 +16437,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "trover-saves-the-universe",
   "title": "Trover Saves the Universe",
-  "cover": "https://www.limitedgamenews.com/wp-content/uploads/2020/11/trover-saves-the-universe-physical-retail-release-standard-edition-limited-run-games-nintendo-switch-cover-www.limitedgamenews.com_.jpg?fit=649%2C1200&ssl=1",
+  "cover": "https://cdn.shopify.com/s/files/1/1296/4961/products/64102-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.18,
   "weight": "leve",
   "sizeGb": 1.8,
   "spec": {
@@ -16478,10 +16483,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "super-bomberman-r",
   "title": "Super Bomberman R",
-  "cover": "https://simple.ripley.com.pe/product/_next/image?url=https%3A%2F%2Frimage.ripley.com.pe%2Fhome.ripley%2FAttachment%2FMKP%2F2239%2FPMP00001710220%2Ffull_image-1.jpeg&w=1080&q=100",
+  "cover": "https://owp.klarna.com/product/1652083251/Super-Bomberman-R-%28Switch%29.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.8,
   "spec": {
@@ -16660,10 +16666,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "nongunz-doppelganger-edition",
   "title": "Nongunz: Doppelganger Edition",
-  "cover": "https://bars-files.ru/_ld/658/63387727.png",
+  "cover": "https://media.ldlc.com/r1600/mktp/product/productImage/230113/48/962e8f60be1e40e2b64202fd89eb93b3.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.8,
   "spec": {
@@ -17009,10 +17016,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "sky-light-awaits",
   "title": "Sky: Children of the Light",
-  "cover": "https://upload.axekin.com/uploads/games/b3587839-ec13-4d3a-8090-55302a04c918_cover.webp",
+  "cover": "https://romslab.com/wp-content/uploads/2021/11/Sky-Children-of-the-Light-Switch-NSP-Free-Download-Romslab-1-333x500.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -17178,11 +17186,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "carried-away",
   "title": "When Ski Lifts Go Wrong",
-  "cover": "https://madloader.com/wp-content/uploads/2020/07/When-Ski-Lifts-Go-Wrong-Cover.jpg",
+  "cover": "https://cdn.mall.adeptmind.ai/https%3A%2F%2Ftarget.scene7.com%2Fis%2Fimage%2FTarget%2FGUEST_f7def1f6-dd21-4304-a07e-e3a44fccf70f%3Fwid%3D1000%26hei%3D1000_640x.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -17224,10 +17231,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "v-rally-4",
   "title": "V-Rally 4",
-  "cover": "https://www.zavvi.nl/images?url=https://static.thcdn.com/productimg/1600/1600/11812608-8444595477557590.jpg&format=webp&auto=avif&width=1000&height=1000&fit=cover",
+  "cover": "https://cdn.v2.tiendanegocio.com/gallery/19634/img_19634_1885f27105e.png?class=sm",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 3.9,
   "spec": {
@@ -17254,7 +17262,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "donkey-kong-country-tropical-freeze",
   "title": "Donkey Kong Country: Tropical Freeze",
-  "cover": "https://www.nintendo.no/images/products/sw_switch_donkey_kong_country_tropical_freeze/__packshot/PS_HAC_DKC_TropicalFreeze_UKV.png",
+  "cover": "https://resources.claroshop.com/medios-plazavip/mkt/625c44c7ed0be_71xp-fbifis_ac_sl1500_-1-jpg.jpg?scale=270&",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -17360,7 +17368,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "sonic-frontiers",
   "title": "Sonic Frontiers",
-  "cover": "https://nintendowire.com/wp-content/uploads/2022/08/Sonic-Frontiers-Nintendo-Switch-Box-Art-scaled.jpg",
+  "cover": "https://www.gamespot.com/wp-content/uploads/original/box/0/8/4/0/532386-800840.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -17406,7 +17414,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "love",
   "title": "LOVE",
-  "cover": "https://static.inven.co.kr/column/2019/12/27/news/i15179717854.png",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2272.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -17768,10 +17776,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "plateup",
   "title": "PlateUp!",
-  "cover": "https://finna.fi/Cover/Show?source=Solr&id=lumme.3151960&index=0&size=large",
+  "cover": "https://cdn.usedproducts.ro/products/8f6eecfd-ebb3-419b-8826-890921b18181/main.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.2,
   "spec": {
@@ -17904,10 +17913,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "mega-man-x-legacy-collection",
   "title": "Mega Man X Legacy Collection",
-  "cover": "https://rimage.ripley.com.pe/home.ripley/Attachment/MKP/2239/654665/full_image.jpeg",
+  "cover": "https://tokyogamestory.com/14289-medium_default/mega-man-x-legacy-x-collection-12-switch-us-game-in-multilanguage-vernew-capcom-action-plateforme-0013388410040-nintendo.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.9,
   "spec": {
@@ -18341,7 +18351,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "what-the-golf",
   "title": "What the Golf?",
-  "cover": "https://www.xxxxx520.vip/wp-content/uploads/img/3dm/202510_28_184723xsvojtv3fbbadbfo.jpg",
+  "cover": "https://images.nintendolife.com/afc6adce1af46/what-the-golf-cover.cover_large.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -18372,10 +18382,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "innerspace",
   "title": "InnerSpace",
-  "cover": "http://www.pjsgames.com/cdn/shop/products/InnerSpace-Nintendo-Switch-Digital-Download.jpg?v=1589737796",
+  "cover": "https://imgproxy.eneba.games/oJJzRszqYVSCz2g3kaHMN5EYtZR49o5tI2IxIvDQhD8/rs:fit:300/ar:1/czM6Ly9wcm9kdWN0/cy5lbmViYS5nYW1l/cy9wcm9kdWN0cy9S/TlY4VlVpOUoyTTRm/UndUWl9STGlkcHZj/TC1aV1pGdzBkY0M3/cGRxZDlBLnBuZw",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.16,
   "weight": "pesado",
   "sizeGb": 9.1,
   "spec": {
@@ -18447,7 +18458,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "a-normal-lost-phone",
   "title": "A Normal Lost Phone",
-  "cover": "https://esplaypro.com/wp-content/uploads/2024/12/a_normal_lost_phone_switch.jpg",
+  "cover": "https://target.scene7.com/is/image/Target/GUEST_be09ce0c-4ca2-43d9-abee-be47a4388fda",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -18493,10 +18504,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "contra-anniversary-collection",
   "title": "Contra Anniversary Collection",
-  "cover": "https://store.mauricejager.com/covers/nintendo-switch/138717.webp",
+  "cover": "https://rabatterne.dk/_images/contra-anniversary-collection-0819976029980.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.4,
   "spec": {
@@ -18705,7 +18717,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-silver-case",
   "title": "The Silver Case",
-  "cover": "https://upload.axekin.com/uploads/games/a31b65de-f669-4e48-8764-6b841cc04352_cover.webp",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4dx1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -18810,10 +18822,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "alba-a-wildlife-adventure",
   "title": "Alba: A Wildlife Adventure",
-  "cover": "https://www.gdgames.com.au/cdn/shop/files/alba-wildlife-adventure-nintendo-switch-gd-games-37397.jpg?v=1772588331",
+  "cover": "https://retrocollection.s3.fr-par.scw.cloud/media-pool/b54e66b028574483be2b272ed0471756915a3e59.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -18917,10 +18930,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "disgaea-5-alliance-of-vengeance",
   "title": "DISGAEA 5: ALLIANCE OF VENGEANCE",
-  "cover": "https://www.ubuy.cr/productimg/?image=aHR0cHM6Ly9tLm1lZGlhLWFtYXpvbi5jb20vaW1hZ2VzL0kvNzFuSVlVcEcwS0wuX0FDX1NMNjAwNF8uanBn.jpg",
+  "cover": "https://media.cdn.kaufland.de/product-images/400x400/f2f75097fb250aa92c96744845834a4d.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 7.4,
   "spec": {
@@ -19218,7 +19232,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "coffin-dodgers",
   "title": "Coffin Dodgers",
-  "cover": "https://img2.zhujiyou.com/tv/ns/nsbgz.jpg",
+  "cover": "https://cdn.sidequestvr.com/file/2965804/library_600x900_2x.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -19354,11 +19368,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "nightmares-from-the-deep-2-the-sirens-call-2",
   "title": "Nightmares from the Deep 2: The Siren`s Call",
-  "cover": "http://tracker.kurraz-soft.com/proxy/aHR0cHM6Ly9pMTE1LmZhc3RwaWMucnUvYmlnLzIwMjEvMDcyNS8xNC83YjRlNjZjM2YyNjlhODc1NTVhNDRlODk5MjIwOGYxNC5wbmc%3D",
+  "cover": "https://img-eshop.cdn.nintendo.net/i/7b39ddbaf42e244107558d93d31dbc04b4a199a31f9dfabd9e258bb73ffb1aea.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -19460,10 +19473,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "timespinner",
   "title": "Timespinner",
-  "cover": "https://www.retroplace.com/pics/switch/packshots/172513--timespinner.png",
+  "cover": "https://cdn.shopify.com/s/files/1/0912/7444/products/Timespinner-SW.png?v=1564597872",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 2.5,
   "spec": {
@@ -19807,10 +19821,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "poi",
   "title": "Poi",
-  "cover": "https://shelf-lives.com/_next/image?url=%2Fapi%2Fshelf-lives%2Fbox-art%2F01a10179-5acb-73e4-a521-81d7d5f96400&w=3840&q=75&dpl=dpl_2nzHJkqra5V6LAGzPRGhxSK5gnA2",
+  "cover": "https://pnpdistribution.com/i/POI-EE-SW.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.0,
   "spec": {
@@ -20034,10 +20049,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "atelier-ryza-ever-darkness-the-secret-hideout",
   "title": "Atelier Ryza: Ever Darkness & the Secret Hideout",
-  "cover": "https://m.media-amazon.com/images/I/71dy 5I npL._AC_UF1000,1000_QL80_.jpg",
+  "cover": "http://st.cdjapan.co.jp/pictures/l/12/48/HAC-P-AT8AA.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 6.3,
   "spec": {
