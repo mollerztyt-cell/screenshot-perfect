@@ -155,6 +155,47 @@ type Props = {
   pad: PadState | undefined;
 };
 
+/**
+ * Mesma imagem do lado Ultra, mas desenhada num canvas bem pequeno
+ * (128×72) e ampliada sem suavização — pixelado/serrilhado de verdade,
+ * como um jogo rodando em resolução baixa sem o Comfort.
+ */
+function PixelatedImage({ src }: { src: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const image = new Image();
+    image.src = src;
+    image.onload = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.imageSmoothingEnabled = false;
+      // Recorte "cover" centralizado, igual ao object-cover do lado Ultra.
+      const targetRatio = canvas.width / canvas.height;
+      const sourceRatio = image.naturalWidth / image.naturalHeight;
+      let sw = image.naturalWidth;
+      let sh = image.naturalHeight;
+      if (sourceRatio > targetRatio) sw = sh * targetRatio;
+      else sh = sw / targetRatio;
+      const sx = (image.naturalWidth - sw) / 2;
+      const sy = (image.naturalHeight - sh) / 2;
+      ctx.drawImage(image, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+    };
+  }, [src]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={128}
+      height={72}
+      aria-hidden="true"
+      className="absolute inset-0 size-full [image-rendering:pixelated]"
+    />
+  );
+}
+
 export function ControllerMapping({ pad }: Props) {
   const [profile, setProfile] = useState<MappingProfile>(DEFAULT_PROFILE);
   const [profileNames, setProfileNames] = useState<string[]>([DEFAULT_PROFILE]);
@@ -499,7 +540,7 @@ export function ControllerMapping({ pad }: Props) {
             <div className="relative isolate aspect-video overflow-hidden bg-[#100c1d]">
               <img src="/images/gta-aprimorado.webp" alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }}>
-                <img src="/images/gta-original.webp" alt="" className="absolute top-0 left-0 h-1/4 w-1/4 origin-top-left scale-[4] object-cover object-center [image-rendering:pixelated]" draggable={false} />
+                <PixelatedImage src="/images/gta-aprimorado.webp" />
               </div>
               <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
               <span className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>
