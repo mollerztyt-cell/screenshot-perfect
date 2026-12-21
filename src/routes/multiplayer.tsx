@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/multiplayer")({
   component: MultiplayerPage,
+  // ?comfort=1 força o Comfort pra testar o modal de abrir sala.
+  validateSearch: (search: Record<string, unknown>): { comfort?: 1 } =>
+    search.comfort === 1 || search.comfort === "1" ? { comfort: 1 } : {},
   head: () =>
     pageHead("Multiplayer", "Abra uma sala ou entre com um código para jogar com seus amigos."),
 });
@@ -9,11 +12,20 @@ export const Route = createFileRoute("/multiplayer")({
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/arena/image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
-import { ArrowRight, Gamepad2, Gem, Globe, Lock, Play, Plus, RefreshCw, Users, X } from "lucide-react";
+import { ArrowRight, Gamepad2, Gem, Globe, KeyRound, Lock, Play, Plus, RefreshCw, Search, Users, X } from "lucide-react";
 import { currentUser, rooms } from "@/lib/data";
+import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
+
+type LocalRoom = (typeof rooms)[number] & { name?: string };
 
 function MultiplayerPage() {
+  const { comfort } = Route.useSearch();
+  const hasComfort =
+    comfort === 1 ||
+    (typeof window !== "undefined" && window.localStorage.getItem("vyron.comfortOwned") === "1");
   const [comfortOpen, setComfortOpen] = useState(false);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [roomList, setRoomList] = useState<LocalRoom[]>(rooms);
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [tutorialSrc, setTutorialSrc] = useState<string | null>(null);
 
@@ -101,11 +113,11 @@ function MultiplayerPage() {
             </button>
           </h2>
 
-          {rooms.length === 0 ? (
+          {roomList.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nenhuma sala aberta agora.</p>
           ) : (
             <ul className="flex flex-col gap-3">
-              {rooms.map((room, index) => {
+              {roomList.map((room, index) => {
                 const full = room.players >= room.max;
                 return (
                   <li
@@ -121,7 +133,7 @@ function MultiplayerPage() {
                     />
                     <div className="min-w-0 flex-1">
                       <p className="flex min-w-0 items-center gap-2 text-[17px] leading-tight font-bold">
-                        <span className="truncate">Sala de {room.host}</span>
+                        <span className="truncate">{room.name ?? `Sala de ${room.host}`}</span>
                         {room.private ? (
                           <span className="flex shrink-0 items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-white/55">
                             <Lock className="size-2.5" aria-hidden="true" />
@@ -199,7 +211,7 @@ function MultiplayerPage() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
-            onClick={() => setComfortOpen(true)}
+            onClick={() => (hasComfort ? setCreateOpen(true) : setComfortOpen(true))}
             className="flex h-[52px] items-center gap-3 rounded-xl bg-primary px-8 text-lg font-bold text-primary-foreground shadow-[0_12px_40px_-8px_var(--color-primary)] transition hover:brightness-110"
           >
             <Gamepad2 className="size-5" aria-hidden="true" />
@@ -278,6 +290,16 @@ function MultiplayerPage() {
         </div>
       )}
 
+      {createOpen && (
+        <CreateRoomModal
+          onClose={() => setCreateOpen(false)}
+          onCreate={(room) => {
+            setRoomList((list) => [room, ...list]);
+            setCreateOpen(false);
+          }}
+        />
+      )}
+
       {comfortOpen && (
         <ComfortUpsellModal
           title="Abrir sala é do Vyron Comfort"
@@ -308,6 +330,274 @@ function MultiplayerPage() {
           }
         />
       )}
+    </div>
+  );
+}
+
+function Segmented<T extends string | number>({
+  value,
+  onChange,
+  options,
+  ariaLabel,
+}: {
+  value: T;
+  onChange: (value: T) => void;
+  options: { value: T; label: React.ReactNode }[];
+  ariaLabel: string;
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label={ariaLabel}
+      className="flex rounded-[10px] border border-white/5 bg-black/50 p-1"
+    >
+      {options.map((option) => {
+        const selected = option.value === value;
+        return (
+          <button
+            key={String(option.value)}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            onClick={() => onChange(option.value)}
+            className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold transition ${
+              selected ? "bg-white/10 text-white" : "text-white/35 hover:text-white/60"
+            }`}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const IMAGE_NOTES: Record<string, string> = {
+  "720p": "Mais leve e com menos atraso. Ideal pra internet fraca.",
+  "1080p": "Equilíbrio entre qualidade e atraso. Pede uma internet boa.",
+  "4K": "Até o tamanho da sua tela. Tem mais atraso e pede PC e internet fortes.",
+};
+
+function CreateRoomModal({
+  onClose,
+  onCreate,
+}: {
+  onClose: () => void;
+  onCreate: (room: LocalRoom) => void;
+}) {
+  const [name, setName] = useState(`Sala de ${currentUser.name}`);
+  const [query, setQuery] = useState("");
+  const [games, setGames] = useState<InstalledGame[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [access, setAccess] = useState<"code" | "public">("code");
+  const [players, setPlayers] = useState(4);
+  const [image, setImage] = useState("4K");
+  const [fps, setFps] = useState(60);
+
+  useEffect(() => {
+    setGames(loadInstalledGames());
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const visible = games.filter((g) => g.title.toLowerCase().includes(query.trim().toLowerCase()));
+  const selected = games.find((g) => g.id === selectedId) ?? null;
+
+  const create = () => {
+    if (!selected) return;
+    onCreate({
+      id: `sala-${currentUser.name}-${Date.now()}`,
+      name: name.trim() || `Sala de ${currentUser.name}`,
+      host: currentUser.name,
+      tag: currentUser.tag,
+      game: selected.title,
+      cover: selected.cover,
+      players: 1,
+      max: players,
+      private: access === "code",
+    });
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Abrir sala"
+    >
+      <div
+        className="flex max-h-[92dvh] w-full max-w-[980px] flex-col overflow-y-auto rounded-2xl border border-white/10 bg-[#101013] p-6 shadow-2xl sm:p-8"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <h2 className="text-xl font-bold">Abrir sala</h2>
+          <button
+            type="button"
+            aria-label="Fechar"
+            onClick={onClose}
+            className="text-white/40 transition hover:text-white"
+          >
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <label htmlFor="room-name" className="sr-only">
+          Nome da sala
+        </label>
+        <input
+          id="room-name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={48}
+          className="mt-5 h-12 w-full rounded-xl border border-primary/70 bg-black/40 px-4 text-[15px] font-semibold text-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+        />
+
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-[15px] font-bold">Qual jogo?</h3>
+          <div className="flex h-10 w-full max-w-[280px] items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-3">
+            <Search className="size-4 shrink-0 text-white/35" aria-hidden="true" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar"
+              aria-label="Buscar jogo instalado"
+              className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/35"
+            />
+          </div>
+        </div>
+
+        {visible.length === 0 ? (
+          <p className="mt-4 text-sm text-white/45">
+            {games.length === 0
+              ? "Nenhum jogo instalado ainda. Instale um jogo pra abrir uma sala com ele."
+              : "Nenhum jogo instalado com esse nome."}
+          </p>
+        ) : (
+          <div className="mt-4 flex flex-wrap gap-4">
+            {visible.map((game) => {
+              const active = game.id === selectedId;
+              return (
+                <button
+                  key={game.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedId(game.id)}
+                  className="w-[118px] text-left"
+                >
+                  <Image
+                    src={game.cover}
+                    alt={`Capa de ${game.title}`}
+                    width={118}
+                    height={150}
+                    className={`h-[150px] w-[118px] rounded-lg object-cover transition ${
+                      active
+                        ? "ring-2 ring-primary ring-offset-2 ring-offset-[#101013]"
+                        : "opacity-80 hover:opacity-100"
+                    }`}
+                  />
+                  <span
+                    className={`mt-1.5 block truncate text-xs ${active ? "font-semibold text-white" : "text-white/55"}`}
+                  >
+                    {game.title}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="min-h-10 flex-1" />
+
+        <div className="grid gap-4 md:grid-cols-3">
+          <div className="rounded-2xl bg-white/[0.03] p-4">
+            <h3 className="mb-3 text-sm font-bold">Quem entra</h3>
+            <Segmented
+              ariaLabel="Quem entra"
+              value={access}
+              onChange={setAccess}
+              options={[
+                {
+                  value: "code",
+                  label: (
+                    <>
+                      <KeyRound className="size-3.5" aria-hidden="true" /> Com código
+                    </>
+                  ),
+                },
+                {
+                  value: "public",
+                  label: (
+                    <>
+                      <Globe className="size-3.5" aria-hidden="true" /> Pública
+                    </>
+                  ),
+                },
+              ]}
+            />
+            <p className="mt-3 text-xs leading-relaxed text-white/40">
+              {access === "code"
+                ? "Aparece na lista, mas só entra quem tiver o código."
+                : "Aparece na lista e qualquer um pode entrar."}
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white/[0.03] p-4">
+            <h3 className="mb-3 text-sm font-bold">Jogadores</h3>
+            <Segmented
+              ariaLabel="Jogadores"
+              value={players}
+              onChange={setPlayers}
+              options={[2, 3, 4].map((n) => ({ value: n, label: n }))}
+            />
+            <p className="mt-3 text-xs leading-relaxed text-white/40">Contando com você.</p>
+          </div>
+
+          <div className="rounded-2xl bg-white/[0.03] p-4">
+            <h3 className="mb-3 text-sm font-bold">Imagem</h3>
+            <Segmented
+              ariaLabel="Imagem"
+              value={image}
+              onChange={setImage}
+              options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))}
+            />
+            <p className="mt-3 text-xs leading-relaxed text-white/40">{IMAGE_NOTES[image]}</p>
+          </div>
+
+          <div className="rounded-2xl bg-white/[0.03] p-4">
+            <h3 className="mb-3 text-sm font-bold">Quadros</h3>
+            <Segmented
+              ariaLabel="Quadros por segundo"
+              value={fps}
+              onChange={setFps}
+              options={[15, 30, 60].map((n) => ({ value: n, label: n }))}
+            />
+            <p className="mt-3 text-xs leading-relaxed text-white/40">
+              Por segundo. Menos gasta menos internet.
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={create}
+          disabled={!selected}
+          className={`mt-5 flex h-[52px] w-full items-center justify-center gap-2.5 rounded-xl text-base font-bold transition ${
+            selected
+              ? "bg-primary text-primary-foreground shadow-[0_12px_40px_-8px_var(--color-primary)] hover:brightness-110"
+              : "cursor-not-allowed bg-white/[0.04] text-white/30"
+          }`}
+        >
+          <Gamepad2 className="size-5" aria-hidden="true" />
+          Abrir sala
+        </button>
+        {!selected && (
+          <p className="mt-2 text-center text-xs text-white/35">Escolha um jogo pra abrir a sala.</p>
+        )}
+      </div>
     </div>
   );
 }
