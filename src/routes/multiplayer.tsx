@@ -12,7 +12,7 @@ export const Route = createFileRoute("/multiplayer")({
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/arena/image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
-import { ArrowRight, Bell, ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, Gamepad2, Gem, Globe, KeyRound, Lock, Mic, MicOff, Play, Plus, Power, RefreshCw, Search, Send, ShieldCheck, SlidersHorizontal, Speaker, Users, Volume2, X } from "lucide-react";
+import { ArrowRight, Bell, ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, Gamepad2, Gem, Globe, KeyRound, LoaderCircle, Lock, Mic, MicOff, Play, Plus, Power, RefreshCw, Search, Send, ShieldCheck, SlidersHorizontal, Speaker, Users, Volume2, X } from "lucide-react";
 import { currentUser, rooms } from "@/lib/data";
 import { exampleResidentEvil4, loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 
@@ -881,6 +881,202 @@ function RoomScreen({
   const [started, setStarted] = useState(false);
   const [micDevice, setMicDevice] = useState(MIC_OPTIONS[0].name);
   const [outputDevice, setOutputDevice] = useState(OUTPUT_OPTIONS[0].name);
+  const [micStarting, setMicStarting] = useState(false);
+  const [micError, setMicError] = useState<string | null>(null);
+  const [speaking, setSpeaking] = useState(false);
+  const [micLevel, setMicLevel] = useState(0);
+  const [activeMicLabel, setActiveMicLabel] = useState<string | null>(null);
+  // Captura local real do microfone. O stream fica guardado aqui pronto pra
+  // entrar num RTCPeerConnection (addTrack) quando existir servidor de
+  // sinalização WebRTC — por enquanto nada é transmitido pra sala.
+  const localMicStreamRef = useRef<MediaStream | null>(null);
+  const micAudioCtxRef = useRef<AudioContext | null>(null);
+  const micSourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
+  const micRafRef = useRef<number | null>(null);
+  const speakingRef = useRef(false);
+  const micGenerationRef = useRef(0);
+
+  const stopMic = () => {
+    micGenerationRef.current += 1;
+    if (micRafRef.current !== null) cancelAnimationFrame(micRafRef.current);
+    micRafRef.current = null;
+    micSourceRef.current?.disconnect();
+    micSourceRef.current = null;
+    localMicStreamRef.current?.getTracks().forEach((track) => track.stop());
+    localMicStreamRef.current = null;
+    if (micAudioCtxRef.current) void micAudioCtxRef.current.close().catch(() => {});
+    micAudioCtxRef.current = null;
+    speakingRef.current = false;
+    setSpeaking(false);
+    setMicLevel(0);
+    setMicOn(false);
+    setMicStarting(false);
+    setActiveMicLabel(null);
+  };
+
+  // Encerra a captura ao sair da tela da sala (desmontar o componente).
+  useEffect(() => {
+    return () => {
+      micGenerationRef.current += 1;
+      if (micRafRef.current !== null) cancelAnimationFrame(micRafRef.current);
+      micSourceRef.current?.disconnect();
+      localMicStreamRef.current?.getTracks().forEach((track) => track.stop());
+      if (micAudioCtxRef.current) void micAudioCtxRef.current.close().catch(() => {});
+    };
+  }, []);
+
+  const startMic = async (deviceName: string) => {
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setMicError("Este navegador não libera o microfone aqui. Abra o Vyron no app ou num navegador com permissão de microfone.");
+      return;
+    }
+    const generation = ++micGenerationRef.current;
+    // Troca de dispositivo com o mic ligado: encerra a captura anterior.
+    if (micRafRef.current !== null) cancelAnimationFrame(micRafRef.current);
+    micRafRef.current = null;
+    micSourceRef.current?.disconnect();
+    micSourceRef.current = null;
+    localMicStreamRef.current?.getTracks().forEach((track) => track.stop());
+    localMicStreamRef.current = null;
+    if (micAudioCtxRef.current) void micAudioCtxRef.current.close().catch(() => {});
+    micAudioCtxRef.current = null;
+    speakingRef.current = false;
+    setSpeaking(false);
+    setMicLevel(0);
+    setMicError(null);
+    setMicStarting(true);
+
+    const baseAudio: MediaTrackConstraints = {
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true,
+    };
+    // "Padrão do Windows" = dispositivo padrão do sistema (hoje o ATK N9 PRO).
+    // Um dispositivo nomeado casa pelo label do enumerateDevices.
+    const wanted = deviceName === MIC_OPTIONS[0].name ? null : deviceName.toLowerCase();
+    const findDeviceId = async (): Promise<string | null> => {
+      if (!wanted || !navigator.mediaDevices.enumerateDevices) return null;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const inputs = devices.filter((d) => d.kind === "audioinput" && d.label);
+        const match =
+          inputs.find((d) => d.label.toLowerCase().includes(wanted)) ??
+          inputs.find((d) => wanted.includes("atk") && d.label.toLowerCase().includes("atk n9 pro"));
+        return match?.deviceId ?? null;
+      } catch {
+        return null;
+      }
+    };
+
+    try {
+      let deviceId = await findDeviceId();
+      let stream: MediaStream;
+      if (deviceId) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: { ...baseAudio, deviceId: { exact: deviceId } } });
+        } catch {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: baseAudio });
+        }
+      } else {
+        // Antes da permissão os labels vêm vazios: captura primeiro pra
+        // destravar os nomes, depois troca pro dispositivo escolhido.
+        stream = await navigator.mediaDevices.getUserMedia({ audio: baseAudio });
+        deviceId = await findDeviceId();
+        const currentId = stream.getAudioTracks()[0]?.getSettings().deviceId;
+        if (deviceId && deviceId !== currentId) {
+          try {
+            const picked = await navigator.mediaDevices.getUserMedia({ audio: { ...baseAudio, deviceId: { exact: deviceId } } });
+            stream.getTracks().forEach((track) => track.stop());
+            stream = picked;
+          } catch {
+            // Mantém a captura padrão se o dispositivo escolhido falhar.
+          }
+        }
+      }
+      if (generation !== micGenerationRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      localMicStreamRef.current = stream;
+      const track = stream.getAudioTracks()[0];
+      setActiveMicLabel(track?.label || null);
+      track?.addEventListener("ended", () => {
+        if (localMicStreamRef.current === stream) {
+          stopMic();
+          setMicError("O microfone foi desconectado. Confira o headset e ligue de novo.");
+        }
+      });
+
+      const AudioCtx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        await ctx.resume().catch(() => {});
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 1024;
+        analyser.smoothingTimeConstant = 0.55;
+        source.connect(analyser);
+        micAudioCtxRef.current = ctx;
+        micSourceRef.current = source;
+        const samples = new Float32Array(analyser.fftSize);
+        let lastAboveAt = 0;
+        let lastLevelShown = 0;
+        const tick = () => {
+          if (generation !== micGenerationRef.current) return;
+          analyser.getFloatTimeDomainData(samples);
+          let sum = 0;
+          for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
+          const rms = Math.sqrt(sum / samples.length);
+          const now = performance.now();
+          if (rms > 0.02) lastAboveAt = now;
+          const isSpeaking = rms > 0.012 && now - lastAboveAt < 280;
+          if (isSpeaking !== speakingRef.current) {
+            speakingRef.current = isSpeaking;
+            setSpeaking(isSpeaking);
+          }
+          const shown = Math.min(1, rms * 6);
+          if (Math.abs(shown - lastLevelShown) > 0.04) {
+            lastLevelShown = shown;
+            setMicLevel(shown);
+          }
+          micRafRef.current = requestAnimationFrame(tick);
+        };
+        micRafRef.current = requestAnimationFrame(tick);
+      }
+      setMicOn(true);
+    } catch (error) {
+      if (generation !== micGenerationRef.current) return;
+      const name = error instanceof DOMException ? error.name : "";
+      setMicOn(false);
+      setSpeaking(false);
+      speakingRef.current = false;
+      if (name === "NotAllowedError" || name === "SecurityError") {
+        setMicError("Permissão do microfone negada. Libere o microfone nas permissões do navegador/app e ligue de novo.");
+      } else if (name === "NotFoundError" || name === "OverconstrainedError") {
+        setMicError("Não encontrei esse microfone. Confira se o headset está conectado e tente de novo.");
+      } else if (name === "NotReadableError" || name === "AbortError") {
+        setMicError("O microfone está ocupado por outro app. Feche quem está usando e tente de novo.");
+      } else {
+        setMicError("Não consegui ligar o microfone. Tente de novo.");
+      }
+    } finally {
+      if (generation === micGenerationRef.current) setMicStarting(false);
+    }
+  };
+
+  const toggleMic = () => {
+    if (micOn || micStarting) {
+      stopMic();
+      setMicError(null);
+    } else {
+      void startMic(micDevice);
+    }
+  };
+
+  const changeMicDevice = (name: string) => {
+    setMicDevice(name);
+    if (micOn || micStarting) void startMic(name);
+  };
   const [messages, setMessages] = useState<{ id: number; text: string }[]>([]);
   const [draft, setDraft] = useState("");
   const settings = room.settings;
@@ -994,23 +1190,26 @@ function RoomScreen({
           )}
           <div className="flex w-[130px] flex-col items-center">
             <div className="relative">
-              <div className={`flex size-[116px] items-center justify-center rounded-full text-5xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background ${room.role === "guest" ? "bg-gradient-to-br from-violet-500 to-indigo-900 ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]" : "bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] ring-p1 shadow-[0_0_28px_-4px_var(--color-p1)]"}`}>
+              {speaking && (
+                <span className="absolute inset-0 animate-pulse rounded-full ring-4 ring-emerald-300/40" aria-hidden="true" />
+              )}
+              <div className={`relative flex size-[116px] items-center justify-center rounded-full text-5xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background transition-shadow duration-150 ${speaking ? "ring-emerald-300 shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_0_52px_-2px_rgb(52_211_153/0.95)]" : room.role === "guest" ? "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]" : "ring-p1 shadow-[0_0_28px_-4px_var(--color-p1)]"} ${room.role === "guest" ? "bg-gradient-to-br from-violet-500 to-indigo-900" : "bg-gradient-to-br from-[#2b4a9a] to-[#141b3d]"}`}>
                 {room.role === "guest" ? "V" : currentUser.initial}
               </div>
               <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold ${room.role === "guest" ? "bg-violet-400 text-black" : "bg-p1 text-background"}`}>{room.role === "guest" ? "P2" : "P1"}</span>
-              <span className={`absolute bottom-1 right-0 flex size-8 items-center justify-center rounded-full ring-2 ring-background ${micOn ? "bg-emerald-400 text-black" : "bg-[#1c1c22] text-white/70"}`}>
+              <span className={`absolute bottom-1 right-0 z-10 flex size-8 items-center justify-center rounded-full ring-2 ring-background transition-all duration-150 ${speaking ? "scale-125 bg-emerald-300 text-black shadow-[0_0_22px_rgb(52_211_153/0.95)]" : micOn ? "bg-emerald-400 text-black" : "bg-[#1c1c22] text-white/70"}`}>
                 {micOn ? <Mic className="size-4" aria-hidden="true" /> : <MicOff className="size-4" aria-hidden="true" />}
               </span>
             </div>
             {room.role === "guest" ? (
-              <p className="mt-5 text-base font-bold text-white">Você</p>
+              <p className={`mt-5 text-base font-bold ${speaking ? "text-emerald-300" : "text-white"}`}>{speaking ? "Falando…" : "Você"}</p>
             ) : (
               <>
                 <p className="mt-5 text-base font-bold text-white">
                   {currentUser.name}
                   <span className="font-medium text-white/45">#{currentUser.tag}</span>
                 </p>
-                <p className="mt-1.5 text-sm text-white/50">Você</p>
+                <p className={`mt-1.5 text-sm font-semibold ${speaking ? "text-emerald-300" : "text-white/50"}`}>{speaking ? "Falando…" : "Você"}</p>
               </>
             )}
           </div>
@@ -1049,6 +1248,12 @@ function RoomScreen({
           <span className={`size-2 rounded-full ${started ? "bg-emerald-400" : "bg-white/40"}`} aria-hidden="true" />
           {started ? "Jogo aberto — boa partida!" : "Abra um jogo pra começar"}
         </p>
+
+        {micError && (
+          <p role="alert" className="mt-6 max-w-[560px] rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-center text-sm font-bold leading-snug text-red-200">
+            {micError}
+          </p>
+        )}
 
         <div className="relative mt-9 flex items-end gap-10">
           {panel === "settings" && (
@@ -1122,7 +1327,21 @@ function RoomScreen({
 
           {panel === "mic" && (
             <div className="absolute bottom-[calc(100%+18px)] left-1/2 z-30 flex w-[min(420px,92vw)] -translate-x-1/2 flex-col gap-5 rounded-[22px] border border-white/10 bg-[#0b0b0f]/95 p-5 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur">
-              <DeviceSelect label="Microfone" icon={<Mic className="size-5" aria-hidden="true" />} options={MIC_OPTIONS} value={micDevice} onChange={setMicDevice} />
+              <DeviceSelect label="Microfone" icon={<Mic className="size-5" aria-hidden="true" />} options={MIC_OPTIONS} value={micDevice} onChange={changeMicDevice} />
+              {micOn && (
+                <div>
+                  <div className="flex items-center justify-between gap-3 text-[13px] font-bold">
+                    <span className={speaking ? "text-emerald-300" : "text-white/55"}>{speaking ? "Falando…" : "Ouvindo seu microfone"}</span>
+                    {activeMicLabel && <span className="min-w-0 truncate text-white/40">{activeMicLabel}</span>}
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.08]" aria-hidden="true">
+                    <div className={`h-full rounded-full transition-[width] duration-100 ${speaking ? "bg-emerald-300" : "bg-emerald-500/70"}`} style={{ width: `${Math.round(micLevel * 100)}%` }} />
+                  </div>
+                  <p className="mt-2 text-[12px] font-semibold leading-snug text-white/40">
+                    Seu microfone já é capturado aqui. A transmissão pra sala entra quando o servidor de voz (WebRTC) estiver ligado.
+                  </p>
+                </div>
+              )}
               <DeviceSelect label="Ouvir em" icon={<Speaker className="size-5" aria-hidden="true" />} options={OUTPUT_OPTIONS} value={outputDevice} onChange={setOutputDevice} />
               <button type="button" onClick={testSound} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-white/[0.07] text-sm font-extrabold text-white/75 transition hover:bg-white/[0.12] hover:text-white active:scale-[0.99]">
                 <Volume2 className="size-4" aria-hidden="true" /> Tocar um som de teste
@@ -1148,10 +1367,10 @@ function RoomScreen({
                 type="button"
                 aria-pressed={micOn}
                 aria-label={micOn ? "Desligar microfone" : "Ligar microfone"}
-                onClick={() => setMicOn((v) => !v)}
-                className={`flex size-[72px] items-center justify-center rounded-full transition active:scale-95 ${micOn ? "bg-emerald-400 text-black shadow-[0_16px_44px_-12px_rgb(52_211_153/0.8)]" : "bg-black/70 text-white backdrop-blur hover:bg-black/85"}`}
+                onClick={toggleMic}
+                className={`flex size-[72px] items-center justify-center rounded-full transition active:scale-95 ${speaking ? "bg-emerald-300 text-black shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_16px_52px_-8px_rgb(52_211_153/1)]" : micOn ? "bg-emerald-400 text-black shadow-[0_16px_44px_-12px_rgb(52_211_153/0.8)]" : "bg-black/70 text-white backdrop-blur hover:bg-black/85"}`}
               >
-                {micOn ? <Mic className="size-8" aria-hidden="true" /> : <MicOff className="size-8" aria-hidden="true" />}
+                {micStarting ? <LoaderCircle className="size-8 animate-spin" aria-hidden="true" /> : micOn ? <Mic className="size-8" aria-hidden="true" /> : <MicOff className="size-8" aria-hidden="true" />}
               </button>
               <button
                 type="button"
@@ -1163,13 +1382,16 @@ function RoomScreen({
                 <ChevronUp className={`size-4 transition-transform duration-200 ${panel === "mic" ? "rotate-180" : ""}`} strokeWidth={3} aria-hidden="true" />
               </button>
             </div>
-            <span className={`text-sm font-bold ${micOn ? "text-emerald-300" : "text-white/60"}`}>{micOn ? "Microfone ligado" : "Microfone"}</span>
+            <span className={`text-sm font-bold ${micOn || micStarting ? "text-emerald-300" : "text-white/60"}`}>{micStarting ? "Ligando…" : speaking ? "Falando…" : micOn ? "Microfone ligado" : "Microfone"}</span>
           </div>
 
           <div className="flex flex-col items-center gap-2.5">
             <button
               type="button"
-              onClick={onExit}
+              onClick={() => {
+                stopMic();
+                onExit();
+              }}
               aria-label="Encerrar sala"
               className="flex size-14 items-center justify-center rounded-full bg-black/60 text-red-400 backdrop-blur transition hover:bg-red-500/20 active:scale-95"
             >
