@@ -1262,14 +1262,14 @@ function RoomScreen({
               </span>
             </div>
             {room.role === "guest" ? (
-              <p className={`mt-5 text-base font-bold ${speaking ? "text-emerald-300" : "text-white"}`}>{speaking ? "Falando…" : "Você"}</p>
+              <p className="mt-5 text-base font-bold text-white">Você</p>
             ) : (
               <>
                 <p className="mt-5 text-base font-bold text-white">
                   {currentUser.name}
                   <span className="font-medium text-white/45">#{currentUser.tag}</span>
                 </p>
-                <p className={`mt-1.5 text-sm font-semibold ${speaking ? "text-emerald-300" : "text-white/50"}`}>{speaking ? "Falando…" : "Você"}</p>
+                <p className="mt-1.5 text-sm font-semibold text-white/50">Você</p>
               </>
             )}
           </div>
@@ -1391,7 +1391,7 @@ function RoomScreen({
               {micOn && (
                 <div>
                   <div className="flex items-center justify-between gap-3 text-[13px] font-bold">
-                    <span className={speaking ? "text-emerald-300" : "text-white/55"}>{speaking ? "Falando…" : "Ouvindo seu microfone"}</span>
+                    <span className="text-white/55">Ouvindo seu microfone</span>
                     {activeMicLabel && <span className="min-w-0 truncate text-white/40">{activeMicLabel}</span>}
                   </div>
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.08]" aria-hidden="true">
@@ -1450,7 +1450,7 @@ function RoomScreen({
                 <ChevronUp className={`size-4 transition-transform duration-200 ${panel === "mic" ? "rotate-180" : ""}`} strokeWidth={3} aria-hidden="true" />
               </button>
             </div>
-            <span className={`text-sm font-bold ${micOn || micStarting ? "text-emerald-300" : "text-white/60"}`}>{micStarting ? "Ligando…" : speaking ? "Falando…" : micOn ? "Microfone ligado" : "Microfone"}</span>
+            <span className={`text-sm font-bold ${micOn || micStarting ? "text-emerald-300" : "text-white/60"}`}>{micStarting ? "Ligando…" : micOn ? "Microfone ligado" : "Microfone"}</span>
           </div>
 
           <div className="flex flex-col items-center gap-2.5">
