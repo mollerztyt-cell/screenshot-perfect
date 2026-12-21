@@ -591,10 +591,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "splatoon-2-octo-expansion",
   "title": "Splatoon 2: Octo Expansion",
-  "cover": "https://world-of-ink.neocities.org/octo expansion cover.jpg",
+  "cover": "https://static.fnac-static.com/multimedia/Images/FR/NR/df/25/a9/11085279/1505-1/tsp20190416162242/Code-de-telechargement-Splatoon-2-Octo-Expansion-Nintendo-Switch.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 13.6,
   "spec": {
@@ -698,10 +699,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "tokyo-mirage-sessions-fe-encore",
   "title": "Tokyo Mirage Sessions #FE Encore",
-  "cover": "https://www.galaxus.fr/im/productimages/3/0/6/7/9/1/5/9/ValueImage.ashx?impolicy=product&resizeWidth=1440",
+  "cover": "https://www.gamecool.mx/wp-content/uploads/2021/05/1-13.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 3.1,
   "spec": {
@@ -744,11 +746,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "mario-kart-world",
   "title": "Mario Kart World",
-  "cover": "https://images.getprice.com.au/uploadimg/932/2124872710.jpeg?bg-color=ffffff&format=webp&fit=bounds&optimize=low&canvas=120,120&height=120&width=120",
+  "cover": "https://www.giantbomb.com/a/uploads/scale_medium/20/201266/3747863-c2526ac91cf2dba8f8b1b58935c7597c.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 9.5,
   "spec": {
@@ -1096,7 +1097,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "disgaea-5-complete",
   "title": "Disgaea 5 Complete",
-  "cover": "https://mauricomputacion.com.ar/images/productos/18215.webp",
+  "cover": "https://cdn.nivoli.com/rpggamers/images/games/3654/405170-disgaea-5-complete-nintendo-switch-front-cover__medium.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -1537,7 +1538,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "assassins-creed-iv-black-flag",
   "title": "Assassin’s Creed IV: Black Flag",
-  "cover": "https://images.live.vkvideo.ru/public_video_stream/record/01dcf52e-0ff2-4b81-85d8-ff6f3b45f91e/custom_preview?change_time=1788433712",
+  "cover": "https://store-images.s-microsoft.com/image/apps.52808.69748098540497451.a03a4b64-603b-49b8-8644-4924ac7f3076.9ce9e6d0-f086-4b7e-a6fc-a75551e5d0d5?q=90&w=540&h=810&mode=crop&format=jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -2171,7 +2172,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "divinity-original-sin-2",
   "title": "Divinity: Original Sin 2",
-  "cover": "https://mikrotech.co.za/wp-content/uploads/2024/10/divinity-original-sin-ii-definitive-edition_cover_original.jpg",
+  "cover": "https://consogame.com/photos/products/1393/image.jpg?v=1789398787",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -2186,10 +2187,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "darksiders-warmastered-edition",
   "title": "Darksiders Warmastered Edition",
-  "cover": "https://www.vgchartz.com/games/boxart/full_7973442PALFrontccc.jpg",
+  "cover": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_DarksidersWarmasteredEdition_USK_PEGI_image500w.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 12.7,
   "spec": {
@@ -2547,7 +2549,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "syberia-2",
   "title": "Syberia 2",
-  "cover": "https://mygamelist.fr/assets/jaquettes/switch/eu/resized/56671.jpg",
+  "cover": "https://cdn.mobygames.com/b4761a98-abfa-11ed-9584-02420a000136.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -2594,11 +2596,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "to-the-moon",
   "title": "To the Moon",
-  "cover": "https://www.retroplace.com/pics/switch/packshots/190232--to-the-moon.png",
+  "cover": "https://products.eneba.games/products/To%20the%20Moon.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.1,
   "spec": {
@@ -2911,11 +2912,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "trine-enchanted-edition",
   "title": "Trine Enchanted Edition",
-  "cover": "https://upload.axekin.com/uploads/games/625c89d6-69fc-4215-9303-22842d16bb73_cover.webp",
+  "cover": "https://myvideogamelist-com.s3.amazonaws.com/assets/boxart/u1V4yEBg7MTTUk3Jz1SZX15UuoYl1QoRytpffWqi.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -2987,7 +2987,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "darksiders-ii",
   "title": "Darksiders II",
-  "cover": "https://www.games-geeks.fr/wp-content/uploads/2012/03/darksiders-ii-collector-1.jpg",
+  "cover": "https://s.pacn.ws/1/p/1fo/930421.1.jpg?v=teyv54&width=600",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -3078,10 +3078,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "dragons-dogma-dark-arisen",
   "title": "Dragon's Dogma: Dark Arisen",
-  "cover": "https://mikrotech.co.za/wp-content/uploads/2024/10/dragons-dogma-dark-arisen_cover_original.jpg",
+  "cover": "https://cdn2.gameplanet.com/wp-content/uploads/2026/03/20114345/dragons-dogma-nsw.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 9.4,
   "spec": {
@@ -3273,7 +3274,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "deponia",
   "title": "Deponia",
-  "cover": "https://www.nedgame.nl/nintendo-switch/deponia.5734567722.cover.jpg?1644438799",
+  "cover": "https://static.pandacdn.eu/img/products/758042/original/ca2c2292f47b835b22d726b73f899d58.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -3955,7 +3956,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "thomas-was-alone",
   "title": "Thomas Was Alone",
-  "cover": "https://www.vgchartz.com/games/boxart/full_6047030AmericaFrontccc.jpg",
+  "cover": "https://www.jvfrance.com/wp-content/uploads/2026/05/thomas-was-alone-jaquette-jeu.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -4093,10 +4094,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "south-park-the-fractured-but-whole",
   "title": "South Park: The Fractured But Whole",
-  "cover": "https://www.vgchartz.com/games/boxart/full_5178002AmericaFrontccc.jpg",
+  "cover": "https://media.gamestop.com/i/gamestop/10159627/South-Park-The-Fractured-But-Whole",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "pesado",
   "sizeGb": 6.3,
   "spec": {
@@ -5078,7 +5080,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "baldurs-gate-ii-ee",
   "title": "Baldur's Gate II: Enhanced Edition",
-  "cover": "https://www.donanimhaber.com/images/images/haber/202204/src/en-iyi-rpg-oyunlari-pc-konsol-ve-mobil202204_16.jpg",
+  "cover": "https://byrut.games/uploads/posts/2024-03/1711025701_s1c2bwbtygv51_40.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -6366,7 +6368,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "towerfall",
   "title": "TowerFall Ascension",
-  "cover": "https://www.vgchartz.com/games/boxart/full_6924244AmericaFrontccc.jpg",
+  "cover": "https://cdn.thegamesdb.net/images/thumb/boxart/front/99839-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -6822,7 +6824,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "aer",
   "title": "AER - Memories of Old",
-  "cover": "https://www.skidrowcodex.net/wp-content/uploads/2018/07/AER-Memories-of-Old.jpg",
+  "cover": "https://www.digiseller.ru/preview/1243914/p1_4099728_15b999ad.jpeg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -7153,7 +7155,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "dex",
   "title": "Dex",
-  "cover": "https://www.rpgsoluce.com/images/actualite/2020/juillet/19822_02.jpg",
+  "cover": "https://retrocollection.s3.fr-par.scw.cloud/media-pool/fda270129b79a3b61d926eed8724fe34f3bb54df.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -7214,7 +7216,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "sifu",
   "title": "Sifu",
-  "cover": "https://steamdeckhq.com/wp-content/uploads/2023/03/SifuSSGrid.jpg",
+  "cover": "https://avatars.mds.yandex.net/get-mpic/20951404/2a0000019ff155f7c77481f918871f500d63/450x600_multiply",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -7636,7 +7638,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "tony-hawks-pro-skater-12",
   "title": "Tony Hawk's Pro Skater 1 + 2",
-  "cover": "https://www.vgchartz.com/games/boxart/full_2031416AmericaFrontccc.jpg",
+  "cover": "https://i.gadgets360cdn.com/products/large/tony-hawks-pro-skater-1-2-remake-edition-pc-game-epic-games-cover-1000x1395-1646206089.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -8122,11 +8124,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "yooka-laylee-and-the-impossible-lair",
   "title": "Yooka-Laylee and the Impossible Lair",
-  "cover": "https://nintendowire.com/wp-content/uploads/2019/10/Yooka-Laylee-Impossible-Lair-BoxArt-1000x1374.jpg",
+  "cover": "https://static-cdn.jtvnw.net/ttv-boxart/Yooka-Laylee%20and%20the%20Impossible%20Lair.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
-  "cropTop": 0.135,
   "weight": "leve",
   "sizeGb": 0.5,
   "spec": {
@@ -8776,7 +8777,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "descenders",
   "title": "Descenders",
-  "cover": "https://resources.budgetgaming.nl/boxarts/124145_kopen_descenders_switch.jpg",
+  "cover": "https://www.nerdly.co.uk/wp-content/uploads/2020/12/descenders-switch-art.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -9095,7 +9096,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-witcher-3-game-of-the-year",
   "title": "The Witcher 3 Wild Hunt - Complete Edition",
-  "cover": "https://www.smartoys.be/catalog/images/products/5902367640477.PNG",
+  "cover": "https://resources.claroshop.com/medios-plazavip/mkt/63c9c52580f0a_the_witcher_3_1-1-jpg.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -9578,10 +9579,11 @@ export const switchCatalog: Game[] = [
  {
   "id": "jump-force",
   "title": "Jump Force",
-  "cover": "https://media.retro.gold/moby_img/Microsoft_-_Xbox_One/Named_Boxarts/Jump%20Force%20[Ultimate%20Edition]_Front_Cover.jpg",
+  "cover": "https://www.price.com.hk//space/ec_product/shop/550000/550968_yfpd15_0.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
+  "cropTop": 0.135,
   "weight": "medio",
   "sizeGb": 5.8,
   "spec": {
