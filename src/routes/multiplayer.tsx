@@ -12,7 +12,7 @@ export const Route = createFileRoute("/multiplayer")({
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/arena/image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
-import { ArrowRight, Gamepad2, Gem, Globe, KeyRound, Lock, Play, Plus, RefreshCw, Search, Users, X } from "lucide-react";
+import { ArrowRight, Check, Gamepad2, Gem, Globe, KeyRound, Lock, Play, Plus, RefreshCw, Search, Users, X } from "lucide-react";
 import { currentUser, rooms } from "@/lib/data";
 import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 
@@ -432,7 +432,7 @@ function CreateRoomModal({
       aria-label="Abrir sala"
     >
       <div
-        className="rise-in relative flex max-h-[92dvh] w-full max-w-[980px] flex-col overflow-y-auto rounded-[24px] border border-white/[0.09] bg-[linear-gradient(180deg,#14141a_0%,#0d0d11_55%,#0b0b0f_100%)] p-6 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.9),0_0_80px_-30px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.07)] sm:p-9"
+        className="rise-in relative flex max-h-[92dvh] w-full max-w-[920px] flex-col overflow-y-auto rounded-[24px] border border-white/[0.09] bg-[linear-gradient(180deg,#14141a_0%,#0d0d11_55%,#0b0b0f_100%)] p-6 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.9),0_0_80px_-30px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.07)] sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -467,7 +467,7 @@ function CreateRoomModal({
           className="relative mt-6 h-[52px] w-full rounded-2xl border border-primary/60 bg-black/50 px-5 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_10%,transparent)] outline-none transition-all duration-200 placeholder:text-white/30 focus:border-primary focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_18%,transparent),0_10px_36px_-14px_var(--color-primary)]"
         />
 
-        <div className="relative mt-8 flex flex-wrap items-center justify-between gap-3">
+        <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-[15px] font-bold tracking-[-0.01em] text-white">Qual jogo?</h3>
           <div className="flex h-10 w-full max-w-[280px] items-center gap-2 rounded-xl border border-white/[0.08] bg-black/50 px-3.5 transition-all duration-200 focus-within:border-white/25 focus-within:bg-black/70">
             <Search className="size-4 shrink-0 text-white/35" aria-hidden="true" />
@@ -499,6 +499,7 @@ function CreateRoomModal({
                   onClick={() => setSelectedId(game.id)}
                   className="group w-[118px] text-left transition-transform duration-200 hover:-translate-y-1"
                 >
+                  <span className="relative block">
                   <Image
                     src={game.cover}
                     alt={`Capa de ${game.title}`}
@@ -510,8 +511,14 @@ function CreateRoomModal({
                         : "opacity-55 saturate-[0.85] ring-1 ring-white/[0.07] group-hover:opacity-100 group-hover:saturate-100"
                     }`}
                   />
+                  {active && (
+                    <span className="absolute right-2 top-2 flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_18px_-4px_var(--color-primary)] ring-2 ring-[#0d0d11]">
+                      <Check className="size-3.5" strokeWidth={3.5} aria-hidden="true" />
+                    </span>
+                  )}
+                  </span>
                   <span
-                    className={`mt-2 block truncate text-xs transition-colors duration-200 ${active ? "font-semibold text-white" : "text-white/40 group-hover:text-white/70"}`}
+                    className={`mt-2 block truncate text-xs transition-colors duration-200 ${active ? "font-bold text-white" : "text-white/35 group-hover:text-white/70"}`}
                   >
                     {game.title}
                   </span>
@@ -521,9 +528,7 @@ function CreateRoomModal({
           </div>
         )}
 
-        <div className="min-h-12 flex-1" />
-
-        <div className="relative grid gap-4 md:grid-cols-3">
+        <div className="relative mt-7 grid gap-4 md:grid-cols-3">
           <div className="rounded-[18px] border border-white/[0.06] bg-white/[0.025] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur transition-colors duration-200 hover:border-white/[0.1] hover:bg-white/[0.04]">
             <h3 className="mb-3.5 text-[13px] font-bold tracking-[0.01em] text-white/90">Quem entra</h3>
             <Segmented
@@ -603,8 +608,8 @@ function CreateRoomModal({
               : "cursor-not-allowed border border-white/[0.05] bg-white/[0.03] text-white/25"
           }`}
         >
-          <Gamepad2 className="size-5" aria-hidden="true" />
-          Abrir sala
+          <Gamepad2 className="size-5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{selected ? `Abrir com ${selected.title}` : "Abrir sala"}</span>
         </button>
         {!selected && (
           <p className="relative mt-3 text-center text-xs font-medium text-white/32">Escolha um jogo pra abrir a sala.</p>
