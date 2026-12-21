@@ -349,7 +349,7 @@ function Segmented<T extends string | number>({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className="flex rounded-2xl border border-white/[0.08] bg-black/70 p-1.5 shadow-[inset_0_2px_10px_rgb(0_0_0/0.55),inset_0_1px_0_rgb(255_255_255/0.05)]"
+      className="flex rounded-2xl border border-white/[0.08] bg-black/70 p-1 shadow-[inset_0_2px_10px_rgb(0_0_0/0.55),inset_0_1px_0_rgb(255_255_255/0.05)]"
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -360,7 +360,7 @@ function Segmented<T extends string | number>({
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(option.value)}
-            className={`flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-base font-black tracking-[-0.02em] transition-all duration-200 active:scale-[0.98] ${
+            className={`flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[15px] font-extrabold tracking-[-0.02em] transition-all duration-200 active:scale-[0.98] ${
               selected
                 ? "bg-[linear-gradient(180deg,rgb(255_255_255/0.17),rgb(255_255_255/0.1))] text-white shadow-[0_6px_18px_rgb(0_0_0/0.5),inset_0_1px_0_rgb(255_255_255/0.22)] ring-1 ring-white/15"
                 : "text-white/35 hover:bg-white/[0.05] hover:text-white/85"
@@ -439,12 +439,12 @@ function CreateRoomModal({
       aria-label="Abrir sala"
     >
       <div
-        className="rise-in relative flex max-h-[94dvh] w-full max-w-[960px] flex-col overflow-y-auto rounded-[28px] border border-white/[0.12] bg-[linear-gradient(165deg,#191922_0%,#101016_48%,#0a0a0e_100%)] p-7 antialiased shadow-[0_50px_140px_-24px_rgb(0_0_0/0.95),0_0_90px_-42px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.1)] [text-rendering:optimizeLegibility] sm:p-9"
+        className="rise-in relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[940px] flex-col overflow-y-auto rounded-[24px] lg:overflow-hidden [&>*]:shrink-0 border border-white/[0.12] bg-[linear-gradient(165deg,#191922_0%,#101016_48%,#0a0a0e_100%)] p-6 antialiased shadow-[0_50px_140px_-24px_rgb(0_0_0/0.95),0_0_90px_-42px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.1)] [text-rendering:optimizeLegibility] sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_58%_100%_at_50%_0%,_color-mix(in_oklch,var(--color-primary)_24%,transparent)_0%,_transparent_78%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_58%_100%_at_50%_0%,_color-mix(in_oklch,var(--color-primary)_24%,transparent)_0%,_transparent_78%)]"
         />
         {selected && (
           <Image
@@ -459,11 +459,11 @@ function CreateRoomModal({
         )}
         <div className="relative flex items-start justify-between gap-4">
           <div>
-            <p className="mb-3 flex w-fit items-center gap-1.5 rounded-full border border-primary/35 bg-primary/15 px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-primary-foreground/90 shadow-[0_0_24px_-8px_var(--color-primary)]">
+            <p className="mb-2 flex w-fit items-center gap-1.5 rounded-full border border-primary/35 bg-primary/15 px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-primary-foreground/90 shadow-[0_0_24px_-8px_var(--color-primary)]">
               <Gem className="size-3.5" aria-hidden="true" /> Vyron Comfort
             </p>
-            <h2 className="text-[34px] font-black leading-none tracking-[-0.04em] text-white">Abrir sala</h2>
-            <p className="mt-2.5 max-w-[560px] text-base font-semibold leading-snug tracking-[-0.015em] text-white/55">
+            <h2 className="text-[30px] font-black leading-none tracking-[-0.04em] text-white">Abrir sala</h2>
+            <p className="mt-1.5 max-w-[560px] text-[15px] font-semibold leading-snug tracking-[-0.015em] text-white/55">
               Seus amigos entram e jogam no seu PC, cada um com o controle dele.
             </p>
           </div>
@@ -486,12 +486,12 @@ function CreateRoomModal({
           onChange={(e) => setName(e.target.value)}
           placeholder={defaultName}
           maxLength={48}
-          className="relative mt-7 h-14 w-full rounded-[18px] border border-primary/70 bg-black/60 px-5 text-[19px] font-black tracking-[-0.02em] text-white shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_12%,transparent),inset_0_2px_12px_rgb(0_0_0/0.5)] outline-none transition-all duration-200 placeholder:font-bold placeholder:text-white/35 focus:border-primary focus:bg-black/75 focus:shadow-[0_0_0_5px_color-mix(in_oklch,var(--color-primary)_22%,transparent),0_14px_44px_-14px_var(--color-primary)]"
+          className="relative mt-5 h-[52px] min-h-[52px] w-full shrink-0 rounded-2xl border border-primary/70 bg-black/60 px-5 text-[17px] font-extrabold tracking-[-0.02em] text-white shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_12%,transparent),inset_0_2px_12px_rgb(0_0_0/0.5)] outline-none transition-all duration-200 placeholder:font-bold placeholder:text-white/35 focus:border-primary focus:bg-black/75 focus:shadow-[0_0_0_5px_color-mix(in_oklch,var(--color-primary)_22%,transparent),0_14px_44px_-14px_var(--color-primary)]"
         />
 
-        <div className="relative mt-8 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-xl font-black tracking-[-0.03em] text-white">Qual jogo?</h3>
-          <div className="flex h-11 w-full max-w-[300px] items-center gap-2.5 rounded-[14px] border border-white/10 bg-black/55 px-4 shadow-[inset_0_2px_10px_rgb(0_0_0/0.45)] transition-all duration-200 focus-within:border-primary/60 focus-within:bg-black/75 focus-within:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_14%,transparent)]">
+        <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-lg font-black tracking-[-0.03em] text-white">Qual jogo?</h3>
+          <div className="flex h-10 w-full max-w-[280px] items-center gap-2.5 rounded-[14px] border border-white/10 bg-black/55 px-4 shadow-[inset_0_2px_10px_rgb(0_0_0/0.45)] transition-all duration-200 focus-within:border-primary/60 focus-within:bg-black/75 focus-within:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_14%,transparent)]">
             <Search className="size-[18px] shrink-0 text-white/45" strokeWidth={2.5} aria-hidden="true" />
             <input
               value={query}
@@ -510,7 +510,7 @@ function CreateRoomModal({
               : "Nenhum jogo instalado com esse nome."}
           </p>
         ) : (
-          <div className="relative mt-5 flex flex-wrap gap-5">
+          <div className="relative mt-4 flex flex-wrap gap-4">
             {visible.map((game) => {
               const active = game.id === selectedId;
               return (
@@ -519,15 +519,15 @@ function CreateRoomModal({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedId(active ? null : game.id)}
-                  className="group w-[132px] text-left transition-transform duration-300 hover:-translate-y-1.5 active:scale-[0.98]"
+                  className="group w-[116px] text-left transition-transform duration-300 hover:-translate-y-1.5 active:scale-[0.98]"
                 >
                   <span className="relative block">
                   <Image
                     src={game.cover}
                     alt={`Capa de ${game.title}`}
-                    width={132}
-                    height={168}
-                    className={`h-[168px] w-[132px] rounded-[14px] object-cover transition-all duration-300 ${
+                    width={116}
+                    height={148}
+                    className={`h-[148px] w-[116px] rounded-[14px] object-cover transition-all duration-300 ${
                       active
                         ? "scale-[1.03] shadow-[0_24px_60px_-14px_var(--color-primary)] ring-[3px] ring-primary ring-offset-2 ring-offset-[#101016]"
                         : "opacity-50 saturate-[0.8] ring-1 ring-white/10 group-hover:opacity-100 group-hover:shadow-[0_18px_44px_-16px_rgb(0_0_0/0.9)] group-hover:saturate-100"
@@ -540,7 +540,7 @@ function CreateRoomModal({
                   )}
                   </span>
                   <span
-                    className={`mt-3 block truncate text-sm leading-tight tracking-[-0.015em] transition-colors duration-200 ${active ? "font-black text-white" : "font-bold text-white/40 group-hover:text-white/80"}`}
+                    className={`mt-2.5 block truncate text-sm leading-tight tracking-[-0.015em] transition-colors duration-200 ${active ? "font-black text-white" : "font-bold text-white/40 group-hover:text-white/80"}`}
                   >
                     {game.title}
                   </span>
@@ -553,9 +553,9 @@ function CreateRoomModal({
           </div>
         )}
 
-        <div className="relative mt-9 grid gap-4 md:grid-cols-3">
-          <div className="rounded-[20px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-5 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] sm:p-6">
-            <h3 className="mb-4 text-base font-black tracking-[-0.02em] text-white">Quem entra</h3>
+        <div className="relative mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-[1.65fr_1fr_1fr_1.1fr]">
+          <div className="rounded-[18px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-4 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] ">
+            <h3 className="mb-3 text-[15px] font-black tracking-[-0.02em] text-white">Quem entra</h3>
             <Segmented
               ariaLabel="Quem entra"
               value={access}
@@ -565,7 +565,7 @@ function CreateRoomModal({
                   value: "code",
                   label: (
                     <>
-                      <KeyRound className="size-4" strokeWidth={2.5} aria-hidden="true" /> Com código
+                      <KeyRound className="size-4 shrink-0" strokeWidth={2.5} aria-hidden="true" /> Com código
                     </>
                   ),
                 },
@@ -573,59 +573,59 @@ function CreateRoomModal({
                   value: "public",
                   label: (
                     <>
-                      <Globe className="size-4" strokeWidth={2.5} aria-hidden="true" /> Pública
+                      <Globe className="size-4 shrink-0" strokeWidth={2.5} aria-hidden="true" /> Pública
                     </>
                   ),
                 },
               ]}
             />
-            <p className="mt-4 text-sm font-semibold leading-relaxed tracking-[-0.01em] text-white/55">
+            <p className="mt-3 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">
               {access === "code"
                 ? "Aparece na lista, mas só entra quem tiver o código."
                 : "Qualquer um entra pela lista de salas."}
             </p>
           </div>
 
-          <div className="rounded-[20px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-5 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] sm:p-6">
-            <h3 className="mb-4 text-base font-black tracking-[-0.02em] text-white">Jogadores</h3>
+          <div className="rounded-[18px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-4 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] ">
+            <h3 className="mb-3 text-[15px] font-black tracking-[-0.02em] text-white">Jogadores</h3>
             <Segmented
               ariaLabel="Jogadores"
               value={players}
               onChange={setPlayers}
               options={[2, 3, 4].map((n) => ({ value: n, label: n }))}
             />
-            <p className="mt-4 text-sm font-semibold leading-relaxed tracking-[-0.01em] text-white/55">Contando com você.</p>
+            <p className="mt-3 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">Contando com você.</p>
           </div>
 
-          <div className="rounded-[20px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-5 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] sm:p-6">
-            <h3 className="mb-4 text-base font-black tracking-[-0.02em] text-white">Imagem</h3>
+          <div className="rounded-[18px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-4 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] ">
+            <h3 className="mb-3 text-[15px] font-black tracking-[-0.02em] text-white">Imagem</h3>
             <Segmented
               ariaLabel="Imagem"
               value={image}
               onChange={setImage}
               options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))}
             />
-            <p className="mt-4 text-sm font-semibold leading-relaxed tracking-[-0.01em] text-white/55">{IMAGE_NOTES[image]}</p>
+            <p className="mt-3 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">{IMAGE_NOTES[image]}</p>
           </div>
 
-          <div className="rounded-[20px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-5 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] sm:p-6">
-            <h3 className="mb-4 text-base font-black tracking-[-0.02em] text-white">Quadros</h3>
+          <div className="rounded-[18px] border border-white/[0.08] bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] p-4 shadow-[0_18px_44px_-28px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.07)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_54px_-28px_rgb(0_0_0/0.95),0_0_36px_-24px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.09)] ">
+            <h3 className="mb-3 text-[15px] font-black tracking-[-0.02em] text-white">Quadros</h3>
             <Segmented
               ariaLabel="Quadros por segundo"
               value={fps}
               onChange={setFps}
               options={[15, 30, 60].map((n) => ({ value: n, label: n }))}
             />
-            <p className="mt-4 text-sm font-semibold leading-relaxed tracking-[-0.01em] text-white/55">{FPS_NOTES[fps]}</p>
+            <p className="mt-3 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-white/55">{FPS_NOTES[fps]}</p>
           </div>
         </div>
 
-        <div aria-hidden="true" className="relative mt-9 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+        <div aria-hidden="true" className="relative mt-6 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
         <button
           type="button"
           onClick={create}
           disabled={!selected}
-          className={`relative mt-7 flex h-16 w-full items-center justify-center gap-3 rounded-[18px] text-lg font-black tracking-[-0.025em] transition-all duration-300 ${
+          className={`relative mt-5 flex h-14 w-full items-center justify-center gap-3 rounded-2xl text-[17px] font-black tracking-[-0.025em] transition-all duration-300 ${
             selected
               ? "bg-[linear-gradient(180deg,color-mix(in_oklch,var(--color-primary)_82%,white)_0%,var(--color-primary)_52%,color-mix(in_oklch,var(--color-primary)_88%,black)_100%)] text-primary-foreground shadow-[0_24px_64px_-14px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.45)] ring-1 ring-white/25 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_30px_76px_-14px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.45)] active:translate-y-0 active:scale-[0.995]"
               : "cursor-not-allowed border border-white/[0.07] bg-white/[0.04] text-white/35 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
@@ -635,7 +635,7 @@ function CreateRoomModal({
           <span className="truncate">{selected ? `Abrir com ${selected.title}` : "Abrir sala"}</span>
         </button>
         {!selected && (
-          <p className="relative mt-3.5 text-center text-sm font-semibold text-white/45">Escolha um jogo pra abrir a sala.</p>
+          <p className="relative mt-2.5 text-center text-[13px] text-sm font-semibold text-white/45">Escolha um jogo pra abrir a sala.</p>
         )}
       </div>
     </div>
