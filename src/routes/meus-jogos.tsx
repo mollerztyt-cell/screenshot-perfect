@@ -1,22 +1,230 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/meus-jogos")({
+  validateSearch: (search: Record<string, unknown>): { demo?: 1 } =>
+    search.demo === 1 || search.demo === "1" ? { demo: 1 } : {},
   component: MeusJogosPage,
   head: () =>
     pageHead("Meus jogos", "Acesse seus jogos instalados e continue jogando no Vyron Launcher."),
 });
 
+import { useEffect, useMemo, useState } from "react";
+import { ChevronDown, Play, Search, Star } from "lucide-react";
 import { EmptyState } from "@/components/arena/empty-state";
+import {
+  demoInstalledGames,
+  loadInstalledGames,
+  type InstalledGame,
+} from "@/lib/installed-games";
+import { cn } from "@/lib/utils";
+
+function relativePlayed(iso?: string): string {
+  if (!iso) return "nunca jogado";
+  const diff = Date.now() - new Date(iso).getTime();
+  const minutes = Math.floor(diff / 60_000);
+  if (minutes < 1) return "agora";
+  if (minutes < 60) return `há ${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `há ${hours} h`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return "ontem";
+  return `há ${days} dias`;
+}
+
+const STARS =
+  "radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.55) 50%, transparent 51%)," +
+  "radial-gradient(1px 1px at 34% 68%, rgba(255,255,255,.35) 50%, transparent 51%)," +
+  "radial-gradient(1.5px 1.5px at 56% 14%, rgba(255,255,255,.45) 50%, transparent 51%)," +
+  "radial-gradient(1px 1px at 71% 42%, rgba(255,255,255,.3) 50%, transparent 51%)," +
+  "radial-gradient(1px 1px at 84% 78%, rgba(255,255,255,.5) 50%, transparent 51%)," +
+  "radial-gradient(1.5px 1.5px at 93% 30%, rgba(255,255,255,.35) 50%, transparent 51%)," +
+  "radial-gradient(1px 1px at 5% 85%, rgba(255,255,255,.4) 50%, transparent 51%)," +
+  "radial-gradient(1px 1px at 45% 90%, rgba(255,255,255,.3) 50%, transparent 51%)";
 
 function MeusJogosPage() {
+  const { demo } = Route.useSearch();
+  const [games, setGames] = useState<InstalledGame[]>([]);
+  const [query, setQuery] = useState("");
+  const [consoleFilter, setConsoleFilter] = useState("all");
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [sort, setSort] = useState<"recent" | "az">("recent");
+
+  useEffect(() => {
+    setGames(demo ? demoInstalledGames() : loadInstalledGames());
+  }, [demo]);
+
+  const consoles = useMemo(
+    () => Array.from(new Set(games.map((g) => g.console))).sort(),
+    [games],
+  );
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const filtered = games.filter(
+      (g) =>
+        (consoleFilter === "all" || g.console === consoleFilter) &&
+        (!favoritesOnly || g.favorite) &&
+        (!q || g.title.toLowerCase().includes(q)),
+    );
+    return [...filtered].sort((a, b) =>
+      sort === "az"
+        ? a.title.localeCompare(b.title)
+        : (b.lastPlayedAt ?? "").localeCompare(a.lastPlayedAt ?? ""),
+    );
+  }, [games, query, consoleFilter, favoritesOnly, sort]);
+
+  const continuePlaying = useMemo(
+    () =>
+      [...visible]
+        .filter((g) => g.lastPlayedAt)
+        .sort((a, b) => (b.lastPlayedAt ?? "").localeCompare(a.lastPlayedAt ?? ""))
+        .slice(0, 4),
+    [visible],
+  );
+
+  if (games.length === 0) {
+    return (
+      <div className="px-6 pt-10 lg:px-40">
+        <h1 className="text-3xl font-bold">Meus jogos</h1>
+        <EmptyState
+          title="Nenhum jogo instalado ainda"
+          description="Escolha um console, baixe um jogo e ele aparece aqui, pronto pra jogar com um clique."
+          action={{ href: "/consoles", label: "Ir para Consoles" }}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="px-6 pt-10 lg:px-40">
-      <h1 className="text-3xl font-bold">Meus jogos</h1>
-      <EmptyState
-        title="Nenhum jogo instalado ainda"
-        description="Escolha um console, baixe um jogo e ele aparece aqui, pronto pra jogar com um clique."
-        action={{ href: "/consoles", label: "Ir para Consoles" }}
-      />
+    <div
+      className="min-h-dvh bg-black px-6 pt-10 pb-16 lg:px-14"
+      style={{ backgroundImage: STARS, backgroundSize: "720px 720px" }}
+    >
+      <div className="flex flex-wrap items-center gap-4">
+        <h1 className="text-4xl font-black tracking-tight">
+          Meus jogos{" "}
+          <span className="align-super text-base font-semibold text-muted-foreground">
+            {games.length}
+          </span>
+        </h1>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <label className="relative">
+            <span className="sr-only">Filtrar por console</span>
+            <select
+              value={consoleFilter}
+              onChange={(e) => setConsoleFilter(e.target.value)}
+              className="h-10 appearance-none rounded-xl bg-card pr-9 pl-4 text-sm font-medium focus:ring-2 focus:ring-ring focus:outline-none"
+            >
+              <option value="all">Todos os consoles</option>
+              {consoles.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          </label>
+          <button
+            type="button"
+            aria-pressed={favoritesOnly}
+            onClick={() => setFavoritesOnly((v) => !v)}
+            className={cn(
+              "flex h-10 items-center gap-2 rounded-xl bg-card px-4 text-sm font-medium",
+              favoritesOnly && "text-amber-300 ring-2 ring-amber-300/60",
+            )}
+          >
+            <Star className={cn("size-4", favoritesOnly && "fill-amber-300")} />
+            Favoritos
+          </button>
+          <label className="relative">
+            <span className="sr-only">Buscar jogo</span>
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar"
+              className="h-10 w-52 rounded-xl bg-card pr-3 pl-10 text-sm placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:outline-none"
+            />
+          </label>
+          <div className="flex rounded-xl bg-card p-1 text-sm font-medium">
+            {(
+              [
+                ["recent", "Recentes"],
+                ["az", "A-Z"],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={sort === value}
+                onClick={() => setSort(value)}
+                className={cn(
+                  "rounded-lg px-3 py-1.5 text-muted-foreground",
+                  sort === value && "bg-white/10 text-foreground",
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {continuePlaying.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-lg font-bold">Continue jogando</h2>
+          <div className="mt-3 flex flex-wrap gap-4">
+            {continuePlaying.map((g) => (
+              <div
+                key={g.id}
+                className="flex w-full max-w-md items-center gap-4 rounded-3xl bg-gradient-to-r from-amber-900/40 via-card to-card p-4"
+              >
+                <img
+                  src={g.cover}
+                  alt=""
+                  className="h-24 w-[72px] shrink-0 rounded-xl object-cover"
+                  loading="lazy"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-lg font-bold">{g.title}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {g.console} · {relativePlayed(g.lastPlayedAt)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  aria-label={`Jogar ${g.title}`}
+                  className="grid size-14 shrink-0 place-items-center rounded-full bg-violet-600 shadow-[0_0_24px_rgba(124,58,237,.55)] transition hover:bg-violet-500"
+                >
+                  <Play className="size-6 fill-white text-white" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="mt-10">
+        {visible.length === 0 ? (
+          <p className="text-muted-foreground">Nenhum jogo encontrado com esses filtros.</p>
+        ) : (
+          <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+            {visible.map((g) => (
+              <figure key={g.id} className="min-w-0">
+                <img
+                  src={g.cover}
+                  alt={g.title}
+                  className="aspect-[3/4] w-full rounded-2xl object-cover"
+                  loading="lazy"
+                />
+                <figcaption className="mt-2 truncate text-sm font-semibold">
+                  {g.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
