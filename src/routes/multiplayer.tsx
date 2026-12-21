@@ -17,11 +17,18 @@ function MultiplayerPage() {
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [tutorialSrc, setTutorialSrc] = useState<string | null>(null);
 
+  const [tutorialError, setTutorialError] = useState(false);
+
   const openTutorial = async () => {
     setTutorialOpen(true);
     if (!tutorialSrc) {
-      const mod = await import("@/lib/tutorial-multiplayer-video");
-      setTutorialSrc(mod.tutorialMultiplayerVideo);
+      try {
+        setTutorialError(false);
+        const mod = await import("@/lib/tutorial-multiplayer-video");
+        setTutorialSrc(mod.tutorialMultiplayerVideo);
+      } catch {
+        setTutorialError(true);
+      }
     }
   };
 
@@ -63,7 +70,9 @@ function MultiplayerPage() {
         aria-hidden="true"
       />
 
-      <aside className="relative z-10 flex w-full max-w-[540px] flex-col gap-10 px-8 pt-6 lg:absolute lg:top-0 lg:left-0">
+      {/* z-20: a section central (relative z-10, depois no DOM) cobria este painel
+          e interceptava os cliques do chip Tutorial e dos cards de sala. */}
+      <aside className="relative z-20 flex w-full max-w-[540px] flex-col gap-10 px-8 pt-6 lg:absolute lg:top-0 lg:left-0">
         <button
           type="button"
           onClick={openTutorial}
@@ -249,6 +258,17 @@ function MultiplayerPage() {
                 className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black"
                 src={tutorialSrc}
               />
+            ) : tutorialError ? (
+              <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-xl bg-black text-sm text-white/60">
+                Não consegui carregar o tutorial.
+                <button
+                  type="button"
+                  onClick={openTutorial}
+                  className="rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground transition hover:brightness-110"
+                >
+                  Tentar de novo
+                </button>
+              </div>
             ) : (
               <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-black text-sm text-white/60">
                 Carregando tutorial…
