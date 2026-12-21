@@ -39,6 +39,6 @@ const rows: [string, string, boolean?, number?][] = [
 ["Relief Pitcher", "https://media.rawg.io/media/resize/640/-/screenshots/f73/f73d647b6e5b19f41bc2755d6a2be98a.jpg", true],
 ["Scrapyard Dog", "https://images.igdb.com/igdb/image/upload/t_720p/ar23r8.png", false],
 ["Kung Food", "https://images.igdb.com/igdb/image/upload/t_cover_big/co9pgc.jpg", false],
-["Ultra Vortek", "https://media.rawg.io/media/resize/640/-/screenshots/3ae/3ae9036635fe5b66fa3f69ccea82e1fd.jpg", true],
+["Ultra Vortek", "https://img.gamecompanies.com/games/pictures/b1661937-0d6a-4c00-b1ff-d2822fa0b1bepic.jpg?class=social", false],
 ];
 export const catalog = mkCatalog(rows, "Atari Lynx", "retro8", true);
