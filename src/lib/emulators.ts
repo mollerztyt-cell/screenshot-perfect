@@ -538,9 +538,22 @@ export const emulators: Emulator[] = [
 
 export const graphicsPresets = [
   { id: "baixo", label: "Baixo", description: "Pra PC mais simples ou notebook. Leve e estável." },
-  { id: "medio", label: "Médio", description: "Equilíbrio entre visual e desempenho." },
-  { id: "alto", label: "Alto", description: "Pra placas dedicadas. Visual nítido." },
-  { id: "ultra", label: "Ultra", description: "O máximo. Exige uma GPU forte." },
+  { id: "medio", label: "Médio", description: "O equilíbrio: bem mais nítido, sem pesar." },
+  {
+    id: "alto",
+    label: "Alto",
+    description: "Pra PC de jogos e tela grande. O padrão do Comfort.",
+  },
+  {
+    id: "ultra",
+    label: "Ultra",
+    description: "Resolução de monitor 1440p ou 4K. Pede placa de vídeo forte.",
+  },
+  {
+    id: "personalizado",
+    label: "Personalizado",
+    description: "Você escolhe cada item. Começa igual ao nível que estava.",
+  },
 ];
 
 export const INSTALLED_EMULATORS_STORAGE_KEY = "vyron.installedEmulators";
