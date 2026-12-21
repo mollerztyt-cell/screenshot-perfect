@@ -25439,7 +25439,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "mouse-3",
   "title": "MОUSE",
-  "cover": "https://steam-rent.com/_next/image?url=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FM%2FMV5BMjczOTVjOTEtOGMwOS00ZjFiLWJiZGMtMTg4NjA0OWM2NTMyXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg&w=640&q=75",
+  "cover": "https://m.media-amazon.com/images/M/MV5BMjczOTVjOTEtOGMwOS00ZjFiLWJiZGMtMTg4NjA0OWM2NTMyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
@@ -28362,7 +28362,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "robothorium",
   "title": "Robothorium",
-  "cover": "https://nintendo-online.de/_next/image?url=https%3A%2F%2Fcdn.nintendo-online.de%2F2137911255c82938629be66-22261727.webp&w=3840&q=90",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co27fd.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": false,
