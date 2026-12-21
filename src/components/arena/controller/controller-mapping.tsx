@@ -5,7 +5,6 @@ import { Link } from "@tanstack/react-router";
 import {
   Check,
   CheckCircle2,
-  ChevronsLeftRight,
   ChevronDown,
   Gem,
   Plus,
@@ -14,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { COMFORT_COMPARE_IMAGE } from "@/lib/comfort-compare-image";
 import { ControllerDiagram, type DiagramHighlight } from "./controller-diagram";
 import type { PadState } from "./use-gamepads";
 
@@ -171,7 +171,9 @@ function PixelatedImage({ src }: { src: string }) {
     image.onload = () => {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      ctx.imageSmoothingEnabled = false;
+      // Suaviza na redução pra pixelação ficar leve/borrada, não bloco gigante.
+      ctx.imageSmoothingEnabled = true;
+      ctx.filter = "blur(1.1px) saturate(0.9) contrast(0.97)";
       // Recorte "cover" centralizado, igual ao object-cover do lado Ultra.
       const targetRatio = canvas.width / canvas.height;
       const sourceRatio = image.naturalWidth / image.naturalHeight;
@@ -188,8 +190,8 @@ function PixelatedImage({ src }: { src: string }) {
   return (
     <canvas
       ref={canvasRef}
-      width={128}
-      height={72}
+      width={320}
+      height={180}
       aria-hidden="true"
       className="absolute inset-0 size-full [image-rendering:pixelated]"
     />
@@ -538,17 +540,13 @@ export function ControllerMapping({ pad }: Props) {
             </button>
 
             <div className="relative isolate aspect-video overflow-hidden bg-[#100c1d]">
-              <img src="/images/gta-aprimorado.webp" alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
+              <img src={COMFORT_COMPARE_IMAGE} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }}>
-                <PixelatedImage src="/images/gta-aprimorado.webp" />
+                <PixelatedImage src={COMFORT_COMPARE_IMAGE} />
               </div>
               <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
               <span className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_12px_rgb(0_0_0/0.45)]" style={{ left: `${comparePosition}%` }}>
-                <span className="absolute top-1/2 left-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#14111c] shadow-lg">
-                  <ChevronsLeftRight className="size-4" />
-                </span>
-              </div>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-white/90 shadow-[0_0_8px_rgb(0_0_0/0.4)]" style={{ left: `${comparePosition}%` }} />
               <input
                 type="range"
                 min={8}
