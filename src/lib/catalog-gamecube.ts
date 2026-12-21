@@ -363,7 +363,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Tiger Woods PGA Tour 2005", "https://wiki.dolphin-emu.org/images/0/03/Tiger_Woods_PGA_Tour_2005.jpg", false],
 ["The Hobbit (2003)", "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/07/the-hobbit-2003-tag-page-cover-art.jpg", false],
 ["Ed, Edd n Eddy: The Mis-Edventures", "https://images.launchbox-app.com/d19610d2-6dda-47c2-9b8d-224169a06038.jpg", false],
-["Tiger Woods PGA Tour 2004", "https://media.rawg.io/media/resize/640/-/screenshots/e71/e7116522de61c4a4ae943d1f2107a048.jpg", true],
+["Tiger Woods PGA Tour 2004", "https://images.igdb.com/igdb/image/upload/t_1080p_2x/co97y4.webp", false],
 ["Hot Wheels: Velocity X", "https://www.retrogamingcrew.com/wp-content/uploads/images/upload/i/8444/GameCube-Hot-Wheels-Velocity-X-FrontCover-00.jpg", false],
 ["R: Racing Evolution", "https://cdn.mobygames.com/dc58ccb4-ac08-11ed-833b-02420a000131.webp", false],
 ["The Italian Job (2003)", "https://images.igdb.com/igdb/image/upload/t_cover_big/co6udt.png", false],
