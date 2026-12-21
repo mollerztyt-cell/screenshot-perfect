@@ -36,7 +36,7 @@ function Segmented({
           aria-checked={o.id === value}
           onClick={() => onChange(o.id)}
           className={cn(
-            "flex-1 rounded-lg px-3 py-2.5 text-sm font-bold whitespace-nowrap transition",
+            "flex-1 rounded-lg px-3 py-2.5 text-sm font-semibold tracking-tight whitespace-nowrap transition",
             o.id === value
               ? "bg-primary text-primary-foreground"
               : "text-muted-foreground/40 hover:text-muted-foreground",
@@ -53,7 +53,7 @@ function SettingValue({ setting }: { setting: EmulatorSetting }) {
   const tone = setting.tone ?? "plain";
   if (tone === "on") {
     return (
-      <dd className="flex items-center gap-2 font-bold text-primary">
+      <dd className="flex items-center gap-2 font-semibold tabular-nums text-primary">
         <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
         {setting.value}
       </dd>
@@ -62,7 +62,7 @@ function SettingValue({ setting }: { setting: EmulatorSetting }) {
   return (
     <dd
       className={cn(
-        "font-bold",
+        "font-semibold tabular-nums",
         tone === "accent" && "text-primary",
         tone === "off" && "font-medium text-muted-foreground/40",
       )}
@@ -82,10 +82,10 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   return (
     <section className={panel} aria-labelledby="graficos-title">
       <div className="flex items-center justify-between">
-        <h3 id="graficos-title" className="text-lg font-bold">
+        <h3 id="graficos-title" className="text-base font-bold tracking-tight">
           Gráficos
         </h3>
-        <span className="text-xs text-muted-foreground">Vyron Comfort</span>
+        <span className="text-xs font-medium text-muted-foreground">Vyron Comfort</span>
       </div>
       <Segmented
         label="Qualidade gráfica"
@@ -111,8 +111,8 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
       {emulator.choice ? (
         <div className="flex flex-col gap-3 border-t border-border pt-4 2xl:flex-row 2xl:items-center 2xl:justify-between 2xl:gap-6">
           <div className="min-w-0">
-            <p className="text-sm font-bold">{emulator.choice.label}</p>
-            <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
+            <p className="text-sm font-semibold tracking-tight">{emulator.choice.label}</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-pretty text-muted-foreground">
               {emulator.choice.description}
             </p>
           </div>
@@ -145,8 +145,8 @@ function AdjustmentRow({
   return (
     <div className="flex flex-col gap-3 border-b border-border py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <div className={cn("min-w-0 transition-opacity", value === "off" && "opacity-40")}>
-        <p className="text-sm font-bold">{label}</p>
-        <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
+        <p className="text-sm font-semibold tracking-tight">{label}</p>
+        <p className="mt-1 text-[13px] leading-relaxed text-pretty text-muted-foreground">
           {description}
         </p>
       </div>
@@ -182,10 +182,10 @@ export function AdjustmentsPanel({
   return (
     <section className={panel} aria-labelledby="ajustes-title">
       <div className="flex items-center justify-between gap-4">
-        <h3 id="ajustes-title" className="text-lg font-bold">
+        <h3 id="ajustes-title" className="text-base font-bold tracking-tight">
           Ajustes
         </h3>
-        <span className="text-right text-xs text-muted-foreground">
+        <span className="text-right text-xs font-medium text-muted-foreground">
           Salvo · vale ao abrir pelo launcher
         </span>
       </div>
@@ -241,8 +241,8 @@ export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
   return (
     <section className={panel}>
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-bold">Abre os jogos de</h3>
-        <span className="font-mono text-xs text-muted-foreground">
+        <h3 className="text-base font-bold tracking-tight">Abre os jogos de</h3>
+        <span className="text-xs font-medium text-muted-foreground tabular-nums">
           {total} {total === 1 ? "console" : "consoles"}
         </span>
       </div>
@@ -267,7 +267,7 @@ export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
                 className="h-auto max-h-full w-auto max-w-full mix-blend-lighten"
               />
             ) : (
-              <span className="text-center text-sm font-bold">{c.name}</span>
+              <span className="text-center text-sm font-semibold tracking-tight">{c.name}</span>
             )}
           </li>
         ))}

@@ -81,19 +81,19 @@ function EmulatorCard({
               <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
                 <Gamepad2 className="size-7 text-white/80" aria-hidden="true" />
               </span>
-              <span className="text-sm font-black text-balance">{emu.name}</span>
+              <span className="text-sm font-extrabold tracking-tight text-balance">{emu.name}</span>
               <span className="text-[10px] font-semibold tracking-wide text-white/60 uppercase">
                 {emu.consoles[0]?.name}
               </span>
             </span>
           )}
           {!installed ? (
-            <span className="absolute top-2 left-2 z-10 rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] leading-none font-bold text-white shadow">
+            <span className="absolute top-2 left-2 z-10 rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] leading-none font-bold tabular-nums text-white shadow">
               {emu.size}
             </span>
           ) : null}
         </span>
-        <span className="truncate text-xs font-bold text-foreground">{emu.name}</span>
+        <span className="truncate text-[13px] font-semibold tracking-[-0.01em] text-foreground">{emu.name}</span>
       </button>
     </li>
   );
@@ -115,8 +115,8 @@ function Section({
   if (items.length === 0) return null;
   return (
     <section aria-label={`${title} ${items.length}`}>
-      <h2 className="text-sm font-bold text-muted-foreground">
-        {title} <span className="ml-1 text-xs font-semibold">{items.length}</span>
+      <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-muted-foreground">
+        {title} <span className="ml-1 text-xs font-medium tabular-nums">{items.length}</span>
       </h2>
       <ul className="mt-3 grid grid-cols-3 content-start gap-x-2.5 gap-y-3 px-1 pt-1">
         {items.map((emu) => (

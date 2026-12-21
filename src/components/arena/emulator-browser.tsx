@@ -44,20 +44,20 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
   const installedCount = installedIds.length;
 
   return (
-    <div className="flex flex-col gap-6 p-6 xl:h-dvh xl:flex-row xl:overflow-hidden xl:pb-0">
+    <div className="flex flex-col gap-6 px-6 pt-10 pb-6 xl:h-dvh xl:px-8 xl:pt-12 xl:flex-row xl:overflow-hidden xl:pb-0">
       <div className="flex w-full flex-col xl:min-h-0 xl:w-[460px] xl:shrink-0">
-        <h1 className="text-5xl font-black tracking-tight">Emuladores</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          <b className="text-foreground">{emulators.length}</b> emuladores
+        <h1 className="text-[42px] leading-none font-extrabold tracking-[-0.03em]">Emuladores</h1>
+        <p className="mt-2.5 text-[13px] font-medium tracking-[-0.01em] text-muted-foreground">
+          <b className="font-bold text-foreground tabular-nums">{emulators.length}</b> emuladores
           {installedCount > 0 ? (
             <>
               {" · "}
-              <b className="text-emerald-400">{installedCount}</b>{" "}
+              <b className="font-bold text-emerald-400 tabular-nums">{installedCount}</b>{" "}
               {installedCount === 1 ? "instalado" : "instalados"}
             </>
           ) : null}
         </p>
-        <div className="relative mt-4">
+        <div className="relative mt-5">
           <label htmlFor="emu-search" className="sr-only">
             Buscar emulador ou console
           </label>
@@ -70,7 +70,7 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar emulador ou console"
-            className="h-11 w-full rounded-xl bg-card pr-3 pl-10 text-sm placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:outline-none"
+            className="h-11 w-full rounded-xl bg-card pr-3 pl-10 text-sm font-medium tracking-[-0.01em] placeholder:font-normal placeholder:text-muted-foreground/70 focus:ring-2 focus:ring-ring focus:outline-none"
           />
         </div>
         <EmulatorGrid

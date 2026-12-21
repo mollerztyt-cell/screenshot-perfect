@@ -70,10 +70,10 @@ export function EmulatorHero({
               className="size-20 rounded-2xl bg-black/30 object-contain p-1.5 shadow-2xl"
               onError={() => setFailedFor(emulator.id)}
             />
-            <h2 className="text-6xl font-black tracking-tight text-balance">{emulator.name}</h2>
+            <h2 className="text-5xl font-extrabold tracking-[-0.03em] xl:text-[56px] text-balance">{emulator.name}</h2>
           </div>
         ) : (
-          <h2 className="text-6xl font-black tracking-tight text-balance">{emulator.name}</h2>
+          <h2 className="text-5xl font-extrabold tracking-[-0.03em] xl:text-[56px] text-balance">{emulator.name}</h2>
         )}
         {showLogo ? <h2 className="sr-only">{emulator.name}</h2> : null}
 
@@ -82,21 +82,21 @@ export function EmulatorHero({
             <ToastButton
               message={windowsOnly}
               description={`Abrir o ${emulator.name} pelo Vyron chega com o app Windows.`}
-              className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-black transition hover:opacity-90"
+              className="rounded-xl bg-white px-6 py-3 text-sm font-semibold tracking-tight text-black transition hover:opacity-90"
             >
               Abrir o {emulator.name}
             </ToastButton>
             <ToastButton
               message={windowsOnly}
               description="A pasta do emulador abre pelo app Windows."
-              className="rounded-xl bg-white/15 px-6 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/25"
+              className="rounded-xl bg-white/15 px-6 py-3 text-sm font-semibold tracking-tight text-white backdrop-blur transition hover:bg-white/25"
             >
               Abrir pasta
             </ToastButton>
             <ToastButton
               message={windowsOnly}
               description={`Desinstalar o ${emulator.name} pelo Vyron chega com o app Windows.`}
-              className="rounded-xl px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+              className="rounded-xl px-4 py-3 text-sm font-semibold tracking-tight text-white transition hover:bg-white/10"
             >
               Desinstalar
             </ToastButton>
@@ -106,14 +106,14 @@ export function EmulatorHero({
             <ToastButton
               message={windowsOnly}
               description={`Instalar o ${emulator.name} pelo Vyron chega com o app Windows.`}
-              className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-black transition hover:opacity-90"
+              className="rounded-xl bg-white px-6 py-3 text-sm font-semibold tracking-tight text-black transition hover:opacity-90"
             >
               Instalar
             </ToastButton>
-            <span className="rounded-xl bg-white/10 px-4 py-3 text-sm font-bold text-white/80">
+            <span className="rounded-xl bg-white/10 px-4 py-3 text-sm font-semibold tracking-tight text-white/80 tabular-nums">
               {emulator.size}
             </span>
-            <p className="w-full max-w-sm text-xs leading-relaxed text-foreground/80">
+            <p className="w-full max-w-sm text-[13px] leading-relaxed font-normal text-foreground/75">
               Não precisa instalar antes: ele é baixado sozinho na primeira vez que você abre um
               jogo que precisa dele.
             </p>
