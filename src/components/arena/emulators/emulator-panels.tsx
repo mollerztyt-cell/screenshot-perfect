@@ -39,7 +39,7 @@ function Segmented({
             "flex-1 rounded-lg px-3 py-2.5 text-sm font-bold whitespace-nowrap transition",
             o.id === value
               ? "bg-primary text-primary-foreground"
-              : "text-muted-foreground hover:text-foreground",
+              : "text-muted-foreground/40 hover:text-muted-foreground",
           )}
         >
           {o.label}
@@ -64,7 +64,7 @@ function SettingValue({ setting }: { setting: EmulatorSetting }) {
       className={cn(
         "font-bold",
         tone === "accent" && "text-primary",
-        tone === "off" && "font-medium text-muted-foreground",
+        tone === "off" && "font-medium text-muted-foreground/40",
       )}
     >
       {setting.value}
@@ -103,7 +103,7 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
             key={s.label}
             className="flex items-center justify-between gap-4 border-b border-border py-3 last:border-b-0"
           >
-            <dt>{s.label}</dt>
+            <dt className={cn(s.tone === "off" && "text-muted-foreground/40")}>{s.label}</dt>
             <SettingValue setting={s} />
           </div>
         ))}
@@ -144,7 +144,7 @@ function AdjustmentRow({
 }) {
   return (
     <div className="flex flex-col gap-3 border-b border-border py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-      <div className="min-w-0">
+      <div className={cn("min-w-0 transition-opacity", value === "off" && "opacity-40")}>
         <p className="text-sm font-bold">{label}</p>
         <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
           {description}
