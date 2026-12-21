@@ -13,7 +13,7 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
     >
       <Image
         onError={(e) => {
-          e.currentTarget.hidden = true;
+          e.currentTarget.style.display = "none";
         }}
         key={`art-${emulator.id}`}
         src={emulator.art ?? `/images/emulators/hero-${emulator.id}.png`}
@@ -50,7 +50,7 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
               height={80}
               className="size-20 rounded-2xl bg-black/30 object-contain p-1.5 shadow-2xl"
               onError={(e) => {
-                e.currentTarget.hidden = true;
+                e.currentTarget.style.display = "none";
               }}
             />
             <h2 className="text-6xl font-black tracking-tight text-balance">{emulator.name}</h2>

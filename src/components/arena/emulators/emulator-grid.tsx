@@ -1,4 +1,5 @@
 import Image from "@/components/arena/image";
+import { Gamepad2 } from "lucide-react";
 import type { Emulator } from "@/lib/emulators";
 import { cn } from "@/lib/utils";
 
@@ -40,8 +41,8 @@ export function EmulatorGrid({ items, selectedId, onSelect }: Props) {
                     background: `radial-gradient(circle at 50% 32%, ${emu.heroColor} 0%, #000 135%)`,
                   }}
                 >
-                  <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-lg font-black ring-1 ring-white/20">
-                    {emu.consoles[0]?.name.slice(0, 2).toUpperCase()}
+                  <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
+                    <Gamepad2 className="size-7 text-white/80" aria-hidden="true" />
                   </span>
                   <span className="text-sm font-black text-balance">{emu.name}</span>
                   <span className="text-[10px] font-semibold tracking-wide text-white/60 uppercase">
@@ -50,7 +51,7 @@ export function EmulatorGrid({ items, selectedId, onSelect }: Props) {
                 </span>
                 <Image
                   onError={(e) => {
-                    e.currentTarget.hidden = true;
+                    e.currentTarget.style.display = "none";
                   }}
                   src={emu.art ?? `/images/emulators/cover-${emu.id}.png`}
                   alt=""

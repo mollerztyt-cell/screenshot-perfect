@@ -165,7 +165,7 @@ export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
             <span className="hidden text-center text-sm font-bold">{c.name}</span>
             <Image
               onError={(e) => {
-                e.currentTarget.hidden = true;
+                e.currentTarget.style.display = "none";
                 e.currentTarget.previousElementSibling?.classList.remove("hidden");
               }}
               src={`/images/emulators/console-${c.id}.png`}
