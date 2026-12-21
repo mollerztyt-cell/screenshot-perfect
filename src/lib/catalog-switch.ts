@@ -65,10 +65,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-legend-of-zelda-links-awakening",
   "title": "The Legend of Zelda: Link's Awakening (2019)",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/1bb/1bb38f1354db6596ccd6bdcb4a7f6cbc.jpg",
+  "cover": "https://images.launchbox-app.com/r2_aab40d47-494e-4f8d-a63f-bc435fd37f2d.PNG",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 11.9,
   "spec": {
@@ -10137,7 +10137,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "resident-evil-2002",
   "title": "Resident Evil (2002)",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/d24/d24ceb45b267f4b69b5d51c36c9a46db.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6bo0.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true,
@@ -11349,7 +11349,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "turok-2-seeds-of-evil",
   "title": "Turok 2: Seeds of Evil",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/4cf/4cf1e2b4cd701605225fb443d5e84f77.jpg",
+  "cover": "https://images.launchbox-app.com/r2_f51912b7-f1f9-465e-a795-8389770fcffb.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true,
@@ -11394,7 +11394,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-legend-of-zelda-majoras-mask",
   "title": "The Legend of Zelda: Majora's Mask",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/b3c/b3c209cd49aae8a469a59b79b54dc599.jpg",
+  "cover": "https://images.launchbox-app.com/659d1442-a40c-4afb-861f-abcd58e75192.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true,
@@ -13991,10 +13991,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "doom-64",
   "title": "Doom 64",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/f7a/f7a19f45bbe8dfb2960ce167ad879d3e.jpg",
+  "cover": "https://s.pacn.ws/1/p/10o/doom-64--660341.7.jpg?v=rxzcmq&width=800",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 7.9,
   "spec": {
@@ -15584,10 +15584,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "hook",
   "title": "Hook",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/2f2/2f2bca9ccd1d666e14f9f0554c42fb80.jpg",
+  "cover": "https://images.launchbox-app.com/47752bdc-65f4-4e1f-84db-396007d16997.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.2,
   "spec": {
@@ -17016,10 +17016,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "shadowgate",
   "title": "Shadowgate",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/e29/e29ab7e5817eb271dd1ca54f31e7d9ec.jpeg",
+  "cover": "https://images.launchbox-app.com/64ddafa6-b879-473d-b064-5e79bdd065a5.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -20322,10 +20322,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "pirate-pop-plus",
   "title": "Pirate Pop Plus",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/202/202a1cb855e89685741ba75ef9b40c35.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co27nw.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -20803,7 +20803,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "star-wars-episode-i-racer-2",
   "title": "STAR WARS Episode I Racer",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/150/1501efb43366d2d1c712432fb796333d.jpg",
+  "cover": "https://store-images.s-microsoft.com/image/apps.37631.13546926301175099.55af85eb-b63f-46c5-b2bf-ea74e3427ee9.a50d0b52-b891-4b2d-88b0-60a2c81d01b0?q=90&w=540&h=810&mode=crop&format=jpg&background=%230078D7",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true,
@@ -21539,10 +21539,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "pokemon-snap",
   "title": "Pokémon Snap",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/ec4/ec4be61f0f41cf1d138501330a1b54ee.jpg",
+  "cover": "https://images.launchbox-app.com/07ba2adf-be34-4018-bde5-76d7839f50d0.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "medio",
   "sizeGb": 2.8,
   "spec": {
@@ -25887,7 +25887,7 @@ export const switchCatalog: Game[] = [
  {
   "id": "shovel-knight-specter-of-torment",
   "title": "Shovel Knight: Specter of Torment",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/74f/74fa557d473ce29a1891fb1ff7641d1e.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2gsu.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
   "showTitle": true,
@@ -29442,10 +29442,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "overboard-4",
   "title": "Overboard! (2021)",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/f0e/f0e162179589342f4ea5a239b8841d77.jpg",
+  "cover": "https://cdn2.steamgriddb.com/thumb/1f051e234dbfbaf090589f1f4128870b.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.2,
   "spec": {
