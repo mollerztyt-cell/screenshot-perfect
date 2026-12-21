@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/loja")({
   validateSearch: (search: Record<string, unknown>): { produto?: "comfort" } =>
-    search.produto === "comfort" ? { produto: "comfort" } : {},
+    search["produto"] === "comfort" ? { produto: "comfort" } : {},
   component: LojaPage,
   head: () =>
     pageHead("Loja", "Conheça Expansões, Comfort, Mobile e licenças adicionais do Vyron."),

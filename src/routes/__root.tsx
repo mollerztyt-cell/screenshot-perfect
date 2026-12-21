@@ -139,7 +139,7 @@ function GlobalControllerNotice() {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation({ select: (location) => location.pathname });
-  const standaloneComfort = useLocation({ select: (location) => location.pathname === "/loja" && (location.search as Record<string, unknown>).produto === "comfort" });
+  const standaloneComfort = useLocation({ select: (location) => location.pathname === "/loja" && (location.search as Record<string, unknown>)["produto"] === "comfort" });
 
   return (
     <QueryClientProvider client={queryClient}>

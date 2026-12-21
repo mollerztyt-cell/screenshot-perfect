@@ -5,7 +5,7 @@ import type { Game } from "./data";
 // a partir da geração do console, de forma determinística.
 export type CatalogTier = "gen9" | "gen8" | "gen7" | "gen6" | "gen5" | "handheld" | "retro16" | "retro8" | "arcade";
 
-const pools: Record<string, { cpu: string[]; gpu: string[]; ram: string[]; size: [number, number] }> = {
+const pools: Record<CatalogTier, { cpu: string[]; gpu: string[]; ram: string[]; size: [number, number] }> = {
   gen9: {
     cpu: ["AMD Ryzen 7 7700 (8 núcleos)", "Intel Core i7-12700 (12 núcleos)", "AMD Ryzen 7 7800X3D (8 núcleos)", "Intel Core i5-13600K (14 núcleos)", "AMD Ryzen 9 7900 (12 núcleos)", "Intel Core i7-13700F (16 núcleos)"],
     gpu: ["NVIDIA GeForce RTX 4070 (12 GB)", "AMD Radeon RX 7800 XT (16 GB)", "NVIDIA GeForce RTX 4060 Ti (8 GB)", "AMD Radeon RX 7700 XT (12 GB)", "NVIDIA GeForce RTX 3080 (10 GB)", "AMD Radeon RX 6800 XT (16 GB)"],
@@ -78,8 +78,9 @@ export function mkCatalog(rows: [string, string, boolean?, number?][], platform:
     const sizeGb = Math.round((lo + ((h >> 8) % 1000) / 1000 * (hi - lo)) * 100) / 100;
     return {
       id: platform.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + i + "-" + h.toString(36),
-      title, cover, platform, badge: "Stars Pack" as const, showTitle: rowShowTitle ?? showTitle, cropTop, weight, sizeGb,
-      spec: { cpu: pool.cpu[h % pool.cpu.length], gpu: pool.gpu[(h >> 4) % pool.gpu.length], ram: pool.ram[(h >> 9) % pool.ram.length] },
+      title, cover, platform, badge: "Stars Pack" as const, showTitle: rowShowTitle ?? showTitle, weight, sizeGb,
+      ...(cropTop === undefined ? {} : { cropTop }),
+      spec: { cpu: pool.cpu[h % pool.cpu.length] ?? "", gpu: pool.gpu[(h >> 4) % pool.gpu.length] ?? "", ram: pool.ram[(h >> 9) % pool.ram.length] ?? "" },
     };
   });
 }
