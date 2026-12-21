@@ -20,6 +20,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
 import { currentUser } from "@/lib/data";
+import { DOWNLOAD_TOTAL_MB, useDownload } from "@/lib/download-store";
 import { cn } from "@/lib/utils";
 
 type RoutePath =
@@ -63,6 +64,11 @@ const systemNav: NavItem[] = [
 
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon;
+  const download = useDownload();
+  const downloadPct =
+    item.href === "/downloads" && download.active
+      ? Math.floor((download.downloadedMb / DOWNLOAD_TOTAL_MB) * 100)
+      : null;
   const [pressed, setPressed] = useState(false);
   const releaseFrame = useRef<number | null>(null);
   const releaseTimer = useRef<number | null>(null);
@@ -96,7 +102,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       data-pressed={pressed ? "true" : undefined}
       onClick={flashPress}
       className={cn(
-        "relative flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary border px-2.5 py-2 text-sm font-semibold whitespace-nowrap",
+        "relative flex items-center gap-2 overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary border px-2.5 py-2 text-sm font-semibold whitespace-nowrap",
         active
           ? "border-primary bg-sidebar-accent text-sidebar-accent-foreground"
           : "border-transparent text-sidebar-foreground hover:bg-secondary hover:text-foreground",
@@ -121,6 +127,18 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
         <span className="rounded-full bg-gold px-2 py-1 text-[10px] leading-none font-bold tracking-wide text-background">
           BETA
         </span>
+      )}
+      {downloadPct !== null && (
+        <>
+          <span className="text-xs font-bold text-violet-300 tabular-nums">
+            {downloadPct}%
+          </span>
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 h-[3px] bg-violet-500 transition-[width] duration-1000 ease-linear"
+            style={{ width: `${downloadPct}%` }}
+          />
+        </>
       )}
     </Link>
   );

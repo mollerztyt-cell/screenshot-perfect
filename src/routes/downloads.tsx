@@ -5,14 +5,16 @@ export const Route = createFileRoute("/downloads")({
   head: () => pageHead("Downloads", "Acompanhe os downloads dos seus jogos no Vyron Launcher."),
 });
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import { ChevronUp, FolderOpen, Inbox, Pause, Play, X } from "lucide-react";
 import { EmptyState } from "@/components/arena/empty-state";
-
-const TOTAL_MB = 4198; // 4,1 GB
-const START_MB = 192.6;
-const COVER =
-  "https://images.launchbox-app.com/r2_2621fdea-720f-4ef0-81a5-ee7cd8b03f38.png";
+import {
+  DOWNLOAD_COVER,
+  DOWNLOAD_TOTAL_MB,
+  cancelDownload,
+  toggleDownloadPaused,
+  useDownload,
+} from "@/lib/download-store";
 
 function fmt(n: number, digits = 1) {
   return n.toFixed(digits).replace(".", ",");
@@ -28,35 +30,11 @@ function fmtEta(seconds: number) {
 }
 
 function DownloadsPage() {
-  const [active, setActive] = useState(true);
-  const [paused, setPaused] = useState(false);
-  const [downloaded, setDownloaded] = useState(START_MB);
-  const [history, setHistory] = useState<number[]>(() =>
-    Array.from({ length: 39 }, (_, i) => {
-      const t = i / 38;
-      return Math.max(0, 44 * Math.min(1, t * 6) + Math.sin(t * 9) * 7 - t * 2 + (i > 30 ? 4 : 0));
-    }),
-  );
-  const speedRef = useRef(48);
-
-  useEffect(() => {
-    if (!active || paused) return;
-    const id = setInterval(() => {
-      // velocidade varia suavemente em torno de ~45 Mbps
-      speedRef.current = Math.min(
-        58,
-        Math.max(18, speedRef.current + (Math.random() - 0.48) * 6),
-      );
-      const mbps = speedRef.current;
-      setHistory((h) => [...h.slice(-59), mbps]);
-      setDownloaded((d) => Math.min(TOTAL_MB, d + mbps / 8));
-    }, 1000);
-    return () => clearInterval(id);
-  }, [active, paused]);
+  const { active, paused, downloadedMb: downloaded, history } = useDownload();
 
   const speed = paused ? 0 : history[history.length - 1] ?? 0;
-  const pct = (downloaded / TOTAL_MB) * 100;
-  const eta = speed > 0 ? ((TOTAL_MB - downloaded) * 8) / speed : Infinity;
+  const pct = (downloaded / DOWNLOAD_TOTAL_MB) * 100;
+  const eta = speed > 0 ? ((DOWNLOAD_TOTAL_MB - downloaded) * 8) / speed : Infinity;
   const stats = useMemo(() => {
     const vals = history.filter((v) => v > 0);
     return {
@@ -71,11 +49,13 @@ function DownloadsPage() {
     const h = 220;
     const maxY = 80;
     const pts = history.map((v, i) => [
-      (i / Math.max(1, history.length - 1)) * w,
+      34 + (i / Math.max(1, history.length - 1)) * (w - 42),
       h - (v / maxY) * (h - 16) - 4,
     ]);
-    const line = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
-    return { line, area: `${line} L${w},${h} L0,${h} Z`, last: pts[pts.length - 1] };
+    const line = pts
+      .map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`)
+      .join(" ");
+    return { line, area: `${line} L${w - 8},${h} L34,${h} Z`, last: pts[pts.length - 1] };
   }, [history]);
 
   if (!active) {
@@ -93,58 +73,72 @@ function DownloadsPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <div className="flex flex-1 gap-0">
-        <main className="min-w-0 flex-1 px-6 pt-16 lg:px-10">
-          {/* Hero */}
-          <div className="flex flex-wrap items-end gap-6">
+      <div className="flex flex-1">
+        <main className="min-w-0 flex-1">
+          {/* Hero com brilho desfocado da capa atrás do título */}
+          <section className="relative overflow-hidden px-6 lg:px-10">
             <img
-              src={COVER}
-              alt="Resident Evil 4"
-              className="h-44 w-auto rounded-xl object-cover shadow-2xl"
+              src={DOWNLOAD_COVER}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full scale-150 object-cover object-[70%_20%] opacity-45 blur-3xl saturate-150"
             />
-            <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-bold tracking-[0.2em] text-violet-300">
-                PLAYSTATION 2
-              </p>
-              <h1 className="mt-1 text-4xl font-extrabold tracking-tight text-white lg:text-5xl">
-                Resident Evil 4 (Dublado) (BR)
-              </h1>
-              <div className="mt-5 flex flex-wrap items-center gap-5">
-                <button
-                  onClick={() => setPaused((p) => !p)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-5 py-2.5 text-sm font-bold text-white shadow-[0_0_24px_rgba(139,92,246,0.55)] transition hover:bg-violet-400"
-                >
-                  {paused ? <Play size={16} /> : <Pause size={16} />}
-                  {paused ? "Continuar" : "Pausar"}
-                </button>
-                <div>
-                  <p className="text-[11px] font-semibold tracking-widest text-zinc-400">
-                    TERMINA EM{" "}
-                    <span className="ml-1 text-xl font-extrabold tracking-normal text-white">
-                      {paused ? "pausado" : fmtEta(eta)}
-                    </span>
-                  </p>
-                  <p className="text-xs text-zinc-400">
-                    {fmtSize(downloaded)} de {fmtSize(TOTAL_MB)} · {fmt(pct)}%
-                  </p>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_78%_0%,rgba(96,140,255,0.28),transparent_60%),radial-gradient(50%_80%_at_30%_10%,rgba(139,92,246,0.22),transparent_65%),linear-gradient(to_bottom,rgba(5,5,8,0.25),rgba(5,5,8,0.72)_62%,#050508)]"
+            />
+            <div className="relative flex min-h-[430px] flex-wrap items-end gap-6 pb-10 pt-24">
+              <div className="h-[168px] w-[112px] shrink-0 overflow-hidden rounded-lg shadow-2xl">
+                <img
+                  src={DOWNLOAD_COVER}
+                  alt="Resident Evil 4"
+                  className="h-full w-full scale-[1.24] object-cover object-[50%_40%]"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-bold tracking-[0.2em] text-violet-300">
+                  PLAYSTATION 2
+                </p>
+                <h1 className="mt-1.5 text-4xl font-extrabold tracking-tight text-white lg:text-[40px] lg:leading-[1.05]">
+                  Resident Evil 4 (Dublado) (BR)
+                </h1>
+                <div className="mt-6 flex flex-wrap items-center gap-6">
+                  <button
+                    onClick={toggleDownloadPaused}
+                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-violet-500 px-6 text-sm font-bold text-white shadow-[0_0_24px_rgba(139,92,246,0.55)] transition hover:bg-violet-400"
+                  >
+                    {paused ? <Play size={16} /> : <Pause size={16} />}
+                    {paused ? "Continuar" : "Pausar"}
+                  </button>
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-widest text-zinc-400">
+                      TERMINA EM{" "}
+                      <span className="ml-1 text-xl font-extrabold tracking-normal text-white">
+                        {paused ? "pausado" : fmtEta(eta)}
+                      </span>
+                    </p>
+                    <p className="mt-0.5 text-xs text-zinc-400">
+                      {fmtSize(downloaded)} de {fmtSize(DOWNLOAD_TOTAL_MB)} · {fmt(pct, 0)}%
+                    </p>
+                  </div>
                 </div>
               </div>
+              <div className="flex flex-col gap-2.5">
+                <button
+                  onClick={cancelDownload}
+                  className="inline-flex h-11 w-[168px] items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-4 text-sm font-semibold text-zinc-200 backdrop-blur transition hover:bg-white/5"
+                >
+                  <X size={15} /> Cancelar
+                </button>
+                <button className="inline-flex h-11 w-[168px] items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-4 text-sm font-semibold text-zinc-200 backdrop-blur transition hover:bg-white/5">
+                  <FolderOpen size={15} /> Abrir pasta
+                </button>
+              </div>
             </div>
-            <div className="flex flex-col gap-2">
-              <button
-                onClick={() => setActive(false)}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-zinc-200 transition hover:bg-white/5"
-              >
-                <X size={15} /> Cancelar
-              </button>
-              <button className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-zinc-200 transition hover:bg-white/5">
-                <FolderOpen size={15} /> Abrir pasta
-              </button>
-            </div>
-          </div>
+          </section>
 
-          {/* Barra de progresso fina */}
-          <div className="mt-10 h-[3px] w-full overflow-hidden rounded bg-white/10">
+          {/* Barra de progresso fina, de ponta a ponta */}
+          <div className="h-[3px] w-full overflow-hidden bg-white/10">
             <div
               className="h-full bg-violet-500 transition-[width] duration-1000 ease-linear"
               style={{ width: `${pct}%` }}
@@ -152,72 +146,104 @@ function DownloadsPage() {
           </div>
 
           {/* Velocidade */}
-          <section className="mt-6 rounded-2xl border border-white/5 bg-zinc-950/70 p-6">
+          <section className="mx-6 mt-7 rounded-2xl border border-white/5 bg-zinc-950/70 p-6 lg:mx-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-[11px] font-bold tracking-[0.2em] text-zinc-400">
                   VELOCIDADE
                 </p>
-                <p className="mt-1 text-3xl font-extrabold text-white">
+                <p className="mt-1 text-[28px] font-extrabold leading-none text-white">
                   {Math.round(speed)} Mbps{" "}
-                  <span className="text-sm font-medium text-violet-300">Agora</span>
+                  <span className="text-[13px] font-medium text-violet-300">Agora</span>
                 </p>
               </div>
-              <div className="flex gap-8 text-right">
-                {[
-                  ["MÉDIA", stats.avg, "text-white"],
-                  ["MÍNIMA", stats.min, "text-white"],
-                  ["MÁXIMA", stats.max, "text-violet-300"],
-                ].map(([label, value, cls]) => (
-                  <div key={label as string}>
+              <div className="flex gap-9 text-right">
+                {(
+                  [
+                    ["MÉDIA", stats.avg, "text-white"],
+                    ["MÍNIMA", stats.min, "text-white"],
+                    ["MÁXIMA", stats.max, "text-violet-300"],
+                  ] as const
+                ).map(([label, value, cls]) => (
+                  <div key={label}>
                     <p className="text-[10px] font-bold tracking-widest text-zinc-500">
                       {label}
                     </p>
-                    <p className={`text-sm font-bold ${cls}`}>
-                      {Math.round(value as number)} Mbps
+                    <p className={`mt-0.5 text-sm font-bold ${cls}`}>
+                      {Math.round(value)} Mbps
                     </p>
                   </div>
                 ))}
               </div>
             </div>
-            <svg viewBox="0 0 1000 220" className="mt-4 h-44 w-full" preserveAspectRatio="none">
+            <svg viewBox="0 0 1000 220" className="mt-5 h-44 w-full" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="dl-speed-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="rgba(167,139,250,0.38)" />
+                  <stop offset="100%" stopColor="rgba(139,92,246,0.05)" />
+                </linearGradient>
+                <filter id="dl-speed-glow" x="-20%" y="-40%" width="140%" height="180%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
               {[0, 20, 40, 60, 80].map((v) => (
                 <g key={v}>
                   <line
-                    x1="0"
+                    x1="34"
                     x2="1000"
                     y1={220 - (v / 80) * 204 - 4}
                     y2={220 - (v / 80) * 204 - 4}
                     stroke="rgba(255,255,255,0.06)"
                   />
-                  <text x="2" y={220 - (v / 80) * 204 - 8} fill="#71717a" fontSize="11">
+                  <text x="0" y={220 - (v / 80) * 204} fill="#71717a" fontSize="11">
                     {v}
                   </text>
                 </g>
               ))}
-              <path d={chart.area} fill="rgba(139,92,246,0.22)" />
+              {/* Linha tracejada da média */}
+              <line
+                x1="34"
+                x2="1000"
+                y1={220 - (stats.avg / 80) * 204 - 4}
+                y2={220 - (stats.avg / 80) * 204 - 4}
+                stroke="rgba(255,255,255,0.22)"
+                strokeDasharray="3 5"
+              />
+              <path d={chart.area} fill="url(#dl-speed-fill)" />
               <path
                 d={chart.line}
                 fill="none"
                 stroke="#a78bfa"
-                strokeWidth="2.5"
+                strokeWidth="2"
                 strokeLinejoin="round"
+                strokeLinecap="round"
+                filter="url(#dl-speed-glow)"
+                vectorEffect="non-scaling-stroke"
               />
               {chart.last && (
-                <circle cx={chart.last[0]} cy={chart.last[1]} r="5" fill="#c4b5fd" />
+                <>
+                  <circle cx={chart.last[0]} cy={chart.last[1]} r="9" fill="rgba(196,181,253,0.35)" />
+                  <circle cx={chart.last[0]} cy={chart.last[1]} r="4" fill="#ede9fe" />
+                </>
               )}
             </svg>
-            <div className="mt-1 flex justify-between text-[11px] text-zinc-500">
-              <span>{history.length - 1}s atrás</span>
-              <span>agora</span>
+            <div className="relative mt-1 h-4 text-[11px] text-zinc-500">
+              <span className="absolute left-8">1m 30s atrás</span>
+              <span className="absolute left-[36%]">1m atrás</span>
+              <span className="absolute left-[66%]">30s atrás</span>
+              <span className="absolute right-0">agora</span>
             </div>
           </section>
         </main>
 
         {/* Fila */}
-        <aside className="hidden w-72 shrink-0 border-l border-white/5 px-6 pt-8 xl:block">
+        <aside className="hidden w-[300px] shrink-0 border-l border-white/5 px-7 pt-10 xl:block">
           <h2 className="text-xl font-extrabold text-white">Downloads</h2>
-          <p className="mt-5 flex items-center gap-2 text-[11px] font-bold tracking-widest text-zinc-400">
+          <p className="mt-6 flex items-center gap-2 text-[11px] font-bold tracking-widest text-zinc-400">
             NA FILA
             <span className="rounded-md bg-violet-500/20 px-1.5 py-0.5 text-violet-300">0</span>
           </p>
@@ -226,7 +252,7 @@ function DownloadsPage() {
       </div>
 
       {/* Barra inferior */}
-      <footer className="relative mt-8 flex items-center justify-between border-t border-white/5 px-6 py-3 text-xs text-zinc-400 lg:px-10">
+      <footer className="relative mt-10 flex items-center justify-between border-t border-white/5 px-6 py-3 text-xs text-zinc-400 lg:px-10">
         <div
           className="absolute left-0 top-0 h-[2px] bg-violet-500 transition-[width] duration-1000 ease-linear"
           style={{ width: `${pct}%` }}
@@ -234,7 +260,7 @@ function DownloadsPage() {
         <p>
           <span className="font-bold text-white">Resident Evil 4 (Dublado) (BR)</span>
           <span className="ml-3">{paused ? "pausado" : fmtEta(eta)}</span>
-          <span className="ml-3">faltam {fmtSize(TOTAL_MB - downloaded)}</span>
+          <span className="ml-3">faltam {fmtSize(DOWNLOAD_TOTAL_MB - downloaded)}</span>
           <span className="ml-3">{Math.round(speed)} Mbps</span>
         </p>
         <button className="inline-flex items-center gap-1 font-semibold text-zinc-300 hover:text-white">

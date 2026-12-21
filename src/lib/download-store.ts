@@ -1,0 +1,91 @@
+import { useSyncExternalStore } from "react";
+
+// Estado compartilhado do download ativo: a aba Downloads e a sidebar
+// (percentual + barrinha no item Downloads) leem daqui, então o download
+// continua progredindo mesmo fora da aba.
+export const DOWNLOAD_TOTAL_MB = 4198; // 4,1 GB
+export const DOWNLOAD_COVER =
+  "https://images.launchbox-app.com/r2_2621fdea-720f-4ef0-81a5-ee7cd8b03f38.png";
+
+export type DownloadState = {
+  active: boolean;
+  paused: boolean;
+  downloadedMb: number;
+  /** Velocidade (Mbps) dos últimos 90 segundos, 1 ponto por segundo. */
+  history: number[];
+};
+
+function seedHistory(): number[] {
+  // Curva inicial parecida com a referência: sobe, cai no meio, volta a subir,
+  // com variação fina ponto a ponto (gráfico serrilhado, não curva lisa).
+  return Array.from({ length: 91 }, (_, i) => {
+    const t = i / 90;
+    const base =
+      30 +
+      16 * Math.min(1, t * 5) -
+      13 * Math.exp(-Math.pow((t - 0.42) / 0.16, 2)) +
+      7 * Math.exp(-Math.pow((t - 0.78) / 0.18, 2)) -
+      3 * t;
+    const noise =
+      Math.sin(i * 2.7) * 1.6 + Math.sin(i * 7.3 + 1.7) * 1.1 + Math.sin(i * 13.1) * 0.7;
+    return Math.max(24, Math.min(56, base + noise));
+  });
+}
+
+let state: DownloadState = {
+  active: true,
+  paused: false,
+  downloadedMb: 192.6,
+  history: seedHistory(),
+};
+
+const listeners = new Set<() => void>();
+let timer: number | null = null;
+
+function emit() {
+  listeners.forEach((fn) => fn());
+}
+
+function tick() {
+  if (!state.active || state.paused) return;
+  const last = state.history[state.history.length - 1] ?? 44;
+  // Passeio aleatório com retorno à média: variação fina a cada segundo.
+  const next = Math.max(
+    27,
+    Math.min(57, last + (Math.random() - 0.5) * 5.5 + (44 - last) * 0.06),
+  );
+  state = {
+    ...state,
+    downloadedMb: Math.min(DOWNLOAD_TOTAL_MB, state.downloadedMb + next / 8),
+    history: [...state.history.slice(-90), next],
+  };
+  emit();
+}
+
+function subscribe(fn: () => void) {
+  listeners.add(fn);
+  if (timer === null && typeof window !== "undefined") {
+    timer = window.setInterval(tick, 1000);
+  }
+  return () => {
+    listeners.delete(fn);
+  };
+}
+
+export function useDownload(): DownloadState {
+  return useSyncExternalStore(
+    subscribe,
+    () => state,
+    () => state,
+  );
+}
+
+export function toggleDownloadPaused() {
+  state = { ...state, paused: !state.paused };
+  emit();
+}
+
+export function cancelDownload() {
+  state = { ...state, active: false, paused: false };
+  emit();
+}
