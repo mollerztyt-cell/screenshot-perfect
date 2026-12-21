@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Play, Gamepad2, LockKeyhole, Smartphone, Wifi } from "lucide-react";
+import { ArrowRight, Play, Gamepad2, LockKeyhole, MonitorPlay, Smartphone, Wifi } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
-import tutorialVideo from "@/assets/videos/tutorial-celular.mp4.asset.json";
 
 export const Route = createFileRoute("/celular")({
   component: CelularPage,
@@ -16,8 +15,8 @@ export const Route = createFileRoute("/celular")({
 
 const STEPS = [
   {
-    title: "Vyron Mobile no Android",
-    description: "Seus jogos de PC no Android.",
+    title: "Baixe o Vyron Mobile",
+    description: "No Android, leva 2 minutos.",
     icon: Smartphone,
   },
   {
@@ -46,13 +45,13 @@ function CelularPage() {
                 <Play className="ml-0.5 size-3.5 fill-current" strokeWidth={0} aria-hidden="true" />
               </span>
               <span>Tutorial</span>
-              <span className="text-xs font-medium text-muted-foreground">1m 46s</span>
+              <span className="text-xs font-medium text-muted-foreground">1m 45s</span>
             </button>
           </DialogTrigger>
           <DialogContent className="w-[calc(100%-2rem)] max-w-[1040px] gap-4 rounded-3xl border-white/10 bg-[#0c0c0e] p-4 sm:p-6">
-            <DialogTitle className="pr-8 text-xl font-bold">Como jogar no celular</DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">Tutorial do Vyron Launcher: instale o app e conecte o celular à sua rede.</DialogDescription>
-            <video controls autoPlay playsInline preload="metadata" className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black" src={tutorialVideo.url} onError={e=>{e.currentTarget.hidden=true;e.currentTarget.nextElementSibling?.classList.remove("hidden");}}/>
+            <DialogTitle className="pr-8 text-xl font-bold">Como jogar no celular <span className="ml-2 text-xs font-medium text-muted-foreground">Referência externa</span></DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">Vídeo do Arena Launcher. Os QR Codes e links exibidos pertencem ao Arena, não à Vyron.</DialogDescription>
+            <video controls autoPlay playsInline preload="metadata" className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black" src="/videos/tutorial-celular.mp4" onError={e=>{e.currentTarget.hidden=true;e.currentTarget.nextElementSibling?.classList.remove("hidden");}}/>
             <p className="hidden rounded-xl bg-white/5 p-5 text-sm text-muted-foreground">Vídeo temporariamente indisponível.</p>
           </DialogContent>
         </Dialog>
@@ -88,6 +87,10 @@ function CelularPage() {
                   />
                 </span>
               </Link>
+              <p className="inline-flex max-w-full items-center gap-1.5 px-1 text-xs leading-relaxed text-muted-foreground">
+                <MonitorPlay className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <span><strong className="font-semibold text-foreground">1080p · 60fps</strong> na sua rede, sem baixar nada no celular</span>
+              </p>
               <p
                 id="mobile-comfort-requirement"
                 className="inline-flex max-w-full items-center gap-1.5 px-1 text-xs leading-relaxed text-muted-foreground"
