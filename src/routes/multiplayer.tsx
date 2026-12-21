@@ -349,7 +349,7 @@ function Segmented<T extends string | number>({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className="flex rounded-[10px] border border-white/5 bg-black/50 p-1"
+      className="flex rounded-xl border border-white/[0.06] bg-black/60 p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -360,8 +360,10 @@ function Segmented<T extends string | number>({
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(option.value)}
-            className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold transition ${
-              selected ? "bg-white/10 text-white" : "text-white/35 hover:text-white/60"
+            className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[9px] text-sm font-semibold tracking-[-0.01em] transition-all duration-200 ${
+              selected
+                ? "bg-white/[0.12] text-white shadow-[0_2px_10px_rgb(0_0_0/0.45),inset_0_1px_0_rgb(255_255_255/0.12)]"
+                : "text-white/30 hover:bg-white/[0.04] hover:text-white/65"
             }`}
           >
             {option.label}
@@ -423,25 +425,34 @@ function CreateRoomModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Abrir sala"
     >
       <div
-        className="flex max-h-[92dvh] w-full max-w-[980px] flex-col overflow-y-auto rounded-2xl border border-white/10 bg-[#101013] p-6 shadow-2xl sm:p-8"
+        className="rise-in relative flex max-h-[92dvh] w-full max-w-[980px] flex-col overflow-y-auto rounded-[24px] border border-white/[0.09] bg-[linear-gradient(180deg,#14141a_0%,#0d0d11_55%,#0b0b0f_100%)] p-6 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.9),0_0_80px_-30px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.07)] sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4">
-          <h2 className="text-xl font-bold">Abrir sala</h2>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(ellipse_55%_100%_at_50%_0%,_color-mix(in_oklch,var(--color-primary)_22%,transparent)_0%,_transparent_75%)]"
+        />
+        <div className="relative flex items-start justify-between gap-4">
+          <div>
+            <h2 className="text-[22px] font-bold tracking-[-0.02em] text-white">Abrir sala</h2>
+            <p className="mt-1 text-[13px] font-medium text-white/40">
+              Seus amigos entram e jogam no seu PC, cada um com o controle dele.
+            </p>
+          </div>
           <button
             type="button"
             aria-label="Fechar"
             onClick={onClose}
-            className="text-white/40 transition hover:text-white"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.04] text-white/50 transition-all duration-200 hover:rotate-90 hover:bg-white/[0.09] hover:text-white"
           >
-            <X className="size-5" aria-hidden="true" />
+            <X className="size-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -453,12 +464,12 @@ function CreateRoomModal({
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={48}
-          className="mt-5 h-12 w-full rounded-xl border border-primary/70 bg-black/40 px-4 text-[15px] font-semibold text-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+          className="relative mt-6 h-[52px] w-full rounded-2xl border border-primary/60 bg-black/50 px-5 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_10%,transparent)] outline-none transition-all duration-200 placeholder:text-white/30 focus:border-primary focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_18%,transparent),0_10px_36px_-14px_var(--color-primary)]"
         />
 
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-[15px] font-bold">Qual jogo?</h3>
-          <div className="flex h-10 w-full max-w-[280px] items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-3">
+        <div className="relative mt-8 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-[15px] font-bold tracking-[-0.01em] text-white">Qual jogo?</h3>
+          <div className="flex h-10 w-full max-w-[280px] items-center gap-2 rounded-xl border border-white/[0.08] bg-black/50 px-3.5 transition-all duration-200 focus-within:border-white/25 focus-within:bg-black/70">
             <Search className="size-4 shrink-0 text-white/35" aria-hidden="true" />
             <input
               value={query}
@@ -486,21 +497,21 @@ function CreateRoomModal({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedId(game.id)}
-                  className="w-[118px] text-left"
+                  className="group w-[118px] text-left transition-transform duration-200 hover:-translate-y-1"
                 >
                   <Image
                     src={game.cover}
                     alt={`Capa de ${game.title}`}
                     width={118}
                     height={150}
-                    className={`h-[150px] w-[118px] rounded-lg object-cover transition ${
+                    className={`h-[150px] w-[118px] rounded-xl object-cover transition-all duration-200 ${
                       active
-                        ? "ring-2 ring-primary ring-offset-2 ring-offset-[#101013]"
-                        : "opacity-80 hover:opacity-100"
+                        ? "shadow-[0_16px_44px_-12px_var(--color-primary)] ring-2 ring-primary ring-offset-2 ring-offset-[#0d0d11]"
+                        : "opacity-55 saturate-[0.85] ring-1 ring-white/[0.07] group-hover:opacity-100 group-hover:saturate-100"
                     }`}
                   />
                   <span
-                    className={`mt-1.5 block truncate text-xs ${active ? "font-semibold text-white" : "text-white/55"}`}
+                    className={`mt-2 block truncate text-xs transition-colors duration-200 ${active ? "font-semibold text-white" : "text-white/40 group-hover:text-white/70"}`}
                   >
                     {game.title}
                   </span>
@@ -510,11 +521,11 @@ function CreateRoomModal({
           </div>
         )}
 
-        <div className="min-h-10 flex-1" />
+        <div className="min-h-12 flex-1" />
 
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl bg-white/[0.03] p-4">
-            <h3 className="mb-3 text-sm font-bold">Quem entra</h3>
+        <div className="relative grid gap-4 md:grid-cols-3">
+          <div className="rounded-[18px] border border-white/[0.06] bg-white/[0.025] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur transition-colors duration-200 hover:border-white/[0.1] hover:bg-white/[0.04]">
+            <h3 className="mb-3.5 text-[13px] font-bold tracking-[0.01em] text-white/90">Quem entra</h3>
             <Segmented
               ariaLabel="Quem entra"
               value={access}
@@ -538,64 +549,65 @@ function CreateRoomModal({
                 },
               ]}
             />
-            <p className="mt-3 text-xs leading-relaxed text-white/40">
+            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">
               {access === "code"
                 ? "Aparece na lista, mas só entra quem tiver o código."
                 : "Aparece na lista e qualquer um pode entrar."}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white/[0.03] p-4">
-            <h3 className="mb-3 text-sm font-bold">Jogadores</h3>
+          <div className="rounded-[18px] border border-white/[0.06] bg-white/[0.025] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur transition-colors duration-200 hover:border-white/[0.1] hover:bg-white/[0.04]">
+            <h3 className="mb-3.5 text-[13px] font-bold tracking-[0.01em] text-white/90">Jogadores</h3>
             <Segmented
               ariaLabel="Jogadores"
               value={players}
               onChange={setPlayers}
               options={[2, 3, 4].map((n) => ({ value: n, label: n }))}
             />
-            <p className="mt-3 text-xs leading-relaxed text-white/40">Contando com você.</p>
+            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">Contando com você.</p>
           </div>
 
-          <div className="rounded-2xl bg-white/[0.03] p-4">
-            <h3 className="mb-3 text-sm font-bold">Imagem</h3>
+          <div className="rounded-[18px] border border-white/[0.06] bg-white/[0.025] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur transition-colors duration-200 hover:border-white/[0.1] hover:bg-white/[0.04]">
+            <h3 className="mb-3.5 text-[13px] font-bold tracking-[0.01em] text-white/90">Imagem</h3>
             <Segmented
               ariaLabel="Imagem"
               value={image}
               onChange={setImage}
               options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))}
             />
-            <p className="mt-3 text-xs leading-relaxed text-white/40">{IMAGE_NOTES[image]}</p>
+            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">{IMAGE_NOTES[image]}</p>
           </div>
 
-          <div className="rounded-2xl bg-white/[0.03] p-4">
-            <h3 className="mb-3 text-sm font-bold">Quadros</h3>
+          <div className="rounded-[18px] border border-white/[0.06] bg-white/[0.025] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur transition-colors duration-200 hover:border-white/[0.1] hover:bg-white/[0.04]">
+            <h3 className="mb-3.5 text-[13px] font-bold tracking-[0.01em] text-white/90">Quadros</h3>
             <Segmented
               ariaLabel="Quadros por segundo"
               value={fps}
               onChange={setFps}
               options={[15, 30, 60].map((n) => ({ value: n, label: n }))}
             />
-            <p className="mt-3 text-xs leading-relaxed text-white/40">
+            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">
               Por segundo. Menos gasta menos internet.
             </p>
           </div>
         </div>
 
+        <div aria-hidden="true" className="relative mt-7 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <button
           type="button"
           onClick={create}
           disabled={!selected}
-          className={`mt-5 flex h-[52px] w-full items-center justify-center gap-2.5 rounded-xl text-base font-bold transition ${
+          className={`relative mt-6 flex h-[56px] w-full items-center justify-center gap-2.5 rounded-2xl text-base font-bold tracking-[-0.01em] transition-all duration-200 ${
             selected
-              ? "bg-primary text-primary-foreground shadow-[0_12px_40px_-8px_var(--color-primary)] hover:brightness-110"
-              : "cursor-not-allowed bg-white/[0.04] text-white/30"
+              ? "bg-[linear-gradient(180deg,color-mix(in_oklch,var(--color-primary)_88%,white)_0%,var(--color-primary)_55%)] text-primary-foreground shadow-[0_18px_50px_-12px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.35)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_22px_60px_-12px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.35)]"
+              : "cursor-not-allowed border border-white/[0.05] bg-white/[0.03] text-white/25"
           }`}
         >
           <Gamepad2 className="size-5" aria-hidden="true" />
           Abrir sala
         </button>
         {!selected && (
-          <p className="mt-2 text-center text-xs text-white/35">Escolha um jogo pra abrir a sala.</p>
+          <p className="relative mt-3 text-center text-xs font-medium text-white/32">Escolha um jogo pra abrir a sala.</p>
         )}
       </div>
     </div>
