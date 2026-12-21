@@ -73,14 +73,6 @@ const extraConsoles = {
 };
 const retroById = Object.fromEntries(retroConsoles.map((x) => [x.id, x]));
 
-
-const switchSettings: EmulatorSetting[] = [
-  { label: "Resolução", value: "1× · 720p" },
-  { label: "Anti-aliasing", value: "Desligado", tone: "off" },
-  { label: "Filtro anisotrópico", value: "4×", tone: "accent" },
-  { label: "Filtro de escala", value: "Bilinear" },
-];
-
 export const emulators: Emulator[] = [
   {
     id: "cemu",
@@ -239,7 +231,12 @@ export const emulators: Emulator[] = [
     heroColor: "#0a0b0d",
     logo: { width: 203, height: 82 },
     consoles: [consoles.switch],
-    settings: switchSettings,
+    settings: [
+      { label: "Resolução", value: "1× · 720p" },
+      { label: "Anti-aliasing", value: "Desligado", tone: "off" },
+      { label: "Filtro anisotrópico", value: "Padrão" },
+      { label: "Filtro de escala", value: "Bilinear" },
+    ],
     hasAdjustments: true,
   },
   {
@@ -249,7 +246,12 @@ export const emulators: Emulator[] = [
     heroColor: "#0a1317",
     logo: { width: 337, height: 84 },
     consoles: [consoles.switch],
-    settings: switchSettings,
+    settings: [
+      { label: "Resolução", value: "1× · 720p" },
+      { label: "Anti-aliasing", value: "Desligado", tone: "off" },
+      { label: "Filtro anisotrópico", value: "Automático" },
+      { label: "Filtro de escala", value: "Bilinear" },
+    ],
     choice: {
       label: "Renderizador",
       description: "O mais rápido na maioria das placas. Se o jogo fecha sozinho, use o OpenGL.",
@@ -264,7 +266,12 @@ export const emulators: Emulator[] = [
     heroColor: "#012a18",
     logo: { width: 270, height: 85 },
     consoles: [consoles.switch],
-    settings: switchSettings,
+    settings: [
+      { label: "Resolução", value: "1× · 720p" },
+      { label: "Anti-aliasing", value: "Desligado", tone: "off" },
+      { label: "Filtro anisotrópico", value: "Padrão" },
+      { label: "Filtro de escala", value: "Bilinear" },
+    ],
     hasAdjustments: true,
   },
   {
@@ -555,6 +562,267 @@ export const graphicsPresets = [
     description: "Você escolhe cada item. Começa igual ao nível que estava.",
   },
 ];
+
+const onOffOptions: string[] = ["Desligado", "Ligado"];
+
+/**
+ * Opções exatas do Personalizado de Gráficos por emulador e item, inspecionadas
+ * no Arena em 2026-12-21. `null` = item fixo, sem dropdown mesmo no
+ * Personalizado. Azahar corresponde ao Citra do Arena. Emuladores fora desta
+ * tabela mantêm o comportamento simples: Ligado/Desligado vira dropdown e o
+ * resto fica fixo, sem inventar opções.
+ */
+export const graphicsCustomOptions: Record<string, Record<string, string[] | null>> = {
+  cemu: {
+    Resolução: ["Nativa · 720p", "1080p", "1440p"],
+    "Filtro de escala": ["Bilinear", "Bicúbico"],
+  },
+  azahar: {
+    "Resolução interna": ["1× · 240p", "2× · 480p", "3× · 720p", "4× · 960p"],
+    "Suavização da tela": onOffOptions,
+    "Filtro de textura": null,
+  },
+  dolphin: {
+    "Resolução interna": ["1× · 528p", "2× · 720p", "3× · 1080p", "4× · 1440p"],
+    "Anti-aliasing (MSAA)": ["Desligado", "2×", "4×"],
+    "Filtro anisotrópico": ["Desligado", "2×", "4×", "16×"],
+    "Cor real (24 bits)": onOffOptions,
+    "Sem borrão de cópia": onOffOptions,
+    "Proporção da tela": null,
+    "Hack de widescreen": null,
+  },
+  duckstation: {
+    "Resolução interna": ["1× · 240p", "2× · 480p", "3× · 720p", "5× · 1200p", "6× · 1440p"],
+    "Anti-aliasing (MSAA)": ["Desligado", "2×", "4×"],
+    "Cor real (24 bits)": onOffOptions,
+    "Suavização de croma": onOffOptions,
+    "Geometria sem tremor (PGXP)": onOffOptions,
+    "Correção de textura (PGXP)": onOffOptions,
+    "Descarte de polígonos (PGXP)": onOffOptions,
+    "Filtro de textura": null,
+    "Proporção da tela": null,
+  },
+  pcsx2: {
+    "Resolução interna": ["1× · 448p", "2× · 896p", "3× · 1344p", "4× · 1792p"],
+    "Filtro anisotrópico": ["Desligado", "4×", "8×", "16×"],
+    "Patches de widescreen": onOffOptions,
+    "Nitidez (AMD CAS)": onOffOptions,
+    "Filtro de textura": null,
+    "Filtragem trilinear": null,
+    "Proporção da tela": null,
+    FXAA: null,
+    "Shader de TV": null,
+  },
+  ppsspp: {
+    "Resolução interna": ["1× · 272p", "2× · 544p", "3× · 816p", "4× · 1088p", "6× · 1632p"],
+    "Filtro anisotrópico": ["Desligado", "4×", "8×", "16×"],
+    "Texturas de alta resolução": onOffOptions,
+    "Filtro de textura": null,
+    "Pós-processamento": null,
+  },
+  retroarch: {
+    "Nintendo 64": ["240p", "480p", "960p", "1440p"],
+    "Dreamcast e Naomi": ["480p", "960p", "1440p", "1920p"],
+    "Nintendo DS": ["1×", "2×", "3×", "4×", "5×"],
+    "Filtro anisotrópico (Dreamcast)": ["Desligado", "4×", "8×", "16×"],
+    "3DO em alta resolução": onOffOptions,
+    "Suavização nos jogos 3D": onOffOptions,
+    "Pixel inteiro nos 2D": null,
+  },
+  rpcs3: {
+    Resolução: ["100% · 720p", "125% · 900p", "150% · 1080p", "200% · 1440p"],
+    "Filtro anisotrópico": ["Desligado", "4×", "8×", "16×"],
+    "Escala de saída": ["Bilinear", "AMD FSR"],
+  },
+  eden: {
+    Resolução: ["1× · 720p", "1,25× · 900p", "1,5× · 1080p"],
+    "Anti-aliasing": ["Desligado", "FXAA", "SMAA"],
+    "Filtro anisotrópico": ["Padrão", "4×", "8×", "16×"],
+    "Filtro de escala": ["Bilinear", "Nítido"],
+  },
+  ryujinx: {
+    Resolução: ["1× · 720p", "2× · 1440p"],
+    "Anti-aliasing": ["Desligado", "SMAA baixo", "SMAA alto"],
+    "Filtro anisotrópico": ["Automático", "4×", "16×"],
+    "Filtro de escala": ["Bilinear", "Área"],
+  },
+  sudachi: {
+    Resolução: ["1× · 720p", "1,5× · 1080p", "2× · 1440p"],
+    "Anti-aliasing": ["Desligado", "FXAA", "SMAA"],
+    "Filtro anisotrópico": ["Padrão", "4×", "8×", "16×"],
+    "Filtro de escala": null,
+  },
+  xemu: {
+    "Resolução interna": ["1× · 480p", "2× · 960p", "3× · 1440p", "4× · 1920p"],
+    "Proporção da tela": null,
+  },
+  xenia: {
+    Resolução: ["720p", "1440p"],
+  },
+};
+
+/**
+ * Valores do nível Alto inspecionados no Arena em 2026-12-21 (Cemu e Dolphin
+ * já estavam no Personalizado, nos mesmos valores). Itens fora da tabela
+ * mantêm o valor-base de `settings`. Baixo/Médio/Ultra também mantêm o
+ * valor-base, exceto o PCSX2, que já tinha tabela própria por nível.
+ */
+export const graphicsAltoValues: Record<string, Record<string, string>> = {
+  cemu: { Resolução: "1440p", "Filtro de escala": "Bicúbico" },
+  azahar: { "Resolução interna": "3× · 720p", "Suavização da tela": "Ligado" },
+  dolphin: {
+    "Resolução interna": "3× · 1080p",
+    "Anti-aliasing (MSAA)": "2×",
+    "Filtro anisotrópico": "16×",
+  },
+  duckstation: {
+    "Resolução interna": "5× · 1200p",
+    "Anti-aliasing (MSAA)": "2×",
+    "Cor real (24 bits)": "Ligado",
+    "Suavização de croma": "Ligado",
+    "Geometria sem tremor (PGXP)": "Ligado",
+    "Correção de textura (PGXP)": "Ligado",
+    "Descarte de polígonos (PGXP)": "Ligado",
+  },
+  ppsspp: {
+    "Resolução interna": "4× · 1088p",
+    "Filtro anisotrópico": "16×",
+    "Texturas de alta resolução": "Ligado",
+  },
+  retroarch: {
+    "Nintendo 64": "1440p",
+    "Dreamcast e Naomi": "1440p",
+    "Nintendo DS": "4×",
+    "Filtro anisotrópico (Dreamcast)": "16×",
+    "3DO em alta resolução": "Ligado",
+    "Suavização nos jogos 3D": "Ligado",
+  },
+  rpcs3: { Resolução: "150% · 1080p", "Filtro anisotrópico": "16×", "Escala de saída": "AMD FSR" },
+  eden: {
+    Resolução: "1,5× · 1080p",
+    "Anti-aliasing": "SMAA",
+    "Filtro anisotrópico": "16×",
+    "Filtro de escala": "Nítido",
+  },
+  ryujinx: {
+    Resolução: "2× · 1440p",
+    "Anti-aliasing": "SMAA baixo",
+    "Filtro anisotrópico": "16×",
+    "Filtro de escala": "Área",
+  },
+  sudachi: {
+    Resolução: "1,5× · 1080p",
+    "Anti-aliasing": "SMAA",
+    "Filtro anisotrópico": "16×",
+  },
+  xemu: { "Resolução interna": "3× · 1440p" },
+  xenia: { Resolução: "1440p" },
+};
+
+/**
+ * Valores de cada nível no PCSX2. O Baixo mostrava anisotrópico 2×, mas o
+ * dropdown inspecionado não oferece 2× (Desligado/4×/8×/16×); pra não inventar
+ * uma opção que o Arena não tem, o Baixo usa Desligado, mantendo a ordem
+ * Desligado < 4× < 8× < 16× entre os níveis.
+ */
+export const pcsx2PresetValues: Record<string, Record<string, string>> = {
+  baixo: {
+    "Resolução interna": "1× · 448p",
+    "Filtro anisotrópico": "Desligado",
+    "Patches de widescreen": "Ligado",
+    "Nitidez (AMD CAS)": "Desligado",
+  },
+  medio: {
+    "Resolução interna": "2× · 896p",
+    "Filtro anisotrópico": "4×",
+    "Patches de widescreen": "Ligado",
+    "Nitidez (AMD CAS)": "Desligado",
+  },
+  alto: {
+    "Resolução interna": "3× · 1344p",
+    "Filtro anisotrópico": "8×",
+    "Patches de widescreen": "Ligado",
+    "Nitidez (AMD CAS)": "Ligado",
+  },
+  ultra: {
+    "Resolução interna": "4× · 1792p",
+    "Filtro anisotrópico": "16×",
+    "Patches de widescreen": "Ligado",
+    "Nitidez (AMD CAS)": "Ligado",
+  },
+};
+
+/** Opções do dropdown de um item no Personalizado; null = item fixo, sem dropdown. */
+export function customGraphicsOptions(
+  emulator: Emulator,
+  setting: EmulatorSetting,
+): string[] | null {
+  const table = graphicsCustomOptions[emulator.id];
+  if (table && setting.label in table) return table[setting.label] ?? null;
+  if (setting.value === "Ligado" || setting.value === "Desligado") return ["Ligado", "Desligado"];
+  return null;
+}
+
+/** Valor de um item num nível (Baixo/Médio/Alto/Ultra); sem tabela, o valor-base. */
+export function graphicsPresetValue(
+  emulator: Emulator,
+  level: string,
+  setting: EmulatorSetting,
+): string {
+  if (emulator.id === "pcsx2") {
+    const value = pcsx2PresetValues[level]?.[setting.label];
+    if (value !== undefined) return value;
+  }
+  if (level === "alto") {
+    const value = graphicsAltoValues[emulator.id]?.[setting.label];
+    if (value !== undefined) return value;
+  }
+  return setting.value;
+}
+
+/**
+ * Valor do Personalizado já validado contra as opções do item: um valor salvo
+ * antigo que não existe mais nas opções cai pro valor do nível de referência
+ * (Alto por padrão) ou pro valor-base, nunca exibe uma opção errada.
+ */
+export function validatedCustomValue(
+  emulator: Emulator,
+  setting: EmulatorSetting,
+  stored: string | undefined,
+  fallbackLevel = "alto",
+): string {
+  const options = customGraphicsOptions(emulator, setting);
+  if (!options) return setting.value;
+  if (stored !== undefined && options.includes(stored)) return stored;
+  const fallback = graphicsPresetValue(emulator, fallbackLevel, setting);
+  if (options.includes(fallback)) return fallback;
+  if (options.includes(setting.value)) return setting.value;
+  return options[0]!;
+}
+
+/**
+ * Limpa os valores salvos do Personalizado: descarta itens que não existem
+ * mais neste emulador e troca valores fora das opções pelo valor do Alto/base.
+ */
+export function sanitizeCustomGraphics(
+  emulator: Emulator,
+  stored: Record<string, string>,
+  fallbackLevel = "alto",
+): Record<string, string> {
+  if (!emulator.settings) return {};
+  const clean: Record<string, string> = {};
+  for (const setting of emulator.settings) {
+    if (setting.label in stored) {
+      clean[setting.label] = validatedCustomValue(
+        emulator,
+        setting,
+        stored[setting.label],
+        fallbackLevel,
+      );
+    }
+  }
+  return clean;
+}
 
 export const INSTALLED_EMULATORS_STORAGE_KEY = "vyron.installedEmulators";
 

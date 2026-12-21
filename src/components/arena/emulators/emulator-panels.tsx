@@ -4,7 +4,15 @@ import Image from "@/components/arena/image";
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { hasAsset } from "@/lib/assets";
-import { graphicsPresets, type Emulator, type EmulatorSetting } from "@/lib/emulators";
+import {
+  customGraphicsOptions,
+  graphicsPresets,
+  graphicsPresetValue,
+  sanitizeCustomGraphics,
+  validatedCustomValue,
+  type Emulator,
+  type EmulatorSetting,
+} from "@/lib/emulators";
 import { cn } from "@/lib/utils";
 import { ToastButton } from "@/components/arena/toast-button";
 
@@ -73,58 +81,6 @@ function SettingValue({ setting }: { setting: EmulatorSetting }) {
   );
 }
 
-/** Valores de cada nível no PCSX2 (o Personalizado começa igual ao nível que estava). */
-const pcsx2PresetValues: Record<string, Record<string, string>> = {
-  baixo: {
-    "Resolução interna": "1x · 448p",
-    "Filtro anisotrópico": "2x",
-    "Patches de widescreen": "Ligado",
-    "Nitidez (AMD CAS)": "Desligado",
-  },
-  medio: {
-    "Resolução interna": "2x · 896p",
-    "Filtro anisotrópico": "4x",
-    "Patches de widescreen": "Ligado",
-    "Nitidez (AMD CAS)": "Desligado",
-  },
-  alto: {
-    "Resolução interna": "3x · 1344p",
-    "Filtro anisotrópico": "8x",
-    "Patches de widescreen": "Ligado",
-    "Nitidez (AMD CAS)": "Ligado",
-  },
-  ultra: {
-    "Resolução interna": "4x · 1792p",
-    "Filtro anisotrópico": "16x",
-    "Patches de widescreen": "Ligado",
-    "Nitidez (AMD CAS)": "Ligado",
-  },
-};
-
-/** Opções do dropdown de um item do Personalizado; null = item sem opções conhecidas. */
-function customOptions(emulator: Emulator, setting: EmulatorSetting): string[] | null {
-  const { label, value } = setting;
-  if (value === "Ligado" || value === "Desligado") return ["Ligado", "Desligado"];
-  if (label.startsWith("Filtro anisotrópico")) {
-    const x = value.includes("×") ? "×" : "x";
-    return ["Desligado", `2${x}`, `4${x}`, `8${x}`, `16${x}`];
-  }
-  if (emulator.id === "pcsx2" && label === "Resolução interna") {
-    return ["1x · 448p", "2x · 896p", "3x · 1344p", "4x · 1792p", "5x · 2240p", "6x · 2688p"];
-  }
-  const scale = value.match(/^(\d+)× · (\d+)p$/);
-  if (scale) {
-    const base = Math.round(Number(scale[2]) / Number(scale[1]));
-    return [1, 2, 3, 4].map((n) => `${n}× · ${base * n}p`);
-  }
-  const percent = value.match(/^(\d+)% · (\d+)p$/);
-  if (percent) {
-    const base = Math.round((Number(percent[2]) * 100) / Number(percent[1]));
-    return [100, 150, 200, 300].map((n) => `${n}% · ${Math.round((base * n) / 100)}p`);
-  }
-  return null;
-}
-
 function CustomSelect({
   label,
   value,
@@ -186,7 +142,9 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
         const entries = Object.entries(stored.custom as Record<string, unknown>).filter(
           (entry): entry is [string, string] => typeof entry[1] === "string",
         );
-        if (entries.length > 0) setCustom(Object.fromEntries(entries));
+        if (entries.length > 0) {
+          setCustom(sanitizeCustomGraphics(emulator, Object.fromEntries(entries)));
+        }
       }
     } catch {
       /* storage indisponível */
@@ -209,19 +167,26 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
     }
   };
 
-  const presetValue = (level: string, setting: EmulatorSetting): string =>
-    (emulator.id === "pcsx2" ? pcsx2PresetValues[level]?.[setting.label] : undefined) ??
-    setting.value;
-
   const changePreset = (next: string) => {
     let nextCustom = custom;
-    // Primeira vez no Personalizado: começa igual ao nível que estava.
-    if (next === "personalizado" && Object.keys(custom).length === 0) {
-      nextCustom = Object.fromEntries(settings.map((s) => [s.label, presetValue(preset, s)]));
-      // PCSX2: o Personalizado abre nos valores do print (nível Ultra).
-      if (emulator.id === "pcsx2") {
-        nextCustom = { ...nextCustom, ...pcsx2PresetValues.ultra };
-      }
+    // No Personalizado, itens ainda sem escolha começam iguais ao nível que
+    // estava (validados contra as opções); escolhas já feitas são mantidas.
+    if (next === "personalizado") {
+      const fromLevel = preset === "personalizado" ? "alto" : preset;
+      nextCustom = {
+        ...Object.fromEntries(
+          settings.map((s) => [
+            s.label,
+            validatedCustomValue(
+              emulator,
+              s,
+              graphicsPresetValue(emulator, fromLevel, s),
+              fromLevel,
+            ),
+          ]),
+        ),
+        ...sanitizeCustomGraphics(emulator, custom, fromLevel),
+      };
       setCustom(nextCustom);
     }
     setPreset(next);
@@ -258,8 +223,10 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
       </p>
       <dl className="text-sm">
         {settings.map((s) => {
-          const value = isCustom ? (custom[s.label] ?? presetValue("ultra", s)) : presetValue(preset, s);
-          const options = isCustom ? customOptions(emulator, { ...s, value }) : null;
+          const value = isCustom
+            ? validatedCustomValue(emulator, s, custom[s.label])
+            : graphicsPresetValue(emulator, preset, s);
+          const options = isCustom ? customGraphicsOptions(emulator, s) : null;
           const off = value === "Desligado";
           return (
             <div
@@ -270,13 +237,23 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
               {options ? (
                 <CustomSelect
                   label={s.label}
-                  value={options.includes(value) ? value : options[0]!}
+                  value={value}
                   options={options}
                   onChange={(v) => changeCustom(s.label, v)}
                 />
               ) : (
                 <SettingValue
-                  setting={{ ...s, value, tone: off ? "off" : s.tone === "off" ? "on" : s.tone }}
+                  setting={{
+                    ...s,
+                    value,
+                    tone: off
+                      ? "off"
+                      : value === "Ligado"
+                        ? "on"
+                        : s.tone === "accent"
+                          ? "accent"
+                          : "plain",
+                  }}
                 />
               )}
             </div>
