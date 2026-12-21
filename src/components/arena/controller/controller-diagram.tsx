@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 import type { PadKind, PadState } from "./use-gamepads";
 
@@ -38,6 +39,9 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
   const hlFill = (i: number, fallback: string) => (hl(i) ? HIGHLIGHT : fallback);
   const hlClass = (i: number) => (hl(i) ? "animate-pulse" : undefined);
   const shoulderLabels = pad?.kind === "playstation" ? ["L2", "R2", "L1", "R1"] : pad?.kind === "nintendo" ? ["ZL", "ZR", "L", "R"] : ["LT", "RT", "LB", "RB"];
+  // Unique per instance: the tester and the mapping wizard can render two
+  // diagrams at once, and a shared clip id would clip one with the other's shell.
+  const clipId = `pad-shell-clip-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
 
   const face = [
     { i: 3, cx: 392, cy: 112, label: labels[3] },
@@ -95,6 +99,9 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
         <pattern id="pad-grip-texture" width="5" height="5" patternUnits="userSpaceOnUse">
           <circle cx="2.5" cy="2.5" r=".65" fill="#baabd0" opacity=".1" />
         </pattern>
+        <clipPath id={clipId}>
+          <path d={shell} />
+        </clipPath>
       </defs>
 
       <g className="[&_*]:transition-[fill,stroke,opacity] [&_*]:duration-100">
@@ -134,15 +141,22 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
           strokeWidth="2"
           style={{ filter: pad ? "drop-shadow(0 0 9px rgb(145 82 255 / 0.25))" : "drop-shadow(0 12px 12px rgb(0 0 0 / 0.5))" }}
         />
-        <path d={shell} fill="url(#pad-light)" pointerEvents="none" />
-        <path d="M45 169 Q65 66 132 66 H388 Q455 66 475 169" fill="none" stroke="#d3b9f7" strokeOpacity=".2" strokeWidth="2" strokeLinecap="round" />
-        {["M29 181 Q42 145 69 171 Q89 195 100 238 L112 263 Q81 323 59 339 Q27 354 18 322 Q12 285 29 181 Z", "M491 181 Q478 145 451 171 Q431 195 420 238 L408 263 Q439 323 461 339 Q493 354 502 322 Q508 285 491 181 Z"].map((grip, i) => (
-          <g key={i} pointerEvents="none">
-            <path d={grip} fill="url(#pad-grip)" stroke="#65596f" strokeOpacity=".24" />
-            <path d={grip} fill="url(#pad-grip-texture)" />
-          </g>
-        ))}
-        <path d="M130 70 H390" fill="none" stroke="#d5c1ec" strokeOpacity=".08" strokeWidth="1.3" strokeLinecap="round" />
+        {/* Interior decoration is clipped to the shell: the grip shapes use
+            fixed coordinates wider than some layouts (PlayStation especially),
+            so without the clip the texture leaks past the outline. */}
+        <g clipPath={`url(#${clipId})`} pointerEvents="none">
+          <path d={shell} fill="url(#pad-light)" />
+          <path d="M45 169 Q65 66 132 66 H388 Q455 66 475 169" fill="none" stroke="#d3b9f7" strokeOpacity=".2" strokeWidth="2" strokeLinecap="round" />
+          {["M29 181 Q42 145 69 171 Q89 195 100 238 L112 263 Q81 323 59 339 Q27 354 18 322 Q12 285 29 181 Z", "M491 181 Q478 145 451 171 Q431 195 420 238 L408 263 Q439 323 461 339 Q493 354 502 322 Q508 285 491 181 Z"].map((grip, i) => (
+            <g key={i}>
+              <path d={grip} fill="url(#pad-grip)" stroke="#65596f" strokeOpacity=".24" />
+              <path d={grip} fill="url(#pad-grip-texture)" />
+            </g>
+          ))}
+          <path d="M130 70 H390" fill="none" stroke="#d5c1ec" strokeOpacity=".08" strokeWidth="1.3" strokeLinecap="round" />
+        </g>
+        {/* Redraw the outline over the clipped decoration so the contour stays crisp. */}
+        <path d={shell} fill="none" stroke={pad ? "#9d6aff" : "url(#pad-edge)"} strokeWidth="2" pointerEvents="none" />
         <text x="147" y="48" textAnchor="middle" fontSize="10" fontWeight="600" fill={on(4) ? ACTIVE : "#a8a3b5"}>{shoulderLabels[2]}</text>
         <text x="373" y="48" textAnchor="middle" fontSize="10" fontWeight="600" fill={on(5) ? ACTIVE : "#a8a3b5"}>{shoulderLabels[3]}</text>
 
