@@ -360,7 +360,7 @@ function Segmented<T extends string | number>({
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(option.value)}
-            className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[9px] text-sm font-semibold tracking-[-0.01em] transition-all duration-200 ${
+            className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[9px] text-[15px] font-bold tracking-[-0.015em] transition-all duration-200 ${
               selected
                 ? "bg-white/[0.12] text-white shadow-[0_2px_10px_rgb(0_0_0/0.45),inset_0_1px_0_rgb(255_255_255/0.12)]"
                 : "text-white/30 hover:bg-white/[0.04] hover:text-white/65"
@@ -448,8 +448,8 @@ function CreateRoomModal({
         />
         <div className="relative flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-[22px] font-bold tracking-[-0.02em] text-white">Abrir sala</h2>
-            <p className="mt-1 text-[13px] font-medium text-white/40">
+            <h2 className="text-[26px] font-extrabold leading-none tracking-[-0.03em] text-white">Abrir sala</h2>
+            <p className="mt-2 text-[15px] font-medium leading-snug tracking-[-0.01em] text-white/45">
               Seus amigos entram e jogam no seu PC, cada um com o controle dele.
             </p>
           </div>
@@ -470,17 +470,12 @@ function CreateRoomModal({
           id="room-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          onBlur={() => {
-            // Nunca fica vazio: apagou tudo, volta o nome padrão.
-            if (!name.trim()) setName(defaultName);
-          }}
-          placeholder={defaultName}
           maxLength={48}
-          className="relative mt-6 h-[52px] w-full rounded-2xl border border-primary/60 bg-black/50 px-5 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_10%,transparent)] outline-none transition-all duration-200 placeholder:text-white/30 focus:border-primary focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_18%,transparent),0_10px_36px_-14px_var(--color-primary)]"
+          className="relative mt-6 h-[52px] w-full rounded-2xl border border-primary/60 bg-black/50 px-5 text-[17px] font-bold tracking-[-0.015em] text-white shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_10%,transparent)] outline-none transition-all duration-200 placeholder:text-white/30 focus:border-primary focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_18%,transparent),0_10px_36px_-14px_var(--color-primary)]"
         />
 
         <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-[15px] font-bold tracking-[-0.01em] text-white">Qual jogo?</h3>
+          <h3 className="text-[17px] font-extrabold tracking-[-0.02em] text-white">Qual jogo?</h3>
           <div className="flex h-10 w-full max-w-[280px] items-center gap-2 rounded-xl border border-white/[0.08] bg-black/50 px-3.5 transition-all duration-200 focus-within:border-white/25 focus-within:bg-black/70">
             <Search className="size-4 shrink-0 text-white/35" aria-hidden="true" />
             <input
@@ -488,13 +483,13 @@ function CreateRoomModal({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar"
               aria-label="Buscar jogo instalado"
-              className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/35"
+              className="w-full bg-transparent text-[15px] font-semibold tracking-[-0.01em] text-white outline-none placeholder:text-white/35"
             />
           </div>
         </div>
 
         {visible.length === 0 ? (
-          <p className="mt-4 text-sm text-white/45">
+          <p className="mt-4 text-[15px] font-medium text-white/45">
             {games.length === 0
               ? "Nenhum jogo instalado ainda. Instale um jogo pra abrir uma sala com ele."
               : "Nenhum jogo instalado com esse nome."}
@@ -508,7 +503,7 @@ function CreateRoomModal({
                   key={game.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setSelectedId(game.id)}
+                  onClick={() => setSelectedId(active ? null : game.id)}
                   className="group w-[118px] text-left transition-transform duration-200 hover:-translate-y-1"
                 >
                   <span className="relative block">
@@ -530,7 +525,7 @@ function CreateRoomModal({
                   )}
                   </span>
                   <span
-                    className={`mt-2 block truncate text-xs transition-colors duration-200 ${active ? "font-bold text-white" : "text-white/35 group-hover:text-white/70"}`}
+                    className={`mt-2 block truncate text-[13px] leading-tight tracking-[-0.01em] transition-colors duration-200 ${active ? "font-bold text-white" : "text-white/35 group-hover:text-white/70"}`}
                   >
                     {game.title}
                   </span>
@@ -542,7 +537,7 @@ function CreateRoomModal({
 
         <div className="relative mt-7 grid gap-4 md:grid-cols-3">
           <div className="rounded-[18px] border border-white/[0.06] bg-white/[0.025] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur transition-colors duration-200 hover:border-white/[0.1] hover:bg-white/[0.04]">
-            <h3 className="mb-3.5 text-[13px] font-bold tracking-[0.01em] text-white/90">Quem entra</h3>
+            <h3 className="mb-3.5 text-[15px] font-extrabold tracking-[-0.015em] text-white">Quem entra</h3>
             <Segmented
               ariaLabel="Quem entra"
               value={access}
@@ -566,7 +561,7 @@ function CreateRoomModal({
                 },
               ]}
             />
-            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">
+            <p className="mt-3.5 text-[13.5px] font-medium leading-[1.5] tracking-[-0.005em] text-white/42">
               {access === "code"
                 ? "Aparece na lista, mas só entra quem tiver o código."
                 : "Qualquer um entra pela lista de salas."}
@@ -574,36 +569,36 @@ function CreateRoomModal({
           </div>
 
           <div className="rounded-[18px] border border-white/[0.06] bg-white/[0.025] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur transition-colors duration-200 hover:border-white/[0.1] hover:bg-white/[0.04]">
-            <h3 className="mb-3.5 text-[13px] font-bold tracking-[0.01em] text-white/90">Jogadores</h3>
+            <h3 className="mb-3.5 text-[15px] font-extrabold tracking-[-0.015em] text-white">Jogadores</h3>
             <Segmented
               ariaLabel="Jogadores"
               value={players}
               onChange={setPlayers}
               options={[2, 3, 4].map((n) => ({ value: n, label: n }))}
             />
-            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">Contando com você.</p>
+            <p className="mt-3.5 text-[13.5px] font-medium leading-[1.5] tracking-[-0.005em] text-white/42">Contando com você.</p>
           </div>
 
           <div className="rounded-[18px] border border-white/[0.06] bg-white/[0.025] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur transition-colors duration-200 hover:border-white/[0.1] hover:bg-white/[0.04]">
-            <h3 className="mb-3.5 text-[13px] font-bold tracking-[0.01em] text-white/90">Imagem</h3>
+            <h3 className="mb-3.5 text-[15px] font-extrabold tracking-[-0.015em] text-white">Imagem</h3>
             <Segmented
               ariaLabel="Imagem"
               value={image}
               onChange={setImage}
               options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))}
             />
-            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">{IMAGE_NOTES[image]}</p>
+            <p className="mt-3.5 text-[13.5px] font-medium leading-[1.5] tracking-[-0.005em] text-white/42">{IMAGE_NOTES[image]}</p>
           </div>
 
           <div className="rounded-[18px] border border-white/[0.06] bg-white/[0.025] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur transition-colors duration-200 hover:border-white/[0.1] hover:bg-white/[0.04]">
-            <h3 className="mb-3.5 text-[13px] font-bold tracking-[0.01em] text-white/90">Quadros</h3>
+            <h3 className="mb-3.5 text-[15px] font-extrabold tracking-[-0.015em] text-white">Quadros</h3>
             <Segmented
               ariaLabel="Quadros por segundo"
               value={fps}
               onChange={setFps}
               options={[15, 30, 60].map((n) => ({ value: n, label: n }))}
             />
-            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">{FPS_NOTES[fps]}</p>
+            <p className="mt-3.5 text-[13.5px] font-medium leading-[1.5] tracking-[-0.005em] text-white/42">{FPS_NOTES[fps]}</p>
           </div>
         </div>
 
@@ -612,7 +607,7 @@ function CreateRoomModal({
           type="button"
           onClick={create}
           disabled={!selected}
-          className={`relative mt-6 flex h-[56px] w-full items-center justify-center gap-2.5 rounded-2xl text-base font-bold tracking-[-0.01em] transition-all duration-200 ${
+          className={`relative mt-6 flex h-[56px] w-full items-center justify-center gap-2.5 rounded-2xl text-[17px] font-extrabold tracking-[-0.02em] transition-all duration-200 ${
             selected
               ? "bg-[linear-gradient(180deg,color-mix(in_oklch,var(--color-primary)_88%,white)_0%,var(--color-primary)_55%)] text-primary-foreground shadow-[0_18px_50px_-12px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.35)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_22px_60px_-12px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.35)]"
               : "cursor-not-allowed border border-white/[0.05] bg-white/[0.03] text-white/25"
@@ -622,7 +617,7 @@ function CreateRoomModal({
           <span className="truncate">{selected ? `Abrir com ${selected.title}` : "Abrir sala"}</span>
         </button>
         {!selected && (
-          <p className="relative mt-3 text-center text-xs font-medium text-white/32">Escolha um jogo pra abrir a sala.</p>
+          <p className="relative mt-3 text-center text-[13px] font-medium text-white/35">Escolha um jogo pra abrir a sala.</p>
         )}
       </div>
     </div>
