@@ -386,6 +386,7 @@ export const emulators: Emulator[] = [
     size: "29,5 MB",
     heroColor: "#0f1a0f",
     logo: null,
+    art: "https://storage.superdown.org/i/windows/rosalie-s-mupen-gui/icon.a7d6ec48.jpg",
     consoles: [retroById.n64],
     settings: [
       { label: "Resolução interna", value: "2× · 960p", tone: "accent" },
@@ -481,6 +482,7 @@ export const emulators: Emulator[] = [
     size: "58,4 MB",
     heroColor: "#101820",
     logo: null,
+    art: "https://s3-new.macosicons.com/macosicons/parse/iOS_FS-UAE__macOS_27__alR8VSETP5-1c508b465d.png",
     consoles: [extraConsoles.amiga],
     settings: [
       { label: "Filtro de vídeo", value: "Nenhum" },
@@ -495,6 +497,7 @@ export const emulators: Emulator[] = [
     size: "8,9 MB",
     heroColor: "#181022",
     logo: null,
+    art: "https://kodi.tv/images/addons/omega/game.libretro.beetle-ngp/resources/icon.png",
     consoles: [extraConsoles.ngp],
     settings: [
       { label: "Correção de cor", value: "Ligado", tone: "on" },

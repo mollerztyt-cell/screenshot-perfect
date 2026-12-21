@@ -35,12 +35,18 @@ export function EmulatorGrid({ items, selectedId, onSelect }: Props) {
                 )}
               >
                 <span
-                  className="absolute inset-0 flex items-center justify-center p-3 text-center text-sm font-black"
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center"
                   style={{
-                    background: `linear-gradient(160deg, ${emu.heroColor}, #000 130%)`,
+                    background: `radial-gradient(circle at 50% 32%, ${emu.heroColor} 0%, #000 135%)`,
                   }}
                 >
-                  {emu.name}
+                  <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-lg font-black ring-1 ring-white/20">
+                    {emu.consoles[0]?.name.slice(0, 2).toUpperCase()}
+                  </span>
+                  <span className="text-sm font-black text-balance">{emu.name}</span>
+                  <span className="text-[10px] font-semibold tracking-wide text-white/60 uppercase">
+                    {emu.consoles[0]?.name}
+                  </span>
                 </span>
                 <Image
                   onError={(e) => {
@@ -51,7 +57,9 @@ export function EmulatorGrid({ items, selectedId, onSelect }: Props) {
                   fill
                   sizes="150px"
                   className={cn(
-                    "object-cover transition duration-300",
+                    emu.art
+                      ? "bg-black/40 object-contain p-4 transition duration-300"
+                      : "object-cover transition duration-300",
                     active ? "brightness-100" : "brightness-90 group-hover:brightness-105",
                   )}
                 />

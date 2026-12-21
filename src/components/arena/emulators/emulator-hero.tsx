@@ -23,7 +23,7 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
         sizes="(min-width: 1280px) 70vw, 100vw"
         className={
           emulator.art
-            ? "emu-hero-art object-cover object-right opacity-70 [mask-image:linear-gradient(to_right,transparent,black_55%)]"
+            ? "emu-hero-art object-contain object-right p-10 opacity-80 [mask-image:linear-gradient(to_right,transparent,black_45%)]"
             : "emu-hero-art object-cover object-right"
         }
       />
@@ -48,7 +48,7 @@ export function EmulatorHero({ emulator }: { emulator: Emulator }) {
               alt=""
               width={80}
               height={80}
-              className="size-20 rounded-2xl object-cover shadow-2xl"
+              className="size-20 rounded-2xl bg-black/30 object-contain p-1.5 shadow-2xl"
               onError={(e) => {
                 e.currentTarget.hidden = true;
               }}
