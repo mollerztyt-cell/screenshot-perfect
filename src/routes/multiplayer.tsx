@@ -1388,6 +1388,37 @@ function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline:
   const [remaining, setRemaining] = useState(INVITE_TTL_MS);
   const [paused, setPaused] = useState(false);
 
+  // Som de aviso ao chegar: dois tons suaves via WebAudio (sem arquivo).
+  useEffect(() => {
+    let ctx: AudioContext | null = null;
+    try {
+      const AudioCtor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtor) return;
+      ctx = new AudioCtor();
+      void ctx.resume().catch(() => undefined);
+      const start = ctx.currentTime + 0.02;
+      [659.25, 880].forEach((freq, i) => {
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = start + i * 0.14;
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.08, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.36);
+      });
+    } catch {
+      // Sem áudio (autoplay bloqueado etc.): o aviso visual continua.
+    }
+    return () => {
+      if (ctx) window.setTimeout(() => void ctx?.close().catch(() => undefined), 600);
+    };
+  }, []);
+
   useEffect(() => {
     if (paused) return;
     const timer = setInterval(() => setRemaining((ms) => Math.max(0, ms - 100)), 100);
@@ -1404,7 +1435,7 @@ function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline:
       aria-label={`Convite de ${currentUser.name} para ${"Sala de " + currentUser.name}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="rise-in fixed right-6 bottom-6 z-[60] w-[min(380px,calc(100vw-3rem))] overflow-hidden rounded-[22px] border border-white/[0.12] bg-[#0e0e12]/95 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur"
+      className="invite-slide-in fixed right-6 bottom-6 z-[60] w-[min(380px,calc(100vw-3rem))] overflow-hidden rounded-[22px] border border-white/[0.12] bg-[#0e0e12]/95 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur"
     >
       <div className="p-5 pb-4">
         <div className="flex items-start gap-3.5">
@@ -1432,7 +1463,14 @@ function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline:
           <Image src={game.cover} alt={`Capa de ${game.title}`} width={44} height={56} className="h-14 w-11 shrink-0 rounded-lg object-cover" />
           <div className="min-w-0">
             <p className="truncate text-[15px] font-extrabold text-white">{game.title}</p>
-            <p className="mt-0.5 text-[11px] font-black uppercase tracking-[0.12em] text-white/40">{game.console}</p>
+            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.12em] text-white/40">
+              {game.console}
+              <span aria-hidden="true" className="text-white/25">·</span>
+              <span className="inline-flex items-center gap-1 normal-case tracking-normal text-emerald-300">
+                <Users className="size-3.5" aria-hidden="true" />
+                2 de 4 na sala
+              </span>
+            </p>
           </div>
         </div>
 
@@ -1440,14 +1478,14 @@ function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline:
           <button
             type="button"
             onClick={onDecline}
-            className="h-11 flex-1 rounded-xl bg-white/[0.08] text-[15px] font-extrabold text-white/80 transition hover:bg-white/[0.14] hover:text-white active:scale-[0.98]"
+            className="h-12 flex-[0.8] rounded-xl bg-white/[0.08] text-[15px] font-extrabold text-white/80 transition hover:bg-white/[0.14] hover:text-white active:scale-[0.98]"
           >
             Recusar
           </button>
           <button
             type="button"
             onClick={onAccept}
-            className="flex h-11 flex-[1.4] items-center justify-center gap-2 rounded-xl bg-primary text-[15px] font-extrabold text-primary-foreground shadow-[0_12px_36px_-10px_var(--color-primary)] transition hover:brightness-110 active:scale-[0.98]"
+            className="flex h-12 flex-[1.6] items-center justify-center gap-2 rounded-xl bg-primary text-[17px] font-black tracking-[-0.01em] text-primary-foreground shadow-[0_12px_36px_-10px_var(--color-primary)] transition hover:brightness-110 active:scale-[0.98]"
           >
             <Gamepad2 className="size-5" aria-hidden="true" />
             Aceitar
