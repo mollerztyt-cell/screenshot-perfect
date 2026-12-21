@@ -8866,10 +8866,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "super-mario-bros",
   "title": "Super Mario Bros.",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/154/154fea9689109f26c49c6a2db6263ef9.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5k7b.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.5,
   "spec": {
@@ -13951,10 +13951,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-legend-of-zelda-skyward-sword",
   "title": "The Legend of Zelda: Skyward Sword",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/884/884d12f527a9a12b5e486ee1b79ecf7f.jpeg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob8lb.webp",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "pesado",
   "sizeGb": 14.9,
   "spec": {
@@ -16782,10 +16782,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "super-mario-bros-2",
   "title": "Super Mario Bros. 2",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/c9c/c9ce3a67180418f8ef10d04a48d794e5.jpg",
+  "cover": "https://images.launchbox-app.com/28956757-7df6-40cb-868d-bab639b75a6c.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -18091,10 +18091,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "draculas-legacy",
   "title": "Dracula's Legacy",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/9b3/9b3528b9cc7d83a08d76ac706c946ba5.jpg",
+  "cover": "https://images.launchbox-app.com/ad1eca19-b52e-4e65-89bf-41ec45ce6b22.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.2,
   "spec": {
@@ -19250,10 +19250,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "the-deer-god",
   "title": "The Deer God",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/396/396edbe692ed9022c64307b1bafcb90e.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co23c1.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -19490,10 +19490,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "severed",
   "title": "Severed",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/3a6/3a6b9d0d0d903bcf864fe7ab9295dba9.jpg",
+  "cover": "https://images.launchbox-app.com/r2_c2e6299a-9592-4a43-baa3-81bc9ed9c4ef.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "medio",
   "sizeGb": 2.8,
   "spec": {
@@ -23954,10 +23954,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "hive-jump",
   "title": "Hive Jump",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/bbf/bbf0136039177a524f8f1d16274fe747.jpg",
+  "cover": "https://cdn.thegamesdb.net/images/thumb/boxart/front/86480-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.7,
   "spec": {
@@ -25428,10 +25428,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "ice-climber",
   "title": "Ice Climber",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/8af/8af413130a0e933ca3b124707b6167a9.jpg",
+  "cover": "https://images.launchbox-app.com/e059bdeb-b3db-4034-8f13-b4515b7cc2c5.png",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.1,
   "spec": {
@@ -26541,10 +26541,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "super-mario-bros-the-lost-levels",
   "title": "Super Mario Bros.: The Lost Levels",
-  "cover": "https://media.rawg.io/media/resize/640/-/games/521/521e0d24d09c535b2e1c8dd11c59b6d9.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co67ht.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.8,
   "spec": {
@@ -26616,10 +26616,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "use-your-words",
   "title": "Use Your Words",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/a85/a85f186fef7fae5abd549ef5b89907ac.jpg",
+  "cover": "https://cdn.thegamesdb.net/images/thumb/boxart/front/48345-1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 0.9,
   "spec": {
@@ -27929,10 +27929,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "6180-the-moon",
   "title": "6180 the moon",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/a44/a4420824339435aa23948c2c04f59033.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1v3f.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 2.4,
   "spec": {
@@ -29526,10 +29526,10 @@ export const switchCatalog: Game[] = [
  {
   "id": "tallowmere",
   "title": "Tallowmere",
-  "cover": "https://media.rawg.io/media/resize/640/-/screenshots/771/771384fa010d71a8b88bf97eec016603.jpg",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co26z1.jpg",
   "platform": "Nintendo Switch",
   "badge": "Stars Pack",
-  "showTitle": true,
+  "showTitle": false,
   "weight": "leve",
   "sizeGb": 1.3,
   "spec": {
