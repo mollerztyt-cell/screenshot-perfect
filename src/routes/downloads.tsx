@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/downloads")({
   component: DownloadsPage,
@@ -30,9 +30,9 @@ function fmtEta(seconds: number) {
 }
 
 function DownloadsPage() {
-  const { active, paused, downloadedMb: downloaded, history } = useDownload();
+  const { active, paused, completed, downloadedMb: downloaded, history } = useDownload();
 
-  const speed = paused ? 0 : history[history.length - 1] ?? 0;
+  const speed = paused || completed ? 0 : history[history.length - 1] ?? 0;
   const pct = (downloaded / DOWNLOAD_TOTAL_MB) * 100;
   const eta = speed > 0 ? ((DOWNLOAD_TOTAL_MB - downloaded) * 8) / speed : Infinity;
   const stats = useMemo(() => {
@@ -58,7 +58,7 @@ function DownloadsPage() {
     return { line, area: `${line} L${w - 8},${h} L34,${h} Z`, last: pts[pts.length - 1] };
   }, [history]);
 
-  if (!active) {
+  if (!active && !completed) {
     return (
       <div className="px-6 lg:px-8">
         <h1 className="sr-only">Downloads</h1>
@@ -75,24 +75,19 @@ function DownloadsPage() {
     <div className="flex min-h-full flex-col">
       <div className="flex flex-1">
         <main className="min-w-0 flex-1">
-          {/* Hero com brilho desfocado da capa atrás do título */}
-          <section className="relative overflow-hidden px-6 lg:px-10">
-            <img
-              src={DOWNLOAD_COVER}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full scale-150 object-cover object-[70%_20%] opacity-45 blur-3xl saturate-150"
-            />
+          {/* Hero escuro, com brilho azulado suave só no canto superior
+              direito e fade pra preto embaixo (igual à referência) */}
+          <section className="relative overflow-hidden bg-[#050508] px-6 lg:px-10">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_78%_0%,rgba(96,140,255,0.28),transparent_60%),radial-gradient(50%_80%_at_30%_10%,rgba(139,92,246,0.22),transparent_65%),linear-gradient(to_bottom,rgba(5,5,8,0.25),rgba(5,5,8,0.72)_62%,#050508)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_62%_at_84%_0%,rgba(125,165,220,0.16),transparent_68%),radial-gradient(36%_52%_at_58%_18%,rgba(190,160,150,0.05),transparent_70%),linear-gradient(to_bottom,rgba(5,5,8,0)_42%,rgba(5,5,8,0.82)_78%,#050508)]"
             />
             <div className="relative flex min-h-[430px] flex-wrap items-end gap-6 pb-10 pt-24">
               <div className="h-[168px] w-[112px] shrink-0 overflow-hidden rounded-lg shadow-2xl">
                 <img
                   src={DOWNLOAD_COVER}
                   alt="Resident Evil 4"
-                  className="h-full w-full scale-[1.24] object-cover object-[50%_40%]"
+                  className="h-full w-full object-cover object-left"
                 />
               </div>
               <div className="min-w-0 flex-1">
@@ -103,18 +98,27 @@ function DownloadsPage() {
                   Resident Evil 4 (Dublado) (BR)
                 </h1>
                 <div className="mt-6 flex flex-wrap items-center gap-6">
-                  <button
-                    onClick={toggleDownloadPaused}
-                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-violet-500 px-6 text-sm font-bold text-white shadow-[0_0_24px_rgba(139,92,246,0.55)] transition hover:bg-violet-400"
-                  >
-                    {paused ? <Play size={16} /> : <Pause size={16} />}
-                    {paused ? "Continuar" : "Pausar"}
-                  </button>
+                  {completed ? (
+                    <Link
+                      to="/meus-jogos"
+                      className="inline-flex h-11 items-center gap-2 rounded-lg bg-violet-500 px-6 text-sm font-bold text-white shadow-[0_0_24px_rgba(139,92,246,0.55)] transition hover:bg-violet-400"
+                    >
+                      <Play size={16} /> Jogar
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={toggleDownloadPaused}
+                      className="inline-flex h-11 items-center gap-2 rounded-lg bg-violet-500 px-6 text-sm font-bold text-white shadow-[0_0_24px_rgba(139,92,246,0.55)] transition hover:bg-violet-400"
+                    >
+                      {paused ? <Play size={16} /> : <Pause size={16} />}
+                      {paused ? "Continuar" : "Pausar"}
+                    </button>
+                  )}
                   <div>
                     <p className="text-[11px] font-semibold tracking-widest text-zinc-400">
-                      TERMINA EM{" "}
+                      {completed ? "PRONTO" : "TERMINA EM"}{" "}
                       <span className="ml-1 text-xl font-extrabold tracking-normal text-white">
-                        {paused ? "pausado" : fmtEta(eta)}
+                        {completed ? "instalado" : paused ? "pausado" : fmtEta(eta)}
                       </span>
                     </p>
                     <p className="mt-0.5 text-xs text-zinc-400">
@@ -124,12 +128,14 @@ function DownloadsPage() {
                 </div>
               </div>
               <div className="flex flex-col gap-2.5">
+                {!completed && (
                 <button
                   onClick={cancelDownload}
                   className="inline-flex h-11 w-[168px] items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-4 text-sm font-semibold text-zinc-200 backdrop-blur transition hover:bg-white/5"
                 >
                   <X size={15} /> Cancelar
                 </button>
+                )}
                 <button className="inline-flex h-11 w-[168px] items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-4 text-sm font-semibold text-zinc-200 backdrop-blur transition hover:bg-white/5">
                   <FolderOpen size={15} /> Abrir pasta
                 </button>
@@ -259,7 +265,7 @@ function DownloadsPage() {
         />
         <p>
           <span className="font-bold text-white">Resident Evil 4 (Dublado) (BR)</span>
-          <span className="ml-3">{paused ? "pausado" : fmtEta(eta)}</span>
+          <span className="ml-3">{completed ? "instalado" : paused ? "pausado" : fmtEta(eta)}</span>
           <span className="ml-3">faltam {fmtSize(DOWNLOAD_TOTAL_MB - downloaded)}</span>
           <span className="ml-3">{Math.round(speed)} Mbps</span>
         </p>

@@ -1,15 +1,20 @@
 import { useSyncExternalStore } from "react";
+import { loadInstalledGames, saveInstalledGames } from "@/lib/installed-games";
 
 // Estado compartilhado do download ativo: a aba Downloads e a sidebar
 // (percentual + barrinha no item Downloads) leem daqui, então o download
 // continua progredindo mesmo fora da aba.
 export const DOWNLOAD_TOTAL_MB = 4198; // 4,1 GB
+// Capa vertical limpa do RE4 (IGDB): Leon mirando, título inteiro, sem
+// faixa de console. A anterior era o scan completo da caixa (frente+verso),
+// que aparecia cortado/espelhado no card.
 export const DOWNLOAD_COVER =
-  "https://images.launchbox-app.com/r2_2621fdea-720f-4ef0-81a5-ee7cd8b03f38.png";
+  "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg";
 
 export type DownloadState = {
   active: boolean;
   paused: boolean;
+  completed: boolean;
   downloadedMb: number;
   /** Velocidade (Mbps) dos últimos 90 segundos, 1 ponto por segundo. */
   history: number[];
@@ -35,9 +40,26 @@ function seedHistory(): number[] {
 let state: DownloadState = {
   active: true,
   paused: false,
+  completed: false,
   downloadedMb: 192.6,
   history: seedHistory(),
 };
+
+/** Ao chegar em 100%, o jogo entra em "Meus jogos" (uma vez só). */
+function registerInstalled() {
+  const games = loadInstalledGames();
+  if (games.some((g) => g.id === "resident-evil-4-ps2")) return;
+  saveInstalledGames([
+    {
+      id: "resident-evil-4-ps2",
+      title: "Resident Evil 4 (Dublado) (BR)",
+      console: "PlayStation 2",
+      cover: DOWNLOAD_COVER,
+      installedAt: new Date().toISOString(),
+    },
+    ...games,
+  ]);
+}
 
 const listeners = new Set<() => void>();
 let timer: number | null = null;
@@ -54,11 +76,16 @@ function tick() {
     27,
     Math.min(57, last + (Math.random() - 0.5) * 5.5 + (44 - last) * 0.06),
   );
+  const downloadedMb = Math.min(DOWNLOAD_TOTAL_MB, state.downloadedMb + next / 8);
+  const completed = downloadedMb >= DOWNLOAD_TOTAL_MB;
   state = {
     ...state,
-    downloadedMb: Math.min(DOWNLOAD_TOTAL_MB, state.downloadedMb + next / 8),
-    history: [...state.history.slice(-90), next],
+    active: !completed,
+    completed,
+    downloadedMb,
+    history: [...state.history.slice(-90), completed ? 0 : next],
   };
+  if (completed) registerInstalled();
   emit();
 }
 
