@@ -661,94 +661,259 @@ export const graphicsCustomOptions: Record<string, Record<string, string[] | nul
   },
 };
 
-/**
- * Valores do nível Alto inspecionados no Arena em 2026-12-21 (Cemu e Dolphin
- * já estavam no Personalizado, nos mesmos valores). Itens fora da tabela
- * mantêm o valor-base de `settings`. Baixo/Médio/Ultra também mantêm o
- * valor-base, exceto o PCSX2, que já tinha tabela própria por nível.
- */
-export const graphicsAltoValues: Record<string, Record<string, string>> = {
-  cemu: { Resolução: "1440p", "Filtro de escala": "Bicúbico" },
-  azahar: { "Resolução interna": "3× · 720p", "Suavização da tela": "Ligado" },
-  dolphin: {
-    "Resolução interna": "3× · 1080p",
-    "Anti-aliasing (MSAA)": "2×",
-    "Filtro anisotrópico": "16×",
-  },
-  duckstation: {
-    "Resolução interna": "5× · 1200p",
-    "Anti-aliasing (MSAA)": "2×",
-    "Cor real (24 bits)": "Ligado",
-    "Suavização de croma": "Ligado",
-    "Geometria sem tremor (PGXP)": "Ligado",
-    "Correção de textura (PGXP)": "Ligado",
-    "Descarte de polígonos (PGXP)": "Ligado",
-  },
-  ppsspp: {
-    "Resolução interna": "4× · 1088p",
-    "Filtro anisotrópico": "16×",
-    "Texturas de alta resolução": "Ligado",
-  },
-  retroarch: {
-    "Nintendo 64": "1440p",
-    "Dreamcast e Naomi": "1440p",
-    "Nintendo DS": "4×",
-    "Filtro anisotrópico (Dreamcast)": "16×",
-    "3DO em alta resolução": "Ligado",
-    "Suavização nos jogos 3D": "Ligado",
-  },
-  rpcs3: { Resolução: "150% · 1080p", "Filtro anisotrópico": "16×", "Escala de saída": "AMD FSR" },
-  eden: {
-    Resolução: "1,5× · 1080p",
-    "Anti-aliasing": "SMAA",
-    "Filtro anisotrópico": "16×",
-    "Filtro de escala": "Nítido",
-  },
-  ryujinx: {
-    Resolução: "2× · 1440p",
-    "Anti-aliasing": "SMAA baixo",
-    "Filtro anisotrópico": "16×",
-    "Filtro de escala": "Área",
-  },
-  sudachi: {
-    Resolução: "1,5× · 1080p",
-    "Anti-aliasing": "SMAA",
-    "Filtro anisotrópico": "16×",
-  },
-  xemu: { "Resolução interna": "3× · 1440p" },
-  xenia: { Resolução: "1440p" },
-};
+export type GraphicsLevel = "baixo" | "medio" | "alto" | "ultra";
 
 /**
- * Valores de cada nível no PCSX2. O Baixo mostrava anisotrópico 2×, mas o
- * dropdown inspecionado não oferece 2× (Desligado/4×/8×/16×); pra não inventar
- * uma opção que o Arena não tem, o Baixo usa Desligado, mantendo a ordem
- * Desligado < 4× < 8× < 16× entre os níveis.
+ * Valores de cada nível de Gráficos (Baixo/Médio/Alto/Ultra) por emulador,
+ * inspecionados no Arena em 2026-12-21. Azahar corresponde ao Citra do Arena.
+ * Itens fora da tabela mantêm o valor-base de `settings` (que é o Baixo);
+ * itens fixos (sem dropdown no Personalizado) nunca mudam de nível.
+ * Eden/Ryujinx/Sudachi: anisotrópico e filtro de escala só foram confirmados
+ * no Alto, então Médio mantém o valor-base e Ultra repete o Alto.
  */
-export const pcsx2PresetValues: Record<string, Record<string, string>> = {
-  baixo: {
-    "Resolução interna": "1× · 448p",
-    "Filtro anisotrópico": "Desligado",
-    "Patches de widescreen": "Ligado",
-    "Nitidez (AMD CAS)": "Desligado",
+export const graphicsPresetValues: Record<
+  string,
+  Partial<Record<GraphicsLevel, Record<string, string>>>
+> = {
+  cemu: {
+    baixo: { Resolução: "Nativa · 720p", "Filtro de escala": "Bicúbico" },
+    medio: { Resolução: "1080p", "Filtro de escala": "Bicúbico" },
+    alto: { Resolução: "1080p", "Filtro de escala": "Bicúbico" },
+    ultra: { Resolução: "1440p", "Filtro de escala": "Bicúbico" },
   },
-  medio: {
-    "Resolução interna": "2× · 896p",
-    "Filtro anisotrópico": "4×",
-    "Patches de widescreen": "Ligado",
-    "Nitidez (AMD CAS)": "Desligado",
+  azahar: {
+    baixo: { "Resolução interna": "1× · 240p", "Suavização da tela": "Ligado" },
+    medio: { "Resolução interna": "2× · 480p", "Suavização da tela": "Ligado" },
+    alto: { "Resolução interna": "3× · 720p", "Suavização da tela": "Ligado" },
+    ultra: { "Resolução interna": "4× · 960p", "Suavização da tela": "Ligado" },
   },
-  alto: {
-    "Resolução interna": "3× · 1344p",
-    "Filtro anisotrópico": "8×",
-    "Patches de widescreen": "Ligado",
-    "Nitidez (AMD CAS)": "Ligado",
+  dolphin: {
+    baixo: {
+      "Resolução interna": "1× · 528p",
+      "Anti-aliasing (MSAA)": "Desligado",
+      "Filtro anisotrópico": "2×",
+      "Cor real (24 bits)": "Ligado",
+      "Sem borrão de cópia": "Ligado",
+    },
+    medio: {
+      "Resolução interna": "2× · 720p",
+      "Anti-aliasing (MSAA)": "Desligado",
+      "Filtro anisotrópico": "4×",
+      "Cor real (24 bits)": "Ligado",
+      "Sem borrão de cópia": "Ligado",
+    },
+    alto: {
+      "Resolução interna": "3× · 1080p",
+      "Anti-aliasing (MSAA)": "2×",
+      "Filtro anisotrópico": "16×",
+      "Cor real (24 bits)": "Ligado",
+      "Sem borrão de cópia": "Ligado",
+    },
+    ultra: {
+      "Resolução interna": "4× · 1440p",
+      "Anti-aliasing (MSAA)": "4×",
+      "Filtro anisotrópico": "16×",
+      "Cor real (24 bits)": "Ligado",
+      "Sem borrão de cópia": "Ligado",
+    },
   },
-  ultra: {
-    "Resolução interna": "4× · 1792p",
-    "Filtro anisotrópico": "16×",
-    "Patches de widescreen": "Ligado",
-    "Nitidez (AMD CAS)": "Ligado",
+  duckstation: {
+    baixo: {
+      "Resolução interna": "2× · 480p",
+      "Anti-aliasing (MSAA)": "Desligado",
+      "Cor real (24 bits)": "Ligado",
+      "Suavização de croma": "Ligado",
+      "Geometria sem tremor (PGXP)": "Ligado",
+      "Correção de textura (PGXP)": "Ligado",
+      "Descarte de polígonos (PGXP)": "Ligado",
+    },
+    medio: {
+      "Resolução interna": "3× · 720p",
+      "Anti-aliasing (MSAA)": "Desligado",
+      "Cor real (24 bits)": "Ligado",
+      "Suavização de croma": "Ligado",
+      "Geometria sem tremor (PGXP)": "Ligado",
+      "Correção de textura (PGXP)": "Ligado",
+      "Descarte de polígonos (PGXP)": "Ligado",
+    },
+    alto: {
+      "Resolução interna": "5× · 1200p",
+      "Anti-aliasing (MSAA)": "2×",
+      "Cor real (24 bits)": "Ligado",
+      "Suavização de croma": "Ligado",
+      "Geometria sem tremor (PGXP)": "Ligado",
+      "Correção de textura (PGXP)": "Ligado",
+      "Descarte de polígonos (PGXP)": "Ligado",
+    },
+    ultra: {
+      "Resolução interna": "6× · 1440p",
+      "Anti-aliasing (MSAA)": "4×",
+      "Cor real (24 bits)": "Ligado",
+      "Suavização de croma": "Ligado",
+      "Geometria sem tremor (PGXP)": "Ligado",
+      "Correção de textura (PGXP)": "Ligado",
+      "Descarte de polígonos (PGXP)": "Ligado",
+    },
+  },
+  pcsx2: {
+    baixo: {
+      "Resolução interna": "1× · 448p",
+      "Filtro anisotrópico": "4×",
+      "Patches de widescreen": "Ligado",
+      "Nitidez (AMD CAS)": "Desligado",
+    },
+    medio: {
+      "Resolução interna": "2× · 896p",
+      "Filtro anisotrópico": "8×",
+      "Patches de widescreen": "Ligado",
+      "Nitidez (AMD CAS)": "Desligado",
+    },
+    alto: {
+      "Resolução interna": "3× · 1344p",
+      "Filtro anisotrópico": "16×",
+      "Patches de widescreen": "Ligado",
+      "Nitidez (AMD CAS)": "Desligado",
+    },
+    ultra: {
+      "Resolução interna": "4× · 1792p",
+      "Filtro anisotrópico": "16×",
+      "Patches de widescreen": "Ligado",
+      "Nitidez (AMD CAS)": "Ligado",
+    },
+  },
+  ppsspp: {
+    baixo: {
+      "Resolução interna": "2× · 544p",
+      "Filtro anisotrópico": "4×",
+      "Texturas de alta resolução": "Desligado",
+    },
+    medio: {
+      "Resolução interna": "3× · 816p",
+      "Filtro anisotrópico": "8×",
+      "Texturas de alta resolução": "Ligado",
+    },
+    alto: {
+      "Resolução interna": "4× · 1088p",
+      "Filtro anisotrópico": "16×",
+      "Texturas de alta resolução": "Ligado",
+    },
+    ultra: {
+      "Resolução interna": "6× · 1632p",
+      "Filtro anisotrópico": "16×",
+      "Texturas de alta resolução": "Ligado",
+    },
+  },
+  retroarch: {
+    baixo: {
+      "Nintendo 64": "480p",
+      "Dreamcast e Naomi": "480p",
+      "Nintendo DS": "2×",
+      "Filtro anisotrópico (Dreamcast)": "4×",
+      "3DO em alta resolução": "Desligado",
+      "Suavização nos jogos 3D": "Ligado",
+    },
+    medio: {
+      "Nintendo 64": "960p",
+      "Dreamcast e Naomi": "960p",
+      "Nintendo DS": "3×",
+      "Filtro anisotrópico (Dreamcast)": "8×",
+      "3DO em alta resolução": "Ligado",
+      "Suavização nos jogos 3D": "Ligado",
+    },
+    alto: {
+      "Nintendo 64": "1440p",
+      "Dreamcast e Naomi": "1440p",
+      "Nintendo DS": "4×",
+      "Filtro anisotrópico (Dreamcast)": "16×",
+      "3DO em alta resolução": "Ligado",
+      "Suavização nos jogos 3D": "Ligado",
+    },
+    ultra: {
+      "Nintendo 64": "1440p",
+      "Dreamcast e Naomi": "1920p",
+      "Nintendo DS": "5×",
+      "Filtro anisotrópico (Dreamcast)": "16×",
+      "3DO em alta resolução": "Ligado",
+      "Suavização nos jogos 3D": "Ligado",
+    },
+  },
+  rpcs3: {
+    baixo: { Resolução: "100% · 720p", "Filtro anisotrópico": "4×", "Escala de saída": "Bilinear" },
+    medio: { Resolução: "125% · 900p", "Filtro anisotrópico": "8×", "Escala de saída": "AMD FSR" },
+    alto: { Resolução: "150% · 1080p", "Filtro anisotrópico": "16×", "Escala de saída": "AMD FSR" },
+    ultra: { Resolução: "200% · 1440p", "Filtro anisotrópico": "16×", "Escala de saída": "AMD FSR" },
+  },
+  eden: {
+    baixo: {
+      Resolução: "1× · 720p",
+      "Anti-aliasing": "Desligado",
+      "Filtro anisotrópico": "Padrão",
+      "Filtro de escala": "Bilinear",
+    },
+    medio: { Resolução: "1,25× · 900p", "Anti-aliasing": "FXAA" },
+    alto: {
+      Resolução: "1,5× · 1080p",
+      "Anti-aliasing": "SMAA",
+      "Filtro anisotrópico": "16×",
+      "Filtro de escala": "Nítido",
+    },
+    ultra: {
+      Resolução: "1,5× · 1080p",
+      "Anti-aliasing": "SMAA",
+      "Filtro anisotrópico": "16×",
+      "Filtro de escala": "Nítido",
+    },
+  },
+  ryujinx: {
+    baixo: {
+      Resolução: "1× · 720p",
+      "Anti-aliasing": "Desligado",
+      "Filtro anisotrópico": "Automático",
+      "Filtro de escala": "Bilinear",
+    },
+    medio: { Resolução: "1× · 720p", "Anti-aliasing": "SMAA baixo" },
+    alto: {
+      Resolução: "2× · 1440p",
+      "Anti-aliasing": "SMAA baixo",
+      "Filtro anisotrópico": "16×",
+      "Filtro de escala": "Área",
+    },
+    ultra: {
+      Resolução: "2× · 1440p",
+      "Anti-aliasing": "SMAA alto",
+      "Filtro anisotrópico": "16×",
+      "Filtro de escala": "Área",
+    },
+  },
+  sudachi: {
+    baixo: {
+      Resolução: "1× · 720p",
+      "Anti-aliasing": "Desligado",
+      "Filtro anisotrópico": "Padrão",
+    },
+    medio: { Resolução: "1,5× · 1080p" },
+    alto: {
+      Resolução: "1,5× · 1080p",
+      "Anti-aliasing": "SMAA",
+      "Filtro anisotrópico": "16×",
+    },
+    ultra: {
+      Resolução: "2× · 1440p",
+      "Anti-aliasing": "SMAA",
+      "Filtro anisotrópico": "16×",
+    },
+  },
+  xemu: {
+    baixo: { "Resolução interna": "1× · 480p" },
+    medio: { "Resolução interna": "2× · 960p" },
+    alto: { "Resolução interna": "3× · 1440p" },
+    ultra: { "Resolução interna": "4× · 1920p" },
+  },
+  xenia: {
+    baixo: { Resolução: "720p" },
+    medio: { Resolução: "720p" },
+    alto: { Resolução: "1440p" },
+    ultra: { Resolução: "1440p" },
   },
 };
 
@@ -769,15 +934,9 @@ export function graphicsPresetValue(
   level: string,
   setting: EmulatorSetting,
 ): string {
-  if (emulator.id === "pcsx2") {
-    const value = pcsx2PresetValues[level]?.[setting.label];
-    if (value !== undefined) return value;
-  }
-  if (level === "alto") {
-    const value = graphicsAltoValues[emulator.id]?.[setting.label];
-    if (value !== undefined) return value;
-  }
-  return setting.value;
+  const value =
+    graphicsPresetValues[emulator.id]?.[level as GraphicsLevel]?.[setting.label];
+  return value ?? setting.value;
 }
 
 /**
@@ -822,6 +981,23 @@ export function sanitizeCustomGraphics(
     }
   }
   return clean;
+}
+
+/**
+ * Valores iniciais do Personalizado ao entrar nele: cópia exata do nível que
+ * estava ativo, item a item, validada contra as opções de cada dropdown.
+ */
+export function customGraphicsFromLevel(
+  emulator: Emulator,
+  level: string,
+): Record<string, string> {
+  if (!emulator.settings) return {};
+  return Object.fromEntries(
+    emulator.settings.map((s) => [
+      s.label,
+      validatedCustomValue(emulator, s, graphicsPresetValue(emulator, level, s), level),
+    ]),
+  );
 }
 
 export const INSTALLED_EMULATORS_STORAGE_KEY = "vyron.installedEmulators";

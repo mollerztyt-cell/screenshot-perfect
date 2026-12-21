@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  customGraphicsFromLevel,
   customGraphicsOptions,
   emulators,
-  graphicsAltoValues,
   graphicsCustomOptions,
   graphicsPresetValue,
-  pcsx2PresetValues,
+  graphicsPresetValues,
   sanitizeCustomGraphics,
   validatedCustomValue,
   type Emulator,
@@ -95,7 +95,7 @@ describe("opções do Personalizado de Gráficos (inspecionadas no Arena)", () =
   it("Alto mostra os valores inspecionados", () => {
     const alto = (id: string, label: string) =>
       graphicsPresetValue(byId(id), "alto", setting(byId(id), label));
-    expect(alto("cemu", "Resolução")).toBe("1440p");
+    expect(alto("cemu", "Resolução")).toBe("1080p");
     expect(alto("azahar", "Resolução interna")).toBe("3× · 720p");
     expect(alto("dolphin", "Resolução interna")).toBe("3× · 1080p");
     expect(alto("duckstation", "Resolução interna")).toBe("5× · 1200p");
@@ -107,33 +107,167 @@ describe("opções do Personalizado de Gráficos (inspecionadas no Arena)", () =
     expect(alto("sudachi", "Resolução")).toBe("1,5× · 1080p");
     expect(alto("xemu", "Resolução interna")).toBe("3× · 1440p");
     expect(alto("xenia", "Resolução")).toBe("1440p");
-    // Toda entrada da tabela do Alto corresponde a um item real.
-    for (const [id, values] of Object.entries(graphicsAltoValues)) {
-      for (const label of Object.keys(values)) setting(byId(id), label);
+    // Toda entrada da tabela por nível corresponde a um item real.
+    for (const [id, levels] of Object.entries(graphicsPresetValues)) {
+      for (const values of Object.values(levels)) {
+        for (const label of Object.keys(values ?? {})) setting(byId(id), label);
+      }
     }
   });
 
-  it("PCSX2 usa × consistente e todo valor de nível existe nas opções", () => {
-    const pcsx2 = byId("pcsx2");
-    for (const [level, values] of Object.entries(pcsx2PresetValues)) {
-      for (const [label, value] of Object.entries(values)) {
-        expect(value, `${level}/${label}`).not.toMatch(/\dx/);
-        expect(customGraphicsOptions(pcsx2, setting(pcsx2, label)), `${level}/${label}`).toContain(
-          value,
-        );
-        expect(graphicsPresetValue(pcsx2, level, setting(pcsx2, label))).toBe(value);
+  it("valores por nível inspecionados, emulador a emulador", () => {
+    const at = (id: string, level: string, label: string) =>
+      graphicsPresetValue(byId(id), level, setting(byId(id), label));
+    const levels = ["baixo", "medio", "alto", "ultra"];
+    const seq = (id: string, label: string) => levels.map((l) => at(id, l, label));
+
+    expect(seq("cemu", "Resolução")).toEqual(["Nativa · 720p", "1080p", "1080p", "1440p"]);
+    expect(seq("cemu", "Filtro de escala")).toEqual(["Bicúbico", "Bicúbico", "Bicúbico", "Bicúbico"]);
+    expect(seq("azahar", "Resolução interna")).toEqual([
+      "1× · 240p",
+      "2× · 480p",
+      "3× · 720p",
+      "4× · 960p",
+    ]);
+    expect(seq("dolphin", "Resolução interna")).toEqual([
+      "1× · 528p",
+      "2× · 720p",
+      "3× · 1080p",
+      "4× · 1440p",
+    ]);
+    expect(seq("dolphin", "Anti-aliasing (MSAA)")).toEqual(["Desligado", "Desligado", "2×", "4×"]);
+    expect(seq("dolphin", "Filtro anisotrópico")).toEqual(["2×", "4×", "16×", "16×"]);
+    expect(seq("duckstation", "Resolução interna")).toEqual([
+      "2× · 480p",
+      "3× · 720p",
+      "5× · 1200p",
+      "6× · 1440p",
+    ]);
+    expect(seq("duckstation", "Anti-aliasing (MSAA)")).toEqual([
+      "Desligado",
+      "Desligado",
+      "2×",
+      "4×",
+    ]);
+    expect(seq("pcsx2", "Resolução interna")).toEqual([
+      "1× · 448p",
+      "2× · 896p",
+      "3× · 1344p",
+      "4× · 1792p",
+    ]);
+    expect(seq("pcsx2", "Filtro anisotrópico")).toEqual(["4×", "8×", "16×", "16×"]);
+    // CAS só no Ultra.
+    expect(seq("pcsx2", "Nitidez (AMD CAS)")).toEqual([
+      "Desligado",
+      "Desligado",
+      "Desligado",
+      "Ligado",
+    ]);
+    expect(seq("ppsspp", "Resolução interna")).toEqual([
+      "2× · 544p",
+      "3× · 816p",
+      "4× · 1088p",
+      "6× · 1632p",
+    ]);
+    expect(seq("ppsspp", "Filtro anisotrópico")).toEqual(["4×", "8×", "16×", "16×"]);
+    expect(seq("ppsspp", "Texturas de alta resolução")).toEqual([
+      "Desligado",
+      "Ligado",
+      "Ligado",
+      "Ligado",
+    ]);
+    expect(seq("retroarch", "Nintendo 64")).toEqual(["480p", "960p", "1440p", "1440p"]);
+    expect(seq("retroarch", "Dreamcast e Naomi")).toEqual(["480p", "960p", "1440p", "1920p"]);
+    expect(seq("retroarch", "Nintendo DS")).toEqual(["2×", "3×", "4×", "5×"]);
+    expect(seq("retroarch", "Filtro anisotrópico (Dreamcast)")).toEqual(["4×", "8×", "16×", "16×"]);
+    expect(seq("retroarch", "3DO em alta resolução")).toEqual([
+      "Desligado",
+      "Ligado",
+      "Ligado",
+      "Ligado",
+    ]);
+    expect(seq("rpcs3", "Resolução")).toEqual([
+      "100% · 720p",
+      "125% · 900p",
+      "150% · 1080p",
+      "200% · 1440p",
+    ]);
+    expect(seq("rpcs3", "Filtro anisotrópico")).toEqual(["4×", "8×", "16×", "16×"]);
+    expect(seq("rpcs3", "Escala de saída")).toEqual(["Bilinear", "AMD FSR", "AMD FSR", "AMD FSR"]);
+    expect(seq("eden", "Resolução")).toEqual([
+      "1× · 720p",
+      "1,25× · 900p",
+      "1,5× · 1080p",
+      "1,5× · 1080p",
+    ]);
+    expect(seq("eden", "Anti-aliasing")).toEqual(["Desligado", "FXAA", "SMAA", "SMAA"]);
+    expect(seq("ryujinx", "Resolução")).toEqual([
+      "1× · 720p",
+      "1× · 720p",
+      "2× · 1440p",
+      "2× · 1440p",
+    ]);
+    expect(seq("ryujinx", "Anti-aliasing")).toEqual([
+      "Desligado",
+      "SMAA baixo",
+      "SMAA baixo",
+      "SMAA alto",
+    ]);
+    expect(seq("sudachi", "Resolução")).toEqual([
+      "1× · 720p",
+      "1,5× · 1080p",
+      "1,5× · 1080p",
+      "2× · 1440p",
+    ]);
+    expect(seq("xemu", "Resolução interna")).toEqual([
+      "1× · 480p",
+      "2× · 960p",
+      "3× · 1440p",
+      "4× · 1920p",
+    ]);
+    expect(seq("xenia", "Resolução")).toEqual(["720p", "720p", "1440p", "1440p"]);
+
+    // Todo valor de nível existe nas opções do Personalizado (ou é item fixo
+    // sem mudança), e nenhum usa "x" no lugar de "×".
+    for (const [id, byLevel] of Object.entries(graphicsPresetValues)) {
+      const emulator = byId(id);
+      for (const [level, values] of Object.entries(byLevel)) {
+        for (const [label, value] of Object.entries(values ?? {})) {
+          expect(value, `${id}/${level}/${label}`).not.toMatch(/\dx/);
+          const options = customGraphicsOptions(emulator, setting(emulator, label));
+          if (options) {
+            expect(options, `${id}/${level}/${label}`).toContain(value);
+          } else {
+            expect(value, `${id}/${level}/${label} fixo`).toBe(setting(emulator, label).value);
+          }
+          expect(at(id, level, label)).toBe(value);
+        }
       }
     }
-    // Baixo sem 2× (opção que o dropdown do Arena não oferece).
-    expect(pcsx2PresetValues["baixo"]?.["Filtro anisotrópico"]).toBe("Desligado");
+  });
+
+  it("Personalizado começa igual ao nível anterior", () => {
+    const pcsx2 = byId("pcsx2");
+    const fromMedio = customGraphicsFromLevel(pcsx2, "medio");
+    expect(fromMedio["Resolução interna"]).toBe("2× · 896p");
+    expect(fromMedio["Filtro anisotrópico"]).toBe("8×");
+    expect(fromMedio["Nitidez (AMD CAS)"]).toBe("Desligado");
+    const fromUltra = customGraphicsFromLevel(byId("dolphin"), "ultra");
+    expect(fromUltra["Resolução interna"]).toBe("4× · 1440p");
+    expect(fromUltra["Anti-aliasing (MSAA)"]).toBe("4×");
+    // Item fixo entra com o valor-base.
+    expect(fromMedio["FXAA"]).toBe("Desligado");
+    // Emulador sem tabela de níveis: cópia do valor-base.
+    expect(customGraphicsFromLevel(byId("mesen"), "alto")["Pixel inteiro"]).toBe("Ligado");
+    expect(customGraphicsFromLevel(byId("eglantine"), "alto")).toEqual({});
   });
 
   it("valor salvo antigo fora das opções cai pro Alto/base, sem quebrar", () => {
     const pcsx2 = byId("pcsx2");
     const aniso = setting(pcsx2, "Filtro anisotrópico");
     // Salvo pela derivação genérica antiga ("2x"/"2×" não são opções do PCSX2).
-    expect(validatedCustomValue(pcsx2, aniso, "2x")).toBe("8×");
-    expect(validatedCustomValue(pcsx2, aniso, "2×", "baixo")).toBe("Desligado");
+    expect(validatedCustomValue(pcsx2, aniso, "2x")).toBe("16×");
+    expect(validatedCustomValue(pcsx2, aniso, "2×", "baixo")).toBe("4×");
     expect(validatedCustomValue(pcsx2, aniso, "16×")).toBe("16×");
     const res = setting(pcsx2, "Resolução interna");
     expect(validatedCustomValue(pcsx2, res, "6x · 2688p")).toBe("3× · 1344p");
@@ -147,7 +281,7 @@ describe("opções do Personalizado de Gráficos (inspecionadas no Arena)", () =
         "Item que não existe": "Ligado",
         "Patches de widescreen": "Desligado",
       }),
-    ).toEqual({ "Filtro anisotrópico": "8×", "Patches de widescreen": "Desligado" });
+    ).toEqual({ "Filtro anisotrópico": "16×", "Patches de widescreen": "Desligado" });
   });
 
   it("emuladores fora da tabela mantêm Ligado/Desligado e o resto fixo", () => {

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { hasAsset } from "@/lib/assets";
 import {
+  customGraphicsFromLevel,
   customGraphicsOptions,
   graphicsPresets,
   graphicsPresetValue,
@@ -168,25 +169,12 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   };
 
   const changePreset = (next: string) => {
+    if (next === preset) return;
     let nextCustom = custom;
-    // No Personalizado, itens ainda sem escolha começam iguais ao nível que
-    // estava (validados contra as opções); escolhas já feitas são mantidas.
+    // Entrar no Personalizado começa igual ao nível que estava: copia os
+    // valores daquele nível item a item, pra pessoa ajustar a partir dali.
     if (next === "personalizado") {
-      const fromLevel = preset === "personalizado" ? "alto" : preset;
-      nextCustom = {
-        ...Object.fromEntries(
-          settings.map((s) => [
-            s.label,
-            validatedCustomValue(
-              emulator,
-              s,
-              graphicsPresetValue(emulator, fromLevel, s),
-              fromLevel,
-            ),
-          ]),
-        ),
-        ...sanitizeCustomGraphics(emulator, custom, fromLevel),
-      };
+      nextCustom = customGraphicsFromLevel(emulator, preset);
       setCustom(nextCustom);
     }
     setPreset(next);
