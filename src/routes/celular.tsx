@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Play, Gamepad2, LockKeyhole, MonitorPlay, Smartphone, Wifi } from "lucide-react";
+import type { MouseEvent } from "react";
+import { ArrowRight, Play, CloudOff, Gamepad2, LockKeyhole, MonitorPlay, Save, Smartphone, Wifi, Zap } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
@@ -31,6 +32,15 @@ const STEPS = [
   },
 ];
 
+function handleHeroParallax(event: MouseEvent<HTMLDivElement>) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+  event.currentTarget.style.setProperty("--vyron-parallax-x", x.toFixed(3));
+  event.currentTarget.style.setProperty("--vyron-parallax-y", y.toFixed(3));
+}
+
 function CelularPage() {
   return (
     <section className="vyron-mobile-sale relative isolate overflow-hidden px-5 pt-5 pb-9 sm:px-8 sm:pt-6 lg:px-12 lg:pb-11">
@@ -57,7 +67,7 @@ function CelularPage() {
         </Dialog>
       </div>
       <div className="vyron-mobile-sale-content">
-        <div className="vyron-mobile-sale-hero relative isolate">
+        <div className="vyron-mobile-sale-hero relative isolate" onMouseMove={handleHeroParallax}>
           <div className="vyron-mobile-sale-copy relative z-10 flex flex-col items-start">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/8 px-3 py-1.5 font-mono text-[11px] font-bold tracking-widest text-gold shadow-[0_0_24px_-8px] shadow-gold/40">
               <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
@@ -103,17 +113,43 @@ function CelularPage() {
 
           <div className="vyron-mobile-sale-art pointer-events-none" aria-hidden="true">
             <div className="vyron-mobile-sale-halo" />
-            <div className="vyron-mobile-sale-float">
-              <Image
-                src="/images/mobile-hands-cinematic.webp"
-                alt=""
-                fill
-                priority
-                sizes="(min-width: 1024px) 68vw, 100vw"
-                className="vyron-mobile-sale-photo object-contain object-right"
-              />
+            <div className="vyron-mobile-sale-parallax">
+              <div className="vyron-mobile-sale-float">
+                <div className="vyron-mobile-sale-stage">
+                  <Image
+                    src="/images/mobile-hands-cinematic.webp"
+                    alt=""
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 68vw, 100vw"
+                    className="vyron-mobile-sale-photo object-cover object-right"
+                  />
+                  <div className="vyron-mobile-sale-touch">
+                    <span className="vyron-mobile-sale-stick">
+                      <span className="vyron-mobile-sale-stick-knob" />
+                    </span>
+                    <span className="vyron-mobile-sale-touch-buttons">
+                      <span className="vyron-mobile-sale-touch-button vyron-mobile-sale-touch-button-top">△</span>
+                      <span className="vyron-mobile-sale-touch-button vyron-mobile-sale-touch-button-left">□</span>
+                      <span className="vyron-mobile-sale-touch-button vyron-mobile-sale-touch-button-right">○</span>
+                      <span className="vyron-mobile-sale-touch-button vyron-mobile-sale-touch-button-bottom">✕</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
             <div className="vyron-mobile-sale-art-fade" />
+            <div className="vyron-mobile-sale-parallax vyron-mobile-sale-chips">
+              <span className="vyron-mobile-sale-chip vyron-mobile-sale-chip-fps">
+                <Zap aria-hidden="true" /> 60fps
+              </span>
+              <span className="vyron-mobile-sale-chip vyron-mobile-sale-chip-download">
+                <CloudOff aria-hidden="true" /> sem baixar
+              </span>
+              <span className="vyron-mobile-sale-chip vyron-mobile-sale-chip-save">
+                <Save aria-hidden="true" /> mesmo save
+              </span>
+            </div>
           </div>
         </div>
 
