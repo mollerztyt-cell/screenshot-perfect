@@ -491,27 +491,27 @@ export function ControllerMapping({ pad }: Props) {
               type="button"
               aria-label="Fechar"
               onClick={() => setComfortOpen(false)}
-              className="absolute top-3 right-3 z-20 rounded-full bg-black/50 p-1.5 text-white/80 transition hover:bg-black/70 hover:text-white"
+              className="absolute top-3 right-3 z-30 grid size-9 place-items-center rounded-full border border-white/15 bg-black/60 text-white/85 backdrop-blur transition hover:bg-black/80 hover:text-white"
             >
               <X className="size-5" aria-hidden="true" />
             </button>
 
-            <div className="relative isolate aspect-[16/8] overflow-hidden bg-[#100c1d]">
-              <img src="/images/gta-aprimorado.webp" alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover" draggable={false} />
+            <div className="relative isolate aspect-video overflow-hidden bg-[#100c1d]">
+              <img src="/images/gta-aprimorado.webp" alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }}>
-                <img src="/images/gta-original.webp" alt="" className="absolute top-0 left-0 h-1/4 w-1/4 origin-top-left scale-[4] object-cover [image-rendering:pixelated]" draggable={false} />
+                <img src="/images/gta-original.webp" alt="" className="absolute top-0 left-0 h-1/4 w-1/4 origin-top-left scale-[4] object-cover object-center [image-rendering:pixelated]" draggable={false} />
               </div>
-              <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-lg bg-black/75 px-2.5 py-1.5 text-xs font-semibold text-white">Sem o Comfort</span>
-              <span className="pointer-events-none absolute top-3 right-3 z-10 rounded-lg bg-[#19112e]/85 px-2.5 py-1.5 text-xs font-semibold text-violet-200">Ultra</span>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white" style={{ left: `${comparePosition}%` }}>
+              <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
+              <span className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_12px_rgb(0_0_0/0.45)]" style={{ left: `${comparePosition}%` }}>
                 <span className="absolute top-1/2 left-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#14111c] shadow-lg">
                   <ChevronsLeftRight className="size-4" />
                 </span>
               </div>
               <input
                 type="range"
-                min={0}
-                max={100}
+                min={8}
+                max={92}
                 value={comparePosition}
                 onChange={(event) => setComparePosition(Number(event.target.value))}
                 aria-label="Divisão da comparação sem o Comfort e em Ultra"
@@ -519,12 +519,12 @@ export function ControllerMapping({ pad }: Props) {
               />
             </div>
 
-            <div className="px-6 py-6 sm:px-8">
-              <h2 className="text-2xl font-extrabold tracking-tight text-white">Perfis de controle são do Vyron Comfort</h2>
+            <div className="px-6 py-5 sm:px-7 sm:py-6">
+              <h2 className="text-[22px] leading-tight font-extrabold tracking-tight text-white sm:text-2xl">Perfis de controle são do Vyron Comfort</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Até 5 mapeamentos por controle, salvos na sua conta: um para luta, outro para corrida, e cada console com o seu.
               </p>
-              <ul className="mt-5 space-y-2.5 text-sm text-white/90">
+              <ul className="mt-4 space-y-2 text-sm text-white/90">
                 {[
                   "Baixo/Médio/Alto/Ultra em cada emulador",
                   "Steam, Epic, EA, Ubisoft, Battle.net e Xbox no launcher",
@@ -539,7 +539,7 @@ export function ControllerMapping({ pad }: Props) {
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
                 <p className="leading-tight">
                   <span className="block text-xl font-extrabold text-white">R$ 49,90</span>
                   <span className="block text-xs text-muted-foreground">uma vez só, fica na licença</span>
