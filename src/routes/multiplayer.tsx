@@ -380,6 +380,12 @@ const IMAGE_NOTES: Record<string, string> = {
   "4K": "Até o tamanho da sua tela. Tem mais atraso e pede PC e internet fortes.",
 };
 
+const FPS_NOTES: Record<number, string> = {
+  15: "Por segundo. Menos gasta menos internet.",
+  30: "Por segundo. Equilíbrio entre fluidez e internet.",
+  60: "Por segundo. 60 é o mais fluido.",
+};
+
 function CreateRoomModal({
   onClose,
   onCreate,
@@ -387,7 +393,8 @@ function CreateRoomModal({
   onClose: () => void;
   onCreate: (room: LocalRoom) => void;
 }) {
-  const [name, setName] = useState(`Sala de ${currentUser.name}`);
+  const defaultName = `Sala de ${currentUser.name}`;
+  const [name, setName] = useState(defaultName);
   const [query, setQuery] = useState("");
   const [games, setGames] = useState<InstalledGame[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -412,7 +419,7 @@ function CreateRoomModal({
     if (!selected) return;
     onCreate({
       id: `sala-${currentUser.name}-${Date.now()}`,
-      name: name.trim() || `Sala de ${currentUser.name}`,
+      name: name.trim() || defaultName,
       host: currentUser.name,
       tag: currentUser.tag,
       game: selected.title,
@@ -432,12 +439,12 @@ function CreateRoomModal({
       aria-label="Abrir sala"
     >
       <div
-        className="rise-in relative flex max-h-[92dvh] w-full max-w-[920px] flex-col overflow-y-auto rounded-[24px] border border-white/[0.09] bg-[linear-gradient(180deg,#14141a_0%,#0d0d11_55%,#0b0b0f_100%)] p-6 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.9),0_0_80px_-30px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.07)] sm:p-7"
+        className="rise-in relative flex max-h-[92dvh] w-full max-w-[920px] flex-col overflow-y-auto rounded-[24px] border border-white/[0.09] bg-[linear-gradient(180deg,#14141a_0%,#0d0d11_55%,#0b0b0f_100%)] p-6 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.9),0_0_56px_-34px_var(--color-primary),inset_0_1px_0_rgb(255_255_255/0.07)] sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(ellipse_55%_100%_at_50%_0%,_color-mix(in_oklch,var(--color-primary)_22%,transparent)_0%,_transparent_75%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(ellipse_55%_100%_at_50%_0%,_color-mix(in_oklch,var(--color-primary)_14%,transparent)_0%,_transparent_75%)]"
         />
         <div className="relative flex items-start justify-between gap-4">
           <div>
@@ -463,6 +470,11 @@ function CreateRoomModal({
           id="room-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
+          onBlur={() => {
+            // Nunca fica vazio: apagou tudo, volta o nome padrão.
+            if (!name.trim()) setName(defaultName);
+          }}
+          placeholder={defaultName}
           maxLength={48}
           className="relative mt-6 h-[52px] w-full rounded-2xl border border-primary/60 bg-black/50 px-5 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_10%,transparent)] outline-none transition-all duration-200 placeholder:text-white/30 focus:border-primary focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--color-primary)_18%,transparent),0_10px_36px_-14px_var(--color-primary)]"
         />
@@ -557,7 +569,7 @@ function CreateRoomModal({
             <p className="mt-3.5 text-xs leading-[1.55] text-white/38">
               {access === "code"
                 ? "Aparece na lista, mas só entra quem tiver o código."
-                : "Aparece na lista e qualquer um pode entrar."}
+                : "Qualquer um entra pela lista de salas."}
             </p>
           </div>
 
@@ -591,9 +603,7 @@ function CreateRoomModal({
               onChange={setFps}
               options={[15, 30, 60].map((n) => ({ value: n, label: n }))}
             />
-            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">
-              Por segundo. Menos gasta menos internet.
-            </p>
+            <p className="mt-3.5 text-xs leading-[1.55] text-white/38">{FPS_NOTES[fps]}</p>
           </div>
         </div>
 
