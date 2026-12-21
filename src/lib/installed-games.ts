@@ -10,16 +10,46 @@ export type InstalledGame = {
 };
 
 export const INSTALLED_GAMES_STORAGE_KEY = "vyron.installedGames";
+export const INSTALLED_GAMES_SEED_KEY = "vyron.installedGames.seeded.v1";
+
+/** Example installed game, so the "Meus jogos" area can be worked on. */
+export function exampleInstalledGame(now = Date.now()): InstalledGame {
+  return {
+    id: "example-the-warriors-ps2",
+    title: "The Warriors",
+    console: "PlayStation 2",
+    // Same cover as the PlayStation 2 catalog.
+    cover: "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg",
+    lastPlayedAt: new Date(now - 9 * 60 * 60_000).toISOString(),
+    installedAt: new Date(now - 9 * 60 * 60_000).toISOString(),
+  };
+}
+
+export function saveInstalledGames(games: InstalledGame[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(INSTALLED_GAMES_STORAGE_KEY, JSON.stringify(games));
+  } catch {
+    // Storage unavailable (private mode, quota): keep the in-memory list.
+  }
+}
 
 /**
  * Installed games come from the desktop app, which writes this list to
- * localStorage. In the web prototype the list is empty by default.
+ * localStorage. In the web prototype the list is seeded once with an example
+ * game; removing it does not bring it back.
  */
 export function loadInstalledGames(): InstalledGame[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = window.localStorage.getItem(INSTALLED_GAMES_STORAGE_KEY);
-    if (!raw) return [];
+    if (!raw) {
+      if (window.localStorage.getItem(INSTALLED_GAMES_SEED_KEY)) return [];
+      const seeded = [exampleInstalledGame()];
+      saveInstalledGames(seeded);
+      window.localStorage.setItem(INSTALLED_GAMES_SEED_KEY, "1");
+      return seeded;
+    }
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
@@ -38,21 +68,5 @@ export function loadInstalledGames(): InstalledGame[] {
 
 /** Demo data, only shown with ?demo=1 so the layout can be previewed. */
 export function demoInstalledGames(): InstalledGame[] {
-  const now = Date.now();
-  return [
-    {
-      id: "demo-urban-reign",
-      title: "Urban Reign",
-      console: "PlayStation 2",
-      cover: "https://images.launchbox-app.com/cb2ac85e-ef75-496c-b135-ead01fb1aa37.jpg",
-      lastPlayedAt: new Date(now - 6 * 60_000).toISOString(),
-    },
-    {
-      id: "demo-toy-story-3",
-      title: "Toy Story 3 Complete Edition",
-      console: "PlayStation 5",
-      cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/co4tr6.webp",
-      lastPlayedAt: new Date(now - 24 * 60 * 60_000).toISOString(),
-    },
-  ];
+  return [exampleInstalledGame()];
 }

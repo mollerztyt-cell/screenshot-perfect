@@ -9,11 +9,12 @@ export const Route = createFileRoute("/meus-jogos")({
 });
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, Play, Search, Star } from "lucide-react";
+import { ChevronDown, Play, Search, Star, Trash2 } from "lucide-react";
 import { EmptyState } from "@/components/arena/empty-state";
 import {
   demoInstalledGames,
   loadInstalledGames,
+  saveInstalledGames,
   type InstalledGame,
 } from "@/lib/installed-games";
 import { cn } from "@/lib/utils";
@@ -48,6 +49,23 @@ function MeusJogosPage() {
   const [consoleFilter, setConsoleFilter] = useState("all");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [sort, setSort] = useState<"recent" | "az">("recent");
+  const [pendingDelete, setPendingDelete] = useState<InstalledGame | null>(null);
+
+  const updateGames = (next: InstalledGame[]) => {
+    setGames(next);
+    // Demo is only a preview; never overwrite the real installed list with it.
+    if (!demo) saveInstalledGames(next);
+  };
+
+  const toggleFavorite = (id: string) =>
+    updateGames(
+      games.map((g) => (g.id === id ? { ...g, favorite: !g.favorite } : g)),
+    );
+
+  const removeGame = (id: string) => {
+    updateGames(games.filter((g) => g.id !== id));
+    setPendingDelete(null);
+  };
 
   useEffect(() => {
     setGames(demo ? demoInstalledGames() : loadInstalledGames());
@@ -210,13 +228,59 @@ function MeusJogosPage() {
         ) : (
           <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
             {visible.map((g) => (
-              <figure key={g.id} className="min-w-0">
-                <img
-                  src={g.cover}
-                  alt={g.title}
-                  className="aspect-[3/4] w-full rounded-2xl object-cover"
-                  loading="lazy"
-                />
+              <figure key={g.id} className="group min-w-0">
+                <div className="relative">
+                  <img
+                    src={g.cover}
+                    alt={g.title}
+                    className="aspect-[3/4] w-full rounded-2xl object-cover transition duration-200 group-hover:shadow-[0_0_28px_rgba(147,51,234,.65)] group-hover:ring-2 group-hover:ring-violet-400 group-focus-within:ring-2 group-focus-within:ring-violet-400"
+                    loading="lazy"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-black/45 via-transparent to-black/35 opacity-0 transition duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+                  />
+                  <button
+                    type="button"
+                    aria-label={`Remover ${g.title}`}
+                    title="Remover"
+                    onClick={() => setPendingDelete(g)}
+                    className="absolute top-2.5 left-2.5 grid size-8 place-items-center rounded-lg text-white opacity-0 drop-shadow-[0_1px_4px_rgba(0,0,0,.9)] transition duration-200 group-hover:opacity-100 hover:bg-black/45 focus-visible:opacity-100 group-focus-within:opacity-100"
+                  >
+                    <Trash2 className="size-[18px]" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={
+                      g.favorite
+                        ? `Desfavoritar ${g.title}`
+                        : `Favoritar ${g.title}`
+                    }
+                    aria-pressed={!!g.favorite}
+                    title={g.favorite ? "Desfavoritar" : "Favoritar"}
+                    onClick={() => toggleFavorite(g.id)}
+                    className={cn(
+                      "absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-lg text-white drop-shadow-[0_1px_4px_rgba(0,0,0,.9)] transition duration-200 hover:bg-black/45 focus-visible:opacity-100 group-focus-within:opacity-100",
+                      g.favorite
+                        ? "opacity-100"
+                        : "opacity-0 group-hover:opacity-100",
+                    )}
+                  >
+                    <Star
+                      className={cn(
+                        "size-[18px]",
+                        g.favorite && "fill-amber-300 text-amber-300",
+                      )}
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Jogar ${g.title}`}
+                    className="absolute bottom-3 left-3 grid size-11 translate-y-1 place-items-center rounded-full bg-violet-600 opacity-0 shadow-[0_0_24px_rgba(124,58,237,.65)] transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-violet-500 focus-visible:translate-y-0 focus-visible:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+                  >
+                    <Play className="size-5 fill-white text-white" />
+                  </button>
+                </div>
                 <figcaption className="mt-2 truncate text-sm font-semibold">
                   {g.title}
                 </figcaption>
@@ -225,6 +289,44 @@ function MeusJogosPage() {
           </div>
         )}
       </section>
+
+      {pendingDelete && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Remover ${pendingDelete.title}`}
+          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setPendingDelete(null)}
+        >
+          <div
+            className="w-full max-w-sm rounded-3xl border border-white/10 bg-card p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-lg font-bold">Remover {pendingDelete.title}?</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Ele sai de Meus jogos e deixa de aparecer como instalado neste
+              launcher.
+            </p>
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                type="button"
+                autoFocus
+                onClick={() => setPendingDelete(null)}
+                className="h-10 rounded-xl bg-white/10 px-4 text-sm font-medium transition hover:bg-white/15"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onClick={() => removeGame(pendingDelete.id)}
+                className="h-10 rounded-xl bg-red-600 px-4 text-sm font-semibold text-white transition hover:bg-red-500"
+              >
+                Remover
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
