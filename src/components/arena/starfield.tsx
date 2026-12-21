@@ -19,9 +19,9 @@ function createStars(width: number, height: number): Star[] {
     return {
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: near ? 1 + Math.random() * 0.6 : 0.45 + Math.random() * 0.5,
+      radius: near ? 1.1 + Math.random() * 0.7 : 0.55 + Math.random() * 0.55,
       speed: near ? 28 + Math.random() * 12 : 13 + Math.random() * 9,
-      alpha: near ? 0.38 + Math.random() * 0.28 : 0.19 + Math.random() * 0.27,
+      alpha: near ? 0.5 + Math.random() * 0.32 : 0.3 + Math.random() * 0.3,
       phase: Math.random() * Math.PI * 2,
       violet: Math.random() < 0.18,
     };
@@ -135,7 +135,7 @@ export function Starfield() {
   return (
     <canvas
       ref={ref}
-      className="starfield pointer-events-none fixed inset-0 block h-dvh w-full opacity-80"
+      className="starfield pointer-events-none fixed inset-0 z-0 block h-dvh w-full"
       aria-hidden="true"
     />
   );

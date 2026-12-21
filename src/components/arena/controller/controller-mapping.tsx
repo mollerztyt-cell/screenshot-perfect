@@ -553,7 +553,7 @@ export function ControllerMapping({ pad }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="Mapear botões do controle"
-          className="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-black px-6 py-8 [background-image:radial-gradient(circle,rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:26px_26px]"
+          className="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-black/85 px-6 py-8"
         >
           <button
             type="button"

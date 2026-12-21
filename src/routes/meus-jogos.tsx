@@ -32,20 +32,7 @@ function relativePlayed(iso?: string): string {
   return `há ${days} dias`;
 }
 
-const STARS = [
-  [4, 12, 1, 0.8], [9, 47, 1.5, 0.65], [12, 22, 1, 0.9], [16, 78, 1, 0.6],
-  [21, 35, 2, 0.75], [26, 61, 1, 0.85], [31, 8, 1, 0.6], [34, 68, 1.5, 0.7],
-  [39, 44, 1, 0.9], [43, 88, 1, 0.65], [47, 27, 1.5, 0.8], [52, 55, 1, 0.6],
-  [56, 14, 2, 0.85], [60, 74, 1, 0.75], [64, 39, 1, 0.65], [68, 92, 1.5, 0.7],
-  [71, 42, 1, 0.9], [75, 18, 1, 0.6], [79, 63, 2, 0.8], [84, 78, 1, 0.85],
-  [88, 31, 1, 0.65], [91, 56, 1.5, 0.75], [93, 30, 1, 0.9], [97, 84, 1, 0.7],
-  [5, 85, 1.5, 0.8], [45, 90, 1, 0.65], [18, 5, 1, 0.7], [58, 96, 1, 0.6],
-]
-  .map(
-    ([x, y, r, a]) =>
-      `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(255,255,255,${a}) 50%, transparent 51%)`,
-  )
-  .join(",");
+
 
 function MeusJogosPage() {
   const { demo } = Route.useSearch();
@@ -119,10 +106,7 @@ function MeusJogosPage() {
   }
 
   return (
-    <div
-      className="min-h-dvh bg-black px-6 pt-10 pb-16 lg:px-14"
-      style={{ backgroundImage: STARS, backgroundSize: "560px 560px" }}
-    >
+    <div className="min-h-dvh px-6 pt-10 pb-16 lg:px-14">
       <div className="flex flex-wrap items-center gap-4">
         <h1 className="text-4xl font-black tracking-tight">
           Meus jogos{" "}

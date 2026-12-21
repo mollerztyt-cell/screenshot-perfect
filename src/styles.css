@@ -116,11 +116,31 @@
   }
 }
 
-/* Decorational canvas is fixed behind the launcher and never intercepts input. */
+/* Decorational canvas is fixed behind the launcher and never intercepts input.
+   The canvas itself drifts the stars; this slow CSS sway (slightly oversized
+   so no edge shows) keeps the space visibly moving on every tab even if a
+   preview throttles requestAnimationFrame. */
 .starfield {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transform: scale(1.05);
+  animation: starfield-drift 70s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes starfield-drift {
+  from {
+    transform: scale(1.05) translate3d(0.8%, 0.5%, 0);
+  }
+  to {
+    transform: scale(1.05) translate3d(-0.8%, -0.5%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .starfield {
+    animation: none;
+    transform: none;
+  }
 }
 
 .connections-layout {

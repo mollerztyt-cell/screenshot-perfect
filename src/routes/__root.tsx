@@ -139,13 +139,13 @@ function GlobalControllerNotice() {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation({ select: (location) => location.pathname });
-  const standaloneComfort = useLocation({ select: (location) => location.pathname === "/loja" && (location.search as Record<string, unknown>)["produto"] === "comfort" });
+  const standaloneComfort = useLocation({ select: (location) => location.pathname === "/loja" && (location.search as Record<string, unknown>).produto === "comfort" });
 
   return (
     <QueryClientProvider client={queryClient}>
       <Starfield />
       {pathname !== "/controle" && <GlobalControllerNotice />}
-      <div className="relative flex h-dvh overflow-hidden">
+      <div className="relative z-10 flex h-dvh overflow-hidden">
         {!standaloneComfort && <AppSidebar />}
         <main
           data-scroll-restoration-id="vyron-main"

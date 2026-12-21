@@ -273,16 +273,16 @@ function ConsoleLibrary({ def, onClose }: { def: { title: string; notice?: boole
   return (
     <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#0a0a10]" />
+        <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#0a0a10]/70" />
         <Dialog.Content
           aria-describedby={undefined}
           onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-2-tile")?.focus(); }}
-          className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-[#0c0c0e] text-white outline-none"
+          className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-[#0c0c0e]/90 text-white outline-none"
         >
           {(/nintendo|switch|game ?boy|wii|gamecube|super nintendo|^nes$|3ds|disk system|virtual boy|satellaview|sufami|64dd|pokémon mini|game & watch/i.test(title) || def.rawg) && libraryGames[0] ? (
             <img src={/switch/i.test(title) ? switchBanner : libraryGames[0].cover} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_18%] opacity-60" onError={(event) => { event.currentTarget.style.display = "none"; }} />
           ) : null}
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.15)_0%,rgba(0,0,0,.45)_20%,rgba(0,0,0,.9)_34%,#0c0c0e_40%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.15)_0%,rgba(0,0,0,.45)_20%,rgba(12,12,14,.82)_34%,rgba(12,12,14,.9)_40%)]" />
           <header className="relative shrink-0 px-5 pb-4 pt-8 sm:px-14">
             <div className="flex flex-wrap items-center gap-3">
               <Dialog.Close aria-label="Voltar aos consoles" className="grid size-10 shrink-0 place-items-center rounded-full bg-black/55 backdrop-blur hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-violet-400">
