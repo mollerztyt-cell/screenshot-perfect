@@ -6,11 +6,14 @@ export const Route = createFileRoute("/multiplayer")({
     pageHead("Multiplayer", "Abra uma sala ou entre com um código para jogar com seus amigos."),
 });
 
+import { useState } from "react";
 import Image from "@/components/arena/image";
-import { ArrowRight, Gamepad2, Gem, Lock, Play, RefreshCw, Users } from "lucide-react";
+import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
+import { ArrowRight, Gamepad2, Gem, Lock, Play, Plus, RefreshCw, Users } from "lucide-react";
 import { currentUser, rooms } from "@/lib/data";
 
 function MultiplayerPage() {
+  const [comfortOpen, setComfortOpen] = useState(false);
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden">
       <div
@@ -110,6 +113,7 @@ function MultiplayerPage() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
+            onClick={() => setComfortOpen(true)}
             className="flex h-[52px] items-center gap-3 rounded-xl bg-primary px-8 text-lg font-bold text-primary-foreground shadow-[0_12px_40px_-8px_var(--color-primary)] transition hover:brightness-110"
           >
             <Gamepad2 className="size-5" aria-hidden="true" />
@@ -139,6 +143,37 @@ function MultiplayerPage() {
           </form>
         </div>
       </section>
+
+      {comfortOpen && (
+        <ComfortUpsellModal
+          title="Abrir sala é do Vyron Comfort"
+          description="Até 3 amigos jogam no seu PC pela internet, cada um com o controle dele, só com o launcher. Entrar na sala de alguém continua livre."
+          onClose={() => setComfortOpen(false)}
+          header={
+            <div className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_120%_at_50%_0%,_rgb(139_61_255/0.45)_0%,_rgb(60_20_120/0.25)_55%,_transparent_100%)] bg-[#150f24] px-6 py-8">
+              <div className="flex items-center justify-center gap-4">
+                <div className="relative">
+                  <div className="flex size-[72px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-3xl font-black text-white ring-[3px] ring-p1 ring-offset-[3px] ring-offset-[#150f24] shadow-[0_0_28px_-4px_var(--color-p1)]">
+                    {currentUser.initial}
+                  </div>
+                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">
+                    P1
+                  </span>
+                </div>
+                {[2, 3, 4].map((player) => (
+                  <div
+                    key={player}
+                    aria-hidden="true"
+                    className="flex size-[72px] items-center justify-center rounded-full border-2 border-white/15 text-white/40"
+                  >
+                    <Plus className="size-6" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          }
+        />
+      )}
     </div>
   );
 }

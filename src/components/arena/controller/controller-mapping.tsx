@@ -1,9 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import {
-  Check,
   CheckCircle2,
   ChevronDown,
   Gem,
@@ -14,6 +12,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { COMFORT_COMPARE_IMAGE } from "@/lib/comfort-compare-image";
+import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { ControllerDiagram, type DiagramHighlight } from "./controller-diagram";
 import type { PadState } from "./use-gamepads";
 
@@ -522,24 +521,12 @@ export function ControllerMapping({ pad }: Props) {
       </div>
 
       {comfortOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 px-4 py-6 backdrop-blur-sm" onClick={() => setComfortOpen(false)}>
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Perfis de controle são do Vyron Comfort"
-            onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-[560px] overflow-hidden rounded-3xl border border-white/10 bg-[#100f16] shadow-2xl"
-          >
-            <button
-              type="button"
-              aria-label="Fechar"
-              onClick={() => setComfortOpen(false)}
-              className="absolute top-3 right-3 z-30 grid size-9 place-items-center rounded-full border border-white/15 bg-black/60 text-white/85 backdrop-blur transition hover:bg-black/80 hover:text-white"
-            >
-              <X className="size-5" aria-hidden="true" />
-            </button>
-
-            <div className="relative isolate aspect-video overflow-hidden bg-[#100c1d]">
+        <ComfortUpsellModal
+          title="Perfis de controle são do Vyron Comfort"
+          description="Até 5 mapeamentos por controle, salvos na sua conta: um para luta, outro para corrida, e cada console com o seu."
+          onClose={() => setComfortOpen(false)}
+          header={
+              <div className="relative isolate aspect-video overflow-hidden bg-[#100c1d]">
               <img src={COMFORT_COMPARE_IMAGE} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }}>
                 <PixelatedImage src={COMFORT_COMPARE_IMAGE} />
@@ -557,53 +544,8 @@ export function ControllerMapping({ pad }: Props) {
                 className="absolute inset-0 z-10 m-0 size-full cursor-ew-resize opacity-0"
               />
             </div>
-
-            <div className="px-6 py-5 sm:px-7 sm:py-6">
-              <h2 className="text-[22px] leading-tight font-extrabold tracking-tight text-white sm:text-2xl">Perfis de controle são do Vyron Comfort</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Até 5 mapeamentos por controle, salvos na sua conta: um para luta, outro para corrida, e cada console com o seu.
-              </p>
-              <ul className="mt-4 space-y-2 text-sm text-white/90">
-                {[
-                  "Baixo/Médio/Alto/Ultra em cada emulador",
-                  "Steam, Epic, EA, Ubisoft, Battle.net e Xbox no launcher",
-                  "Salas de Multiplayer pros amigos jogarem no seu PC",
-                  "Capa própria e foto animada no perfil",
-                  "Troca de PC grátis todo mês",
-                  "Atendimento e pedidos de jogo na frente",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 size-4 shrink-0 text-violet-300" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
-                <p className="leading-tight">
-                  <span className="block text-xl font-extrabold text-white">R$ 49,90</span>
-                  <span className="block text-xs text-muted-foreground">uma vez só, fica na licença</span>
-                </p>
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setComfortOpen(false)}
-                    className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15"
-                  >
-                    Agora não
-                  </button>
-                  <Link
-                    to="/loja"
-                    search={{ produto: "comfort" }}
-                    onClick={() => setComfortOpen(false)}
-                    className="rounded-xl bg-gradient-to-r from-[#8b3dff] to-[#c13dff] px-4 py-2.5 text-sm font-bold text-white shadow-[0_10px_30px_rgb(139_61_255/0.4)] transition hover:brightness-110"
-                  >
-                    Ver o Vyron Comfort
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+          }
+        />
       )}
 
       {open && step && (

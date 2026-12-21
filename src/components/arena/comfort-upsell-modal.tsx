@@ -1,0 +1,100 @@
+"use client";
+
+import { useEffect, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { Check, X } from "lucide-react";
+
+export const COMFORT_CHECKLIST = [
+  "Baixo/Médio/Alto/Ultra em cada emulador",
+  "Steam, Epic, EA, Ubisoft, Battle.net e Xbox no launcher",
+  "Salas de Multiplayer pros amigos jogarem no seu PC",
+  "Capa própria e foto animada no perfil",
+  "Troca de PC grátis todo mês",
+  "Atendimento e pedidos de jogo na frente",
+];
+
+export function ComfortUpsellModal({
+  title,
+  description,
+  header,
+  onClose,
+}: {
+  title: string;
+  description: string;
+  header: ReactNode;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 px-4 py-6 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        onClick={(event) => event.stopPropagation()}
+        className="relative w-full max-w-[560px] overflow-hidden rounded-3xl border border-white/10 bg-[#100f16] shadow-2xl"
+      >
+        <button
+          type="button"
+          aria-label="Fechar"
+          onClick={onClose}
+          className="absolute top-3 right-3 z-30 grid size-9 place-items-center rounded-full border border-white/15 bg-black/60 text-white/85 backdrop-blur transition hover:bg-black/80 hover:text-white"
+        >
+          <X className="size-5" aria-hidden="true" />
+        </button>
+
+        {header}
+
+        <div className="px-6 py-5 sm:px-7 sm:py-6">
+          <h2 className="text-[22px] leading-tight font-extrabold tracking-tight text-white sm:text-2xl">
+            {title}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+          <ul className="mt-4 space-y-2 text-sm text-white/90">
+            {COMFORT_CHECKLIST.map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <Check className="mt-0.5 size-4 shrink-0 text-violet-300" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+            <p className="leading-tight">
+              <span className="block text-xl font-extrabold text-white">R$ 49,90</span>
+              <span className="block text-xs text-muted-foreground">
+                uma vez só, fica na licença
+              </span>
+            </p>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15"
+              >
+                Agora não
+              </button>
+              <Link
+                to="/loja"
+                search={{ produto: "comfort" }}
+                onClick={onClose}
+                className="rounded-xl bg-gradient-to-r from-[#8b3dff] to-[#c13dff] px-4 py-2.5 text-sm font-bold text-white shadow-[0_10px_30px_rgb(139_61_255/0.4)] transition hover:brightness-110"
+              >
+                Ver o Vyron Comfort
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
