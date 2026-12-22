@@ -19,23 +19,40 @@ export type Game = {
 
 // Bibliotecas já montadas, por nome do console na grade.
 // Catálogos grandes são carregados sob demanda (chunk separado por console).
+
+// Arte larga (background_image RAWG) por console, em chunk preguiçoso
+// junto do catálogo: fundo do Big Picture em alta resolução sem pesar
+// o bundle inicial. Chave = título normalizado; valor sem o prefixo.
+function wideArtKey(title: string): string {
+  return title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+function withWideArt(games: Promise<Game[]>, art: Promise<{ wideArt: Record<string, string> }>): Promise<Game[]> {
+  return Promise.all([games, art.catch(() => ({ wideArt: {} as Record<string, string> }))]).then(([list, { wideArt }]) =>
+    list.map((g) => {
+      if (g.wideArt) return g;
+      const path = wideArt[wideArtKey(g.title)];
+      return path ? { ...g, wideArt: `https://media.rawg.io/media/${path}` } : g;
+    }));
+}
+
 export type ConsoleLibraryDef = { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> };
 export const consoleLibraries: Record<string, ConsoleLibraryDef> = {
-  "SWITCH 2": { title: "Nintendo Switch 2", notice: true, load: () => import("./catalog-switch-2").then((m) => m.switch2Games) },
-  SWITCH: { title: "Nintendo Switch", rawg: true, load: () => import("./catalog-switch-library").then((m) => m.switchGames) },
-  "PS5": { title: "PlayStation 5", rawg: true, load: () => import("./catalog-ps5").then((m) => m.catalog) },
-  "XBOX SERIES": { title: "Xbox Series", rawg: true, load: () => import("./catalog-xbox-series").then((m) => m.catalog) },
-  "PS4": { title: "PlayStation 4", rawg: true, load: () => import("./catalog-ps4").then((m) => m.catalog) },
-  "XBOX ONE": { title: "Xbox One", rawg: true, load: () => import("./catalog-xbox-one").then((m) => m.catalog) },
-  "PS3": { title: "PlayStation 3", rawg: true, load: () => import("./catalog-ps3").then((m) => m.catalog) },
-  "XBOX 360": { title: "Xbox 360", rawg: true, load: () => import("./catalog-xbox-360").then((m) => m.catalog) },
-  "PS2": { title: "PlayStation 2", rawg: true, load: () => import("./catalog-ps2").then((m) => m.catalog) },
-  "PlayStation": { title: "PlayStation", rawg: true, load: () => import("./catalog-playstation").then((m) => m.catalog) },
-  "PSP": { title: "PSP", rawg: true, load: () => import("./catalog-psp").then((m) => m.catalog) },
-  "Wii U": { title: "Wii U", rawg: true, load: () => import("./catalog-wii-u").then((m) => m.catalog) },
+  "SWITCH 2": { title: "Nintendo Switch 2", notice: true, load: () => withWideArt(import("./catalog-switch-2").then((m) => m.switch2Games), import("./wide-art/switch-2")) },
+  SWITCH: { title: "Nintendo Switch", rawg: true, load: () => withWideArt(import("./catalog-switch-library").then((m) => m.switchGames), import("./wide-art/switch")) },
+  "PS5": { title: "PlayStation 5", rawg: true, load: () => withWideArt(import("./catalog-ps5").then((m) => m.catalog), import("./wide-art/ps5")) },
+  "XBOX SERIES": { title: "Xbox Series", rawg: true, load: () => withWideArt(import("./catalog-xbox-series").then((m) => m.catalog), import("./wide-art/xbox-series")) },
+  "PS4": { title: "PlayStation 4", rawg: true, load: () => withWideArt(import("./catalog-ps4").then((m) => m.catalog), import("./wide-art/ps4")) },
+  "XBOX ONE": { title: "Xbox One", rawg: true, load: () => withWideArt(import("./catalog-xbox-one").then((m) => m.catalog), import("./wide-art/xbox-one")) },
+  "PS3": { title: "PlayStation 3", rawg: true, load: () => withWideArt(import("./catalog-ps3").then((m) => m.catalog), import("./wide-art/ps3")) },
+  "XBOX 360": { title: "Xbox 360", rawg: true, load: () => withWideArt(import("./catalog-xbox-360").then((m) => m.catalog), import("./wide-art/xbox-360")) },
+  "PS2": { title: "PlayStation 2", rawg: true, load: () => withWideArt(import("./catalog-ps2").then((m) => m.catalog), import("./wide-art/ps2")) },
+  "PlayStation": { title: "PlayStation", rawg: true, load: () => withWideArt(import("./catalog-playstation").then((m) => m.catalog), import("./wide-art/playstation")) },
+  "PSP": { title: "PSP", rawg: true, load: () => withWideArt(import("./catalog-psp").then((m) => m.catalog), import("./wide-art/psp")) },
+  "Wii U": { title: "Wii U", rawg: true, load: () => withWideArt(import("./catalog-wii-u").then((m) => m.catalog), import("./wide-art/wii-u")) },
   "SUPER NINTENDO": { title: "Super Nintendo", rawg: true, load: () => import("./catalog-super-nintendo").then((m) => m.catalog) },
   "NES": { title: "NES", rawg: true, load: () => import("./catalog-nes").then((m) => m.catalog) },
-  "GAMECUBE": { title: "GameCube", rawg: true, load: () => import("./catalog-gamecube").then((m) => m.catalog) },
+  "GAMECUBE": { title: "GameCube", rawg: true, load: () => withWideArt(import("./catalog-gamecube").then((m) => m.catalog), import("./wide-art/gamecube")) },
   "NINTENDO 64": { title: "Nintendo 64", rawg: true, load: () => import("./catalog-nintendo-64").then((m) => m.catalog) },
   "3DS": { title: "Nintendo 3DS", rawg: true, load: () => import("./catalog-3ds").then((m) => m.catalog) },
   "NINTENDO DS": { title: "Nintendo DS", rawg: true, load: () => import("./catalog-nintendo-ds").then((m) => m.catalog) },
