@@ -13,7 +13,9 @@ import {
   shortConsoleName,
   sinceConsoleLabel,
 } from "@/lib/home";
-import { consoles } from "@/lib/data";
+import { consoles, newArrivals } from "@/lib/data";
+import { switch2Covers } from "@/lib/switch2-covers";
+import { catalog as ps4Catalog } from "@/lib/catalog-ps4";
 import { consoleLogos } from "@/lib/console-logos";
 import { heroSlides } from "@/lib/home-banners";
 import type { InstalledGame } from "@/lib/installed-games";
@@ -146,6 +148,16 @@ describe("fileira única do Início", () => {
     expect(homeRailTabLabel("PS5")).toBe("Do PS5");
     expect(homeRailTabLabel("PS2")).toBe("Do seu tempo");
     expect(homeRailTabLabel(null)).toBe("Do seu tempo");
+  });
+
+  test("capas limpas nos recém-chegados e recorte sem faixa no PS4", () => {
+    const byId = new Map(newArrivals.map((g) => [g.id, g]));
+    expect(byId.get("ff-resonance")?.cover).toBe(switch2Covers["final-fantasy-resonance"]);
+    expect(byId.get("aot3")?.cover).toBe(switch2Covers["attack-on-titan-3"]);
+    const ps4 = new Map(ps4Catalog.map((g) => [g.title, g]));
+    // 0.135 ainda deixava a faixa do PS4 (e a branca do PS VR no GT).
+    expect(ps4.get("God of War III Remastered")?.cropTop).toBe(0.17);
+    expect(ps4.get("Gran Turismo Sport")?.cropTop).toBe(0.22);
   });
 
   test("12 opções do primeiro console, em ordem de época e com logo", () => {

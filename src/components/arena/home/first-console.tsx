@@ -138,6 +138,7 @@ export function FirstConsolePicker({
                   alt=""
                   width={220}
                   height={72}
+                  loading="eager"
                   className={cn(
                     "max-h-16 w-auto max-w-full object-contain drop-shadow-[0_2px_10px_rgb(0_0_0/0.45)] transition-transform duration-300 ease-out motion-reduce:transition-none",
                     picked ? "scale-[1.22]" : "scale-100",

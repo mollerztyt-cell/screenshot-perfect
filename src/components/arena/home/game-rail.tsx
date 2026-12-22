@@ -156,7 +156,7 @@ export function HomeRailBlock() {
 
   // Altura reservada enquanto lê o storage: a página não pula.
   if (skipped === null || tab === null) {
-    return <div aria-hidden="true" className="h-[447px]" />;
+    return <div aria-hidden="true" className="h-[408px]" />;
   }
 
   if (!heartConsole && !skipped) {
@@ -168,14 +168,21 @@ export function HomeRailBlock() {
   const tempo = tab === "tempo";
   const memory = tab === "memory";
   const games = tempo ? tempoGames : newArrivals;
+  const subtitle = memory
+    ? "Jogos jogados recentemente, guardados no memory card."
+    : tempo
+      ? heartConsole
+        ? fromYourTimeSubtitle(heartConsole, library?.title ?? heartConsole)
+        : "Escolha seu primeiro console e os jogos dele aparecem aqui."
+      : "O que acabou de chegar no catálogo.";
 
   return (
     <section aria-label="Jogos em destaque">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3 xl:flex-nowrap">
         <div
           role="tablist"
           aria-label="Fileira de jogos"
-          className="flex rounded-full border border-white/10 bg-card/60 p-1 backdrop-blur"
+          className="flex shrink-0 rounded-full border border-white/10 bg-card/60 p-1 backdrop-blur"
         >
           <button
             ref={tempoTabRef}
@@ -226,10 +233,20 @@ export function HomeRailBlock() {
           </button>
         </div>
 
+        {/* Subtítulo na mesma linha das abas: trocar de aba não empurra
+            as capas nem move a página. O espaço fica reservado mesmo
+            quando não há texto (console novo), e some em tela estreita. */}
+        <span
+          aria-hidden={subtitle ? undefined : true}
+          className="hidden min-w-0 flex-1 truncate text-sm text-muted-foreground xl:block"
+        >
+          {subtitle ?? ""}
+        </span>
+
         {tempo && heartConsole ? (
           <Link
             to="/consoles"
-            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-card/60 px-4 py-2.5 text-sm font-bold transition-colors duration-200 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-card/60 px-4 py-2.5 text-sm font-bold transition-colors duration-200 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Ver o console
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -239,14 +256,14 @@ export function HomeRailBlock() {
           <button
             type="button"
             onClick={reopenPicker}
-            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-card/60 px-4 py-2.5 text-sm font-bold text-white/75 transition-colors duration-200 hover:border-primary/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-card/60 px-4 py-2.5 text-sm font-bold text-white/75 transition-colors duration-200 hover:border-primary/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <Heart className="size-4 text-violet-300" aria-hidden="true" />
             Escolher meu primeiro console
           </button>
         ) : null}
 
-        <div className="ml-auto flex gap-2">
+        <div className="ml-auto flex shrink-0 gap-2">
           <button
             type="button"
             onClick={() => scroll(-1)}
@@ -266,27 +283,15 @@ export function HomeRailBlock() {
         </div>
       </div>
 
-      {(() => {
-        const subtitle = memory
-          ? "Jogos jogados recentemente, guardados no memory card."
-          : tempo
-            ? heartConsole
-              ? fromYourTimeSubtitle(heartConsole, library?.title ?? heartConsole)
-              : "Escolha seu primeiro console e os jogos dele aparecem aqui."
-            : "O que acabou de chegar no catálogo.";
-        return subtitle ? (
-          <p className="mt-2.5 truncate text-sm text-muted-foreground">{subtitle}</p>
-        ) : null;
-      })()}
-
       <div
         id="painel-fileira"
         role="tabpanel"
+        className="h-[362px]"
         aria-labelledby={tempo ? "aba-do-seu-tempo" : memory ? "aba-memory-card" : "aba-recem-chegados"}
       >
         {memory ? (
           memoryGames.length === 0 ? (
-            <p className="mt-3 flex h-[357px] items-center justify-center rounded-[22px] border border-white/10 bg-card/50 px-6 text-center text-sm text-muted-foreground">
+            <p className="mt-1 flex h-[358px] items-center justify-center rounded-[22px] border border-white/10 bg-card/50 px-6 text-center text-sm text-muted-foreground">
               Nenhum jogo jogado ainda — o memory card está vazio.
             </p>
           ) : (
@@ -299,7 +304,7 @@ export function HomeRailBlock() {
                   key={`memory-${game.id}`}
                   game={{
                     id: game.id,
-                    title: game.title,
+                    title: game.title.replace(/\s*\(Dublado\)\s*\(BR\)\s*$/i, ""),
                     cover: game.cover,
                     badge: relativePlayedLabel(game.lastPlayedAt),
                     platform: game.console,
@@ -311,7 +316,7 @@ export function HomeRailBlock() {
             </div>
           )
         ) : tempo && !heartConsole ? (
-          <div className="mt-3 flex h-[357px] flex-col items-center justify-center gap-3 rounded-[22px] border border-dashed border-white/12 bg-card/40 px-6 text-center">
+          <div className="mt-1 flex h-[358px] flex-col items-center justify-center gap-3 rounded-[22px] border border-dashed border-white/12 bg-card/40 px-6 text-center">
             <Heart className="size-7 text-violet-300" aria-hidden="true" />
             <p className="max-w-sm text-sm text-muted-foreground">
               Qual foi seu primeiro console? A gente separa os jogos do seu tempo aqui.
@@ -325,7 +330,7 @@ export function HomeRailBlock() {
             </button>
           </div>
         ) : tempo && tempoFailed ? (
-          <p className="mt-3 flex h-[357px] items-center justify-center rounded-[22px] border border-white/10 bg-card/50 px-6 text-center text-sm text-muted-foreground">
+          <p className="mt-1 flex h-[358px] items-center justify-center rounded-[22px] border border-white/10 bg-card/50 px-6 text-center text-sm text-muted-foreground">
             Não deu pra carregar os jogos desse console agora.
           </p>
         ) : tempo && games.length === 0 ? (
@@ -383,6 +388,13 @@ function RailCard({
           alt=""
           fill
           sizes="194px"
+          style={
+            game.cropTop
+              ? {
+                  transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)`,
+                }
+              : undefined
+          }
           className="object-cover"
           priority={priority}
         />

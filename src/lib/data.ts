@@ -175,14 +175,14 @@ export const newArrivals: Game[] = [
   {
     id: "ff-resonance",
     title: "FINAL FANTASY RESONANCE",
-    cover: "/images/covers/real-final-fantasy-resonance.png",
+    cover: switch2Covers["final-fantasy-resonance"],
     platform: "Nintendo Switch 2",
     badge: "Stars Pack",
   },
   {
     id: "aot3",
     title: "Attack on Titan 3",
-    cover: "/images/covers/real-attack-on-titan-3.png",
+    cover: switch2Covers["attack-on-titan-3"],
     platform: "Nintendo Switch 2",
     badge: "Grátis",
   },
