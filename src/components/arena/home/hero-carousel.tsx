@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, Copy, Pause, Play } from "lucide-react";
+import { ArrowRight, ChevronUp, Copy, Pause, Play } from "lucide-react";
 import Image from "@/components/arena/image";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Link } from "@tanstack/react-router";
 import { heroSlides } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -10,6 +9,7 @@ export function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [pixStatus, setPixStatus] = useState("");
+  const [pixOpen, setPixOpen] = useState(true);
   const copyPix = async () => {
     try {
       await navigator.clipboard.writeText("00020126460014br.gov.bcb.pix0124contato.zyvo@outlook.com5204000053039865802BR5912CELONIR Reis6009Sao Paulo62230519daqr5417096113823676304AEDE");
@@ -28,16 +28,23 @@ export function HeroCarousel() {
 
   useEffect(() => {
     if (!running) return;
-    const deadline = Date.now() + SLIDE_MS;
-    const id = setInterval(() => {
-      const overdue = Date.now() - deadline;
-      if (overdue < 0) return;
-      const steps = 1 + Math.floor(overdue / SLIDE_MS);
-      setIndex((i) => (i + steps) % heroSlides.length);
+    const id = window.setTimeout(() => {
+      setIndex((i) => (i + 1) % heroSlides.length);
       setCycle((c) => c + 1);
-    }, 250);
-    return () => clearInterval(id);
+    }, SLIDE_MS);
+    return () => window.clearTimeout(id);
   }, [running, index, cycle]);
+
+  // Fluidez igual à do modelo: a arte do próximo banner já chega
+  // baixada e decodificada antes da troca, então o crossfade nunca
+  // espera rede nem decodificação no meio da animação.
+  useEffect(() => {
+    const next = heroSlides[(index + 1) % heroSlides.length];
+    if (!next) return;
+    const img = new window.Image();
+    img.src = next.image;
+    void img.decode().catch(() => undefined);
+  }, [index]);
 
   const goTo = (i: number) => {
     setIndex(i);
@@ -52,31 +59,43 @@ export function HeroCarousel() {
       aria-label="Destaques"
       className="relative h-[max(620px,72.5dvh)] w-full overflow-hidden"
     >
-      {heroSlides.map((s, i) => (
-        <Image
-          key={s.title}
-          src={s.image}
-          alt=""
-          fill
-          priority={i === 0}
-          loading="eager"
-          sizes="100vw"
-          className={cn(
-            "object-cover object-center transition-[opacity,transform] duration-[900ms] ease-out motion-reduce:transition-none",
-            i === index ? "scale-[1.04] opacity-100" : "scale-100 opacity-0",
-          )}
-        />
-      ))}
+      {heroSlides.map((s, i) => {
+        const total = heroSlides.length;
+        const mounted = i === index || i === (index + 1) % total || i === (index + total - 1) % total;
+        if (!mounted) return null;
+        return (
+          <Image
+            key={s.title}
+            src={s.image}
+            alt=""
+            fill
+            priority={i === index}
+            loading="eager"
+            sizes="100vw"
+            style={{ objectPosition: s.position ?? "center" }}
+            className={cn(
+              "hero-art object-cover",
+              i === index ? "opacity-100" : "opacity-0",
+            )}
+          />
+        );
+      })}
       <div className="absolute inset-0 bg-linear-to-r from-background/80 via-background/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-t from-background via-background/80 to-transparent" />
 
-      <Popover>
-        <PopoverTrigger asChild>
-          <button type="button" className="absolute top-16 right-8 z-10 flex items-center gap-2 rounded-full bg-background/70 px-4 py-2.5 text-xs font-bold backdrop-blur hover:bg-background">
-            Apoie o projeto <ChevronDown className="size-3.5" aria-hidden="true" />
-          </button>
-        </PopoverTrigger>
-        <PopoverContent align="end" sideOffset={6} className="w-[216px] rounded-2xl border border-white/10 bg-[#17141e]/90 p-4 text-white shadow-2xl backdrop-blur-xl">
+      <div className="absolute top-5 right-6 z-10 w-[216px] rounded-2xl border border-white/10 bg-[#17141e]/90 p-4 text-white shadow-2xl">
+        <button
+          type="button"
+          onClick={() => setPixOpen((v) => !v)}
+          aria-expanded={pixOpen}
+          aria-label={pixOpen ? "Recolher" : "Apoie o projeto"}
+          className="flex w-full items-center justify-between text-xs font-bold"
+        >
+          Apoie o projeto
+          <ChevronUp className={cn("size-3.5 transition-transform duration-200", !pixOpen && "rotate-180")} aria-hidden="true" />
+        </button>
+        {pixOpen ? (
+          <>
           <div className="relative mx-auto mt-1 w-[176px] p-1">
             {["top-0 left-0 border-t-2 border-l-2 rounded-tl-xl","top-0 right-0 border-t-2 border-r-2 rounded-tr-xl","bottom-0 left-0 border-b-2 border-l-2 rounded-bl-xl","bottom-0 right-0 border-b-2 border-r-2 rounded-br-xl"].map((corner) => <span key={corner} aria-hidden="true" className={cn("absolute size-5 border-violet-400", corner)} />)}
             <svg viewBox="0 0 53 53" role="img" aria-label="QR Code Pix de apoio" shapeRendering="crispEdges" className="block w-full rounded-lg bg-white">
@@ -85,8 +104,9 @@ export function HeroCarousel() {
           </div>
           <p className="mt-3 text-center text-[11px] text-white/60">Aponte a câmera do app do banco</p>
           <button type="button" onClick={copyPix} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-2 py-3 text-xs font-bold transition hover:bg-white/20"><Copy className="size-4" />{pixStatus || "Copiar código Pix"}</button>
-        </PopoverContent>
-      </Popover>
+          </>
+        ) : null}
+      </div>
 
       <div
         key={slide.title}
@@ -95,15 +115,17 @@ export function HeroCarousel() {
         <h1 className="text-5xl font-black tracking-tight text-balance lg:text-7xl">
           {slide.title}
         </h1>
-        <p className="text-lg font-semibold">{slide.subtitle}</p>
-        <Link
-          to={slide.href}
-          search={slide.search ?? {}}
-          className="mt-2 flex w-fit items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110"
-        >
-          {slide.cta}
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        <p className="max-w-2xl text-lg font-semibold text-pretty">{slide.subtitle}</p>
+        {slide.cta ? (
+          <Link
+            to={slide.href}
+            search={slide.search ?? {}}
+            className="mt-2 flex w-fit items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110"
+          >
+            {slide.cta}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        ) : null}
       </div>
 
       <div className="absolute right-8 bottom-[max(12rem,25%)] z-10 flex items-center gap-3">
@@ -124,7 +146,7 @@ export function HeroCarousel() {
                 <span
                   key={cycle}
                   aria-hidden="true"
-                  className="hero-dot-progress absolute inset-y-0 left-0 rounded-full bg-primary"
+                  className="hero-dot-progress absolute inset-0 origin-left rounded-full bg-primary"
                   style={{
                     animationDuration: `${SLIDE_MS}ms`,
                     animationPlayState: running ? "running" : "paused",

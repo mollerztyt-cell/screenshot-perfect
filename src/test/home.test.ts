@@ -12,13 +12,23 @@ const game = (id: string, lastPlayedAt?: string): InstalledGame => ({
 });
 
 describe("banners do Início", () => {
-  test("9 banners únicos, cada um com destino", () => {
-    expect(heroSlides).toHaveLength(9);
-    expect(new Set(heroSlides.map((s) => s.title)).size).toBe(9);
+  test("os 9 banners do modelo, na ordem e com os textos dele", () => {
+    expect(heroSlides.map((s) => s.title)).toEqual([
+      "Grand Theft Auto VI",
+      "Phantom Blade Zero",
+      "EA SPORTS FC 27",
+      "Onimusha: Way of the Sword",
+      "The Legend of Zelda: Ocarina of Time",
+      "Call of Duty: Modern Warfare 4",
+      "Donkey Kong: Bananza",
+      "Gears Of War: E-Day",
+      "Modo Mobile",
+    ]);
     expect(new Set(heroSlides.map((s) => s.image)).size).toBe(9);
+    // Só FC 27 e Onimusha têm botão no modelo; o resto é vitrine.
+    expect(heroSlides.filter((s) => s.cta).map((s) => s.cta)).toEqual(["Jogar agora", "Conferir"]);
     for (const slide of heroSlides) {
       expect(slide.subtitle.length).toBeGreaterThan(0);
-      expect(slide.cta.length).toBeGreaterThan(0);
       expect(slide.href.startsWith("/")).toBe(true);
     }
   });

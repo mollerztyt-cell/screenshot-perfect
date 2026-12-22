@@ -233,78 +233,90 @@ export const newArrivals: Game[] = [
 export type HeroSlide = {
   title: string;
   subtitle: string;
-  cta: string;
+  /** Sem cta = banner só de vitrine, como a maioria dos do modelo. */
+  cta?: string;
   image: string;
+  /** Enquadramento da arte (object-position), pra o assunto não ficar atrás do título. */
+  position?: string;
   href: "/consoles" | "/celular" | "/big-picture" | "/loja" | "/multiplayer";
   search?: { produto: "comfort" };
 };
 
-/** Banners do Início: 9, como no modelo, girando sozinhos. */
+/**
+ * Banners do Início: os mesmos 9 do modelo, na mesma ordem e com os
+ * mesmos textos visíveis (conferidos ao vivo em 2026-12-22), com artes
+ * largas públicas equivalentes — nenhum arquivo extraído do Arena.
+ */
 export const heroSlides: HeroSlide[] = [
+  {
+    title: "Grand Theft Auto VI",
+    subtitle: "Em breve no Vyron Launcher!",
+    image: "https://rockstarintel.com/wp-content/uploads/2024/01/GTA-VI-Page-v2.png",
+    position: "center",
+    href: "/consoles",
+  },
+  {
+    title: "Phantom Blade Zero",
+    subtitle: "Já disponível!",
+    image:
+      "https://image.api.playstation.com/vulcan/ap/rnd/202607/2822/2e7f037c0e242212e93966c33635161904a4daaa0c97b16a.jpg",
+    position: "72% center",
+    href: "/consoles",
+  },
   {
     title: "EA SPORTS FC 27",
     subtitle: "Já disponível no Stars Pack",
     cta: "Jogar agora",
-    image: "/images/hero-football.png",
-    href: "/consoles",
-  },
-  {
-    title: "Mario Kart World",
-    subtitle: "Disponível no catálogo do Nintendo Switch 2",
-    cta: "Conferir",
-    image: "/images/mario-kart-world.webp",
-    href: "/consoles",
-  },
-  {
-    title: "Resident Evil 4",
-    subtitle: "Continue de onde parou no PlayStation 2",
-    cta: "Jogar agora",
     image:
-      "https://the-last-escape.biohazardfrance.net/soluces/img_bio4/og_image/image_bio4.jpg",
+      "https://drop-assets.ea.com/images/7yoMZ6xTTBIOiJzyuuaS9l/7df7927425c4bcfda0b1603453f2ec44/EA_FC27_STD_KeyArt_RGB_16-9_3840x2160__1_.jpg?im=AspectCrop=(16,9),xPosition=0.5,yPosition=0.5",
+    position: "center",
     href: "/consoles",
   },
   {
-    title: "The Warriors",
-    subtitle: "A gangue te espera no PlayStation 2",
-    cta: "Jogar agora",
-    image: "https://assets.fanart.tv/fanart/the-warriors-5e6a4c984eaea.jpg",
-    href: "/consoles",
-  },
-  {
-    title: "Big Picture",
-    subtitle: "O Vyron na TV, só com o controle na mão",
-    cta: "Entrar",
-    image: "/images/gta-aprimorado.webp",
-    href: "/big-picture",
-  },
-  {
-    title: "Jogar no celular",
-    subtitle: "Seus jogos do PC no Android, com os mesmos saves",
+    title: "Onimusha: Way of the Sword",
+    subtitle: "Já disponível no catálogo",
     cta: "Conferir",
+    image: "https://cdn.ixbt.site/ixbt-data/1295818/media-pnfqupcjbsulgman0mjoxkpb.png",
+    position: "center",
+    href: "/consoles",
+  },
+  {
+    title: "The Legend of Zelda: Ocarina of Time",
+    subtitle: "Disponível no catálogo",
+    image: "https://cdn.mos.cms.futurecdn.net/y6SGjGUiqnmToi4yH3aZTG.jpg",
+    position: "center",
+    href: "/consoles",
+  },
+  {
+    title: "Call of Duty: Modern Warfare 4",
+    subtitle: "A guerra evoluiu. O campo de batalha nunca foi tão perigoso.",
+    image:
+      "https://computergallery.nl/wp-content/uploads/2026/07/call-of-duty-modern-warfare-4-scaled.jpg",
+    position: "68% center",
+    href: "/consoles",
+  },
+  {
+    title: "Donkey Kong: Bananza",
+    subtitle: "Disponível na expansão Stars Pack",
+    image: "https://media.rawg.io/media/games/db4/db4348b029d2cdaf826d7536bd75b71c.jpg",
+    position: "center",
+    href: "/consoles",
+  },
+  {
+    title: "Gears Of War: E-Day",
+    subtitle:
+      "Prepare-se para uma batalha brutal e inesquecível, com muita ação, emoção e o início de uma das maiores histórias dos games. Disponível no pacote Stars Pack",
+    image:
+      "https://img.goodfon.com/wallpaper/nbig/4/cb/gears-of-war-e-day-gears-of-war-e-day-xbox-microsoft-weapon.webp",
+    position: "center",
+    href: "/consoles",
+  },
+  {
+    title: "Modo Mobile",
+    subtitle: "Em Breve",
     image: "/images/mobile-hands-cinematic.webp",
+    position: "center",
     href: "/celular",
-  },
-  {
-    title: "Vyron Comfort",
-    subtitle: "Gráficos de verdade em cada emulador",
-    cta: "Conferir",
-    image: "/images/comfort-clarity.webp",
-    href: "/loja",
-    search: { produto: "comfort" },
-  },
-  {
-    title: "Multiplayer",
-    subtitle: "Até 3 amigos jogam no seu PC, cada um com o controle dele",
-    cta: "Abrir sala",
-    image: "/images/gta-original.webp",
-    href: "/multiplayer",
-  },
-  {
-    title: "Todos os consoles",
-    subtitle: "Do Atari ao Switch 2, num launcher só",
-    cta: "Explorar",
-    image: "/images/covers/crimson-resonance.png",
-    href: "/consoles",
   },
 ];
 

@@ -47,7 +47,7 @@ export function GameRail() {
 
       <div
         ref={scroller}
-        className="no-scrollbar -mx-2 flex snap-x gap-4 overflow-x-auto overscroll-x-contain px-2 py-2"
+        className="no-scrollbar -mx-2 flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain px-2 py-2 [scrollbar-width:none]"
       >
         {newArrivals.map((game, i) => {
           const premium = game.badge === "Stars Pack";
@@ -57,7 +57,7 @@ export function GameRail() {
               to="/consoles"
               aria-label={`${game.title}, ${game.badge}, ${game.platform}`}
               className={cn(
-                "rise-in relative aspect-[183/277] w-48 shrink-0 snap-start overflow-hidden rounded-xl text-left ring-2 transition-[transform,translate,scale,box-shadow] duration-180 ease-out motion-reduce:transition-none motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20",
+                "rise-in relative aspect-[183/277] w-48 shrink-0 snap-start overflow-hidden rounded-xl text-left ring-2 transform-gpu transition-[transform,box-shadow] duration-200 ease-out motion-reduce:transition-none motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20",
                 premium
                   ? "ring-[#ff3d8b] shadow-lg shadow-[#ff3d8b]/25"
                   : "ring-transparent hover:ring-primary",

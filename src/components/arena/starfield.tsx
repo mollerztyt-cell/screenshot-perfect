@@ -66,7 +66,7 @@ export function Starfield() {
       const nextWidth = Math.round(bounds.width);
       const nextHeight = Math.round(bounds.height);
       if (nextWidth < 1 || nextHeight < 1) return;
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
       if (width === nextWidth && height === nextHeight && canvas.width === Math.round(nextWidth * pixelRatio)) return;
       width = nextWidth;
       height = nextHeight;
