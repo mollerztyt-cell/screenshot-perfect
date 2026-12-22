@@ -335,6 +335,16 @@ export function ConsoleShowroom({
     };
   }, []);
 
+  // Biblioteca abriu por cima (ex.: clique num clássico): nenhum timer
+  // pendente pode trocar o console ou reabrir a biblioteca atrás dela.
+  useEffect(() => {
+    if (!paused) return;
+    window.clearTimeout(peekTimer.current);
+    window.clearTimeout(enterTimer.current);
+    peekRef.current = null;
+    setEntering(false);
+  }, [paused]);
+
   const enter = useCallback(
     (target: number) => {
       const name = items[target]?.item.name;
@@ -413,8 +423,11 @@ export function ConsoleShowroom({
   }, [paused, last, go, enter]);
 
   function onWheel(event: ReactWheelEvent) {
+    // Firefox manda a roda em linhas (deltaMode 1, deltaY 3): sem
+    // converter, um clique da roda nunca chega no passo de 60.
+    const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? window.innerHeight : 1;
     const delta =
-      Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      (Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * unit;
     const now = performance.now();
     if (now - wheel.current.at < WHEEL_REST_MS) return;
     const sum = Math.sign(delta) === Math.sign(wheel.current.sum) ? wheel.current.sum + delta : delta;
@@ -480,7 +493,8 @@ export function ConsoleShowroom({
         <div key={current.name} className="cs-info">
           <div className="cs-logo">
             {photo ? (
-              <Logo console={current} className="cs-logo-img" />
+              // key: logo que falhou num console não vira texto nos outros.
+              <Logo key={current.name} console={current} className="cs-logo-img" />
             ) : (
               <span className="cs-wordmark">{title}</span>
             )}
