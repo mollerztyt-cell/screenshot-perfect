@@ -41,16 +41,16 @@ export function ProfileStrip() {
   };
 
   return (
-    <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:gap-10">
-      <div className="flex items-center gap-5">
+    <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:gap-10">
+      <div className="flex items-end gap-5">
         <Link to="/perfil" aria-label="Abrir meu perfil" className="relative shrink-0">
           <IdentityAvatar
             identity={identity}
-            className="size-32 bg-gradient-to-br from-[#2a3f8f] to-[#1a2350] text-6xl font-black ring-4 ring-primary shadow-[0_0_60px_-10px] shadow-primary lg:size-36"
+            className="size-32 bg-gradient-to-br from-[#2a3f8f] to-[#1a2350] text-6xl font-black shadow-[0_0_0_4px_#010102,0_0_0_7px_var(--primary),0_0_36px_-6px_var(--primary)]"
           />
           {comfort ? (
             <span
-              className="absolute -bottom-1 left-1/2 flex size-9 -translate-x-1/2 items-center justify-center rounded-full bg-background"
+              className="absolute bottom-0 left-1/2 flex size-9 translate-y-1/3 -translate-x-1/2 items-center justify-center rounded-full bg-background ring-2 ring-primary"
               title="Vyron Comfort"
             >
               <Gem className="size-4 text-primary" aria-hidden="true" />
@@ -59,9 +59,11 @@ export function ProfileStrip() {
         </Link>
         <div>
           <p className="text-sm font-semibold text-muted-foreground">{greetingForDate(now)}</p>
-          <p className="text-5xl font-black tracking-tight lg:text-6xl">
+          <p className="text-5xl font-extrabold tracking-[-0.045em] lg:text-6xl">
             {identity.name}
-            <span className="text-2xl font-bold text-muted-foreground">#{identity.tag}</span>
+            <span className="text-[0.36em] font-semibold tracking-normal text-primary">
+              #{identity.tag}
+            </span>
           </p>
           <p className="mt-1 flex items-center gap-2 text-sm font-semibold">
             <span className="relative flex size-2" aria-hidden="true">
@@ -75,15 +77,23 @@ export function ProfileStrip() {
       </div>
 
       {current ? (
-        <div className="flex w-full max-w-xl items-center gap-4 rounded-2xl border border-white/10 bg-card/80 p-3.5 shadow-2xl backdrop-blur">
+        <div className="relative flex w-full items-center gap-4 overflow-hidden rounded-[22px] border border-white/10 p-3.5 shadow-2xl xl:w-[clamp(420px,34vw,520px)]">
+          <Image
+            src={current.cover}
+            alt=""
+            aria-hidden="true"
+            fill
+            className="scale-125 object-cover opacity-40 blur-[34px] saturate-150"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-background/45" />
           <Image
             src={current.cover}
             alt={`Capa de ${current.title}`}
             width={68}
-            height={90}
-            className="h-24 w-[68px] rounded-lg object-cover"
+            height={102}
+            className="relative aspect-[2/3] h-[102px] w-[68px] shrink-0 rounded-lg object-cover"
           />
-          <div className="min-w-0 flex-1">
+          <div className="relative min-w-0 flex-1">
             <p className="text-xs font-semibold text-muted-foreground">Continuar jogando</p>
             <p className="truncate text-xl font-bold">{current.title}</p>
             <p className="text-xs text-muted-foreground">
@@ -94,14 +104,14 @@ export function ProfileStrip() {
           <button
             type="button"
             onClick={() => play(current)}
-            className="flex shrink-0 items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110"
+            className="relative flex h-[54px] shrink-0 items-center gap-2 rounded-[14px] bg-primary px-[26px] text-base font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110"
           >
             <Play className="size-4 fill-current" aria-hidden="true" />
             Jogar
           </button>
         </div>
       ) : (
-        <div className="flex w-full max-w-xl items-center gap-4 rounded-2xl border border-white/10 bg-card/80 p-5 shadow-2xl backdrop-blur">
+        <div className="flex w-full items-center gap-4 rounded-[22px] border border-white/10 bg-card/80 p-5 shadow-2xl backdrop-blur xl:w-[clamp(420px,34vw,520px)]">
           <div className="min-w-0 flex-1">
             <p className="font-bold">Nenhum jogo jogado ainda</p>
             <p className="text-sm text-muted-foreground">

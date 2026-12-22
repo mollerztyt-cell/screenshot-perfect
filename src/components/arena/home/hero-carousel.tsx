@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ChevronUp, Copy, Pause, Play } from "lucide-react";
 import Image from "@/components/arena/image";
 import { Link } from "@tanstack/react-router";
-import { heroSlides } from "@/lib/data";
+import { heroSlides } from "@/lib/home-banners";
 import { cn } from "@/lib/utils";
 
 export function HeroCarousel() {
@@ -35,15 +35,26 @@ export function HeroCarousel() {
     return () => window.clearTimeout(id);
   }, [running, index, cycle]);
 
-  // Fluidez igual à do modelo: a arte do próximo banner já chega
-  // baixada e decodificada antes da troca, então o crossfade nunca
-  // espera rede nem decodificação no meio da animação.
+  // Artes embutidas sob demanda: só o banner atual, o anterior e o
+  // próximo entram na memória, e o próximo já chega decodificado
+  // antes da troca — o crossfade nunca espera no meio da animação.
+  const [arts, setArts] = useState<Record<number, string>>({});
   useEffect(() => {
-    const next = heroSlides[(index + 1) % heroSlides.length];
-    if (!next) return;
-    const img = new window.Image();
-    img.src = next.image;
-    void img.decode().catch(() => undefined);
+    const total = heroSlides.length;
+    let alive = true;
+    for (const i of [index, (index + 1) % total, (index + total - 1) % total]) {
+      if (arts[i]) continue;
+      void heroSlides[i]!.art().then((mod) => {
+        const img = new window.Image();
+        img.src = mod.default;
+        void img.decode().catch(() => undefined);
+        if (alive) setArts((prev) => (prev[i] ? prev : { ...prev, [i]: mod.default }));
+      });
+    }
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
   const goTo = (i: number) => {
@@ -57,22 +68,29 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carrossel"
       aria-label="Destaques"
-      className="relative h-[max(560px,64dvh)] w-full overflow-hidden"
+      className="relative h-[65vh] min-h-[380px] w-full overflow-hidden"
     >
       {heroSlides.map((s, i) => {
         const total = heroSlides.length;
         const mounted = i === index || i === (index + 1) % total || i === (index + total - 1) % total;
-        if (!mounted) return null;
+        if (!mounted || !arts[i]) return null;
         return (
           <Image
             key={s.title}
-            src={s.image}
+            src={arts[i]!}
             alt=""
             fill
             priority={i === index}
             loading="eager"
             sizes="100vw"
-            style={{ objectPosition: s.position ?? "center" }}
+            style={{
+              objectPosition: s.position,
+              // Fade inferior por máscara, como no modelo: a arte
+              // dissolve e o campo de estrelas aparece por baixo,
+              // sem a faixa preta sólida que tampava o fundo.
+              maskImage: "linear-gradient(180deg, #000 72%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(180deg, #000 72%, transparent 100%)",
+            }}
             className={cn(
               "hero-art object-cover",
               i === index ? "opacity-100" : "opacity-0",
@@ -80,8 +98,14 @@ export function HeroCarousel() {
           />
         );
       })}
-      <div className="absolute inset-0 bg-linear-to-r from-background/80 via-background/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-background via-background/80 to-transparent" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(1,1,2,0.88) 0%, rgba(1,1,2,0.45) 42%, transparent 72%), linear-gradient(180deg, rgba(1,1,2,0.7) 0%, transparent 22%)",
+        }}
+      />
 
       <div className="absolute top-5 right-6 z-10 w-[216px] rounded-2xl border border-white/10 bg-[#17141e]/90 p-4 text-white shadow-2xl">
         <button
@@ -110,9 +134,9 @@ export function HeroCarousel() {
 
       <div
         key={slide.title}
-        className="rise-in absolute top-[max(12rem,25dvh)] left-6 z-10 flex max-w-[38rem] flex-col gap-4 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] lg:left-12"
+        className="rise-in absolute inset-y-0 left-0 z-10 flex max-w-[42rem] flex-col justify-center gap-4 px-[clamp(32px,4.5vw,72px)] pt-8 pb-20 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]"
       >
-        <h1 className="text-5xl leading-[0.98] font-black tracking-tight text-balance lg:text-[4rem]">
+        <h1 className="text-[clamp(34px,min(4.4vw,7.5vh),72px)] leading-[0.98] font-bold tracking-[-0.035em] text-balance">
           {slide.title}
         </h1>
         <p className="line-clamp-2 max-w-xl text-lg font-semibold text-pretty">{slide.subtitle}</p>
@@ -128,7 +152,7 @@ export function HeroCarousel() {
         ) : null}
       </div>
 
-      <div className="absolute right-8 bottom-[max(6.75rem,10.5dvh)] z-10 flex items-center gap-3">
+      <div className="absolute right-8 bottom-24 z-10 flex items-center gap-2 rounded-full bg-black/35 px-2 py-1.5 backdrop-blur-sm">
         <div className="flex items-center gap-2">
           {heroSlides.map((s, i) => (
             <button
@@ -138,8 +162,8 @@ export function HeroCarousel() {
               aria-label={`Ir para o destaque ${i + 1}`}
               aria-current={i === index}
               className={cn(
-                "relative h-2 overflow-hidden rounded-full bg-foreground/30 transition-[width] duration-300 ease-out motion-reduce:transition-none hover:bg-foreground/50",
-                i === index ? "w-10" : "w-2",
+                "relative h-2.5 overflow-hidden rounded-full bg-foreground/30 transition-[width] duration-300 ease-out motion-reduce:transition-none hover:bg-foreground/50",
+                i === index ? "w-[34px]" : "w-2.5",
               )}
             >
               {i === index ? (

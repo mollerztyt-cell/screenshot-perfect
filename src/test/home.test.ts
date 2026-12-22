@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { continueGame, onlineExampleAt, recentlyPlayedGames, relativePlayedLabel } from "@/lib/home";
-import { heroSlides } from "@/lib/data";
+import { heroSlides } from "@/lib/home-banners";
 import type { InstalledGame } from "@/lib/installed-games";
 
 const game = (id: string, lastPlayedAt?: string): InstalledGame => ({
@@ -24,14 +24,14 @@ describe("banners do Início", () => {
       "Gears Of War: E-Day",
       "Modo Mobile",
     ]);
-    expect(new Set(heroSlides.map((s) => s.image)).size).toBe(9);
+    expect(new Set(heroSlides.map((s) => s.art)).size).toBe(9);
     // Só FC 27 e Onimusha têm botão no modelo; o resto é vitrine.
     expect(heroSlides.filter((s) => s.cta).map((s) => s.cta)).toEqual(["Jogar agora", "Conferir"]);
     for (const slide of heroSlides) {
       expect(slide.subtitle.length).toBeGreaterThan(0);
       // Enquadramento conferido banner a banner no corte do hero:
       // sem position o object-cover centraliza e come cabeça/logo.
-      expect(slide.position).toMatch(/^(center \d+%|50% center)$/);
+      expect(slide.position).toMatch(/^(\d+% center|center \d+%)$/);
       expect(slide.href.startsWith("/")).toBe(true);
     }
   });
