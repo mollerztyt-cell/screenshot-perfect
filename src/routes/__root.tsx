@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { AppSidebar } from "@/components/arena/app-sidebar";
+import { GameLaunchHost } from "@/components/arena/moments/moments";
 import { Starfield } from "@/components/arena/starfield";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
@@ -198,6 +199,7 @@ function RootComponent() {
           </div>
         </main>
       </div>
+      <GameLaunchHost />
       <Toaster
         theme="dark"
         position="bottom-center"

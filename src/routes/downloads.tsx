@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { FolderOpen, Inbox, Pause, Play, X } from "lucide-react";
 import { EmptyState } from "@/components/arena/empty-state";
+import { BurningDisc } from "@/components/arena/moments/moments";
 import {
   DOWNLOAD_COVER,
   DOWNLOAD_GAME_CONSOLE,
@@ -99,13 +100,13 @@ function DownloadsPage() {
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_62%_at_84%_0%,rgba(125,165,220,0.16),transparent_68%),radial-gradient(36%_52%_at_58%_18%,rgba(190,160,150,0.05),transparent_70%),linear-gradient(to_bottom,rgba(5,5,8,0)_42%,rgba(5,5,8,0.82)_78%,#050508)]"
             />
             <div className="relative flex min-h-[430px] flex-wrap items-end gap-6 pb-10 pt-24">
-              <div className="h-[168px] w-[112px] shrink-0 overflow-hidden rounded-lg shadow-2xl">
-                <img
-                  src={DOWNLOAD_COVER}
-                  alt={DOWNLOAD_GAME_NAME}
-                  className="h-full w-full object-cover object-left"
-                />
-              </div>
+              <BurningDisc
+                cover={DOWNLOAD_COVER}
+                title={DOWNLOAD_GAME_NAME}
+                pct={pct}
+                paused={paused}
+                done={completed}
+              />
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-violet-300">
                   {DOWNLOAD_GAME_CONSOLE}
