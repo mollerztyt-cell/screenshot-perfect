@@ -193,9 +193,22 @@ function loadAllGames(): Promise<AllGamesResult> {
   return allGamesCache;
 }
 
-export function ConsoleGrid() {
+export function ConsoleGrid({
+  initialConsole,
+  initialGameId,
+  onLibraryClose,
+}: {
+  /** Console vindo da URL (clique num jogo do Início). */
+  initialConsole?: string;
+  initialGameId?: string;
+  onLibraryClose?: () => void;
+} = {}) {
   const [query, setQuery] = useState("");
-  const [library, setLibrary] = useState<{ name: string; gameId?: string } | null>(null);
+  const [library, setLibrary] = useState<{ name: string; gameId?: string } | null>(() =>
+    initialConsole && consoleLibraries[initialConsole]
+      ? { name: initialConsole, gameId: initialGameId }
+      : null,
+  );
   const [expandedEras, setExpandedEras] = useState<ReadonlySet<ConsoleEra["id"]>>(new Set());
   const [activeEra, setActiveEra] = useState<ConsoleEra["id"] | null>("de-2010-pra-ca");
   const [allGames, setAllGames] = useState<SearchGame[] | null>(() => allGamesComplete);
@@ -565,7 +578,10 @@ export function ConsoleGrid() {
           def={libraryDef}
           initialGameId={library.gameId}
           openerRef={openerRef}
-          onClose={() => setLibrary(null)}
+          onClose={() => {
+            setLibrary(null);
+            onLibraryClose?.();
+          }}
         />
       )}
     </div>

@@ -299,6 +299,7 @@ export function HomeRailBlock() {
         {tempo && heartConsole ? (
           <Link
             to="/consoles"
+            search={{ console: heartConsole }}
             className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-card/60 px-4 py-2.5 text-sm font-bold transition-colors duration-200 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Ver o console
@@ -406,7 +407,12 @@ export function HomeRailBlock() {
             className="no-scrollbar -mx-2 mt-1 flex snap-x snap-proximity scroll-pl-2 gap-4 overflow-x-auto overscroll-x-contain px-2 pb-2 pt-3 [scrollbar-width:none]"
           >
             {games.map((game, i) => (
-              <RailCard key={`${tab}-${game.id}`} game={game} priority={i < 6} />
+              <RailCard
+                key={`${tab}-${game.id}`}
+                game={game}
+                priority={i < 6}
+                consoleName={tempo ? heartConsole : consoleNameForPlatform(game.platform)}
+              />
             ))}
           </div>
         )}
@@ -419,21 +425,36 @@ export function HomeRailBlock() {
  * Capa da fileira: título, console (nome curto) e etiqueta embaixo da
  * arte, nunca sobre ela.
  */
+/** Nome do console na grade a partir do título ("PlayStation 5" -> "PS5"). */
+function consoleNameForPlatform(platform: string): string | undefined {
+  if (consoleLibraries[platform]) return platform;
+  return Object.entries(consoleLibraries).find(([, def]) => def.title === platform)?.[0];
+}
+
 function RailCard({
   game,
   priority,
   memory = false,
+  consoleName: libraryConsole,
 }: {
   game: Game;
   priority: boolean;
   memory?: boolean;
+  /** Console da biblioteca onde o jogo mora: o clique abre o detalhe dele. */
+  consoleName?: string;
 }) {
   const premium = game.badge === "Stars Pack";
   const consoleName = shortConsoleName(game.platform);
   return (
     <Link
       to={memory ? "/meus-jogos" : "/consoles"}
-      search={memory ? { ordenar: "recentes" as const } : undefined}
+      search={
+        memory
+          ? { ordenar: "recentes" as const }
+          : libraryConsole
+            ? { console: libraryConsole, jogo: game.id }
+            : undefined
+      }
       aria-label={`${game.title}, ${game.badge}, ${game.platform}`}
       className="group rise-in w-[194px] shrink-0 snap-start rounded-xl text-left focus-visible:outline-none"
     >
