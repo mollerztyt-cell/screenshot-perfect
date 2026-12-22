@@ -1,0 +1,113 @@
+import { useSyncExternalStore } from "react";
+import { currentUser } from "@/lib/data";
+
+/**
+ * Identidade única do usuário no Vyron (fase local, sem contas).
+ * A fonte é o Perfil (`vyron-profile` no localStorage: nome + avatar);
+ * sem nada salvo — ou com nome vazio/inválido — cai no usuário padrão
+ * (`currentUser`, gbzin#8466). Salvar no Perfil dispara o evento abaixo
+ * pra sidebar, Início, Configurações, Big Picture e Multiplayer
+ * atualizarem na hora, na mesma aba e sem reload. Outra aba chega pelo
+ * evento `storage` do navegador.
+ */
+export const PROFILE_STORAGE_KEY = "vyron-profile";
+const PROFILE_EVENT = "vyron:profile-changed";
+
+export type ProfileIdentity = {
+  name: string;
+  tag: string;
+  /** Primeira letra do nome, maiúscula — o que aparece sem foto. */
+  initial: string;
+  /** Foto do Perfil (data URL) ou "" quando não há. */
+  avatar: string;
+};
+
+export const fallbackIdentity: ProfileIdentity = {
+  name: currentUser.name,
+  tag: currentUser.tag,
+  initial: currentUser.initial,
+  avatar: "",
+};
+
+export function initialFromName(name: string): string {
+  const first = name.trim().charAt(0);
+  return first ? first.toUpperCase() : fallbackIdentity.initial;
+}
+
+/** Lê nome/avatar do JSON salvo pelo Perfil; qualquer problema = fallback. */
+export function parseProfileIdentity(raw: string | null): ProfileIdentity {
+  if (!raw) return fallbackIdentity;
+  try {
+    const saved = JSON.parse(raw) as { name?: unknown; avatar?: unknown };
+    const name = typeof saved.name === "string" ? saved.name.trim() : "";
+    const avatar = typeof saved.avatar === "string" ? saved.avatar.trim() : "";
+    if (!name && !avatar) return fallbackIdentity;
+    const resolvedName = name || fallbackIdentity.name;
+    return {
+      name: resolvedName,
+      tag: fallbackIdentity.tag,
+      initial: initialFromName(resolvedName),
+      avatar,
+    };
+  } catch {
+    return fallbackIdentity;
+  }
+}
+
+function readRawProfile(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(PROFILE_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+// Cache do snapshot: useSyncExternalStore exige a mesma referência
+// enquanto nada mudou, senão entra em loop de render.
+let cachedRaw: string | null | undefined;
+let cachedIdentity: ProfileIdentity = fallbackIdentity;
+
+export function getProfileIdentity(): ProfileIdentity {
+  const raw = readRawProfile();
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    cachedIdentity = parseProfileIdentity(raw);
+  }
+  return cachedIdentity;
+}
+
+/** Chamar depois de gravar `vyron-profile` (o Perfil faz isso ao salvar). */
+export function notifyProfileChanged(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(PROFILE_EVENT));
+}
+
+function subscribeProfileIdentity(onChange: () => void): () => void {
+  window.addEventListener(PROFILE_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(PROFILE_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+/** Hook reativo: nome, tag, inicial e avatar atuais do usuário. */
+export function useProfileIdentity(): ProfileIdentity {
+  return useSyncExternalStore(
+    subscribeProfileIdentity,
+    getProfileIdentity,
+    () => fallbackIdentity,
+  );
+}
+
+/** Saudação do Início pelo horário local. */
+export function greetingForHour(hour: number): "Bom dia" | "Boa tarde" | "Boa noite" {
+  if (hour >= 5 && hour < 12) return "Bom dia";
+  if (hour >= 12 && hour < 18) return "Boa tarde";
+  return "Boa noite";
+}
+
+export function greetingForDate(date: Date = new Date()): string {
+  return greetingForHour(date.getHours());
+}
