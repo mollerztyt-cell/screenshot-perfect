@@ -174,7 +174,7 @@ function ConfiguracoesPage() {
         <section className={panel} aria-label="Conta">
           <SectionTitle icon={UserCircle}>Conta</SectionTitle>
           <div className="flex items-center gap-3">
-            <IdentityAvatar identity={identity} className="size-11 bg-[#2a3f8f] text-base font-bold" />
+            <IdentityAvatar identity={identity} comfortBadge="sm" className="size-11 bg-[#2a3f8f] text-base font-bold" />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-bold">
                 {identity.name}

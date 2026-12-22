@@ -1311,9 +1311,9 @@ export function BigPicture() {
               tabIndex={-1}
               onClick={() => handleAction("menu")}
               aria-label="Menu"
-              className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-[#2a3f8f] text-sm font-bold"
+              className="flex size-9 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold"
             >
-              <IdentityAvatar identity={identity} className="size-full" />
+              <IdentityAvatar identity={identity} comfortBadge="xs" wrapperClassName="size-full" className="size-full" />
             </button>
           </div>
         </header>
@@ -1770,6 +1770,7 @@ export function BigPicture() {
             <div className="flex items-center gap-3.5">
               <IdentityAvatar
                 identity={identity}
+                comfortBadge="sm"
                 className="size-12 bg-[#2a3f8f] text-base font-bold"
               />
               <div>

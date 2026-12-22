@@ -236,7 +236,7 @@ export function AppSidebar() {
 
       <Popover open={accountOpen} onOpenChange={setAccountOpen}><PopoverTrigger asChild><button type="button" className="mt-3 flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50"
       >
-        <IdentityAvatar identity={identity} className="size-9 bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30" />
+        <IdentityAvatar identity={identity} comfortBadge="sm" className="size-9 bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30" />
         <span className="min-w-0 flex-1 truncate text-sm font-bold">
           {identity.name}
           <span className="font-medium text-muted-foreground">#{identity.tag}</span>
@@ -245,7 +245,7 @@ export function AppSidebar() {
         <span className="sr-only">Abrir menu da conta</span>
       </button></PopoverTrigger>
       <PopoverContent side="top" align="start" className="w-56 rounded-xl border border-white/10 bg-[#100d19] p-2">
-        <div className="flex items-center gap-3 border-b border-white/10 p-3"><IdentityAvatar identity={identity} className="size-10 bg-blue-900 font-bold" /><div className="min-w-0"><p className="truncate font-bold">{identity.name}</p><p className="text-xs text-muted-foreground">#{identity.tag}</p></div></div>
+        <div className="flex items-center gap-3 border-b border-white/10 p-3"><IdentityAvatar identity={identity} comfortBadge="sm" className="size-10 bg-blue-900 font-bold" /><div className="min-w-0"><p className="truncate font-bold">{identity.name}</p><p className="text-xs text-muted-foreground">#{identity.tag}</p></div></div>
         <Link to="/perfil" onClick={() => setAccountOpen(false)} aria-current={pathname === "/perfil" ? "page" : undefined} className="mt-2 flex items-center gap-3 rounded-lg bg-violet-900/50 p-3 text-sm font-bold"><UserCircle className="size-4"/> Meu perfil</Link>
         <Link to="/configuracoes" onClick={() => setAccountOpen(false)} aria-current={isActive("/configuracoes") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm", isActive("/configuracoes") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Settings className="size-4"/> Configurações</Link>
         <Link to="/suporte" onClick={() => setAccountOpen(false)} aria-current={isActive("/suporte") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm", isActive("/suporte") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Headphones className="size-4"/> Suporte</Link>

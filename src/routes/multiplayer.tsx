@@ -17,7 +17,7 @@ import { currentUser, rooms } from "@/lib/data";
 import { exampleResidentEvil4, loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import { readVoiceConfig, RoomVoiceClient, type VoiceStatus } from "@/lib/voice-signaling";
 import { useComfort } from "@/lib/comfort";
-import { IdentityAvatar } from "@/components/arena/identity-avatar";
+import { ComfortBadge, IdentityAvatar } from "@/components/arena/identity-avatar";
 import { useProfileIdentity } from "@/lib/profile";
 
 type LocalRoom = (typeof rooms)[number] & { name?: string };
@@ -282,7 +282,7 @@ function MultiplayerPage() {
 
         <div className="flex flex-col items-center">
           <div className="relative">
-            <IdentityAvatar identity={identity} className="size-[120px] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]" />
+            <IdentityAvatar identity={identity} comfortBadge="md" badgeClassName="right-2 bottom-2" className="size-[120px] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]" />
             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
           </div>
           <p className="mt-5 text-base font-bold">
@@ -1257,6 +1257,7 @@ function RoomScreen({
               <div className={`relative flex size-[116px] items-center justify-center overflow-hidden rounded-full text-5xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background transition-shadow duration-150 ${speaking ? "ring-emerald-300 shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_0_52px_-2px_rgb(52_211_153/0.95)]" : room.role === "guest" ? "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]" : "ring-p1 shadow-[0_0_28px_-4px_var(--color-p1)]"} ${room.role === "guest" ? "bg-gradient-to-br from-violet-500 to-indigo-900" : "bg-gradient-to-br from-[#2b4a9a] to-[#141b3d]"}`}>
                 <IdentityAvatar identity={identity} className="size-full" />
               </div>
+              <ComfortBadge size="md" position="bottom-left" className="bottom-1 left-1" />
               <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold ${room.role === "guest" ? "bg-violet-400 text-black" : "bg-p1 text-background"}`}>{room.role === "guest" ? "P2" : "P1"}</span>
               <span className={`absolute bottom-1 right-0 z-10 flex size-8 items-center justify-center rounded-full ring-2 ring-background transition-all duration-150 ${speaking ? "scale-125 bg-emerald-300 text-black shadow-[0_0_22px_rgb(52_211_153/0.95)]" : micOn ? "bg-emerald-400 text-black" : "bg-[#1c1c22] text-white/70"}`}>
                 {micOn ? <Mic className="size-4" aria-hidden="true" /> : <MicOff className="size-4" aria-hidden="true" />}
@@ -1808,6 +1809,7 @@ function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline:
         <div className="flex items-start gap-3.5">
           <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-lg font-black text-white ring-2 ring-p1">
             <IdentityAvatar identity={identity} className="size-full" />
+            <ComfortBadge size="sm" position="bottom-left" />
             <span className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0e0e12]" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">

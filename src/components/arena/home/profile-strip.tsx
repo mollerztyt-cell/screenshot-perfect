@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Gem, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
 import { IdentityAvatar } from "@/components/arena/identity-avatar";
 import { greetingForDate, useProfileIdentity } from "@/lib/profile";
-import { useComfort } from "@/lib/comfort";
 import { loadInstalledGames, saveInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import { continueGame, onlineExampleAt, relativePlayedLabel } from "@/lib/home";
 
@@ -17,7 +16,6 @@ import { continueGame, onlineExampleAt, relativePlayedLabel } from "@/lib/home";
  */
 export function ProfileStrip() {
   const identity = useProfileIdentity();
-  const comfort = useComfort();
   const [now, setNow] = useState(() => new Date());
   const [games, setGames] = useState<InstalledGame[]>([]);
 
@@ -46,16 +44,9 @@ export function ProfileStrip() {
         <Link to="/perfil" aria-label="Abrir meu perfil" className="relative shrink-0">
           <IdentityAvatar
             identity={identity}
+            comfortBadge="lg"
             className="size-32 bg-gradient-to-br from-[#2a3f8f] to-[#1a2350] text-6xl font-black shadow-[0_0_0_4px_#010102,0_0_0_7px_var(--primary),0_0_36px_-6px_var(--primary)]"
           />
-          {comfort ? (
-            <span
-              className="absolute bottom-0 left-1/2 flex size-9 translate-y-1/3 -translate-x-1/2 items-center justify-center rounded-full bg-background ring-2 ring-primary"
-              title="Vyron Comfort"
-            >
-              <Gem className="size-4 text-primary" aria-hidden="true" />
-            </span>
-          ) : null}
         </Link>
         <div>
           <p className="text-sm font-semibold text-muted-foreground">{greetingForDate(now)}</p>
