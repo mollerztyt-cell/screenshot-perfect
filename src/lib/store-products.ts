@@ -1,3 +1,6 @@
+import vyronGiftCardV2 from "./store-art/vyron-gift-card-v2";
+import vyronMobileV2 from "./store-art/vyron-mobile-v2";
+
 // Lista única de produtos/preços da Loja — outras telas leem daqui
 // para o preço nunca ficar diferente entre uma tela e outra.
 export const storeProducts: Array<{
@@ -39,7 +42,7 @@ export const storeProducts: Array<{
     description: "Seus jogos do PC no Android, por transmissão do seu PC.",
     priceLabel: "Uma vez só · sem mensalidade",
     price: "R$ 49,90",
-    image: "/images/vyron-mobile.webp",
+    image: vyronMobileV2,
     priceClass: "text-foreground",
     buttonClass: "bg-foreground text-background",
   },
@@ -49,7 +52,7 @@ export const storeProducts: Array<{
     description: "Uma licença do Vyron para presentear um amigo ou alguém da família.",
     priceLabel: "Cada uma",
     price: "R$ 69,90",
-    image: "/images/vyron-gift-card.webp",
+    image: vyronGiftCardV2,
     priceClass: "text-foreground",
     buttonClass: "bg-foreground text-background",
   },
