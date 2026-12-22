@@ -3,7 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
-import { COMFORT_COMPARE_IMAGES } from "@/lib/comfort-compare-image";
+import { useComfortCompareImages } from "@/lib/comfort-compare-image";
 
 export const COMFORT_CHECKLIST = [
   "Médio/Alto/Ultra/Personalizado em cada emulador",
@@ -16,15 +16,20 @@ export const COMFORT_CHECKLIST = [
 
 /** Comparação visual Sem o Comfort × Ultra; divisória travada no meio, não mexe. */
 export function ComfortCompareHeader() {
+  const images = useComfortCompareImages();
   return (
     <div
       className="pointer-events-none relative isolate aspect-video overflow-hidden bg-[#100c1d] select-none"
       aria-label="Comparação sem o Comfort e em Ultra"
     >
-      <img src={COMFORT_COMPARE_IMAGES.with} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 50% 0 0)" }}>
-        <img src={COMFORT_COMPARE_IMAGES.without} alt="" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
-      </div>
+      {images && (
+        <>
+          <img src={images.with} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
+          <div aria-hidden="true" className="absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 50% 0 0)" }}>
+            <img src={images.without} alt="" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
+          </div>
+        </>
+      )}
       <span className="absolute top-3 left-3 z-20 rounded-lg bg-black/70 px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap text-white/85">Imagem ilustrativa</span>
       <span className="absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
       <span className="absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>

@@ -13,7 +13,7 @@ import Image from "@/components/arena/image";
 import { ArrowLeft, ArrowRight, Check, ChevronsLeftRight, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 import { grantComfort, useComfort } from "@/lib/comfort";
-import { COMFORT_COMPARE_IMAGES } from "@/lib/comfort-compare-image";
+import { useComfortCompareImages } from "@/lib/comfort-compare-image";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
@@ -345,16 +345,19 @@ function ComfortActivation() {
 
 function ComfortComparison() {
   const [position, setPosition] = useState(50);
-  const original = COMFORT_COMPARE_IMAGES.without;
-  const remaster = COMFORT_COMPARE_IMAGES.with;
+  const images = useComfortCompareImages();
   return (
     <section aria-labelledby="comfort-comparison-title" className="mx-auto w-full max-w-[min(1164px,78vw)] space-y-4 max-sm:max-w-full">
       <h2 id="comfort-comparison-title" className="text-2xl font-bold tracking-tight">Arraste e veja a diferença</h2>
       <div className="relative isolate aspect-[16/9] overflow-hidden rounded-[20px] bg-[#100c1d] focus-within:ring-2 focus-within:ring-primary sm:rounded-[20px]">
-        <img src={remaster} alt="GTA San Andreas com gráficos aprimorados" className="absolute inset-0 size-full object-cover" draggable={false} />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 " + (100 - position) + "% 0 0)" }}>
-          <img src={original} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />
-        </div>
+        {images && (
+          <>
+            <img src={images.with} alt="GTA San Andreas com gráficos aprimorados" className="absolute inset-0 size-full object-cover" draggable={false} />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 " + (100 - position) + "% 0 0)" }}>
+              <img src={images.without} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />
+            </div>
+          </>
+        )}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-3 z-10 flex justify-between sm:inset-x-5 sm:top-5">
           <span className="rounded-lg bg-black/75 px-3 py-2 text-xs font-semibold text-white">Sem Comfort</span>
           <span className="rounded-lg bg-[#19112e]/85 px-3 py-2 text-xs font-semibold text-violet-200">Com Comfort</span>
