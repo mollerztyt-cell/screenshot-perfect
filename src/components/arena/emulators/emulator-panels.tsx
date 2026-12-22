@@ -249,7 +249,7 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
       />
       {comfortOpen && (
         <ComfortUpsellModal
-          title="Médio, Alto, Ultra e Personalizado são do Vyron Comfort"
+          title="Gráficos de verdade são do Vyron Comfort"
           description="Só o Baixo é livre. Com o Comfort você libera o Médio, o Alto, o Ultra e o Personalizado em cada emulador."
           onClose={() => setComfortOpen(false)}
           header={<ComfortCompareHeader />}
