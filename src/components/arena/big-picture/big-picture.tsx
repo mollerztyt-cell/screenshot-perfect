@@ -96,7 +96,9 @@ function CoverCard({
   favId?: string | undefined;
   favKey?: string | undefined;
   onSelect: () => void;
-  onHover: () => void;
+  // Sem onHover, passar o mouse não muda o foco (fileira do Início:
+  // só controle/teclado move, igual ao modelo de console).
+  onHover?: (() => void) | undefined;
   large?: boolean;
   hideTitle?: boolean;
 }) {
@@ -611,8 +613,16 @@ export function BigPicture() {
           </div>
         </header>
 
-        {/* Conteúdo */}
-        <main data-bp-main="true" className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-10 pt-8 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* Conteúdo. Com o detalhe aberto, some de verdade: o detalhe é
+            só capa + título sobre a arte, sem a fileira atrás. */}
+        <main
+          data-bp-main="true"
+          aria-hidden={detail ? true : undefined}
+          className={cn(
+            "min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-10 pt-8 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            detail && "invisible pointer-events-none",
+          )}
+        >
           {results ? (
             <>
               <h1 className="text-4xl font-extrabold tracking-tight">Resultados</h1>
@@ -674,13 +684,14 @@ export function BigPicture() {
                         transform: `translateX(${homeRowOffset(Math.min(focusIndex, installed.length - 1), 176, 12)}px)`,
                       }}
                     >
-                      {installed.map((game, index) => (
+                      {installed.map((game) => (
                         <div key={game.id} className="w-44 shrink-0">
+                          {/* Sem onHover: mouse por cima não desliza a
+                              fileira nem troca o fundo; só setas/controle. */}
                           <CoverCard
                             game={installedAsBp(game)}
                             favorite={game.favorite}
                             favId={game.id}
-                            onHover={hoverTo(index)}
                             onSelect={() => setDetail(installedAsBp(game))}
                             large
                             hideTitle
@@ -921,21 +932,25 @@ export function BigPicture() {
 
       {/* Detalhe do jogo */}
       {detail && (
-        <div data-bp-overlay="true" className="absolute inset-0 z-20 flex items-center">
-          <div className="mx-auto flex w-[min(980px,calc(100vw-5rem))] items-center gap-12">
-            <Image src={detail.cover} alt="" className="w-60 shrink-0 rounded-lg shadow-2xl" />
+        <div data-bp-overlay="true" className="absolute inset-0 z-20 flex items-center pb-12">
+          <div className="mx-auto flex w-[min(1180px,calc(100vw-5rem))] items-center gap-16">
+            <Image
+              src={detail.cover}
+              alt=""
+              className="w-[clamp(220px,17.7vw,340px)] shrink-0 rounded-[10px] shadow-2xl"
+            />
             <div className="min-w-0">
               {detailLogo ? (
-                <Image src={detailLogo.src} alt={detail.console} className="h-7 object-contain" />
+                <Image src={detailLogo.src} alt={detail.console} className="h-9 object-contain" />
               ) : (
                 <p className="text-sm font-bold tracking-wide text-white/50 uppercase">
                   {detail.console}
                 </p>
               )}
-              <h2 className="mt-3 text-5xl leading-[1.05] font-extrabold tracking-tight">
+              <h2 className="mt-4 text-[clamp(40px,3.75vw,72px)] leading-[1.02] font-extrabold tracking-tight">
                 {detail.title}
               </h2>
-              <p className="mt-4 text-[15px] text-white/70">
+              <p className="mt-5 text-lg text-white/70">
                 {detailInstalled
                   ? `Instalado neste PC${
                       BP_HOME_PLAYED_MINUTES[detailInstalled.id]
@@ -950,7 +965,7 @@ export function BigPicture() {
                     ? `Disponível no catálogo · ${detail.badge}`
                     : "Disponível no catálogo."}
               </p>
-              <div className="mt-8 flex items-center gap-3">
+              <div className="mt-9 flex items-center gap-3">
                 <button
                   type="button"
                   data-bp
@@ -962,7 +977,7 @@ export function BigPicture() {
                         : "O download acontece no app Windows; nesta versão web é só o catálogo.",
                     )
                   }
-                  className="rounded-md bg-white px-7 py-3 text-[15px] font-bold text-black outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
+                  className="h-[54px] rounded-md bg-white px-9 text-base font-bold text-black outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
                 >
                   {detail.installedId ? "Jogar" : "Baixar"}
                 </button>
@@ -973,7 +988,7 @@ export function BigPicture() {
                   data-fav-key={detail.installedId ? undefined : `${detail.console}|${detail.title}`}
                   onMouseEnter={hoverTo(1)}
                   onClick={favoriteFocused}
-                  className="rounded-md bg-white/15 px-7 py-3 text-[15px] font-bold outline-none backdrop-blur focus:bg-white focus:text-black"
+                  className="h-[54px] rounded-md bg-[#26262b]/90 px-9 text-base font-bold outline-none focus:bg-white focus:text-black"
                 >
                   Favoritar
                 </button>
