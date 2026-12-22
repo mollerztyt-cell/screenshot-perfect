@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Gamepad2, Heart } from "lucide-react";
 import Image from "@/components/arena/image";
@@ -8,7 +8,8 @@ import { saveProfileConsole, useProfileIdentity } from "@/lib/profile";
 /**
  * Peça central da nostalgia no Início:
  * - sem console do coração: cartão "Qual foi seu primeiro console?"
- *   com as opções grandes da lista `consoles` (dá pra pular);
+ *   com as opções grandes da lista `consoles` (dá pra pular; quem pulou
+ *   reabre pelo botão discreto "Escolher meu primeiro console");
  * - com console escolhido: fileira "Do seu tempo" com jogos de
  *   `consoleLibraries` daquele console.
  * A escolha salva em `profile.console`, o campo que já existe no Perfil.
@@ -18,6 +19,8 @@ const SKIP_KEY = "vyron.first-console-skipped";
 export function FirstConsole() {
   const identity = useProfileIdentity();
   const [skipped, setSkipped] = useState<boolean | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const reopenedRef = useRef(false);
 
   useEffect(() => {
     try {
@@ -27,8 +30,39 @@ export function FirstConsole() {
     }
   }, []);
 
+  // Ao reabrir pelo botão, o foco vai pro título do cartão (o botão some).
+  useEffect(() => {
+    if (skipped === false && reopenedRef.current) {
+      reopenedRef.current = false;
+      headingRef.current?.focus();
+    }
+  }, [skipped]);
+
   if (identity.console) return <FromYourTime consoleName={identity.console} />;
-  if (skipped === null || skipped) return null;
+  if (skipped === null) return null;
+  if (skipped) {
+    const reopen = () => {
+      reopenedRef.current = true;
+      try {
+        window.localStorage.removeItem(SKIP_KEY);
+      } catch {
+        // sem storage, reabre ao menos nesta visita
+      }
+      setSkipped(false);
+    };
+    return (
+      <div className="mt-6">
+        <button
+          type="button"
+          onClick={reopen}
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-card/50 px-4 py-2 text-sm font-semibold text-white/70 backdrop-blur transition-colors duration-200 hover:border-primary/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <Heart className="size-4 text-violet-300" aria-hidden="true" />
+          Escolher meu primeiro console
+        </button>
+      </div>
+    );
+  }
 
   const choose = (name: string) => {
     try {
@@ -67,7 +101,12 @@ export function FirstConsole() {
             <Heart className="size-4" aria-hidden="true" />
             Console do coração
           </p>
-          <h2 id="primeiro-console" className="mt-2 text-3xl font-extrabold tracking-tight">
+          <h2
+            id="primeiro-console"
+            ref={headingRef}
+            tabIndex={-1}
+            className="mt-2 text-3xl font-extrabold tracking-tight outline-none"
+          >
             Qual foi seu primeiro console?
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
