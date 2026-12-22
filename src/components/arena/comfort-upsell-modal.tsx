@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
 import { COMFORT_COMPARE_IMAGE } from "@/lib/comfort-compare-image";
@@ -54,42 +54,20 @@ function PixelatedImage({ src }: { src: string }) {
   );
 }
 
-/** Comparação visual Sem o Comfort × Ultra; imagem travada, só a divisória move. */
+/** Comparação visual Sem o Comfort × Ultra; divisória travada no meio, não mexe. */
 export function ComfortCompareHeader() {
-  const [comparePosition, setComparePosition] = useState(50);
-  const move = (clientX: number, el: HTMLDivElement) => {
-    const rect = el.getBoundingClientRect();
-    setComparePosition(Math.min(92, Math.max(8, ((clientX - rect.left) / rect.width) * 100)));
-  };
   return (
     <div
-      className="relative isolate aspect-video touch-none overflow-hidden bg-[#100c1d] select-none"
-      role="slider"
-      tabIndex={0}
-      aria-label="Divisão da comparação sem o Comfort e em Ultra"
-      aria-valuemin={8}
-      aria-valuemax={92}
-      aria-valuenow={Math.round(comparePosition)}
-      onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") setComparePosition((p) => Math.max(8, p - 2));
-        if (event.key === "ArrowRight") setComparePosition((p) => Math.min(92, p + 2));
-      }}
-      onPointerDown={(event) => {
-        event.currentTarget.setPointerCapture(event.pointerId);
-        move(event.clientX, event.currentTarget);
-      }}
-      onPointerMove={(event) => {
-        if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
-        move(event.clientX, event.currentTarget);
-      }}
+      className="pointer-events-none relative isolate aspect-video overflow-hidden bg-[#100c1d] select-none"
+      aria-label="Comparação sem o Comfort e em Ultra"
     >
-      <img src={COMFORT_COMPARE_IMAGE} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="pointer-events-none absolute inset-0 size-full object-cover object-center" draggable={false} />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }}>
+      <img src={COMFORT_COMPARE_IMAGE} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 50% 0 0)" }}>
         <PixelatedImage src={COMFORT_COMPARE_IMAGE} />
       </div>
-      <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
-      <span className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 cursor-ew-resize bg-white/90 shadow-[0_0_8px_rgb(0_0_0/0.4)]" style={{ left: `${comparePosition}%` }} />
+      <span className="absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
+      <span className="absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>
+      <div aria-hidden="true" className="absolute inset-y-0 left-1/2 z-10 w-px -translate-x-1/2 bg-white/90 shadow-[0_0_8px_rgb(0_0_0/0.4)]" />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { mkCatalog } from "./catalog-shared";
 const rows: [string, string, boolean?, number?][] = [
 ["God of War II", "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/God%20of%20War%20II%20%28USA%29.png", false],
 ["God of War I", "https://sumthings.com/_next/image?url=https%3A%2F%2Fmedia.sumthings.com%2Fc6b51f5d-ec7f-4b4c-a0f2-59d3d2333c66%2Fimage.webp&w=1920&q=75", false],
-["Gran Turismo 4", "https://spardasixx.hu/img/collection/143_gran_turismo_4.jpg", false],
+["Gran Turismo 4", "https://m.media-amazon.com/images/M/MV5BZTQ1Y2UxNzYtMWRjYS00NTljLTlhOWYtNGJmMWIzOTE1NzUxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg", false],
 ["Gran Turismo 3: A-Spec", "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/Gran%20Turismo%203%20-%20A-Spec%20%28USA%29%20%28v1.00%29.png", false],
 ["Spider-Man 3", "https://gamebomb.ru/files/galleries/001/2/22/11904.jpg", false],
 ["Spider-Man 2: The Game", "https://neodb.social/m/item/game/2026/03/08/6e706798-f4e1-498e-a39b-84c9c538a2fa.jpg", false],

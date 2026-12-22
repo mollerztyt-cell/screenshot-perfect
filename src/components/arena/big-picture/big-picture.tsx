@@ -963,12 +963,12 @@ export function BigPicture() {
 
       {/* Detalhe do jogo */}
       {detail && (
-        <div data-bp-overlay="true" className="absolute inset-0 z-20 flex items-center pb-12">
+        <div data-bp-overlay="true" className="absolute inset-0 z-20 flex items-center pt-24 pb-20">
           <div className="mx-auto flex w-[min(1180px,calc(100vw-5rem))] items-center gap-16">
             <Image
               src={detail.cover}
               alt=""
-              className="w-[clamp(220px,17.7vw,340px)] shrink-0 rounded-[10px] shadow-2xl"
+              className="aspect-[2/3] max-h-[54vh] w-[clamp(200px,16vw,320px)] shrink-0 rounded-[10px] object-cover shadow-2xl"
             />
             <div className="min-w-0">
               {detailLogo ? (
