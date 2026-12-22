@@ -1,0 +1,163 @@
+/* Controle no app todo. Só vale com data-pad no <html>: quem usa o
+   mouse não vê nada disto. */
+html[data-pad],
+html[data-pad] * {
+  cursor: none !important;
+}
+/* O anel é um só e desliza de um item pro outro. */
+html[data-pad] :focus-visible {
+  outline: none !important;
+}
+
+.pad-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483002;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 0 2.5px #fff,
+    0 0 0 5px color-mix(in oklab, var(--primary) 75%, transparent),
+    0 0 30px 4px color-mix(in oklab, var(--primary) 55%, transparent);
+  transition: opacity 120ms ease-out;
+}
+.pad-ring[data-on] {
+  opacity: 1;
+}
+
+/* ---------- Legenda ---------- */
+.pad-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 2147483000;
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.625rem 1.125rem;
+  translate: -50% 0;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(12 9 20 / 0.94);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.55);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.86);
+  animation: pad-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pad-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* ---------- Teclado ---------- */
+.pad-keyboard,
+.pad-choices {
+  position: fixed;
+  left: 50%;
+  z-index: 2147483001;
+  translate: -50% 0;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(14 11 22 / 0.98);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 0.7);
+  color: #fff;
+  animation: pad-rise 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pad-keyboard {
+  bottom: 1.5rem;
+  width: min(680px, calc(100vw - 2rem));
+  padding: 1.125rem;
+  border-radius: 1.25rem;
+}
+.pad-keyboard[data-top] {
+  top: 1.5rem;
+  bottom: auto;
+}
+.pad-keyboard-text {
+  display: flex;
+  height: 3rem;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 0.75rem;
+  padding-inline: 1rem;
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.5);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.pad-keyboard-caret {
+  width: 2px;
+  height: 1.375rem;
+  flex: none;
+  background: #fff;
+}
+.pad-keyboard-keys {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+.pad-keyboard-key {
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.pad-keyboard-key[data-pad-cursor] {
+  background: #fff;
+  color: #0c0812;
+}
+.pad-keyboard-tool {
+  grid-column: span 2;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+}
+.pad-keyboard-tool[data-on]:not([data-pad-cursor]) {
+  background: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.pad-keyboard-tool[data-pad-cursor] .bpc-key {
+  background: #0c0812;
+  color: #fff;
+}
+
+/* ---------- Lista de opções ---------- */
+.pad-choices {
+  top: 50%;
+  width: min(420px, calc(100vw - 2rem));
+  padding: 0.75rem;
+  translate: -50% -50%;
+  border-radius: 1.25rem;
+}
+.pad-choices ul {
+  max-height: min(60vh, 460px);
+  overflow: hidden auto;
+  scrollbar-width: none;
+  padding: 0.375rem;
+}
+.pad-choices li {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.78);
+  scroll-margin: 3rem;
+}
+.pad-choices li[data-on] {
+  color: color-mix(in oklab, var(--primary) 60%, white);
+}
+.pad-choices li[data-pad-cursor] {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+@keyframes pad-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
