@@ -16,7 +16,6 @@ import {
   type EmulatorSetting,
 } from "@/lib/emulators";
 import { cn } from "@/lib/utils";
-import { ToastButton } from "@/components/arena/toast-button";
 
 const panel = "rounded-2xl border border-border bg-card/60 p-5";
 
@@ -26,12 +25,14 @@ function Segmented({
   value,
   onChange,
   className,
+  compact = false,
 }: {
   label: string;
   options: { id: string; label: string }[];
   value: string;
   onChange: (id: string) => void;
   className?: string;
+  compact?: boolean;
 }) {
   return (
     <div
@@ -47,7 +48,8 @@ function Segmented({
           aria-checked={o.id === value}
           onClick={() => onChange(o.id)}
           className={cn(
-            "min-w-0 flex-1 rounded-lg px-1.5 py-2.5 text-[13px] font-semibold tracking-tight whitespace-nowrap transition sm:px-2.5 sm:text-sm",
+            "min-w-0 flex-1 rounded-lg px-1.5 py-2.5 text-center text-[13px] font-semibold tracking-tight whitespace-nowrap transition",
+            compact ? "px-2" : "sm:px-2.5 sm:text-sm",
             o.id === value
               ? "bg-primary text-primary-foreground"
               : "text-muted-foreground/40 hover:text-muted-foreground",
@@ -206,7 +208,7 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   };
 
   return (
-    <section className={panel} aria-labelledby="graficos-title">
+    <section className={cn(panel, "@container")} aria-labelledby="graficos-title">
       <div className="flex items-center justify-between gap-4">
         <h3 id="graficos-title" className="text-base font-bold tracking-tight">
           Gráficos
@@ -267,8 +269,8 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
         })}
       </dl>
       {emulator.choice ? (
-        <div className="flex flex-col gap-3 border-t border-border pt-4 2xl:flex-row 2xl:items-center 2xl:justify-between 2xl:gap-6">
-          <div className="min-w-0 2xl:w-44 2xl:shrink-0">
+        <div className="flex flex-col gap-3 border-t border-border pt-4 @min-[640px]:flex-row @min-[640px]:items-center @min-[640px]:gap-5">
+          <div className="min-w-0 @min-[640px]:w-40 @min-[640px]:shrink-0">
             <p className="text-sm font-semibold tracking-tight">{emulator.choice.label}</p>
             <p className="mt-1 text-[13px] leading-relaxed text-pretty text-muted-foreground">
               {emulator.choice.descriptions?.[choice] ?? emulator.choice.description}
@@ -279,7 +281,8 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
             options={emulator.choice.options.map((o) => ({ id: o, label: o }))}
             value={choice}
             onChange={changeChoice}
-            className="w-full 2xl:min-w-0 2xl:flex-1"
+            compact
+            className="grid w-full grid-cols-2 @min-[440px]:flex @min-[640px]:min-w-0 @min-[640px]:flex-1"
           />
         </div>
       ) : null}
@@ -393,8 +396,10 @@ export function AdjustmentsPanel({
 }
 
 export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
+  const [expanded, setExpanded] = useState(false);
   const total = emulator.totalConsoles ?? emulator.consoles.length;
   const many = emulator.consoles.length > 3;
+  const visible = expanded ? emulator.consoles : emulator.consoles.slice(0, 12);
 
   return (
     <section className={panel}>
@@ -410,7 +415,7 @@ export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
           many ? "grid grid-cols-3 gap-x-4 gap-y-2" : "flex flex-wrap gap-x-10 gap-y-4",
         )}
       >
-        {emulator.consoles.map((c) => (
+        {visible.map((c) => (
           <li
             key={c.id}
             className={cn("flex items-center", many ? "h-20 justify-center" : "h-20 px-4")}
@@ -430,14 +435,14 @@ export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
           </li>
         ))}
       </ul>
-      {emulator.totalConsoles && emulator.totalConsoles > emulator.consoles.length ? (
-        <ToastButton
-          message={`${emulator.name} abre ${emulator.totalConsoles} consoles`}
-          description="A lista completa aparece depois de instalar."
+      {emulator.consoles.length > 12 ? (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
           className="mt-4 text-sm text-muted-foreground transition hover:text-foreground"
         >
-          Mostrar todos os {emulator.totalConsoles}
-        </ToastButton>
+          {expanded ? "Mostrar menos" : `Mostrar todos os ${total}`}
+        </button>
       ) : null}
     </section>
   );
