@@ -15,6 +15,17 @@ const TUTORIAL_VIDEO_SRC: string | null = null;
 const mobilePrice = storeProducts.find((product) => product.id === "mobile")!.price;
 const comfortPrice = storeProducts.find((product) => product.id === "comfort")!.price;
 
+// Preços vêm como texto da Loja ("R$ 49,90"); soma em centavos pra não
+// escrever total fixo nem cair em erro de ponto flutuante.
+function priceToCents(price: string): number {
+  const digits = price.replace(/[^\d]/g, "");
+  return digits ? Number.parseInt(digits, 10) : 0;
+}
+
+function formatCents(cents: number): string {
+  return (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
 function useOwnedMobile(): boolean {
   const [owned, setOwned] = useState(false);
   useEffect(() => {
@@ -80,9 +91,8 @@ function RequirementItem({ name, price, owned }: { name: string; price: string; 
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
       {owned && <Check className="size-4 shrink-0 text-emerald-400" strokeWidth={3} aria-hidden="true" />}
       <span>
-        <strong className="font-semibold text-foreground">{name}</strong>
-        {" · "}
-        {owned ? "Você já tem" : price}
+        <strong className="font-bold text-white">{name}</strong>{" "}
+        <span className="text-muted-foreground">{owned ? "Você já tem" : price}</span>
       </span>
     </span>
   );
@@ -104,8 +114,8 @@ const STEPS = [
     icon: Smartphone,
   },
   {
-    title: "Conexão pela sua rede",
-    description: "Conecte-se pela rede. Prefira Wi-Fi de 5 GHz.",
+    title: "Conecte na mesma rede",
+    description: "PC e celular na mesma rede. Wi-Fi de 5 GHz é o melhor.",
     icon: Wifi,
   },
   {
@@ -220,14 +230,35 @@ function CelularPage() {
                   </span>
                 </Link>
               )}
-              <p
-                id="mobile-requirements"
-                className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm leading-relaxed text-muted-foreground sm:flex-nowrap"
-              >
-                <span className="whitespace-nowrap">Você precisa dos dois:</span>
-                <RequirementItem name="Vyron Mobile" price={mobilePrice} owned={hasMobile} />
-                <RequirementItem name="Vyron Comfort" price={comfortPrice} owned={hasComfort} />
-              </p>
+              <div id="mobile-requirements" className="text-sm leading-relaxed text-muted-foreground">
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <RequirementItem name="Vyron Mobile" price={mobilePrice} owned={hasMobile} />
+                  <span aria-hidden="true">+</span>
+                  <RequirementItem name="Vyron Comfort" price={comfortPrice} owned={hasComfort} />
+                </p>
+                {!hasBoth && (
+                  <p className="mt-1">
+                    {hasMobile || hasComfort ? (
+                      <>
+                        Falta:{" "}
+                        <strong className="font-bold text-white">
+                          {formatCents(
+                            (hasMobile ? 0 : priceToCents(mobilePrice)) +
+                              (hasComfort ? 0 : priceToCents(comfortPrice)),
+                          )}
+                        </strong>
+                      </>
+                    ) : (
+                      <>
+                        Precisa dos dois. Total:{" "}
+                        <strong className="font-bold text-white">
+                          {formatCents(priceToCents(mobilePrice) + priceToCents(comfortPrice))}
+                        </strong>
+                      </>
+                    )}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 
@@ -261,7 +292,7 @@ function CelularPage() {
             <div className="vyron-mobile-sale-art-fade" />
             <div className="vyron-mobile-sale-parallax vyron-mobile-sale-chips">
               <span className="vyron-mobile-sale-chip vyron-mobile-sale-chip-fps">
-                <Zap aria-hidden="true" /> 1080p · 60fps
+                <Zap aria-hidden="true" /> até 1080p · 60fps
               </span>
               <span className="vyron-mobile-sale-chip vyron-mobile-sale-chip-download">
                 <CloudOff aria-hidden="true" /> sem baixar jogos
