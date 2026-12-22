@@ -8,6 +8,7 @@ import { FirstConsolePicker } from "@/components/arena/home/first-console";
 import { consoleLibraries, newArrivals, type Game } from "@/lib/data";
 import {
   fromYourTimeSubtitle,
+  homeRailTabLabel,
   resolveHomeRailTab,
   shortConsoleName,
   type HomeRailTab,
@@ -137,14 +138,14 @@ export function HomeRailBlock() {
     if (!rail) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     rail.scrollBy({
-      left: dir * Math.max(190, rail.clientWidth - 190),
+      left: dir * Math.max(212, rail.clientWidth - 212),
       behavior: reduceMotion ? "instant" : "smooth",
     });
   };
 
   // Altura reservada enquanto lê o storage: a página não pula.
   if (skipped === null || tab === null) {
-    return <div aria-hidden="true" className="h-[348px]" />;
+    return <div aria-hidden="true" className="h-[447px]" />;
   }
 
   if (!heartConsole && !skipped) {
@@ -177,7 +178,7 @@ export function HomeRailBlock() {
               tempo ? "bg-primary text-primary-foreground" : "text-white/65 hover:text-white",
             )}
           >
-            Do seu tempo
+            {homeRailTabLabel(heartConsole)}
           </button>
           <button
             ref={chegadosTabRef}
@@ -236,13 +237,16 @@ export function HomeRailBlock() {
         </div>
       </div>
 
-      <p className="mt-2.5 truncate text-sm text-muted-foreground">
-        {tempo
+      {(() => {
+        const subtitle = tempo
           ? heartConsole
             ? fromYourTimeSubtitle(heartConsole, library?.title ?? heartConsole)
             : "Escolha seu primeiro console e os jogos dele aparecem aqui."
-          : "O que acabou de chegar no catálogo."}
-      </p>
+          : "O que acabou de chegar no catálogo.";
+        return subtitle ? (
+          <p className="mt-2.5 truncate text-sm text-muted-foreground">{subtitle}</p>
+        ) : null;
+      })()}
 
       <div
         id="painel-fileira"
@@ -250,7 +254,7 @@ export function HomeRailBlock() {
         aria-labelledby={tempo ? "aba-do-seu-tempo" : "aba-recem-chegados"}
       >
         {tempo && !heartConsole ? (
-          <div className="mt-3 flex h-[266px] flex-col items-center justify-center gap-3 rounded-[22px] border border-dashed border-white/12 bg-card/40 px-6 text-center">
+          <div className="mt-3 flex h-[357px] flex-col items-center justify-center gap-3 rounded-[22px] border border-dashed border-white/12 bg-card/40 px-6 text-center">
             <Heart className="size-7 text-violet-300" aria-hidden="true" />
             <p className="max-w-sm text-sm text-muted-foreground">
               Qual foi seu primeiro console? A gente separa os jogos do seu tempo aqui.
@@ -264,15 +268,15 @@ export function HomeRailBlock() {
             </button>
           </div>
         ) : tempo && tempoFailed ? (
-          <p className="mt-3 flex h-[266px] items-center justify-center rounded-[22px] border border-white/10 bg-card/50 px-6 text-center text-sm text-muted-foreground">
+          <p className="mt-3 flex h-[357px] items-center justify-center rounded-[22px] border border-white/10 bg-card/50 px-6 text-center text-sm text-muted-foreground">
             Não deu pra carregar os jogos desse console agora.
           </p>
         ) : tempo && games.length === 0 ? (
-          <div className="mt-3 flex gap-4 overflow-hidden" aria-hidden="true">
+          <div className="-mx-2 mt-1 flex gap-4 overflow-hidden px-2 pt-3" aria-hidden="true">
             {Array.from({ length: 7 }, (_, i) => (
-              <div key={i} className="w-44 shrink-0">
+              <div key={i} className="w-[194px] shrink-0">
                 <div className="aspect-[183/277] animate-pulse rounded-xl bg-white/5 motion-reduce:animate-none" />
-                <div className="mt-2 h-4 w-3/4 animate-pulse rounded bg-white/5 motion-reduce:animate-none" />
+                <div className="mt-2 h-10 w-3/4 animate-pulse rounded bg-white/5 motion-reduce:animate-none" />
                 <div className="mt-1.5 h-3 w-1/2 animate-pulse rounded bg-white/5 motion-reduce:animate-none" />
               </div>
             ))}
@@ -280,7 +284,7 @@ export function HomeRailBlock() {
         ) : (
           <div
             ref={scroller}
-            className="no-scrollbar -mx-2 mt-3 flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain px-2 pb-1 [scrollbar-width:none]"
+            className="no-scrollbar -mx-2 mt-1 flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain px-2 pb-2 pt-3 [scrollbar-width:none]"
           >
             {games.map((game, i) => (
               <RailCard key={`${tab}-${game.id}`} game={game} priority={i < 6} />
@@ -303,27 +307,24 @@ function RailCard({ game, priority }: { game: Game; priority: boolean }) {
     <Link
       to="/consoles"
       aria-label={`${game.title}, ${game.badge}, ${game.platform}`}
-      className="group rise-in w-44 shrink-0 snap-start rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="group rise-in w-[194px] shrink-0 snap-start rounded-xl text-left focus-visible:outline-none"
     >
       <span
-        className={cn(
-          "relative block aspect-[183/277] overflow-hidden rounded-xl ring-2 transform-gpu transition-[transform,box-shadow] duration-200 ease-out motion-reduce:transition-none motion-safe:group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-primary/20",
-          premium
-            ? "ring-[#ff3d8b] shadow-lg shadow-[#ff3d8b]/25"
-            : "ring-transparent group-hover:ring-primary",
-        )}
+        className="relative block aspect-[183/277] overflow-hidden rounded-xl ring-2 ring-transparent transform-gpu transition-[transform,box-shadow] duration-200 ease-out motion-reduce:transition-none motion-safe:group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-primary/20 group-hover:ring-primary group-focus-visible:ring-primary"
       >
         <Image
           src={game.cover}
           alt=""
           fill
-          sizes="176px"
+          sizes="194px"
           className="object-cover"
           priority={priority}
         />
       </span>
       <span className="block px-0.5 pt-2">
-        <span className="block truncate text-sm font-bold text-white">{game.title}</span>
+        <span className="line-clamp-1 min-h-10 text-sm font-bold leading-5 text-white group-focus-visible:line-clamp-2">
+          {game.title}
+        </span>
         <span className="block truncate text-xs">
           <span className={premium ? "font-semibold text-[#ff7ab0]" : "font-semibold text-emerald-400"}>
             {game.badge}

@@ -30,8 +30,9 @@ export function exampleInstalledGame(now = Date.now()): InstalledGame {
 }
 
 /**
- * Second example game. Same id the Downloads screen registers when the
- * simulated download finishes, so it never shows up twice.
+ * Second example game, already installed in "Meus jogos". The simulated
+ * download is a different game (see download-store.ts), so finishing it
+ * adds a new entry instead of duplicating this one.
  */
 export function exampleResidentEvil4(now = Date.now()): InstalledGame {
   return {

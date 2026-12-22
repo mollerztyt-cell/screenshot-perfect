@@ -24,9 +24,58 @@ export function recentlyPlayedGames(games: InstalledGame[], limit = 8): Installe
     .slice(0, limit);
 }
 
-/** Selo de nostalgia ao lado do nome: "Desde o PS2". */
+const DISPLAY_CONSOLE_NAMES: Record<string, string> = {
+  "switch 2": "Switch 2",
+  switch: "Switch",
+  "xbox series": "Xbox Series",
+  "xbox one": "Xbox One",
+  "xbox 360": "Xbox 360",
+  xbox: "Xbox",
+  gamecube: "GameCube",
+  dreamcast: "Dreamcast",
+  "finalburn neo": "FinalBurn Neo",
+  "neogeo pocket": "NeoGeo Pocket",
+  supergrafx: "SuperGrafx",
+  colecoVision: "ColecoVision",
+  colecovision: "ColecoVision",
+  "philips cd-i": "Philips CD-i",
+  "game & watch": "Game & Watch",
+  "pc engine": "PC Engine",
+  "pc engine cd": "PC Engine CD",
+  "wii u": "Wii U",
+  wii: "Wii",
+  "pokémon mini": "Pokémon mini",
+  "game.com": "game.com",
+  astrocade: "Astrocade",
+};
+
+const CONSOLE_ACRONYMS = new Set([
+  "ps1", "ps2", "ps3", "ps4", "ps5", "psp", "nes", "3ds", "32x",
+  "64dd", "gp32", "mame", "cps", "sg-1000", "cdtv", "cd-i",
+]);
+
+/**
+ * Nome do console pra ler na tela, sem caixa alta: "SWITCH 2" vira
+ * "Switch 2", "SUPER NINTENDO" vira "Super Nintendo" e siglas como
+ * PS2/NES/PSP continuam siglas.
+ */
+export function displayConsoleName(consoleName: string): string {
+  const name = consoleName.trim();
+  const known = DISPLAY_CONSOLE_NAMES[name.toLowerCase()];
+  if (known) return known;
+  return name
+    .split(/\s+/)
+    .map((word) => {
+      if (CONSOLE_ACRONYMS.has(word.toLowerCase())) return word.toUpperCase();
+      if (/^\d+$/.test(word)) return word;
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(" ");
+}
+
+/** Selo de nostalgia ao lado do nome: "Desde o Switch 2". */
 export function sinceConsoleLabel(consoleName: string): string {
-  return `Desde o ${consoleName}`;
+  return `Desde o ${displayConsoleName(consoleName)}`;
 }
 
 export type SaveMediaKind = "disco" | "cartucho";
@@ -87,7 +136,9 @@ export function shortConsoleName(platform: string): string {
   const name = platform.trim();
   const known: Record<string, string> = {
     "Nintendo Switch 2": "Switch 2",
+    "SWITCH 2": "Switch 2",
     "Nintendo Switch": "Switch",
+    SWITCH: "Switch",
     "PlayStation 5": "PS5",
     "PlayStation 4": "PS4",
     "PlayStation 3": "PS3",
@@ -100,12 +151,12 @@ export function shortConsoleName(platform: string): string {
     "Super Nintendo": "Super Nintendo",
   };
   if (known[name]) return known[name];
-  return name.replace(/^Nintendo\s+/i, "");
+  return displayConsoleName(name.replace(/^Nintendo\s+/i, ""));
 }
 
 /**
- * Consoles depois da geração do PS3/Xbox 360: neles a fileira não usa
- * o texto nostálgico, só "Jogos de <console>".
+ * Consoles depois da geração do PS3/Xbox 360: neles a aba se chama
+ * "Do <console>" e não há linha de subtítulo redundante.
  */
 const POST_NOSTALGIA_CONSOLES = new Set([
   "switch 2",
@@ -127,11 +178,22 @@ export function isNostalgicConsole(consoleName: string): boolean {
   return !POST_NOSTALGIA_CONSOLES.has(consoleName.trim().toLowerCase());
 }
 
-/** Subtítulo da aba "Do seu tempo", nostálgico só até PS3/Xbox 360. */
-export function fromYourTimeSubtitle(consoleName: string, title: string): string {
+/** Nome da aba dos jogos do console do coração. */
+export function homeRailTabLabel(consoleName: string | null): string {
+  if (consoleName && !isNostalgicConsole(consoleName)) {
+    return `Do ${displayConsoleName(consoleName)}`;
+  }
+  return "Do seu tempo";
+}
+
+/**
+ * Subtítulo da aba do console do coração: nostálgico só até
+ * PS3/Xbox 360; nos mais novos, nenhuma linha (a aba já diz tudo).
+ */
+export function fromYourTimeSubtitle(consoleName: string, title: string): string | null {
   return isNostalgicConsole(consoleName)
     ? `Jogos de ${title}, pra voltar pro quarto por um instante.`
-    : `Jogos de ${title}`;
+    : null;
 }
 
 /**

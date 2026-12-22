@@ -148,7 +148,7 @@ export function ProfileStrip() {
               className="absolute left-0 top-0 z-10 aspect-[2/3] h-[102px] w-[68px] rounded-lg object-cover shadow-xl"
             />
           </div>
-          <div className="relative min-w-0 flex-1 min-[1500px]:min-w-[7.5rem]">
+          <div className="relative min-w-[6.5rem] shrink basis-56">
             <p className="text-xs font-bold uppercase tracking-wider text-violet-200/90">
               Seu último save
             </p>
@@ -163,7 +163,7 @@ export function ProfileStrip() {
           </div>
 
           {/* Espaços do memory card: os outros jogos recentes. */}
-          <div className="relative hidden shrink-0 flex-col gap-1.5 sm:flex">
+          <div className="relative hidden min-w-0 flex-1 flex-col items-center gap-1.5 sm:flex">
             <p className="text-[10px] font-bold uppercase tracking-wider text-white/50">
               Memory card
             </p>
@@ -175,16 +175,21 @@ export function ProfileStrip() {
                     type="button"
                     onClick={() => swapSave(slot)}
                     aria-label={`Trocar o save para ${slot.title}, jogado ${relativePlayedLabel(slot.lastPlayedAt, now.getTime())}`}
-                    title={slot.title}
-                    className="group/slot flex w-9 flex-col min-[1500px]:w-11 items-center gap-1 rounded-lg p-0.5 transition-[transform,background-color] duration-200 ease-out hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary motion-reduce:transition-none motion-safe:hover:-translate-y-0.5"
+                    className="group/slot relative flex w-11 flex-col items-center gap-1 rounded-lg p-0.5 transition-[transform,background-color] duration-200 ease-out hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary motion-reduce:transition-none motion-safe:hover:-translate-y-0.5 min-[1500px]:w-[62px]"
                   >
                     <Image
                       src={slot.cover}
                       alt=""
-                      width={40}
-                      height={60}
-                      className="h-12 w-8 rounded-md object-cover shadow-lg ring-1 ring-white/15 transition-[box-shadow] duration-200 group-hover/slot:ring-primary min-[1500px]:h-[60px] min-[1500px]:w-10"
+                      width={56}
+                      height={84}
+                      className="h-[60px] w-10 rounded-md object-cover shadow-lg ring-1 ring-white/15 transition-[box-shadow] duration-200 group-hover/slot:ring-primary group-focus-visible/slot:ring-primary min-[1500px]:h-[84px] min-[1500px]:w-14"
                     />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-7 left-1/2 z-20 w-max max-w-40 -translate-x-1/2 rounded-lg bg-black/85 px-2 py-1 text-center text-[11px] font-bold leading-tight text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover/slot:opacity-100 group-focus-visible/slot:opacity-100 motion-reduce:transition-none"
+                    >
+                      {slot.title}
+                    </span>
                     <span className="w-full truncate text-center text-[9px] font-semibold text-white/65 min-[1500px]:text-[10px]">
                       {relativePlayedLabel(slot.lastPlayedAt, now.getTime())}
                     </span>
@@ -193,12 +198,10 @@ export function ProfileStrip() {
                   <div
                     key={`vazio-${i}`}
                     aria-hidden="true"
-                    className="flex w-9 flex-col items-center gap-1 p-0.5 min-[1500px]:w-11"
+                    className="flex w-11 flex-col items-center gap-1 p-0.5 min-[1500px]:w-[62px]"
                   >
-                    <span className="flex h-12 w-8 items-center justify-center rounded-md border border-dashed border-white/15 bg-black/25 text-white/25 min-[1500px]:h-[60px] min-[1500px]:w-10">
-                      <span className="size-1.5 rounded-full bg-current" />
-                    </span>
-                    <span className="text-[9px] font-semibold text-white/30 min-[1500px]:text-[10px]">vazio</span>
+                    <span className="block h-[60px] w-10 rounded-md border border-dashed border-white/15 bg-black/25 min-[1500px]:h-[84px] min-[1500px]:w-14" />
+                    <span aria-hidden="true" className="h-[14px] min-[1500px]:h-[15px]" />
                   </div>
                 ),
               )}

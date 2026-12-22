@@ -25,6 +25,8 @@ import {
   DOWNLOAD_TOTAL_MB,
   toggleDownloadPaused,
   useDownload,
+  DOWNLOAD_GAME_CONSOLE,
+  DOWNLOAD_GAME_NAME,
 } from "@/lib/download-store";
 import {
   BP_KEYBOARD_ROWS,
@@ -1521,7 +1523,7 @@ export function BigPicture() {
                     {download.completed ? "Download concluído" : "Baixando agora"}
                   </h1>
                   <p className="mt-2 text-sm text-white/60">
-                    Resident Evil 4 · PlayStation 2 · {downloadPct}%
+                    {DOWNLOAD_GAME_NAME} · {DOWNLOAD_GAME_CONSOLE} · {downloadPct}%
                     {download.paused && !download.completed ? " · Pausado" : ""}
                   </p>
                   <div className="mt-5 h-1.5 w-96 max-w-full overflow-hidden rounded-full bg-white/15">

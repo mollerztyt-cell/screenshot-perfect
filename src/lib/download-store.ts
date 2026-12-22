@@ -5,12 +5,14 @@ import { loadInstalledGames, saveInstalledGames } from "@/lib/installed-games";
 // (percentual + barrinha no item Downloads) leem daqui, então o download
 // continua progredindo mesmo fora da aba.
 export const DOWNLOAD_TOTAL_MB = 4198; // 4,1 GB
-export const DOWNLOAD_GAME_NAME = "Resident Evil 4";
-// Capa vertical limpa do RE4 (IGDB): Leon mirando, título inteiro, sem
-// faixa de console. A anterior era o scan completo da caixa (frente+verso),
-// que aparecia cortado/espelhado no card.
+export const DOWNLOAD_GAME_ID = "god-of-war-ii-ps2";
+export const DOWNLOAD_GAME_NAME = "God of War II";
+export const DOWNLOAD_GAME_CONSOLE = "PlayStation 2";
+// Mesmo jogo/capa do catálogo de PS2. É de propósito um jogo que ainda
+// não está em "Meus jogos" (lá os exemplos são RE4 e The Warriors):
+// baixar algo que já está instalado não fazia sentido.
 export const DOWNLOAD_COVER =
-  "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg";
+  "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/God%20of%20War%20II%20%28USA%29.png";
 
 export type DownloadState = {
   active: boolean;
@@ -49,12 +51,12 @@ let state: DownloadState = {
 /** Ao chegar em 100%, o jogo entra em "Meus jogos" (uma vez só). */
 function registerInstalled() {
   const games = loadInstalledGames();
-  if (games.some((g) => g.id === "resident-evil-4-ps2")) return;
+  if (games.some((g) => g.id === DOWNLOAD_GAME_ID)) return;
   saveInstalledGames([
     {
-      id: "resident-evil-4-ps2",
+      id: DOWNLOAD_GAME_ID,
       title: DOWNLOAD_GAME_NAME,
-      console: "PlayStation 2",
+      console: DOWNLOAD_GAME_CONSOLE,
       cover: DOWNLOAD_COVER,
       installedAt: new Date().toISOString(),
     },

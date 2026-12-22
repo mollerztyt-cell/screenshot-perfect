@@ -2,7 +2,9 @@ import { describe, expect, test } from "bun:test";
 import {
   continueGame,
   FIRST_CONSOLE_OPTIONS,
+  displayConsoleName,
   fromYourTimeSubtitle,
+  homeRailTabLabel,
   isNostalgicConsole,
   memoryCardSlots,
   recentlyPlayedGames,
@@ -96,7 +98,11 @@ describe("continuar e recentes do Início", () => {
 describe("nostalgia do Início", () => {
   test("selo do console do coração", () => {
     expect(sinceConsoleLabel("PS2")).toBe("Desde o PS2");
-    expect(sinceConsoleLabel("SUPER NINTENDO")).toBe("Desde o SUPER NINTENDO");
+    expect(sinceConsoleLabel("SWITCH 2")).toBe("Desde o Switch 2");
+    expect(sinceConsoleLabel("SUPER NINTENDO")).toBe("Desde o Super Nintendo");
+    expect(displayConsoleName("GAME BOY ADVANCE")).toBe("Game Boy Advance");
+    expect(displayConsoleName("XBOX 360")).toBe("Xbox 360");
+    expect(displayConsoleName("NES")).toBe("NES");
   });
 
   test("mídia do save: disco nos de CD/DVD, cartucho nos de cartucho", () => {
@@ -134,9 +140,12 @@ describe("fileira única do Início", () => {
       expect(isNostalgicConsole(name)).toBe(false);
     }
     expect(fromYourTimeSubtitle("PS2", "PlayStation 2")).toContain("voltar pro quarto");
-    expect(fromYourTimeSubtitle("SWITCH 2", "Nintendo Switch 2")).toBe(
-      "Jogos de Nintendo Switch 2",
-    );
+    // Nos mais novos não há linha de subtítulo: a aba já diz "Do Switch 2".
+    expect(fromYourTimeSubtitle("SWITCH 2", "Nintendo Switch 2")).toBeNull();
+    expect(homeRailTabLabel("SWITCH 2")).toBe("Do Switch 2");
+    expect(homeRailTabLabel("PS5")).toBe("Do PS5");
+    expect(homeRailTabLabel("PS2")).toBe("Do seu tempo");
+    expect(homeRailTabLabel(null)).toBe("Do seu tempo");
   });
 
   test("12 opções do primeiro console, em ordem de época e com logo", () => {
