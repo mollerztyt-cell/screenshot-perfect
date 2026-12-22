@@ -196,17 +196,36 @@ export function fromYourTimeSubtitle(consoleName: string, title: string): string
     : null;
 }
 
+/** Um espaço do memory card: jogo recente, "+N" de excedente ou vazio. */
+export type MemoryCardSlot =
+  | { kind: "game"; game: InstalledGame }
+  | { kind: "more"; count: number }
+  | { kind: "empty" };
+
 /**
  * Espaços do memory card no cartão do save: até 4 outros jogos
  * recentes (sem o save principal), completando com espaços vazios.
+ * Se houver mais recentes do que espaços, o último espaço vira "+N",
+ * com N = quantos jogos ficaram de fora (ex.: 5 recentes em 4 espaços
+ * mostram 3 jogos + "+2").
  */
 export function memoryCardSlots(
   games: InstalledGame[],
   selectedId: string | null,
   limit = 4,
-): (InstalledGame | null)[] {
-  const others = recentlyPlayedGames(games, limit + 1)
-    .filter((g) => g.id !== selectedId)
-    .slice(0, limit);
-  return [...others, ...Array.from({ length: limit - others.length }, () => null)];
+): MemoryCardSlot[] {
+  const others = recentlyPlayedGames(games, games.length).filter(
+    (g) => g.id !== selectedId,
+  );
+  if (others.length > limit) {
+    const visible = others.slice(0, Math.max(limit - 1, 0));
+    return [
+      ...visible.map((game): MemoryCardSlot => ({ kind: "game", game })),
+      { kind: "more", count: others.length - visible.length },
+    ];
+  }
+  return [
+    ...others.map((game): MemoryCardSlot => ({ kind: "game", game })),
+    ...Array.from({ length: limit - others.length }, (): MemoryCardSlot => ({ kind: "empty" })),
+  ];
 }

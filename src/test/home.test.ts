@@ -177,18 +177,45 @@ describe("fileira única do Início", () => {
       game("antigo", "2026-12-20T10:00:00.000Z"),
       game("nunca"),
     ];
-    expect(memoryCardSlots(games, "ultimo").map((g) => g?.id ?? null)).toEqual([
+    const ids = (slots: ReturnType<typeof memoryCardSlots>) =>
+      slots.map((s) => (s.kind === "game" ? s.game.id : s.kind));
+    expect(ids(memoryCardSlots(games, "ultimo"))).toEqual([
       "meio",
       "antigo",
-      null,
-      null,
+      "empty",
+      "empty",
     ]);
-    expect(memoryCardSlots(games, "meio").map((g) => g?.id ?? null)).toEqual([
+    expect(ids(memoryCardSlots(games, "meio"))).toEqual([
       "ultimo",
       "antigo",
-      null,
-      null,
+      "empty",
+      "empty",
     ]);
-    expect(memoryCardSlots([], null)).toEqual([null, null, null, null]);
+    expect(ids(memoryCardSlots([], null))).toEqual(["empty", "empty", "empty", "empty"]);
+  });
+
+  test("memory card: excedente vira +N no último espaço", () => {
+    const mk = (n: number) =>
+      Array.from({ length: n }, (_, i) =>
+        game(`g${i}`, `2026-12-${String(22 - i).padStart(2, "0")}T01:00:00.000Z`),
+      );
+    // Save principal + 4 recentes: cabem todos, sem +N.
+    expect(memoryCardSlots(mk(5), "g0").map((s) => s.kind)).toEqual([
+      "game",
+      "game",
+      "game",
+      "game",
+    ]);
+    // Save principal + 5 recentes: 3 jogos + "+2" (os que ficaram de fora).
+    const five = memoryCardSlots(mk(6), "g0");
+    expect(five.map((s) => (s.kind === "game" ? s.game.id : s.kind))).toEqual([
+      "g1",
+      "g2",
+      "g3",
+      "more",
+    ]);
+    expect(five[3]).toEqual({ kind: "more", count: 2 });
+    // Save principal + 7 recentes: "+4".
+    expect(memoryCardSlots(mk(8), "g0")[3]).toEqual({ kind: "more", count: 4 });
   });
 });

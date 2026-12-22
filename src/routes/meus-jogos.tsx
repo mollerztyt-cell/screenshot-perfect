@@ -1,8 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/meus-jogos")({
-  validateSearch: (search: Record<string, unknown>): { demo?: 1 } =>
-    search.demo === 1 || search.demo === "1" ? { demo: 1 } : {},
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { demo?: 1; ordenar?: "recentes" | "az" } => ({
+    ...(search.demo === 1 || search.demo === "1" ? { demo: 1 as const } : {}),
+    ...(search.ordenar === "recentes" || search.ordenar === "az"
+      ? { ordenar: search.ordenar }
+      : {}),
+  }),
   component: MeusJogosPage,
   head: () =>
     pageHead("Meus jogos", "Acesse seus jogos instalados e continue jogando no Vyron Launcher."),
@@ -36,12 +42,12 @@ function relativePlayed(iso?: string): string {
 
 
 function MeusJogosPage() {
-  const { demo } = Route.useSearch();
+  const { demo, ordenar } = Route.useSearch();
   const [games, setGames] = useState<InstalledGame[]>([]);
   const [query, setQuery] = useState("");
   const [consoleFilter, setConsoleFilter] = useState("all");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [sort, setSort] = useState<"recent" | "az">("recent");
+  const [sort, setSort] = useState<"recent" | "az">(ordenar === "az" ? "az" : "recent");
   const [pendingDelete, setPendingDelete] = useState<InstalledGame | null>(null);
 
   const updateGames = (next: InstalledGame[]) => {
