@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/amigos")({
   component: AmigosPage,
@@ -10,6 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUp,
   Check,
+  Gamepad2,
   Search,
   ShieldCheck,
   UserPlus,
@@ -283,7 +284,7 @@ function AmigosPage() {
               <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.035] px-5 py-7 text-center">
                 <UserPlus className="size-5 text-muted-foreground" aria-hidden="true" />
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Procure alguém pelo nome#tag lá em cima, abra o perfil e toque em{" "}
+                  Procure alguém pelo nome#tag lá em cima e clique em{" "}
                   <b className="text-foreground">Adicionar amigo</b>.
                 </p>
               </div>
@@ -382,6 +383,13 @@ function AmigosPage() {
                     {statusText(selected)}
                   </span>
                 </span>
+                <Link
+                  to="/multiplayer"
+                  className="flex shrink-0 items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-violet-500"
+                >
+                  <Gamepad2 className="size-4" aria-hidden="true" />
+                  Chamar pra jogar
+                </Link>
                 {confirmUnfriend ? (
                   <span className="flex shrink-0 items-center gap-2">
                     <span className="hidden text-xs font-semibold text-muted-foreground sm:block">

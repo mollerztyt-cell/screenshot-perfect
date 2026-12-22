@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/multiplayer")({
   component: MultiplayerPage,
@@ -19,6 +19,7 @@ import { readVoiceConfig, RoomVoiceClient, type VoiceStatus } from "@/lib/voice-
 import { useComfort } from "@/lib/comfort";
 import { ComfortBadge, IdentityAvatar } from "@/components/arena/identity-avatar";
 import { useProfileIdentity } from "@/lib/profile";
+import { useFriendsState, type FriendProfile } from "@/lib/friends";
 
 type LocalRoom = (typeof rooms)[number] & { name?: string };
 
@@ -86,11 +87,12 @@ function MultiplayerPage() {
     setCodeError(false);
     setActiveRoom({
       id: `codigo-${code}`,
-      name: `Sala de ${identity.name}`,
+      name: "Sala de Nozes",
       game: exampleResidentEvil4(),
       code,
       settings: { access: "code", players: 4, image: "4K", fps: 60, locked: false, fullscreen: false },
       role: "guest",
+      host: { name: "Nozes", tag: "4666" },
     });
   };
   const [tutorialSrc, setTutorialSrc] = useState<string | null>(null);
@@ -280,16 +282,40 @@ function MultiplayerPage() {
       <section className="relative z-10 flex flex-1 flex-col items-center justify-center gap-14 px-6 py-16">
         <h1 className="text-4xl font-bold tracking-tight">Multiplayer</h1>
 
-        <div className="flex flex-col items-center">
-          <div className="relative">
-            <IdentityAvatar identity={identity} comfortBadge="md" badgeClassName="right-2 bottom-2" className="size-[120px] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]" />
-            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
+        <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-10">
+          <div className="flex w-[120px] flex-col items-center">
+            <div className="relative">
+              <IdentityAvatar identity={identity} comfortBadge="md" badgeClassName="right-2 bottom-2" className="size-[104px] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]" />
+              <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
+            </div>
+            <p className="mt-5 max-w-full truncate text-base font-bold">
+              {identity.name}
+              <span className="font-medium text-muted-foreground">#{identity.tag}</span>
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">Você</p>
           </div>
-          <p className="mt-5 text-base font-bold">
-            {identity.name}
-            <span className="font-medium text-muted-foreground">#{identity.tag}</span>
-          </p>
-          <p className="mt-2 text-sm text-muted-foreground">Você</p>
+          {[
+            { label: "P2", ring: "border-violet-400/50 text-violet-300 group-hover:border-violet-300", badge: "bg-violet-400" },
+            { label: "P3", ring: "border-emerald-400/50 text-emerald-300 group-hover:border-emerald-300", badge: "bg-emerald-400" },
+            { label: "P4", ring: "border-amber-400/50 text-amber-300 group-hover:border-amber-300", badge: "bg-amber-400" },
+          ].map((slot) => (
+            <button
+              key={slot.label}
+              type="button"
+              onClick={() => (hasComfort ? setCreateOpen(true) : setComfortOpen(true))}
+              aria-label={`Abrir sala no lugar ${slot.label}`}
+              className="group flex w-[120px] flex-col items-center"
+            >
+              <span className="relative">
+                <span className={`flex size-[104px] items-center justify-center rounded-full border-2 bg-black/35 backdrop-blur transition group-hover:bg-black/55 ${slot.ring}`}>
+                  <Gamepad2 className="size-10" aria-hidden="true" />
+                </span>
+                <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold text-background ${slot.badge}`}>{slot.label}</span>
+              </span>
+              <span className="mt-5 text-base font-bold text-white/45 transition group-hover:text-white/80">Vazio</span>
+              <span className="mt-1 text-sm text-muted-foreground">Abrir sala</span>
+            </button>
+          ))}
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -354,11 +380,12 @@ function MultiplayerPage() {
             setInvite(null);
             setActiveRoom({
               id: `convite-${invite}`,
-              name: `Sala de ${identity.name}`,
+              name: "Sala de Nozes",
               game: exampleResidentEvil4(),
               code: "PKKHPB",
               settings: { access: "code", players: 4, image: "4K", fps: 60, locked: false, fullscreen: false },
               role: "guest",
+              host: { name: "Nozes", tag: "4666" },
             });
           }}
           onDecline={() => setInvite(null)}
@@ -1138,7 +1165,49 @@ function RoomScreen({
     setMicDevice(name);
     if (micOn || micStarting) void startMic(name);
   };
-  const [messages, setMessages] = useState<{ id: number; text: string }[]>([]);
+  const [messages, setMessages] = useState<{ id: number; text: string; system?: boolean }[]>([]);
+  // Simulação (sem servidor ainda): ao convidar, o amigo fica "Chamando…"
+  // no lugar vazio e entra sozinho depois de 3 segundos, com som e aviso
+  // no chat. Quando houver contas/servidor, trocar por convite de verdade.
+  const [invitedGuests, setInvitedGuests] = useState<{ profile: FriendProfile; status: "calling" | "joined" }[]>([]);
+  const inviteTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => inviteTimersRef.current.forEach(clearTimeout), []);
+
+  const playJoinSound = () => {
+    try {
+      const ctx = new AudioContext();
+      [659.25, 880].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = ctx.currentTime + i * 0.12;
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.09, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.32);
+      });
+      window.setTimeout(() => void ctx.close().catch(() => {}), 700);
+    } catch {
+      // Sem áudio: o aviso no chat continua.
+    }
+  };
+
+  const inviteFriend = (profile: FriendProfile) => {
+    setInviteOpen(false);
+    setInvitedGuests((list) =>
+      list.some((g) => g.profile.id === profile.id) ? list : [...list, { profile, status: "calling" as const }],
+    );
+    const timer = setTimeout(() => {
+      setInvitedGuests((list) =>
+        list.map((g) => (g.profile.id === profile.id ? { ...g, status: "joined" as const } : g)),
+      );
+      playJoinSound();
+      setMessages((list) => [...list, { id: Date.now(), text: `${profile.name} entrou`, system: true }]);
+    }, 3000);
+    inviteTimersRef.current.push(timer);
+  };
   const [draft, setDraft] = useState("");
   const settings = room.settings;
   const isGuest = room.role === "guest";
@@ -1182,9 +1251,18 @@ function RoomScreen({
   };
 
   return (
-    <div className="relative flex min-h-dvh overflow-hidden">
+    <div className="relative flex h-dvh overflow-hidden">
+      <Image
+        src={room.game.cover}
+        alt=""
+        aria-hidden="true"
+        width={960}
+        height={540}
+        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-3xl"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-black/65" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_60%_at_42%_38%,_color-mix(in_oklch,var(--color-primary)_42%,transparent)_0%,_color-mix(in_oklch,var(--color-primary)_16%,transparent)_48%,_transparent_82%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_60%_at_42%_38%,_color-mix(in_oklch,var(--color-primary)_30%,transparent)_0%,_color-mix(in_oklch,var(--color-primary)_12%,transparent)_48%,_transparent_82%)]"
         aria-hidden="true"
       />
       <div
@@ -1204,11 +1282,32 @@ function RoomScreen({
         Tutorial <span className="text-xs font-medium text-muted-foreground">1 min</span>
       </button>
 
-      <main className="relative z-10 flex min-w-0 flex-1 flex-col items-center justify-center px-6 py-14">
-        <h1 className="text-center text-4xl font-black tracking-[-0.03em] text-white">{room.name}</h1>
+      <main className="relative z-10 flex min-w-0 flex-1 flex-col items-center px-6 pt-14 pb-5">
+        <div className="flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <h1 className="min-w-0 truncate text-3xl font-black tracking-[-0.03em] text-white">{room.name}</h1>
+          <div className="flex shrink-0 items-center gap-1.5 rounded-2xl border border-white/[0.07] bg-black/55 p-1.5 backdrop-blur" aria-label="Código da sala">
+            {room.code.split("").map((letter, i) => (
+              <span key={i} className="flex size-9 items-center justify-center rounded-lg bg-white/[0.08] text-base font-black text-white">
+                {codeVisible ? letter : "•"}
+              </span>
+            ))}
+            <button
+              type="button"
+              aria-label={codeVisible ? "Ocultar código" : "Mostrar código"}
+              onClick={() => setCodeVisible((v) => !v)}
+              className="ml-0.5 flex size-9 items-center justify-center rounded-lg text-white/55 transition hover:bg-white/[0.08] hover:text-white"
+            >
+              {codeVisible ? <Eye className="size-4" aria-hidden="true" /> : <EyeOff className="size-4" aria-hidden="true" />}
+            </button>
+            <button type="button" onClick={copyCode} className="flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-extrabold text-white/70 transition hover:bg-white/[0.08] hover:text-white">
+              {copied ? <Check className="size-4 text-emerald-300" strokeWidth={3} aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+              {copied ? "Copiado" : "Copiar"}
+            </button>
+          </div>
+        </div>
 
-        <div className="mt-8 flex w-full max-w-[560px] items-center gap-5 rounded-[22px] border border-white/[0.07] bg-black/55 p-4 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.9)] backdrop-blur">
-          <Image src={room.game.cover} alt={`Capa de ${room.game.title}`} width={92} height={118} className="h-[118px] w-[92px] shrink-0 rounded-xl object-cover" />
+        <div className="mt-5 flex w-full max-w-[560px] items-center gap-5 rounded-[22px] border border-white/[0.07] bg-black/55 p-4 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.9)] backdrop-blur">
+          <Image src={room.game.cover} alt={`Capa de ${room.game.title}`} width={80} height={102} className="h-[102px] w-[80px] shrink-0 rounded-xl object-cover" />
           <div className="min-w-0">
             <p className="text-[11px] font-black uppercase tracking-[0.14em] text-white/40">Jogo da sala</p>
             <p className="mt-1.5 truncate text-[22px] font-black leading-tight tracking-[-0.02em] text-white">{room.game.title}</p>
@@ -1233,11 +1332,11 @@ function RoomScreen({
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-start justify-center gap-10 sm:gap-14">
+        <div className="mt-7 flex flex-wrap items-start justify-center gap-8 sm:gap-12">
           {room.role === "guest" && (
             <div className="flex w-[130px] flex-col items-center">
               <div className="relative">
-                <div className="flex size-[116px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black text-white ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]">
+                <div className="flex size-[96px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black text-white ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]">
                   {host.name.charAt(0).toUpperCase()}
                 </div>
                 <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
@@ -1254,7 +1353,7 @@ function RoomScreen({
               {speaking && (
                 <span className="absolute inset-0 animate-pulse rounded-full ring-4 ring-emerald-300/40" aria-hidden="true" />
               )}
-              <div className={`relative flex size-[116px] items-center justify-center overflow-hidden rounded-full text-5xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background transition-shadow duration-150 ${speaking ? "ring-emerald-300 shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_0_52px_-2px_rgb(52_211_153/0.95)]" : room.role === "guest" ? "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]" : "ring-p1 shadow-[0_0_28px_-4px_var(--color-p1)]"} ${room.role === "guest" ? "bg-gradient-to-br from-violet-500 to-indigo-900" : "bg-gradient-to-br from-[#2b4a9a] to-[#141b3d]"}`}>
+              <div className={`relative flex size-[96px] items-center justify-center overflow-hidden rounded-full text-5xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background transition-shadow duration-150 ${speaking ? "ring-emerald-300 shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_0_52px_-2px_rgb(52_211_153/0.95)]" : room.role === "guest" ? "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]" : "ring-p1 shadow-[0_0_28px_-4px_var(--color-p1)]"} ${room.role === "guest" ? "bg-gradient-to-br from-violet-500 to-indigo-900" : "bg-gradient-to-br from-[#2b4a9a] to-[#141b3d]"}`}>
                 <IdentityAvatar identity={identity} className="size-full" />
               </div>
               <ComfortBadge size="md" position="bottom-left" className="bottom-1 left-1" />
@@ -1276,48 +1375,47 @@ function RoomScreen({
             )}
           </div>
 
-          {Array.from({ length: Math.max(0, settings.players - (room.role === "guest" ? 2 : 1)) }).map((_, i) => (
+          {invitedGuests.map((guest, i) => {
+            const playerNumber = (room.role === "guest" ? 2 : 1) + i + 1;
+            return (
+              <div key={guest.profile.id} className="flex w-[130px] flex-col items-center">
+                <div className="relative">
+                  <div className={`flex size-[96px] items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-900 text-4xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background ${guest.status === "calling" ? "animate-pulse opacity-70 ring-white/30" : "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]"}`}>
+                    {guest.profile.name.charAt(0).toUpperCase()}
+                  </div>
+                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-violet-400 px-2 py-0.5 text-[10px] font-bold text-black">P{playerNumber}</span>
+                </div>
+                <p className="mt-4 max-w-full truncate text-base font-bold text-white">
+                  {guest.profile.name}
+                  <span className="font-medium text-white/45">#{guest.profile.tag}</span>
+                </p>
+                <p className="mt-1 text-sm font-semibold text-white/50">{guest.status === "calling" ? "Chamando…" : "Na sala"}</p>
+              </div>
+            );
+          })}
+
+          {Array.from({ length: Math.max(0, settings.players - (room.role === "guest" ? 2 : 1) - invitedGuests.length) }).map((_, i) => (
             <button key={i} type="button" onClick={() => setInviteOpen(true)} className="group flex w-[130px] flex-col items-center" aria-label="Convidar amigo">
-              <span className="flex size-[116px] items-center justify-center rounded-full border-2 border-white/15 text-white/40 transition group-hover:border-violet-400/50 group-hover:text-violet-300">
+              <span className="flex size-[96px] items-center justify-center rounded-full border-2 border-white/15 text-white/40 transition group-hover:border-violet-400/50 group-hover:text-violet-300">
                 <Plus className="size-6" aria-hidden="true" />
               </span>
-              <span className="mt-5 text-sm font-semibold text-white/50 transition group-hover:text-white/80">Convidar</span>
+              <span className="mt-4 text-sm font-semibold text-white/50 transition group-hover:text-white/80">Convidar</span>
             </button>
           ))}
         </div>
 
-        <div className="mt-12 flex items-center gap-2 rounded-2xl border border-white/[0.07] bg-black/55 p-2 backdrop-blur">
-          {room.code.split("").map((letter, i) => (
-            <span key={i} className="flex size-11 items-center justify-center rounded-xl bg-white/[0.08] text-xl font-black text-white">
-              {codeVisible ? letter : "•"}
-            </span>
-          ))}
-          <button
-            type="button"
-            aria-label={codeVisible ? "Ocultar código" : "Mostrar código"}
-            onClick={() => setCodeVisible((v) => !v)}
-            className="ml-1 flex size-10 items-center justify-center rounded-xl text-white/55 transition hover:bg-white/[0.08] hover:text-white"
-          >
-            {codeVisible ? <Eye className="size-5" aria-hidden="true" /> : <EyeOff className="size-5" aria-hidden="true" />}
-          </button>
-          <button type="button" onClick={copyCode} className="flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-extrabold text-white/70 transition hover:bg-white/[0.08] hover:text-white">
-            {copied ? <Check className="size-4 text-emerald-300" strokeWidth={3} aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
-            {copied ? "Copiado" : "Copiar"}
-          </button>
-        </div>
-
-        <p className="mt-7 flex items-center gap-2.5 text-[15px] font-semibold text-white/55">
+        <p className="mt-5 flex items-center gap-2.5 text-[15px] font-semibold text-white/55">
           <span className={`size-2 rounded-full ${started ? "bg-emerald-400" : "bg-white/40"}`} aria-hidden="true" />
           {started ? "Jogo aberto — boa partida!" : "Abra um jogo pra começar"}
         </p>
 
         {micError && (
-          <p role="alert" className="mt-6 max-w-[560px] rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-center text-sm font-bold leading-snug text-red-200">
+          <p role="alert" className="absolute bottom-32 left-1/2 z-30 w-[min(560px,92%)] -translate-x-1/2 rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-center text-sm font-bold leading-snug text-red-200">
             {micError}
           </p>
         )}
 
-        <div className="relative mt-9 flex items-end gap-10">
+        <div className="relative mt-auto flex items-end gap-10 pt-4">
           {panel === "settings" && (
             <div className="absolute bottom-[calc(100%+18px)] left-1/2 z-30 w-[min(560px,92vw)] -translate-x-[72%] rounded-[22px] border border-white/10 bg-[#0b0b0f]/95 p-5 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur">
               {isGuest && (
@@ -1478,7 +1576,12 @@ function RoomScreen({
           {messages.length === 0 ? (
             <p className="m-auto text-sm font-semibold text-white/40">Diga oi pra sala.</p>
           ) : (
-            messages.map((message) => (
+            messages.map((message) =>
+              message.system ? (
+                <p key={message.id} className="py-1 text-center text-[13px] font-bold text-white/50">
+                  {message.text}
+                </p>
+              ) : (
               <div key={message.id} className="flex items-start gap-2.5">
                 <IdentityAvatar identity={identity} className="size-8 bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-xs font-black text-white" />
                 <div className="min-w-0">
@@ -1489,7 +1592,8 @@ function RoomScreen({
                   <p className="break-words text-sm font-medium leading-snug text-white/75">{message.text}</p>
                 </div>
               </div>
-            ))
+              ),
+            )
           )}
         </div>
         <form
@@ -1517,7 +1621,14 @@ function RoomScreen({
         </p>
       </aside>
 
-      {inviteOpen && <InviteModal code={room.code} onClose={() => setInviteOpen(false)} />}
+      {inviteOpen && (
+        <InviteModal
+          code={room.code}
+          invitedIds={invitedGuests.map((g) => g.profile.id)}
+          onInvite={inviteFriend}
+          onClose={() => setInviteOpen(false)}
+        />
+      )}
 
       {swapOpen && (
         <SwapGameModal
@@ -1617,11 +1728,20 @@ function SwapGameModal({
   );
 }
 
-function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
-  const identity = useProfileIdentity();
+function InviteModal({
+  code,
+  invitedIds,
+  onInvite,
+  onClose,
+}: {
+  code: string;
+  invitedIds: string[];
+  onInvite: (profile: FriendProfile) => void;
+  onClose: () => void;
+}) {
+  const { friends } = useFriendsState();
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
-  const [invited, setInvited] = useState<string[]>([]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1631,16 +1751,11 @@ function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  // Amigos de exemplo: donos das salas abertas (sem o próprio usuário).
-  const friends = rooms
-    .filter((r) => r.host !== identity.name && r.host !== currentUser.name)
-    .map((r) => ({ name: r.host, tag: r.tag }))
-    .filter((f, i, list) => list.findIndex((x) => x.name === f.name && x.tag === f.tag) === i);
-
+  // Amigos de verdade (estado de Amigos), on-line primeiro.
   const term = query.trim().toLowerCase();
-  const visible = term
-    ? friends.filter((f) => `${f.name}#${f.tag}`.toLowerCase().includes(term))
-    : [];
+  const visible = [...friends]
+    .sort((a, b) => Number(b.online) - Number(a.online) || a.name.localeCompare(b.name))
+    .filter((f) => !term || `${f.name}#${f.tag}`.toLowerCase().includes(term));
 
   const copyRoomCode = async () => {
     try {
@@ -1661,7 +1776,7 @@ function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
       aria-label="Convidar"
     >
       <div
-        className="rise-in relative flex w-full max-w-[560px] flex-col rounded-[24px] border border-white/[0.12] bg-[#0e0e12] p-6 shadow-[0_50px_140px_-24px_rgb(0_0_0/0.95)] sm:p-7"
+        className="rise-in relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[560px] flex-col rounded-[24px] border border-white/[0.12] bg-[#0e0e12] p-6 shadow-[0_50px_140px_-24px_rgb(0_0_0/0.95)] sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -1676,7 +1791,7 @@ function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
           </button>
         </div>
 
-        <div className="mt-5 flex h-14 items-center gap-3 rounded-2xl border border-white/10 bg-black/55 px-4 transition focus-within:border-violet-400/80 focus-within:shadow-[0_0_0_3px_rgb(167_139_250/0.14)]">
+        <div className="mt-5 flex h-14 shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-black/55 px-4 transition focus-within:border-violet-400/80 focus-within:shadow-[0_0_0_3px_rgb(167_139_250/0.14)]">
           <Search className="size-5 shrink-0 text-white/45" strokeWidth={2.5} aria-hidden="true" />
           <input
             autoFocus
@@ -1688,42 +1803,59 @@ function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
           />
         </div>
 
-        <div className="flex min-h-[180px] flex-col justify-center py-6">
-          {visible.length === 0 ? (
+        <div className="flex min-h-[180px] flex-col justify-center overflow-y-auto py-6">
+          {friends.length === 0 ? (
+            <div className="flex flex-col items-center gap-4 text-center">
+              <p className="max-w-[420px] text-[15px] font-semibold leading-relaxed text-white/45">
+                Você ainda não tem amigos pra convidar.
+              </p>
+              <Link
+                to="/amigos"
+                className="flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-extrabold text-primary-foreground transition hover:brightness-110 active:scale-[0.98]"
+              >
+                <Users className="size-4" aria-hidden="true" />
+                Ir para Amigos
+              </Link>
+            </div>
+          ) : visible.length === 0 ? (
             <p className="mx-auto max-w-[420px] text-center text-[15px] font-semibold leading-relaxed text-white/45">
-              Nenhum amigo on-line agora. Procure pelo nome#tag: só aparece quem está com o launcher aberto.
+              Nenhum amigo com esse nome#tag.
             </p>
           ) : (
             <ul className="flex flex-col gap-2">
               {visible.map((friend) => {
-                const key = `${friend.name}#${friend.tag}`;
-                const done = invited.includes(key);
+                const done = invitedIds.includes(friend.id);
                 return (
                   <li
-                    key={key}
-                    className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.04] px-4 py-3"
+                    key={friend.id}
+                    className={`flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.04] px-4 py-3 ${friend.online ? "" : "opacity-45"}`}
                   >
                     <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-800 text-sm font-black text-white">
                       {friend.name.charAt(0).toUpperCase()}
-                      <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-emerald-400 ring-2 ring-[#0e0e12]" aria-hidden="true" />
+                      <span className={`absolute -bottom-0.5 -right-0.5 size-3 rounded-full ring-2 ring-[#0e0e12] ${friend.online ? "bg-emerald-400" : "bg-zinc-500"}`} aria-hidden="true" />
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-base font-extrabold text-white">
-                      {friend.name}
-                      <span className="font-semibold text-white/40">#{friend.tag}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-base font-extrabold text-white">
+                        {friend.name}
+                        <span className="font-semibold text-white/40">#{friend.tag}</span>
+                      </span>
+                      <span className="block text-xs font-semibold text-white/40">{friend.online ? (friend.activity ?? "On-line agora") : "Off-line"}</span>
                     </span>
-                    <button
-                      type="button"
-                      disabled={done}
-                      onClick={() => setInvited((list) => [...list, key])}
-                      className={`flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-4 text-sm font-extrabold transition active:scale-[0.98] ${
-                        done
-                          ? "bg-emerald-400/15 text-emerald-300"
-                          : "bg-primary text-primary-foreground hover:brightness-110"
-                      }`}
-                    >
-                      {done && <Check className="size-4" strokeWidth={3} aria-hidden="true" />}
-                      {done ? "Convidado" : "Convidar"}
-                    </button>
+                    {friend.online && (
+                      <button
+                        type="button"
+                        disabled={done}
+                        onClick={() => onInvite(friend)}
+                        className={`flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-4 text-sm font-extrabold transition active:scale-[0.98] ${
+                          done
+                            ? "bg-emerald-400/15 text-emerald-300"
+                            : "bg-primary text-primary-foreground hover:brightness-110"
+                        }`}
+                      >
+                        {done && <Check className="size-4" strokeWidth={3} aria-hidden="true" />}
+                        {done ? "Convidado" : "Convidar"}
+                      </button>
+                    )}
                   </li>
                 );
               })}
@@ -1734,7 +1866,7 @@ function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
         <button
           type="button"
           onClick={copyRoomCode}
-          className="mx-auto flex h-11 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-5 text-sm font-extrabold text-white/80 transition hover:bg-white/[0.1] hover:text-white active:scale-[0.98]"
+          className="mx-auto flex h-11 shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-5 text-sm font-extrabold text-white/80 transition hover:bg-white/[0.1] hover:text-white active:scale-[0.98]"
         >
           {copied ? (
             <Check className="size-4 text-emerald-300" strokeWidth={3} aria-hidden="true" />
@@ -1751,7 +1883,6 @@ function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
 const INVITE_TTL_MS = 30_000;
 
 function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline: () => void }) {
-  const identity = useProfileIdentity();
   const game = exampleResidentEvil4();
   const [remaining, setRemaining] = useState(INVITE_TTL_MS);
   const [paused, setPaused] = useState(false);
@@ -1800,22 +1931,21 @@ function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline:
   return (
     <div
       role="alertdialog"
-      aria-label={`Convite de ${identity.name} para ${"Sala de " + identity.name}`}
+      aria-label="Convite de Nozes para Sala de Nozes"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className="invite-slide-in fixed right-6 bottom-6 z-[60] w-[min(380px,calc(100vw-3rem))] overflow-hidden rounded-[22px] border border-white/[0.12] bg-[#0e0e12]/95 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur"
     >
       <div className="p-5 pb-4">
         <div className="flex items-start gap-3.5">
-          <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-lg font-black text-white ring-2 ring-p1">
-            <IdentityAvatar identity={identity} className="size-full" />
-            <ComfortBadge size="sm" position="bottom-left" />
+          <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-900 text-lg font-black text-white ring-2 ring-violet-400">
+            N
             <span className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0e0e12]" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-black uppercase tracking-[0.14em] text-violet-300">Convite pra sala</p>
             <p className="mt-1 text-[16px] font-extrabold leading-snug tracking-[-0.015em] text-white">
-              {identity.name} te convidou pra Sala de {identity.name}
+              Nozes te convidou pra Sala de Nozes
             </p>
           </div>
           <button
