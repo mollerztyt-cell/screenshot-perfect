@@ -4,8 +4,9 @@ import { useState } from "react";
 import { Check, Link2, Pencil } from "lucide-react";
 import { ToastButton } from "@/components/arena/toast-button";
 
-const CODE = "Q7Y6AB";
-const LINK = `https://checkout.arenaxgamer.com.br/VCCL108SD169?src=ref_${CODE}&utm_campaign=friend`;
+// Placeholder do Vyron: código/link definitivos vêm com a conta (Supabase).
+const CODE = "VYRON-EM-BREVE";
+const LINK = `https://vyron.gg/convite/${CODE}`;
 
 export function ReferralCode() {
   const [copied, setCopied] = useState(false);
@@ -43,6 +44,7 @@ export function ReferralCode() {
         </ToastButton>
       </div>
       <p className="mt-5 max-w-sm rounded-xl bg-black/25 p-3 font-mono text-xs break-all text-muted-foreground">{LINK}</p>
+      <p className="mt-2 text-xs text-muted-foreground">Link provisório — o seu código definitivo chega com a sua conta Vyron.</p>
       <p className="mt-5 max-w-md text-sm leading-relaxed text-foreground">
         Manda o link pra quem joga. Cada amigo te dá <b className="text-foreground">R$ 12,50</b> na
         hora e mais <b className="text-foreground">5%</b> do que ele comprar depois. Juntou{" "}

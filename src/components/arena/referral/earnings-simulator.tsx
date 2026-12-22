@@ -4,6 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { currentUser, tiers } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { ToastButton } from "@/components/arena/toast-button";
 
 const MAX_SALES = 2750;
 const PLAYER_RATE = 12.5;
@@ -69,13 +70,14 @@ export function EarningsSimulator() {
               como jogador: {formatBRL(sales * PLAYER_RATE)}
             </p>
           </div>
-          <button
-            type="button"
+          <ToastButton
+            message="Candidatura de criador em breve"
+            description="O programa de criadores abre junto com as contas Vyron. Seu código de amigo já vale."
             className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-700 to-violet-500 px-5 py-3 text-sm font-bold text-destructive-foreground shadow-lg shadow-violet-600/30 transition hover:brightness-110"
           >
             Quero ser criador
             <ArrowRight className="size-4" aria-hidden="true" />
-          </button>
+          </ToastButton>
         </div>
       </div>
 

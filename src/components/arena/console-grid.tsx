@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, Cpu, Download, Gamepad2, HardDrive, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
+import { ArrowLeft, Cpu, Download, Gamepad2, HardDrive, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
@@ -405,20 +405,20 @@ function ConsoleLibrary({ def, onClose }: { def: { title: string; notice?: boole
                 <Dialog.Description className="sr-only">Informações de armazenamento, requisitos e disponibilidade do jogo.</Dialog.Description>
                 <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
                   <section className="rounded-2xl bg-white/[.035] p-6">
-                    <h3 className="flex items-center gap-2 text-xl font-bold text-emerald-400"><Check className="size-5" strokeWidth={3} /> Cabe no seu PC</h3>
+                    <h3 className="flex items-center gap-2 text-xl font-bold text-white"><HardDrive className="size-5 text-white/60" /> Espaço estimado</h3>
                     <div className="mt-5 grid grid-cols-2 gap-4">
-                      <div><p className="text-xs text-white/50">O jogo precisa de</p><p className="mt-1 text-2xl font-bold">{fmtGb(sizeGb)}</p></div>
-                      <div><p className="text-xs text-white/50">Você tem livre</p><p className="mt-1 text-2xl font-bold text-emerald-400">No app Windows</p></div>
+                      <div><p className="text-xs text-white/50">Tamanho estimado do jogo</p><p className="mt-1 text-2xl font-bold">{fmtGb(sizeGb)}</p></div>
+                      <div><p className="text-xs text-white/50">Você tem livre</p><p className="mt-1 text-2xl font-bold text-white/80">No app Windows</p></div>
                     </div>
-                    <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-emerald-400" style={{ width: Math.min(100, sizeGb * 2) + "%" }} /></div>
+                    <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-white/40" style={{ width: Math.min(100, sizeGb * 2) + "%" }} /></div>
                     <div className="mt-2 flex justify-between text-xs text-white/45"><span>Este jogo</span><span>Tamanho estimado</span></div>
-                    <p className="mt-5 text-sm leading-relaxed text-white/55">Depois de instalado, ele fica ocupando cerca de {fmtGb(sizeGb / 2)}. A instalação usa um espaço a mais por alguns minutos — já está contado aqui. O espaço livre real do disco é lido pelo aplicativo Windows.</p>
+                    <p className="mt-5 text-sm leading-relaxed text-white/55">Estimativa pelo console, ainda não é o tamanho real deste jogo. O tamanho exato e o espaço livre do seu disco são conferidos pelo aplicativo Windows antes de baixar.</p>
                   </section>
                   <section className="rounded-2xl bg-white/[.035] p-6">
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <h3 className={`text-xl font-bold ${gameSpec.color}`}>{gameSpec.label}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-white/60">{title} roda pelo <strong className="font-semibold text-white/85">{emulator}</strong>. Seu PC precisa ter:</p>
+                        <p className="mt-2 text-sm leading-relaxed text-white/60">{title} roda pelo <strong className="font-semibold text-white/85">{emulator}</strong>. Hardware estimado pra esse console:</p>
                       </div>
                       <span aria-hidden="true" className="flex items-end gap-1 pt-1">{[0,1,2,3].map((i) => <span key={i} className={`w-1.5 rounded-sm ${i < gameSpec.bars ? gameSpec.bar : "bg-white/15"}`} style={{ height: 8 + i * 5 }} />)}</span>
                     </div>
@@ -427,6 +427,7 @@ function ConsoleLibrary({ def, onClose }: { def: { title: string; notice?: boole
                       <div><dt className="text-xs text-white/45">Placa de vídeo</dt><dd className="mt-1 text-sm font-semibold leading-snug text-white/95">{gameSpec.gpu}</dd></div>
                       <div><dt className="text-xs text-white/45">Memória (RAM)</dt><dd className="mt-1 text-sm font-semibold leading-snug text-white/95">{gameSpec.ram}</dd></div>
                     </dl>
+                    <p className="mt-4 text-xs leading-relaxed text-white/45">Estimativa geral do console — ainda não é o requisito exato deste jogo, nem uma garantia de que roda no seu PC.</p>
                   </section>
                 </div>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-12">

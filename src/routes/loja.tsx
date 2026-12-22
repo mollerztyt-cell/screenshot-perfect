@@ -2,26 +2,38 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/loja")({
   validateSearch: (search: Record<string, unknown>): { produto?: "comfort" } =>
-    search["produto"] === "comfort" ? { produto: "comfort" } : {},
+    search.produto === "comfort" ? { produto: "comfort" } : {},
   component: LojaPage,
   head: () =>
     pageHead("Loja", "Conheça Expansões, Comfort, Mobile e licenças adicionais do Vyron."),
 });
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Image from "@/components/arena/image";
-import { ArrowLeft, ArrowRight, ChevronsLeftRight, ShoppingBag } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronsLeftRight, ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
+import { grantComfort, useComfort } from "@/lib/comfort";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 const accents = ["#f5c518", "#a36aff", "#69dba4", "#faf9ff"];
 
-const products = [
+const products: Array<{
+  id: string;
+  title: string;
+  badge?: string;
+  description: string;
+  priceLabel: string;
+  price: string;
+  image: string;
+  priceClass: string;
+  buttonClass: string;
+}> = [
   {
     id: "expansoes",
     title: "Expansões",
     description: "Stars Pack e Expand: 22.309 jogos a mais na sua biblioteca.",
-    priceLabel: "Uma vez só",
+    priceLabel: "Uma vez só · sem mensalidade",
     price: "R$ 129,90",
     image: "/images/vyron-expansions.webp",
     priceClass: "text-[#f5c518]",
@@ -30,9 +42,10 @@ const products = [
   {
     id: "comfort",
     title: "Comfort",
+    badge: "Recomendado",
     description:
-      "Gráficos de PC nos seus jogos, suas lojas de PC no mesmo lugar e prioridade no suporte.",
-    priceLabel: "Uma vez só",
+      "Ultra nos emuladores, multiplayer, perfis de controle e prioridade no suporte.",
+    priceLabel: "Uma vez só · sem mensalidade",
     price: "R$ 49,90",
     image: "/images/vyron-comfort.webp",
     priceClass: "text-primary",
@@ -41,8 +54,8 @@ const products = [
   {
     id: "mobile",
     title: "Mobile",
-    description: "Jogue no Android por transmissão do seu PC com o Vyron Launcher.",
-    priceLabel: "Uma vez só",
+    description: "Seus jogos do PC no Android, por transmissão do seu PC.",
+    priceLabel: "Uma vez só · sem mensalidade",
     price: "R$ 49,90",
     image: "/images/vyron-mobile.webp",
     priceClass: "text-foreground",
@@ -94,6 +107,106 @@ function MobileArtwork({ src }: { src: string }) {
   );
 }
 
+
+const ownedKey = (id: string) => `vyron.owned.${id}`;
+
+function useOwned(id: string): [boolean, () => void] {
+  const comfort = useComfort();
+  const [owned, setOwned] = useState(false);
+  useEffect(() => {
+    if (id === "comfort") {
+      setOwned(comfort);
+      return;
+    }
+    try {
+      setOwned(window.localStorage.getItem(ownedKey(id)) === "1");
+    } catch {
+      setOwned(false);
+    }
+  }, [id, comfort]);
+  const buy = () => {
+    // Compra simulada (sem pagamento real): pagamento/conta vêm com o Supabase.
+    if (id === "comfort") grantComfort();
+    try {
+      window.localStorage.setItem(ownedKey(id), "1");
+    } catch {
+      /* storage indisponível */
+    }
+    setOwned(true);
+  };
+  return [owned, buy];
+}
+
+function BuyDialog({
+  product,
+  owned,
+  onBuy,
+  trigger,
+}: {
+  product: (typeof products)[number];
+  owned: boolean;
+  onBuy: () => void;
+  trigger: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent className="max-w-md border-white/10 bg-[#100d19]">
+        <DialogTitle>{owned ? `${product.title} já é seu` : `Comprar ${product.title}`}</DialogTitle>
+        <DialogDescription>
+          {product.price} · {product.priceLabel.toLowerCase()}.
+        </DialogDescription>
+        <p className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-muted-foreground">
+          {owned
+            ? "Este item já está ativo neste navegador."
+            : "Compra simulada: nenhum pagamento é cobrado agora. O pagamento de verdade entra com a conta Vyron (Supabase); até lá, confirmar aqui ativa o item neste navegador pra você testar tudo."}
+        </p>
+        {!owned && (
+          <button
+            type="button"
+            onClick={() => {
+              onBuy();
+              setOpen(false);
+              toast.success(`${product.title} ativado`, {
+                description: "Compra simulada registrada neste navegador.",
+              });
+            }}
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:brightness-110"
+          >
+            Confirmar compra simulada · {product.price}
+          </button>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function ProductBuyButton({ product, accent }: { product: (typeof products)[number]; accent: string }) {
+  const [owned, buy] = useOwned(product.id);
+  return (
+    <BuyDialog
+      product={product}
+      owned={owned}
+      onBuy={buy}
+      trigger={
+        <button
+          type="button"
+          aria-label={owned ? `${product.title} já é seu` : `Comprar ${product.title}`}
+          style={{ backgroundColor: accent, color: "#111019" }}
+          className="absolute right-4 bottom-4 z-10 flex size-10 items-center justify-center rounded-full transition-[box-shadow,filter] duration-300 group-hover:shadow-[0_0_20px_var(--shop-accent)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          {owned ? (
+            <Check className="size-5" aria-hidden="true" />
+          ) : (
+            <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none" aria-hidden="true" />
+          )}
+        </button>
+      }
+    />
+  );
+}
+
 function LojaPage() {
   const { produto } = Route.useSearch();
 
@@ -133,6 +246,11 @@ function LojaPage() {
             )}
             <div className={cn("relative z-10 flex flex-col justify-between gap-4 py-4 pl-4 xl:py-5 xl:pl-5", p.id === "licenca" ? "w-[44%] sm:w-[40%]" : "w-[58%]")}>
               <div>
+                {p.badge ? (
+                  <span className="mb-2 inline-flex rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold tracking-wide text-primary-foreground uppercase shadow-[0_0_16px_color-mix(in_srgb,var(--shop-accent)_45%,transparent)]">
+                    {p.badge}
+                  </span>
+                ) : null}
                 <h2 className="text-[clamp(1.25rem,1.65vw,1.75rem)] font-extrabold tracking-tight text-balance">{p.id === "licenca" ? <span className="block max-w-min text-[clamp(1.3rem,2.3vw,3rem)] leading-none">{p.title}</span> : p.title}</h2>
                 <p className="mt-2 max-w-[220px] text-[13px] leading-snug text-white [text-shadow:0_1px_4px_black]">{p.description}</p>
               </div>
@@ -157,17 +275,7 @@ function LojaPage() {
                 </span>
               </Link>
             ) : (
-              <button
-                type="button"
-                aria-label={`Comprar ${p.title}`}
-                style={{ backgroundColor: accents[i], color: "#111019" }}
-                className={cn(
-                  "absolute right-4 bottom-4 z-10 flex size-10 items-center justify-center rounded-full transition-[box-shadow,filter] duration-300 group-hover:shadow-[0_0_20px_var(--shop-accent)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4",
-                  p.buttonClass,
-                )}
-              >
-                <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none" aria-hidden="true" />
-              </button>
+              <ProductBuyButton product={p} accent={accents[i]!} />
             )}
           </article>
         ))}
@@ -200,21 +308,25 @@ const comfortBenefits = [
 ];
 
 function ComfortActivation() {
+  const [owned, buy] = useOwned("comfort");
+  if (owned) {
+    return (
+      <p className="inline-flex min-h-14 w-full max-w-sm items-center justify-center gap-2 rounded-2xl bg-emerald-500/15 px-8 py-4 text-base font-bold text-emerald-300 ring-1 ring-emerald-400/40">
+        <Check className="size-5" aria-hidden="true" /> Comfort ativo
+      </p>
+    );
+  }
   return (
-    <Dialog>
-      <DialogTrigger asChild>
+    <BuyDialog
+      product={comfortProduct}
+      owned={owned}
+      onBuy={buy}
+      trigger={
         <button type="button" className="inline-flex min-h-14 w-full max-w-sm items-center justify-center rounded-2xl bg-[#7c3ddd] px-8 py-4 text-base font-bold text-white shadow-[0_12px_26px_rgba(124,61,221,.38)] transition hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
           Ativar por {comfortProduct.price}
         </button>
-      </DialogTrigger>
-      <DialogContent className="max-w-md border-white/10 bg-[#100d19]">
-        <DialogTitle>Ativação do Vyron Comfort</DialogTitle>
-        <DialogDescription>{comfortProduct.price} · pagamento único.</DialogDescription>
-        <p className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-muted-foreground">
-          A finalização da compra ainda não está disponível. Nenhum pagamento será iniciado nesta etapa.
-        </p>
-      </DialogContent>
-    </Dialog>
+      }
+    />
   );
 }
 

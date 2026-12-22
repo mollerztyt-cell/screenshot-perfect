@@ -18,6 +18,7 @@ import {
   type InstalledGame,
 } from "@/lib/installed-games";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 function relativePlayed(iso?: string): string {
   if (!iso) return "nunca jogado";
@@ -53,6 +54,16 @@ function MeusJogosPage() {
     updateGames(
       games.map((g) => (g.id === id ? { ...g, favorite: !g.favorite } : g)),
     );
+
+  const playGame = (g: InstalledGame) => {
+    // No site ainda não abre o emulador: registra o uso e avisa sem fingir.
+    updateGames(
+      games.map((x) => (x.id === g.id ? { ...x, lastPlayedAt: new Date().toISOString() } : x)),
+    );
+    toast.info(`${g.title} abre pelo app Windows do Vyron`, {
+      description: "Nesta versão web o jogo ainda não inicia daqui.",
+    });
+  };
 
   const removeGame = (id: string) => {
     updateGames(games.filter((g) => g.id !== id));
@@ -203,6 +214,7 @@ function MeusJogosPage() {
                 <button
                   type="button"
                   aria-label={`Jogar ${g.title}`}
+                  onClick={() => playGame(g)}
                   className="grid size-14 shrink-0 place-items-center rounded-full bg-violet-600 shadow-[0_0_24px_rgba(124,58,237,.55)] transition hover:bg-violet-500"
                 >
                   <Play className="size-6 fill-white text-white" />
@@ -267,6 +279,7 @@ function MeusJogosPage() {
                   <button
                     type="button"
                     aria-label={`Jogar ${g.title}`}
+                    onClick={() => playGame(g)}
                     className="absolute bottom-3 left-3 grid size-11 translate-y-1 place-items-center rounded-full bg-violet-600 opacity-0 shadow-[0_0_24px_rgba(124,58,237,.65)] transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-violet-500 focus-visible:translate-y-0 focus-visible:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
                   >
                     <Play className="size-5 fill-white text-white" />

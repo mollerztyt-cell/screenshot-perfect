@@ -5,7 +5,8 @@ export const Route = createFileRoute("/downloads")({
   head: () => pageHead("Downloads", "Acompanhe os downloads dos seus jogos no Vyron Launcher."),
 });
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { toast } from "sonner";
 import { ChevronUp, FolderOpen, Inbox, Pause, Play, X } from "lucide-react";
 import { EmptyState } from "@/components/arena/empty-state";
 import {
@@ -31,6 +32,7 @@ function fmtEta(seconds: number) {
 
 function DownloadsPage() {
   const { active, paused, completed, downloadedMb: downloaded, history } = useDownload();
+  const [showAll, setShowAll] = useState(false);
 
   const speed = paused || completed ? 0 : history[history.length - 1] ?? 0;
   const pct = (downloaded / DOWNLOAD_TOTAL_MB) * 100;
@@ -136,7 +138,15 @@ function DownloadsPage() {
                   <X size={15} /> Cancelar
                 </button>
                 )}
-                <button className="inline-flex h-11 w-[168px] items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-4 text-sm font-semibold text-zinc-200 backdrop-blur transition hover:bg-white/5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    toast.info("A pasta do jogo abre pelo app Windows do Vyron", {
+                      description: "No navegador não dá pra abrir pastas do seu PC.",
+                    })
+                  }
+                  className="inline-flex h-11 w-[168px] items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-4 text-sm font-semibold text-zinc-200 backdrop-blur transition hover:bg-white/5"
+                >
                   <FolderOpen size={15} /> Abrir pasta
                 </button>
               </div>
@@ -257,6 +267,19 @@ function DownloadsPage() {
         </aside>
       </div>
 
+      {showAll && (
+        <section aria-label="Todos os downloads" className="mx-6 mt-6 rounded-2xl border border-white/5 bg-zinc-950/70 p-5 lg:mx-10">
+          <h2 className="text-sm font-bold text-white">Todos os downloads</h2>
+          <ul className="mt-3 space-y-2 text-sm text-zinc-400">
+            <li className="flex flex-wrap justify-between gap-2">
+              <span className="font-semibold text-zinc-200">Resident Evil 4 (Dublado) (BR)</span>
+              <span>{completed ? "instalado" : paused ? "pausado" : `${fmt(pct, 0)}% · ${fmtEta(eta)}`}</span>
+            </li>
+            <li>Nada esperando na fila.</li>
+          </ul>
+        </section>
+      )}
+
       {/* Barra inferior */}
       <footer className="relative mt-10 flex items-center justify-between border-t border-white/5 px-6 py-3 text-xs text-zinc-400 lg:px-10">
         <div
@@ -269,8 +292,14 @@ function DownloadsPage() {
           <span className="ml-3">faltam {fmtSize(DOWNLOAD_TOTAL_MB - downloaded)}</span>
           <span className="ml-3">{Math.round(speed)} Mbps</span>
         </p>
-        <button className="inline-flex items-center gap-1 font-semibold text-zinc-300 hover:text-white">
-          Ver tudo <ChevronUp size={14} />
+        <button
+          type="button"
+          aria-expanded={showAll}
+          onClick={() => setShowAll((v) => !v)}
+          className="inline-flex items-center gap-1 font-semibold text-zinc-300 hover:text-white"
+        >
+          {showAll ? "Ver menos" : "Ver tudo"}{" "}
+          <ChevronUp size={14} className={showAll ? "rotate-180 transition" : "transition"} />
         </button>
       </footer>
     </div>

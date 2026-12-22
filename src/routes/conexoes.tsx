@@ -17,6 +17,7 @@ export const Route = createFileRoute("/conexoes")({
 
 import { StoreNode, type StoreNodeData } from "@/components/arena/connections/store-node";
 import { PlatformScreen, platforms } from "@/components/arena/connections/platform-screen";
+import { useComfort } from "@/lib/comfort";
 
 const W = 1160;
 const H = 860;
@@ -63,9 +64,8 @@ function segment(x: number, y: number) {
 
 function ConexoesPage() {
   const { comfort, plataforma } = Route.useSearch();
-  const hasComfort =
-    comfort === 1 ||
-    (typeof window !== "undefined" && window.localStorage.getItem("vyron.comfortOwned") === "1");
+  // Liberado com a compra (simulada por ora) ou ?comfort=1 pra testar.
+  const hasComfort = comfort === 1 || useComfort();
   const [selected, setSelected] = useState<string | null>(
     plataforma && platforms[plataforma] ? plataforma : null,
   );

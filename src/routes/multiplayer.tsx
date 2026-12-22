@@ -16,6 +16,7 @@ import { ArrowRight, Bell, ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, 
 import { currentUser, rooms } from "@/lib/data";
 import { exampleResidentEvil4, loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import { readVoiceConfig, RoomVoiceClient, type VoiceStatus } from "@/lib/voice-signaling";
+import { useComfort } from "@/lib/comfort";
 
 type LocalRoom = (typeof rooms)[number] & { name?: string };
 
@@ -42,9 +43,8 @@ type ActiveRoom = {
 
 function MultiplayerPage() {
   const { comfort } = Route.useSearch();
-  const hasComfort =
-    comfort === 1 ||
-    (typeof window !== "undefined" && window.localStorage.getItem("vyron.comfortOwned") === "1");
+  // Liberado com a compra (simulada por ora) ou ?comfort=1 pra testar.
+  const hasComfort = comfort === 1 || useComfort();
   const [comfortOpen, setComfortOpen] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
   const [roomList, setRoomList] = useState<LocalRoom[]>(rooms);

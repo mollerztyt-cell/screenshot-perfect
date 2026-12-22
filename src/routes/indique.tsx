@@ -13,6 +13,7 @@ import { ArrowRight, Wallet, ReceiptText, UserPlus, ShieldCheck, TrendingUp, Spa
 import { EarningsSimulator } from "@/components/arena/referral/earnings-simulator";
 import { ReferralCode } from "@/components/arena/referral/referral-code";
 import { WithdrawProgress } from "@/components/arena/referral/withdraw-progress";
+import { ToastButton } from "@/components/arena/toast-button";
 
 const stepIcons = [UserPlus, ShieldCheck, TrendingUp];
 const steps = [
@@ -111,13 +112,14 @@ function IndiquePage() {
               Leva um minuto. A gente confere e te responde aqui mesmo no launcher.
             </p>
           </div>
-          <button
-            type="button"
+          <ToastButton
+            message="Candidatura de criador em breve"
+            description="O programa de criadores abre junto com as contas Vyron. Seu código de amigo já vale."
             className="flex items-center gap-2 rounded-xl bg-violet-600 px-7 py-3.5 font-bold text-destructive-foreground shadow-lg shadow-violet-600/30 transition hover:brightness-110"
           >
             Quero ser criador
             <ArrowRight className="size-4" aria-hidden="true" />
-          </button>
+          </ToastButton>
         </section>
       </div>
     </div>

@@ -2,7 +2,9 @@
 
 import Image from "@/components/arena/image";
 import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Gem, Lock } from "lucide-react";
+import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
+import { hasComfort, isComfortGraphicsPreset, useComfort } from "@/lib/comfort";
 import { hasAsset } from "@/lib/assets";
 import {
   customGraphicsFromLevel,
@@ -26,6 +28,7 @@ function Segmented({
   onChange,
   className,
   compact = false,
+  lockedIds,
 }: {
   label: string;
   options: { id: string; label: string }[];
@@ -33,6 +36,7 @@ function Segmented({
   onChange: (id: string) => void;
   className?: string;
   compact?: boolean;
+  lockedIds?: readonly string[];
 }) {
   return (
     <div
@@ -47,14 +51,16 @@ function Segmented({
           role="radio"
           aria-checked={o.id === value}
           onClick={() => onChange(o.id)}
+          aria-label={lockedIds?.includes(o.id) ? `${o.label} (Vyron Comfort)` : o.label}
           className={cn(
-            "min-w-0 flex-1 rounded-lg px-1.5 py-2.5 text-center text-[13px] font-semibold tracking-tight whitespace-nowrap transition",
+            "flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg px-1.5 py-2.5 text-center text-[13px] font-semibold tracking-tight whitespace-nowrap transition",
             compact ? "px-2" : "sm:px-2.5 sm:text-sm",
             o.id === value
               ? "bg-primary text-primary-foreground"
               : "text-muted-foreground/40 hover:text-muted-foreground",
           )}
         >
+          {lockedIds?.includes(o.id) ? <Lock className="size-3 shrink-0 opacity-70" aria-hidden="true" /> : null}
           {o.label}
         </button>
       ))}
@@ -123,6 +129,8 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   const [preset, setPreset] = useState(graphicsPresets[0]?.id ?? "baixo");
   const [custom, setCustom] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
+  const comfort = useComfort();
+  const [comfortOpen, setComfortOpen] = useState(false);
   // Escolha extra (Filtro de TV / Renderizador): padrão é a primeira opção.
   const [choice, setChoice] = useState(() => validatedEmulatorChoice(emulator, undefined));
   const activePreset = graphicsPresets.find((p) => p.id === preset) ?? graphicsPresets[0]!;
@@ -145,7 +153,10 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
         typeof stored.preset === "string" &&
         graphicsPresets.some((p) => p.id === stored.preset)
       ) {
-        setPreset(stored.preset);
+        // Ultra/Personalizado salvos só valem com o Comfort ativo.
+        setPreset(
+          isComfortGraphicsPreset(stored.preset) && !hasComfort() ? "alto" : stored.preset,
+        );
         setSaved(true);
       }
       if (stored.custom && typeof stored.custom === "object") {
@@ -183,6 +194,10 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
 
   const changePreset = (next: string) => {
     if (next === preset) return;
+    if (isComfortGraphicsPreset(next) && !comfort) {
+      setComfortOpen(true);
+      return;
+    }
     let nextCustom = custom;
     // Entrar no Personalizado começa igual ao nível que estava: copia os
     // valores daquele nível item a item, pra pessoa ajustar a partir dali.
@@ -224,8 +239,21 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
         options={graphicsPresets}
         value={preset}
         onChange={changePreset}
+        lockedIds={comfort ? undefined : ["ultra", "personalizado"]}
         className="mt-4"
       />
+      {comfortOpen && (
+        <ComfortUpsellModal
+          title="Ultra e Personalizado são do Vyron Comfort"
+          description="Baixo, Médio e Alto são livres. Com o Comfort você libera o Ultra e o Personalizado em cada emulador."
+          onClose={() => setComfortOpen(false)}
+          header={
+            <div className="flex items-center justify-center bg-[radial-gradient(ellipse_70%_120%_at_50%_0%,_rgb(139_61_255/0.45)_0%,_rgb(60_20_120/0.25)_55%,_transparent_100%)] bg-[#150f24] px-6 py-10">
+              <Gem className="size-12 text-violet-300" aria-hidden="true" />
+            </div>
+          }
+        />
+      )}
       <p className="mt-4 border-b border-border pb-4 text-sm text-muted-foreground">
         {activePreset.description}
       </p>

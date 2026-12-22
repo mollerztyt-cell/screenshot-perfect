@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { COMFORT_COMPARE_IMAGE } from "@/lib/comfort-compare-image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
+import { useComfort } from "@/lib/comfort";
 import { ControllerDiagram, type DiagramHighlight } from "./controller-diagram";
 import type { PadState } from "./use-gamepads";
 
@@ -207,6 +208,9 @@ export function ControllerMapping({ pad }: Props) {
   const [confirmClear, setConfirmClear] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [comfortOpen, setComfortOpen] = useState(false);
+  const comfort = useComfort();
+  const [newProfileName, setNewProfileName] = useState("");
+  const [profileError, setProfileError] = useState("");
   const [comparePosition, setComparePosition] = useState(50);
   const menuRef = useRef<HTMLDivElement>(null);
   const mappingRef = useRef<Record<string, MappedInput>>({});
@@ -366,6 +370,29 @@ export function ControllerMapping({ pad }: Props) {
   };
 
 
+  const createProfile = () => {
+    const name = newProfileName.trim();
+    if (!name) {
+      setProfileError("Dê um nome pro perfil.");
+      return;
+    }
+    if (REMOVED_PROFILES.has(name) || profileNames.some((n) => n.toLowerCase() === name.toLowerCase())) {
+      setProfileError("Já existe um perfil com esse nome.");
+      return;
+    }
+    if (profileNames.length >= MAX_PROFILES) {
+      setProfileError(`Máximo de ${MAX_PROFILES} perfis por controle.`);
+      return;
+    }
+    const nextNames = [...profileNames, name];
+    setProfileNames(nextNames);
+    setProfile(name);
+    setNewProfileName("");
+    setProfileError("");
+    persist({ profileNames: nextNames, activeProfile: name });
+    closeMenu();
+  };
+
   const clearMapping = (name: string) => {
     const nextMappings = { ...mappings };
     delete nextMappings[name];
@@ -494,26 +521,69 @@ export function ControllerMapping({ pad }: Props) {
                   );
                 })}
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeMenu();
-                    setComparePosition(50);
-                    setComfortOpen(true);
-                  }}
-                  className="flex w-full items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/10 px-3 py-2.5 text-left transition hover:bg-violet-500/15"
-                >
-                  <Gem className="size-5 shrink-0 text-violet-300" aria-hidden="true" />
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-1 text-[15px] leading-tight font-bold text-white">
+                {comfort ? (
+                  <div className="rounded-xl border border-violet-400/25 bg-violet-500/10 px-3 py-2.5">
+                    <p className="flex items-center gap-1 text-[15px] leading-tight font-bold text-white">
                       <Plus className="size-4" aria-hidden="true" />
-                      Criar perfis
+                      Criar perfil
+                      <span className="ml-1 text-[12px] font-medium text-muted-foreground">
+                        {profileNames.length}/{MAX_PROFILES}
+                      </span>
+                    </p>
+                    <div className="mt-2 flex gap-2">
+                      <input
+                        value={newProfileName}
+                        onChange={(e) => {
+                          setNewProfileName(e.target.value);
+                          setProfileError("");
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") createProfile();
+                        }}
+                        placeholder="Nome do perfil (ex.: Luta)"
+                        aria-label="Nome do novo perfil"
+                        maxLength={24}
+                        className="h-10 min-w-0 flex-1 rounded-lg border border-white/15 bg-black/50 px-3 text-sm font-semibold text-white outline-none placeholder:text-white/35 focus:border-violet-400/70"
+                      />
+                      <button
+                        type="button"
+                        onClick={createProfile}
+                        disabled={profileNames.length >= MAX_PROFILES}
+                        className="h-10 shrink-0 rounded-lg bg-violet-600 px-4 text-sm font-bold text-white transition hover:bg-violet-500 disabled:opacity-40"
+                      >
+                        Criar
+                      </button>
+                    </div>
+                    {profileError ? (
+                      <p className="mt-1.5 text-[12px] font-medium text-red-400">{profileError}</p>
+                    ) : (
+                      <p className="mt-1.5 text-[12px] text-muted-foreground">
+                        Depois é só mapear os botões nesse perfil.
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeMenu();
+                      setComparePosition(50);
+                      setComfortOpen(true);
+                    }}
+                    className="flex w-full items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/10 px-3 py-2.5 text-left transition hover:bg-violet-500/15"
+                  >
+                    <Gem className="size-5 shrink-0 text-violet-300" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-1 text-[15px] leading-tight font-bold text-white">
+                        <Plus className="size-4" aria-hidden="true" />
+                        Criar perfis
+                      </span>
+                      <span className="block truncate text-[13px] leading-tight text-muted-foreground">
+                        Até {MAX_PROFILES} por controle, com o Vyron Comfort
+                      </span>
                     </span>
-                    <span className="block truncate text-[13px] leading-tight text-muted-foreground">
-                      Até {MAX_PROFILES} por controle, com o Vyron Comfort
-                    </span>
-                  </span>
-                </button>
+                  </button>
+                )}
               </div>
             </div>
           )}
