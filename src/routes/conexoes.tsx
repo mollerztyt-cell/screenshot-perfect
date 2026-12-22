@@ -3,9 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/conexoes")({
   component: ConexoesPage,
-  // ?comfort=1 força o Comfort pra testar as telas das plataformas.
-  validateSearch: (search: Record<string, unknown>): { comfort?: 1 } =>
-    search.comfort === 1 || search.comfort === "1" ? { comfort: 1 } : {},
+  // ?comfort=1 força o Comfort pra testar as telas das plataformas;
+  // ?plataforma=steam|epic|xbox|ea|battle|ubisoft já abre naquela tela.
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { comfort?: 1; plataforma?: string } => ({
+    ...(search.comfort === 1 || search.comfort === "1" ? { comfort: 1 as const } : {}),
+    ...(typeof search.plataforma === "string" ? { plataforma: search.plataforma } : {}),
+  }),
   head: () =>
     pageHead("Conexões", "Conecte Steam, Epic Games, Xbox e outras lojas à sua biblioteca Vyron."),
 });
@@ -57,11 +62,13 @@ function segment(x: number, y: number) {
 }
 
 function ConexoesPage() {
-  const { comfort } = Route.useSearch();
+  const { comfort, plataforma } = Route.useSearch();
   const hasComfort =
     comfort === 1 ||
     (typeof window !== "undefined" && window.localStorage.getItem("vyron.comfortOwned") === "1");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(
+    plataforma && platforms[plataforma] ? plataforma : null,
+  );
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const orbitRef = useRef<SVGSVGElement>(null);
@@ -135,11 +142,9 @@ function ConexoesPage() {
   }, []);
   const selectedPlatform = selected ? platforms[selected] : undefined;
   if (hasComfort && selectedPlatform) {
-    return (
-      <div className="flex min-h-full flex-col px-6 pt-6 pb-6 lg:px-7">
-        <PlatformScreen platform={selectedPlatform} onBack={() => setSelected(null)} />
-      </div>
-    );
+    // Sem padding: o brilho da tela da plataforma vai de ponta a ponta,
+    // igual à referência (com padding ele virava um retângulo recortado).
+    return <PlatformScreen platform={selectedPlatform} onBack={() => setSelected(null)} />;
   }
 
   return (

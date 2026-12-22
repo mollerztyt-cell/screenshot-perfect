@@ -140,20 +140,20 @@ export function PlatformScreen({
         : platform.emptyText;
 
   return (
-    <div className="relative isolate flex min-h-[calc(100dvh-3rem)] flex-1 flex-col overflow-hidden">
+    <div className="relative isolate flex min-h-dvh flex-1 flex-col overflow-hidden">
       {/* Brilho roxo do Vyron à esquerda e da cor da plataforma à direita. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
-          background: `radial-gradient(ellipse 55% 60% at 22% 46%, rgb(139 61 255 / 0.16), transparent 70%), radial-gradient(ellipse 55% 65% at 82% 44%, rgb(${platform.glow} / 0.22), transparent 70%)`,
+          background: `radial-gradient(ellipse 60% 80% at 16% 42%, rgb(139 61 255 / 0.13), transparent 72%), radial-gradient(ellipse 60% 85% at 86% 40%, rgb(${platform.glow} / 0.20), transparent 72%)`,
         }}
       />
 
       <button
         type="button"
         onClick={onBack}
-        className="absolute top-1 left-1 z-10 flex items-center gap-2 rounded-xl bg-white/[0.06] px-3.5 py-2 text-[13px] font-semibold text-white/70 transition hover:bg-white/10 hover:text-white"
+        className="absolute top-6 left-6 z-10 flex items-center gap-2 rounded-xl bg-white/[0.06] px-3.5 py-2 text-[13px] font-semibold text-white/70 transition hover:bg-white/10 hover:text-white"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Voltar às conexões
@@ -211,7 +211,7 @@ export function PlatformScreen({
           />
         </div>
 
-        <h2 className="mt-12 max-w-2xl text-3xl font-extrabold tracking-tight text-balance text-white sm:text-4xl">
+        <h2 className="mt-12 max-w-4xl text-3xl font-extrabold tracking-tight text-balance text-white sm:text-4xl">
           {title}
         </h2>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/55">{subtitle}</p>
