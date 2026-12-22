@@ -83,14 +83,22 @@ export function FirstConsolePicker({
         <div className="flex shrink-0 gap-2">
           <button
             type="button"
-            onClick={() => setAllOpen(true)}
+            aria-disabled={choosing ? true : undefined}
+            onClick={() => {
+              // Durante a animação de escolha nada mais abre/pula:
+              // senão o timer troca a tela com a janela aberta.
+              if (!choosing) setAllOpen(true);
+            }}
             className="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-bold text-white/80 transition-colors duration-200 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Foi outro
           </button>
           <button
             type="button"
-            onClick={onSkip}
+            aria-disabled={choosing ? true : undefined}
+            onClick={() => {
+              if (!choosing) onSkip();
+            }}
             className="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-bold text-white/80 transition-colors duration-200 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Pular por agora
@@ -167,6 +175,12 @@ export function ConsolePickerDialog({
 }) {
   const [query, setQuery] = useState("");
 
+  // Reabrir a janela começa limpa, sem a busca da vez anterior.
+  const handleOpenChange = (next: boolean) => {
+    if (!next) setQuery("");
+    onOpenChange(next);
+  };
+
   const filtered = useMemo(() => {
     const q = query
       .normalize("NFD")
@@ -184,7 +198,7 @@ export function ConsolePickerDialog({
   }, [query]);
 
   return (
-      <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Root open={open} onOpenChange={handleOpenChange}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0" />
           <Dialog.Content className="fixed left-1/2 top-1/2 z-[81] flex max-h-[calc(100dvh-32px)] w-[min(760px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#0d0b14] text-white shadow-2xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
@@ -230,7 +244,7 @@ export function ConsolePickerDialog({
                         key={consoleOption.name}
                         type="button"
                         onClick={() => {
-                          onOpenChange(false);
+                          handleOpenChange(false);
                           onChoose(consoleOption.name);
                         }}
                         aria-label={`Meu primeiro console foi ${consoleOption.name}`}

@@ -4,9 +4,12 @@ import type { InstalledGame } from "@/lib/installed-games";
 
 /** "há 9 h", "há 2 dias", "agora há pouco" — como nos cartões do modelo. */
 export function relativePlayedLabel(iso?: string, now: number = Date.now()): string {
-  if (!iso) return "nunca jogado";
-  const diff = now - new Date(iso).getTime();
-  if (!Number.isFinite(diff) || diff < 60_000) return "agora há pouco";
+  if (!iso || typeof iso !== "string") return "nunca jogado";
+  const playedAt = new Date(iso).getTime();
+  // Data inválida no storage não é "agora há pouco": é como nunca jogado.
+  if (!Number.isFinite(playedAt)) return "nunca jogado";
+  const diff = now - playedAt;
+  if (diff < 60_000) return "agora há pouco";
   const minutes = Math.floor(diff / 60_000);
   if (minutes < 60) return `há ${minutes} min`;
   const hours = Math.floor(minutes / 60);
@@ -16,12 +19,29 @@ export function relativePlayedLabel(iso?: string, now: number = Date.now()): str
   return `há ${days} dias`;
 }
 
-/** Instalados já jogados, do mais recente pro mais antigo. */
+/**
+ * Instalados já jogados, do mais recente pro mais antigo. Ordena pelo
+ * instante (não pelo texto: fusos diferentes ordenam errado como
+ * string), descarta data inválida/tipo errado vindo do storage e
+ * não repete o mesmo jogo se a lista vier duplicada.
+ */
 export function recentlyPlayedGames(games: InstalledGame[], limit = 8): InstalledGame[] {
-  return [...games]
-    .filter((g) => g.lastPlayedAt)
-    .sort((a, b) => (b.lastPlayedAt ?? "").localeCompare(a.lastPlayedAt ?? ""))
-    .slice(0, limit);
+  const seen = new Set<string>();
+  return games
+    .map((game) => ({
+      game,
+      playedAt:
+        typeof game.lastPlayedAt === "string" ? new Date(game.lastPlayedAt).getTime() : NaN,
+    }))
+    .filter(({ playedAt }) => Number.isFinite(playedAt))
+    .sort((a, b) => b.playedAt - a.playedAt)
+    .filter(({ game }) => {
+      if (seen.has(game.id)) return false;
+      seen.add(game.id);
+      return true;
+    })
+    .slice(0, Math.max(0, limit))
+    .map(({ game }) => game);
 }
 
 const DISPLAY_CONSOLE_NAMES: Record<string, string> = {
@@ -47,11 +67,22 @@ const DISPLAY_CONSOLE_NAMES: Record<string, string> = {
   "pokémon mini": "Pokémon mini",
   "game.com": "game.com",
   astrocade: "Astrocade",
+  playstation: "PlayStation",
+  "nintendo 64": "Nintendo 64",
+  "nintendo ds": "Nintendo DS",
+  "nintendo 64dd": "Nintendo 64DD",
+  "neo geo cd": "Neo Geo CD",
+  "mega-cd": "Mega-CD",
+  "neogeo pocket color": "NeoGeo Pocket Color",
+  wonderswan: "WonderSwan",
+  "wonderswan color": "WonderSwan Color",
+  creativision: "CreatiVision",
 };
 
 const CONSOLE_ACRONYMS = new Set([
-  "ps1", "ps2", "ps3", "ps4", "ps5", "psp", "nes", "3ds", "32x",
-  "64dd", "gp32", "mame", "cps", "sg-1000", "cdtv", "cd-i",
+  "ps1", "ps2", "ps3", "ps4", "ps5", "psp", "nes", "3ds", "ds", "32x",
+  "64dd", "gp32", "mame", "cps", "sg", "cdtv", "cd", "pv", "3do",
+  "ii", "iii",
 ]);
 
 /**
@@ -67,8 +98,23 @@ export function displayConsoleName(consoleName: string): string {
     .split(/\s+/)
     .map((word) => {
       if (CONSOLE_ACRONYMS.has(word.toLowerCase())) return word.toUpperCase();
-      if (/^\d+$/.test(word)) return word;
-      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      // Caixa mista já vem certa da fonte ("WonderSwan", "A'Can",
+      // "V.Smile", "PlayStation"): não achatar pra "Wonderswan".
+      if (/[a-zà-ÿ]/.test(word) && /[A-ZÀ-Þ]/.test(word) && word !== word.toUpperCase()) {
+        return word;
+      }
+      // Caixa alta/baixa: capitaliza por trecho, respeitando siglas
+      // ("MEGA-CD" -> "Mega-CD", "PV-1000" -> "PV-1000",
+      // "NEO·GEO" -> "Neo·Geo", "A'CAN" -> "A'Can").
+      return word
+        .split(/([-'.·])/)
+        .map((part) => {
+          if (!part || /^[-'.·]$/.test(part)) return part;
+          if (CONSOLE_ACRONYMS.has(part.toLowerCase())) return part.toUpperCase();
+          if (/^\d+$/.test(part)) return part;
+          return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+        })
+        .join("");
     })
     .join(" ");
 }
@@ -135,23 +181,29 @@ export function resolveHomeRailTab(
 export function shortConsoleName(platform: string): string {
   const name = platform.trim();
   const known: Record<string, string> = {
-    "Nintendo Switch 2": "Switch 2",
-    "SWITCH 2": "Switch 2",
-    "Nintendo Switch": "Switch",
-    SWITCH: "Switch",
-    "PlayStation 5": "PS5",
-    "PlayStation 4": "PS4",
-    "PlayStation 3": "PS3",
-    "PlayStation 2": "PS2",
-    PlayStation: "PS1",
-    "Xbox Series X|S": "Xbox Series",
-    "Xbox Series": "Xbox Series",
-    "Nintendo 3DS": "3DS",
-    "Nintendo DS": "DS",
-    "Super Nintendo": "Super Nintendo",
+    "nintendo switch 2": "Switch 2",
+    "switch 2": "Switch 2",
+    "nintendo switch": "Switch",
+    switch: "Switch",
+    "playstation 5": "PS5",
+    "playstation 4": "PS4",
+    "playstation 3": "PS3",
+    "playstation 2": "PS2",
+    playstation: "PS1",
+    "xbox series x|s": "Xbox Series",
+    "xbox series": "Xbox Series",
+    "nintendo 3ds": "3DS",
+    "nintendo ds": "DS",
   };
-  if (known[name]) return known[name];
-  return displayConsoleName(name.replace(/^Nintendo\s+/i, ""));
+  const hit = known[name.toLowerCase()];
+  if (hit) return hit;
+  // Só tira o "Nintendo" onde o resto se sustenta sozinho
+  // (Switch/GameCube/Wii): "Nintendo 64" não pode virar só "64",
+  // nem "NINTENDO DS" virar "Ds".
+  const stripped = /^nintendo\s+(switch|gamecube|wii)\b/i.test(name)
+    ? name.replace(/^nintendo\s+/i, "")
+    : name;
+  return displayConsoleName(stripped);
 }
 
 /**
@@ -168,6 +220,7 @@ const POST_NOSTALGIA_CONSOLES = new Set([
   "ps4",
   "playstation 4",
   "xbox series",
+  "xbox series x|s",
   "xbox one",
   "wii u",
   "3ds",
@@ -194,4 +247,30 @@ export function fromYourTimeSubtitle(consoleName: string, title: string): string
   return isNostalgicConsole(consoleName)
     ? `Jogos de ${title}, pra voltar pro quarto por um instante.`
     : null;
+}
+
+/** Avisos internos do Início entre a faixa do perfil e a fileira. */
+export const HOME_INSTALLED_GAMES_EVENT = "vyron:home-installed-games-changed";
+export const HOME_HEART_CONSOLE_EVENT = "vyron:home-heart-console";
+
+/**
+ * A escolha do console do coração ficou gravada? Sem storage
+ * (privado/cheio) `saveProfileConsole` não grava nada e a identidade
+ * continua sem console: quem escolheu guarda a escolha só nesta
+ * visita, senão o cartão de escolha volta na hora, em loop.
+ * A chave espelha `PROFILE_STORAGE_KEY` de `@/lib/profile`.
+ */
+export function heartConsolePersisted(consoleName: string): boolean {
+  try {
+    const raw = window.localStorage.getItem("vyron-profile");
+    if (!raw) return false;
+    const saved: unknown = JSON.parse(raw);
+    return (
+      !!saved &&
+      typeof saved === "object" &&
+      (saved as { console?: unknown }).console === consoleName
+    );
+  } catch {
+    return false;
+  }
 }

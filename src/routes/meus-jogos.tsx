@@ -22,6 +22,7 @@ import {
   type InstalledGame,
 } from "@/lib/installed-games";
 import { cn } from "@/lib/utils";
+import { useModalFocus } from "@/lib/use-modal-focus";
 import {
   DOWNLOAD_COVER,
   DOWNLOAD_GAME_CONSOLE,
@@ -37,12 +38,22 @@ import {
   boxesPerShelf,
   chunkShelfRows,
   consoleColor,
+  fullConsoleName,
   GAME_BOX_GAP,
   GAME_BOX_HEIGHT,
   GAME_BOX_WIDTH,
   groupGamesByConsole,
 } from "@/lib/my-games-shelf";
 import { toast } from "sonner";
+
+/** Busca sem acento nem caixa: "pokemon" acha "Pokémon". */
+function normalizeSearch(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .trim()
+    .toLowerCase();
+}
 
 /** Porcentagem do download, igual à barra lateral e à tela Downloads. */
 function useDownloadPercent(): { percent: number; paused: boolean } {
@@ -77,12 +88,20 @@ function ShelfBackdrop({ cover }: { cover: string | null }) {
     const frame = window.requestAnimationFrame(() =>
       setLayers((prev) => ({ ...prev, entered: true })),
     );
-    const timer = window.setTimeout(() => setLayers((prev) => ({ ...prev, previous: null })), 550);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-    };
-  }, [layers.entered]);
+    return () => window.cancelAnimationFrame(frame);
+  }, [layers.entered, layers.current]);
+
+  // A camada anterior sai depois do crossfade. Efeito separado: no
+  // mesmo efeito do rAF, o cleanup ao virar `entered` cancelava o
+  // timer e a capa antiga ficava pra sempre embaixo da nova.
+  useEffect(() => {
+    if (!layers.previous) return;
+    const timer = window.setTimeout(
+      () => setLayers((prev) => ({ ...prev, previous: null })),
+      550,
+    );
+    return () => window.clearTimeout(timer);
+  }, [layers.previous, layers.current]);
 
   if (!layers.current && !layers.previous) return null;
   const art = (src: string, opacity: number) => (
@@ -532,6 +551,7 @@ function MeusJogosPage() {
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [sort, setSort] = useState<"recent" | "az">(ordenar === "az" ? "az" : "recent");
   const [pendingDelete, setPendingDelete] = useState<InstalledGame | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [justInstalledId, setJustInstalledId] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const downloadCompleted = useDownloadCompleted();
@@ -555,19 +575,25 @@ function MeusJogosPage() {
     }
   }, [downloadCompleted, demo]);
 
-  const updateGames = (next: InstalledGame[]) => {
-    setGames(next);
-    // Demo is only a preview; never overwrite the real installed list with it.
-    if (!demo) saveInstalledGames(next);
+  // Atualização funcional: duas ações seguidas (favoritar + jogar,
+  // remover com o download terminando) não sobrescrevem uma à outra
+  // a partir de uma lista velha do render.
+  const updateGames = (updater: (prev: InstalledGame[]) => InstalledGame[]) => {
+    setGames((prev) => {
+      const next = updater(prev);
+      // Demo is only a preview; never overwrite the real installed list with it.
+      if (!demo) saveInstalledGames(next);
+      return next;
+    });
   };
 
   const toggleFavorite = (id: string) =>
-    updateGames(games.map((g) => (g.id === id ? { ...g, favorite: !g.favorite } : g)));
+    updateGames((prev) => prev.map((g) => (g.id === id ? { ...g, favorite: !g.favorite } : g)));
 
   const playGame = (g: InstalledGame) => {
     // No site ainda não abre o emulador: registra o uso e avisa sem fingir.
-    updateGames(
-      games.map((x) => (x.id === g.id ? { ...x, lastPlayedAt: new Date().toISOString() } : x)),
+    updateGames((prev) =>
+      prev.map((x) => (x.id === g.id ? { ...x, lastPlayedAt: new Date().toISOString() } : x)),
     );
     toast.info(`${g.title} abre pelo app Windows do Vyron`, {
       description: "Nesta versão web o jogo ainda não inicia daqui.",
@@ -575,30 +601,61 @@ function MeusJogosPage() {
   };
 
   const removeGame = (id: string) => {
-    updateGames(games.filter((g) => g.id !== id));
+    updateGames((prev) => prev.filter((g) => g.id !== id));
     setPendingDelete(null);
   };
 
   useEffect(() => {
     setGames(demo ? demoInstalledGames() : loadInstalledGames());
+    setLoaded(true);
   }, [demo]);
 
-  const consoles = useMemo(() => Array.from(new Set(games.map((g) => g.console))).sort(), [games]);
+  // ?ordenar= muda com a página aberta (link de outra tela): acompanha.
+  // Sem o parâmetro, mantém a escolha feita nos botões Recentes/A-Z.
+  useEffect(() => {
+    if (ordenar) setSort(ordenar === "az" ? "az" : "recent");
+  }, [ordenar]);
+
+  // Esc fecha a confirmação de remoção, sem remover; Tab preso nela.
+  const deleteDialogRef = useModalFocus({
+    open: pendingDelete !== null,
+    onClose: () => setPendingDelete(null),
+  });
+
+  // Um console só no filtro, mesmo com grafias diferentes na lista
+  // ("PS2" e "PlayStation 2" são a mesma prateleira).
+  const consoles = useMemo(
+    () =>
+      Array.from(new Set(games.map((g) => shortConsoleName(g.console)))).sort((a, b) =>
+        a.localeCompare(b, "pt-BR"),
+      ),
+    [games],
+  );
+  // Filtro de um console que saiu da lista (removeu o último jogo dele)
+  // volta pra "todos" em vez de esconder tudo com o select em branco.
+  const effectiveConsoleFilter = consoles.includes(consoleFilter) ? consoleFilter : "all";
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearch(query);
     const filtered = games.filter(
       (g) =>
-        (games.length <= 1 || consoleFilter === "all" || g.console === consoleFilter) &&
+        (effectiveConsoleFilter === "all" ||
+          shortConsoleName(g.console) === effectiveConsoleFilter) &&
         (!favoritesOnly || g.favorite) &&
-        (!q || g.title.toLowerCase().includes(q)),
+        (!q || normalizeSearch(g.title).includes(q)),
     );
-    return [...filtered].sort((a, b) =>
-      sort === "az"
-        ? a.title.localeCompare(b.title)
-        : (b.lastPlayedAt ?? "").localeCompare(a.lastPlayedAt ?? ""),
-    );
-  }, [games, query, consoleFilter, favoritesOnly, sort]);
+    return [...filtered].sort((a, b) => {
+      if (sort === "az") return a.title.localeCompare(b.title, "pt-BR");
+      // Recentes: último jogo, ou a instalação pra quem nunca jogou
+      // (o recém-baixado não cai pro fim da prateleira).
+      const recency = (g: InstalledGame) => {
+        const time = Date.parse(g.lastPlayedAt ?? g.installedAt ?? "");
+        return Number.isFinite(time) ? time : -Infinity;
+      };
+      const byRecency = recency(b) - recency(a);
+      return byRecency !== 0 && !Number.isNaN(byRecency) ? byRecency : 0;
+    });
+  }, [games, query, effectiveConsoleFilter, favoritesOnly, sort]);
 
   // O jogo baixando aparece na prateleira do console dele, depois dos
   // instalados, respeitando os filtros. Ao terminar ele entra de
@@ -609,24 +666,23 @@ function MeusJogosPage() {
     console: DOWNLOAD_GAME_CONSOLE,
     cover: DOWNLOAD_COVER,
   };
-  const queryText = query.trim().toLowerCase();
+  const queryText = normalizeSearch(query);
   const showDownloading =
     downloadActive &&
     !demo &&
     !games.some((g) => g.id === DOWNLOAD_GAME_ID) &&
     !favoritesOnly &&
-    (games.length <= 1 ||
-      consoleFilter === "all" ||
-      shortConsoleName(consoleFilter) === shortConsoleName(DOWNLOAD_GAME_CONSOLE)) &&
-    (!queryText || DOWNLOAD_GAME_NAME.toLowerCase().includes(queryText));
+    (effectiveConsoleFilter === "all" ||
+      effectiveConsoleFilter === shortConsoleName(DOWNLOAD_GAME_CONSOLE)) &&
+    (!queryText || normalizeSearch(DOWNLOAD_GAME_NAME).includes(queryText));
   const visibleAll = showDownloading ? [...visible, downloadingGame] : visible;
 
   // Selecionado: o do hover/foco; sem nenhum, o último jogado.
   const lastPlayed = useMemo(() => {
     const played = visible.filter((g) => g.lastPlayedAt);
     if (played.length > 0) {
-      return [...played].sort((a, b) =>
-        (b.lastPlayedAt ?? "").localeCompare(a.lastPlayedAt ?? ""),
+      return [...played].sort(
+        (a, b) => Date.parse(b.lastPlayedAt ?? "") - Date.parse(a.lastPlayedAt ?? ""),
       )[0];
     }
     return visible[0] ?? (showDownloading ? downloadingGame : null);
@@ -635,7 +691,20 @@ function MeusJogosPage() {
   }, [visible, showDownloading]);
   const selected = visibleAll.find((g) => g.id === activeId) ?? lastPlayed ?? null;
 
-  if (games.length === 0 && !showDownloading) {
+  // Antes de ler o localStorage não afirma que está vazio (flash do
+  // EmptyState / contagem 0 a cada entrada na tela).
+  if (!loaded) {
+    return (
+      <div className="px-6 pt-10 lg:px-8">
+        <h1 className="text-4xl font-black tracking-tight">Meus jogos</h1>
+      </div>
+    );
+  }
+
+  // Vazio de verdade: sem instalados e sem download em andamento. Com
+  // download ativo mas filtrado (busca/favoritos), fica a tela com os
+  // filtros pra pessoa conseguir desfazer o filtro.
+  if (games.length === 0 && (demo || !downloadActive)) {
     return (
       <div className="px-6 pt-10 lg:px-40">
         <h1 className="text-3xl font-bold">Meus jogos</h1>
@@ -660,18 +729,18 @@ function MeusJogosPage() {
             </span>
           </h1>
           <div className="ml-auto flex flex-wrap items-center gap-2">
-            {games.length > 1 && (
+            {(games.length > 1 || effectiveConsoleFilter !== "all") && (
               <label className="relative">
                 <span className="sr-only">Filtrar por console</span>
                 <select
-                  value={consoleFilter}
+                  value={effectiveConsoleFilter}
                   onChange={(e) => setConsoleFilter(e.target.value)}
                   className="h-10 appearance-none rounded-xl bg-card pr-9 pl-4 text-sm font-medium focus:ring-2 focus:ring-ring focus:outline-none"
                 >
                   <option value="all">Todos os consoles</option>
                   {consoles.map((c) => (
                     <option key={c} value={c}>
-                      {c}
+                      {fullConsoleName(c)}
                     </option>
                   ))}
                 </select>
@@ -743,10 +812,12 @@ function MeusJogosPage() {
 
       {pendingDelete && (
         <div
+          ref={deleteDialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label={`Remover ${pendingDelete.title}`}
-          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm outline-none"
           onClick={() => setPendingDelete(null)}
         >
           <div

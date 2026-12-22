@@ -5,7 +5,7 @@ export const Route = createFileRoute("/downloads")({
   head: () => pageHead("Downloads", "Acompanhe os downloads dos seus jogos no Vyron Launcher."),
 });
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { FolderOpen, Inbox, Pause, Play, X } from "lucide-react";
 import { EmptyState } from "@/components/arena/empty-state";
@@ -37,16 +37,27 @@ function DownloadsPage() {
   const [confirmingCancel, setConfirmingCancel] = useState(false);
 
   const speed = paused || completed ? 0 : history[history.length - 1] ?? 0;
-  const pct = (downloaded / DOWNLOAD_TOTAL_MB) * 100;
+  const pct = Math.min(100, Math.max(0, (downloaded / DOWNLOAD_TOTAL_MB) * 100));
   const eta = speed > 0 ? ((DOWNLOAD_TOTAL_MB - downloaded) * 8) / speed : Infinity;
   const stats = useMemo(() => {
     const vals = history.filter((v) => v > 0);
+    if (vals.length === 0) return { avg: 0, min: 0, max: 0 };
     return {
-      avg: vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length),
+      avg: vals.reduce((a, b) => a + b, 0) / vals.length,
       min: Math.min(...vals),
       max: Math.max(...vals),
     };
   }, [history]);
+
+  // Esc fecha a confirmação de cancelamento, sem cancelar.
+  useEffect(() => {
+    if (!confirmingCancel) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setConfirmingCancel(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [confirmingCancel]);
 
   const chart = useMemo(() => {
     const w = 1000;
@@ -54,8 +65,9 @@ function DownloadsPage() {
     const maxY = 80;
     const pts = history.map((v, i) => [
       34 + (i / Math.max(1, history.length - 1)) * (w - 42),
-      h - (v / maxY) * (h - 16) - 4,
+      h - (Math.min(maxY, Math.max(0, v)) / maxY) * (h - 16) - 4,
     ]);
+    if (pts.length === 0) return { line: "", area: "", last: undefined };
     const line = pts
       .map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`)
       .join(" ");
@@ -111,6 +123,8 @@ function DownloadsPage() {
                     </Link>
                   ) : (
                     <button
+                      type="button"
+                      aria-pressed={paused}
                       onClick={toggleDownloadPaused}
                       className="inline-flex h-11 items-center gap-2 rounded-lg bg-violet-500 px-6 text-sm font-bold text-white shadow-[0_0_24px_rgba(139,92,246,0.55)] transition hover:bg-violet-400"
                     >
@@ -179,7 +193,14 @@ function DownloadsPage() {
           </section>
 
           {/* Barra de progresso fina, de ponta a ponta */}
-          <div className="h-[3px] w-full overflow-hidden bg-white/10">
+          <div
+            role="progressbar"
+            aria-label={`Download de ${DOWNLOAD_GAME_NAME}`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.floor(pct)}
+            className="h-[3px] w-full overflow-hidden bg-white/10"
+          >
             <div
               className="h-full bg-violet-500 transition-[width] duration-1000 ease-linear"
               style={{ width: `${pct}%` }}
@@ -249,8 +270,8 @@ function DownloadsPage() {
               <line
                 x1="34"
                 x2="1000"
-                y1={220 - (stats.avg / 80) * 204 - 4}
-                y2={220 - (stats.avg / 80) * 204 - 4}
+                y1={220 - (Math.min(80, stats.avg) / 80) * 204 - 4}
+                y2={220 - (Math.min(80, stats.avg) / 80) * 204 - 4}
                 stroke="rgba(255,255,255,0.22)"
                 strokeDasharray="3 5"
               />

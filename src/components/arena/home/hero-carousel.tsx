@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronUp, Copy } from "lucide-react";
 import Image from "@/components/arena/image";
 import { Link } from "@tanstack/react-router";
@@ -9,6 +9,13 @@ export function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [pixStatus, setPixStatus] = useState("");
   const [pixOpen, setPixOpen] = useState(false);
+  const pixTimer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (pixTimer.current) window.clearTimeout(pixTimer.current);
+    },
+    [],
+  );
   const copyPix = async () => {
     try {
       await navigator.clipboard.writeText("00020126460014br.gov.bcb.pix0124contato.zyvo@outlook.com5204000053039865802BR5912CELONIR Reis6009Sao Paulo62230519daqr5417096113823676304AEDE");
@@ -16,6 +23,9 @@ export function HeroCarousel() {
     } catch {
       setPixStatus("Não foi possível copiar");
     }
+    // O aviso não fica pra sempre: reabrir o cartão mostra o botão normal.
+    if (pixTimer.current) window.clearTimeout(pixTimer.current);
+    pixTimer.current = window.setTimeout(() => setPixStatus(""), 2500);
   };
 
   const [cycle, setCycle] = useState(0);
@@ -23,13 +33,30 @@ export function HeroCarousel() {
   // O banner gira sem parar: sem botão de pausa e passar o mouse por
   // cima não pausa (o hero ocupa a tela toda, então pausar no hover =
   // nunca trocar).
+  // Aba escondida não gira: o timer do navegador atrasa em segundo
+  // plano e a barrinha de progresso dessincronizaria do banner.
+  // Ao voltar, o mesmo banner recomeça o ciclo inteiro.
+  const [hidden, setHidden] = useState(false);
   useEffect(() => {
+    let wasHidden = document.hidden;
+    const sync = () => {
+      setHidden(document.hidden);
+      if (wasHidden && !document.hidden) setCycle((c) => c + 1);
+      wasHidden = document.hidden;
+    };
+    setHidden(document.hidden);
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+
+  useEffect(() => {
+    if (hidden) return;
     const id = window.setTimeout(() => {
       setIndex((i) => (i + 1) % heroSlides.length);
       setCycle((c) => c + 1);
     }, SLIDE_MS);
     return () => window.clearTimeout(id);
-  }, [index, cycle]);
+  }, [index, cycle, hidden]);
 
   // Artes embutidas sob demanda: só o banner atual, o anterior e o
   // próximo entram na memória, e o próximo já chega decodificado
@@ -37,19 +64,21 @@ export function HeroCarousel() {
   const [arts, setArts] = useState<Record<number, string>>({});
   useEffect(() => {
     const total = heroSlides.length;
-    let alive = true;
     for (const i of [index, (index + 1) % total, (index + total - 1) % total]) {
       if (arts[i]) continue;
-      void heroSlides[i]!.art().then((mod) => {
-        const img = new window.Image();
-        img.src = mod.default;
-        void img.decode().catch(() => undefined);
-        if (alive) setArts((prev) => (prev[i] ? prev : { ...prev, [i]: mod.default }));
-      });
+      // Sem descartar o resultado se o índice mudar no meio do
+      // carregamento: descartar obrigava a pedir a arte de novo e o
+      // banner piscava vazio. Falha de chunk não vira erro solto no
+      // console nem trava o slide: na próxima visita ele tenta de novo.
+      void heroSlides[i]!.art()
+        .then((mod) => {
+          const img = new window.Image();
+          img.src = mod.default;
+          void img.decode().catch(() => undefined);
+          setArts((prev) => (prev[i] ? prev : { ...prev, [i]: mod.default }));
+        })
+        .catch(() => undefined);
     }
-    return () => {
-      alive = false;
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 

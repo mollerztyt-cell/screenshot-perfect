@@ -7,7 +7,10 @@ import Image from "@/components/arena/image";
 import { FirstConsolePicker } from "@/components/arena/home/first-console";
 import { consoleLibraries, newArrivals, type Game } from "@/lib/data";
 import {
+  HOME_HEART_CONSOLE_EVENT,
+  HOME_INSTALLED_GAMES_EVENT,
   fromYourTimeSubtitle,
+  heartConsolePersisted,
   homeRailTabLabel,
   recentlyPlayedGames,
   relativePlayedLabel,
@@ -15,7 +18,11 @@ import {
   shortConsoleName,
   type HomeRailTab,
 } from "@/lib/home";
-import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
+import {
+  INSTALLED_GAMES_STORAGE_KEY,
+  loadInstalledGames,
+  type InstalledGame,
+} from "@/lib/installed-games";
 import { saveProfileConsole, useProfileIdentity } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
@@ -35,6 +42,9 @@ export function HomeRailBlock() {
   const [tab, setTab] = useState<HomeRailTab | null>(null);
   const [tempoGames, setTempoGames] = useState<Game[]>([]);
   const [tempoFailed, setTempoFailed] = useState(false);
+  const [tempoLoading, setTempoLoading] = useState(false);
+  // Escolha que não coube no storage vale nesta visita (ver home.ts).
+  const [localConsole, setLocalConsole] = useState("");
   const [pickerFocus, setPickerFocus] = useState(false);
   const [memoryGames, setMemoryGames] = useState<InstalledGame[]>([]);
   const scroller = useRef<HTMLDivElement>(null);
@@ -43,7 +53,7 @@ export function HomeRailBlock() {
   const memoryTabRef = useRef<HTMLButtonElement>(null);
   const focusTabRef = useRef<HomeRailTab | null>(null);
 
-  const heartConsole = identity.console;
+  const heartConsole = identity.console || localConsole;
   const library = heartConsole ? consoleLibraries[heartConsole] : undefined;
 
   useEffect(() => {
@@ -58,6 +68,28 @@ export function HomeRailBlock() {
     setMemoryGames(recentlyPlayedGames(loadInstalledGames(), 12));
     setSkipped(wasSkipped);
     setTab((current) => current ?? resolveHomeRailTab(storedTab, Boolean(heartConsole)));
+    // Jogar na faixa do perfil (ou em outra aba) atualiza o memory
+    // card na hora, sem esperar recarregar a página.
+    const reloadMemory = () =>
+      setMemoryGames(recentlyPlayedGames(loadInstalledGames(), 12));
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === INSTALLED_GAMES_STORAGE_KEY) reloadMemory();
+    };
+    const onHeartConsole = (event: Event) => {
+      const name = (event as CustomEvent<string>).detail;
+      if (typeof name === "string") setLocalConsole(name);
+    };
+    window.addEventListener(HOME_INSTALLED_GAMES_EVENT, reloadMemory);
+    window.addEventListener(HOME_HEART_CONSOLE_EVENT, onHeartConsole);
+    window.addEventListener("storage", onStorage);
+    // O selo "há X h" do memory card acompanha o relógio.
+    const tick = window.setInterval(reloadMemory, 60_000);
+    return () => {
+      window.removeEventListener(HOME_INSTALLED_GAMES_EVENT, reloadMemory);
+      window.removeEventListener(HOME_HEART_CONSOLE_EVENT, onHeartConsole);
+      window.removeEventListener("storage", onStorage);
+      window.clearInterval(tick);
+    };
     // Só na entrada: depois quem manda é o clique/lembrança da aba.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -67,11 +99,16 @@ export function HomeRailBlock() {
     let cancelled = false;
     setTempoGames([]);
     setTempoFailed(false);
-    if (!heartConsole) return;
+    if (!heartConsole) {
+      setTempoLoading(false);
+      return;
+    }
     if (!library) {
+      setTempoLoading(false);
       setTempoFailed(true);
       return;
     }
+    setTempoLoading(true);
     library
       .load()
       .then((loaded) => {
@@ -79,6 +116,9 @@ export function HomeRailBlock() {
       })
       .catch(() => {
         if (!cancelled) setTempoFailed(true);
+      })
+      .finally(() => {
+        if (!cancelled) setTempoLoading(false);
       });
     return () => {
       cancelled = true;
@@ -101,6 +141,11 @@ export function HomeRailBlock() {
   }, [tab, skipped, heartConsole]);
 
   const pickTab = (next: HomeRailTab) => {
+    // Abrir o memory card relê a lista: nada de ordem/tempo velhos
+    // se algo mexeu nos instalados sem avisar esta tela.
+    if (next === "memory") {
+      setMemoryGames(recentlyPlayedGames(loadInstalledGames(), 12));
+    }
     setTab(next);
     scroller.current?.scrollTo({ left: 0 });
     try {
@@ -118,12 +163,20 @@ export function HomeRailBlock() {
       // segue só com a gravação do perfil
     }
     setSkipped(false);
+    setPickerFocus(false);
     focusTabRef.current = "tempo";
     setTab("tempo");
     saveProfileConsole(name);
+    // Sem storage a identidade não muda e o cartão de escolha
+    // voltaria na hora, em loop: guarda a escolha nesta visita.
+    if (!heartConsolePersisted(name)) {
+      setLocalConsole(name);
+      window.dispatchEvent(new CustomEvent(HOME_HEART_CONSOLE_EVENT, { detail: name }));
+    }
   };
 
   const skip = () => {
+    setPickerFocus(false);
     setSkipped(true);
     focusTabRef.current = "chegados";
     pickTab("chegados");
@@ -334,6 +387,10 @@ export function HomeRailBlock() {
             Não deu pra carregar os jogos desse console agora.
           </p>
         ) : tempo && games.length === 0 ? (
+          <p className="mt-1 flex h-[358px] items-center justify-center rounded-[22px] border border-white/10 bg-card/50 px-6 text-center text-sm text-muted-foreground">
+            Nenhum jogo desse console ainda.
+          </p>
+        ) : tempo && tempoLoading ? (
           <div className="-mx-2 mt-1 flex gap-4 overflow-hidden px-2 pt-3" aria-hidden="true">
             {Array.from({ length: 7 }, (_, i) => (
               <div key={i} className="w-[194px] shrink-0">

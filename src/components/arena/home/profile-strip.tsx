@@ -7,9 +7,17 @@ import { IdentityAvatar } from "@/components/arena/identity-avatar";
 import { ConsolePickerDialog } from "@/components/arena/home/first-console";
 import { greetingForDate, saveProfileConsole, useProfileIdentity } from "@/lib/profile";
 import { consoles } from "@/lib/data";
-import { loadInstalledGames, saveInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import {
+  INSTALLED_GAMES_STORAGE_KEY,
+  loadInstalledGames,
+  saveInstalledGames,
+  type InstalledGame,
+} from "@/lib/installed-games";
+import {
+  HOME_HEART_CONSOLE_EVENT,
+  HOME_INSTALLED_GAMES_EVENT,
   continueGame,
+  heartConsolePersisted,
   relativePlayedLabel,
   saveMediaKind,
   sinceConsoleLabel,
@@ -27,15 +35,44 @@ export function ProfileStrip() {
   const [now, setNow] = useState(() => new Date());
   const [games, setGames] = useState<InstalledGame[]>([]);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const heartColor = identity.console
-    ? (consoles.find((c) => c.name === identity.console)?.color ?? "#8b5cf6")
+  // Escolha que não coube no storage vale nesta visita (ver home.ts).
+  const [localConsole, setLocalConsole] = useState("");
+  const heartConsole = identity.console || localConsole;
+  const heartColor = heartConsole
+    ? (consoles.find((c) => c.name === heartConsole)?.color ?? "#8b5cf6")
     : null;
 
   useEffect(() => {
-    setGames(loadInstalledGames());
+    const reload = () => setGames(loadInstalledGames());
+    reload();
+    // Outra aba jogou/baixou, ou a fileira mexeu nos instalados:
+    // o cartão do save não fica com o jogo velho até recarregar.
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === INSTALLED_GAMES_STORAGE_KEY) reload();
+    };
+    const onHeartConsole = (event: Event) => {
+      const name = (event as CustomEvent<string>).detail;
+      if (typeof name === "string") setLocalConsole(name);
+    };
+    window.addEventListener(HOME_INSTALLED_GAMES_EVENT, reload);
+    window.addEventListener(HOME_HEART_CONSOLE_EVENT, onHeartConsole);
+    window.addEventListener("storage", onStorage);
     const id = setInterval(() => setNow(new Date()), 20_000);
-    return () => clearInterval(id);
+    return () => {
+      window.removeEventListener(HOME_INSTALLED_GAMES_EVENT, reload);
+      window.removeEventListener(HOME_HEART_CONSOLE_EVENT, onHeartConsole);
+      window.removeEventListener("storage", onStorage);
+      clearInterval(id);
+    };
   }, []);
+
+  const chooseConsole = (name: string) => {
+    saveProfileConsole(name);
+    if (!heartConsolePersisted(name)) {
+      setLocalConsole(name);
+      window.dispatchEvent(new CustomEvent(HOME_HEART_CONSOLE_EVENT, { detail: name }));
+    }
+  };
 
   const current = continueGame(games);
 
@@ -45,6 +82,9 @@ export function ProfileStrip() {
     );
     setGames(next);
     saveInstalledGames(next);
+    // A aba Memory card lê a mesma lista: avisa pra ela não mostrar
+    // ordem/tempo velhos depois do clique em Jogar.
+    window.dispatchEvent(new Event(HOME_INSTALLED_GAMES_EVENT));
     toast.info(`${game.title} abre pelo app Windows do Vyron`, {
       description: "Nesta versão web o jogo ainda não inicia daqui.",
     });
@@ -65,7 +105,7 @@ export function ProfileStrip() {
           <p className="whitespace-nowrap text-5xl font-extrabold tracking-[-0.045em] lg:text-6xl">
             {identity.name}
           </p>
-          {identity.console ? (
+          {heartConsole ? (
             <button
               type="button"
               onClick={() => setPickerOpen(true)}
@@ -77,13 +117,13 @@ export function ProfileStrip() {
                 className="size-2 rounded-full"
                 style={{ backgroundColor: heartColor ?? "#8b5cf6" }}
               />
-              {sinceConsoleLabel(identity.console)}
+              {sinceConsoleLabel(heartConsole)}
             </button>
           ) : null}
           <ConsolePickerDialog
             open={pickerOpen}
             onOpenChange={setPickerOpen}
-            onChoose={saveProfileConsole}
+            onChoose={chooseConsole}
           />
         </div>
       </div>
