@@ -107,7 +107,7 @@ function CelularPage() {
               </Link>
               <p className="inline-flex w-max max-w-none items-center gap-1.5 px-1 text-xs leading-relaxed whitespace-nowrap text-muted-foreground">
                 <MonitorPlay className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-                <span><strong className="font-semibold text-foreground">1080p · 60fps</strong> na sua rede, sem baixar nada no celular</span>
+                <span><strong className="font-semibold text-foreground">1080p · 60fps</strong> na sua rede, sem baixar os jogos no celular</span>
               </p>
               <p
                 id="mobile-comfort-requirement"
@@ -152,7 +152,7 @@ function CelularPage() {
                 <Zap aria-hidden="true" /> 60fps
               </span>
               <span className="vyron-mobile-sale-chip vyron-mobile-sale-chip-download">
-                <CloudOff aria-hidden="true" /> sem baixar
+                <CloudOff aria-hidden="true" /> sem baixar jogos
               </span>
               <span className="vyron-mobile-sale-chip vyron-mobile-sale-chip-save">
                 <Save aria-hidden="true" /> mesmo save

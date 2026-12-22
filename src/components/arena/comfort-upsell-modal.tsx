@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
-import { COMFORT_COMPARE_IMAGE } from "@/lib/comfort-compare-image";
+import { COMFORT_COMPARE_IMAGES } from "@/lib/comfort-compare-image";
 
 export const COMFORT_CHECKLIST = [
   "Médio/Alto/Ultra/Personalizado em cada emulador",
@@ -14,46 +14,6 @@ export const COMFORT_CHECKLIST = [
   "Atendimento e pedidos de jogo na frente",
 ];
 
-/**
- * Mesma imagem do lado Ultra, desenhada num canvas pequeno e ampliada
- * sem suavização — pixelado/serrilhado, como rodar sem o Comfort.
- */
-function PixelatedImage({ src }: { src: string }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const image = new Image();
-    image.src = src;
-    image.onload = () => {
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.imageSmoothingEnabled = true;
-      ctx.filter = "blur(1.1px) saturate(0.9) contrast(0.97)";
-      const targetRatio = canvas.width / canvas.height;
-      const sourceRatio = image.naturalWidth / image.naturalHeight;
-      let sw = image.naturalWidth;
-      let sh = image.naturalHeight;
-      if (sourceRatio > targetRatio) sw = sh * targetRatio;
-      else sh = sw / targetRatio;
-      const sx = (image.naturalWidth - sw) / 2;
-      const sy = (image.naturalHeight - sh) / 2;
-      ctx.drawImage(image, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-    };
-  }, [src]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      width={320}
-      height={180}
-      aria-hidden="true"
-      className="absolute inset-0 size-full [image-rendering:pixelated]"
-    />
-  );
-}
-
 /** Comparação visual Sem o Comfort × Ultra; divisória travada no meio, não mexe. */
 export function ComfortCompareHeader() {
   return (
@@ -61,10 +21,11 @@ export function ComfortCompareHeader() {
       className="pointer-events-none relative isolate aspect-video overflow-hidden bg-[#100c1d] select-none"
       aria-label="Comparação sem o Comfort e em Ultra"
     >
-      <img src={COMFORT_COMPARE_IMAGE} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
+      <img src={COMFORT_COMPARE_IMAGES.with} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 50% 0 0)" }}>
-        <PixelatedImage src={COMFORT_COMPARE_IMAGE} />
+        <img src={COMFORT_COMPARE_IMAGES.without} alt="" className="absolute inset-0 size-full object-cover object-center" draggable={false} />
       </div>
+      <span className="absolute top-3 left-3 z-20 rounded-lg bg-black/70 px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap text-white/85">Imagem ilustrativa</span>
       <span className="absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
       <span className="absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>
       <div aria-hidden="true" className="absolute inset-y-0 left-1/2 z-10 w-px -translate-x-1/2 bg-white/90 shadow-[0_0_8px_rgb(0_0_0/0.4)]" />

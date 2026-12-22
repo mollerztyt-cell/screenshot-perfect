@@ -7,7 +7,7 @@ export const Route = createFileRoute("/downloads")({
 
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import { ChevronUp, FolderOpen, Inbox, Pause, Play, X } from "lucide-react";
+import { FolderOpen, Inbox, Pause, Play, X } from "lucide-react";
 import { EmptyState } from "@/components/arena/empty-state";
 import {
   DOWNLOAD_COVER,
@@ -34,7 +34,7 @@ function fmtEta(seconds: number) {
 
 function DownloadsPage() {
   const { active, paused, completed, downloadedMb: downloaded, history } = useDownload();
-  const [showAll, setShowAll] = useState(false);
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
 
   const speed = paused || completed ? 0 : history[history.length - 1] ?? 0;
   const pct = (downloaded / DOWNLOAD_TOTAL_MB) * 100;
@@ -132,13 +132,36 @@ function DownloadsPage() {
                 </div>
               </div>
               <div className="flex flex-col gap-2.5">
-                {!completed && (
+                {!completed && !confirmingCancel && (
                 <button
-                  onClick={cancelDownload}
+                  type="button"
+                  onClick={() => setConfirmingCancel(true)}
                   className="inline-flex h-11 w-[168px] items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-4 text-sm font-semibold text-zinc-200 backdrop-blur transition hover:bg-white/5"
                 >
                   <X size={15} /> Cancelar
                 </button>
+                )}
+                {!completed && confirmingCancel && (
+                <div className="w-[168px] rounded-lg border border-red-400/30 bg-black/40 p-2.5 backdrop-blur" role="alertdialog" aria-label="Confirmar cancelamento do download">
+                  <p className="text-xs font-semibold text-zinc-100">Cancelar o download?</p>
+                  <div className="mt-2 flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => { setConfirmingCancel(false); cancelDownload(); }}
+                      className="h-8 flex-1 rounded-md bg-red-500/90 text-xs font-bold text-white transition hover:bg-red-500"
+                    >
+                      Sim, cancelar
+                    </button>
+                    <button
+                      type="button"
+                      autoFocus
+                      onClick={() => setConfirmingCancel(false)}
+                      className="h-8 flex-1 rounded-md bg-white/10 text-xs font-semibold text-zinc-100 transition hover:bg-white/15"
+                    >
+                      Voltar
+                    </button>
+                  </div>
+                </div>
                 )}
                 <button
                   type="button"
@@ -268,42 +291,6 @@ function DownloadsPage() {
           <p className="mt-3 text-sm text-zinc-500">Nada esperando a vez.</p>
         </aside>
       </div>
-
-      {showAll && (
-        <section aria-label="Todos os downloads" className="mx-6 mt-6 rounded-2xl border border-white/5 bg-zinc-950/70 p-5 lg:mx-10">
-          <h2 className="text-sm font-bold text-white">Todos os downloads</h2>
-          <ul className="mt-3 space-y-2 text-sm text-zinc-400">
-            <li className="flex flex-wrap justify-between gap-2">
-              <span className="font-semibold text-zinc-200">{DOWNLOAD_GAME_NAME}</span>
-              <span>{completed ? "instalado" : paused ? "pausado" : `${fmt(pct, 0)}% · ${fmtEta(eta)}`}</span>
-            </li>
-            <li>Nada esperando na fila.</li>
-          </ul>
-        </section>
-      )}
-
-      {/* Barra inferior */}
-      <footer className="relative mt-10 flex items-center justify-between border-t border-white/5 px-6 py-3 text-xs text-zinc-400 lg:px-10">
-        <div
-          className="absolute left-0 top-0 h-[2px] bg-violet-500 transition-[width] duration-1000 ease-linear"
-          style={{ width: `${pct}%` }}
-        />
-        <p>
-          <span className="font-bold text-white">{DOWNLOAD_GAME_NAME}</span>
-          <span className="ml-3">{completed ? "instalado" : paused ? "pausado" : fmtEta(eta)}</span>
-          <span className="ml-3">faltam {fmtSize(DOWNLOAD_TOTAL_MB - downloaded)}</span>
-          <span className="ml-3">{Math.round(speed)} Mbps</span>
-        </p>
-        <button
-          type="button"
-          aria-expanded={showAll}
-          onClick={() => setShowAll((v) => !v)}
-          className="inline-flex items-center gap-1 font-semibold text-zinc-300 hover:text-white"
-        >
-          {showAll ? "Ver menos" : "Ver tudo"}{" "}
-          <ChevronUp size={14} className={showAll ? "rotate-180 transition" : "transition"} />
-        </button>
-      </footer>
     </div>
   );
 }

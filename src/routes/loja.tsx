@@ -13,6 +13,7 @@ import Image from "@/components/arena/image";
 import { ArrowLeft, ArrowRight, Check, ChevronsLeftRight, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 import { grantComfort, useComfort } from "@/lib/comfort";
+import { COMFORT_COMPARE_IMAGES } from "@/lib/comfort-compare-image";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
@@ -332,8 +333,8 @@ function ComfortActivation() {
 
 function ComfortComparison() {
   const [position, setPosition] = useState(50);
-  const original = "/images/gta-original.webp";
-  const remaster = "/images/gta-aprimorado.webp";
+  const original = COMFORT_COMPARE_IMAGES.without;
+  const remaster = COMFORT_COMPARE_IMAGES.with;
   return (
     <section aria-labelledby="comfort-comparison-title" className="mx-auto w-full max-w-[min(1164px,78vw)] space-y-4 max-sm:max-w-full">
       <h2 id="comfort-comparison-title" className="text-2xl font-bold tracking-tight">Arraste e veja a diferença</h2>
@@ -351,6 +352,7 @@ function ComfortComparison() {
             <ChevronsLeftRight className="size-5" />
           </span>
         </div>
+        <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3 z-10 rounded-lg bg-black/70 px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap text-white/85 sm:right-5 sm:bottom-5">Imagem ilustrativa</span>
         <input type="range" min={0} max={100} value={position} onChange={(event) => setPosition(Number(event.target.value))} aria-label="Divisão da comparação entre gráficos originais e aprimorados" aria-valuetext={position + "% da versão original"} className="absolute inset-0 z-20 m-0 size-full cursor-ew-resize opacity-0" />
       </div>
     </section>
