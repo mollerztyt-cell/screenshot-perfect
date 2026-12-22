@@ -987,3 +987,31 @@ a:active {
 @media (prefers-reduced-motion: reduce) {
   .bp-skeleton::after, .bp-title-in, .bp-detail-in { animation: none; }
 }
+
+/* Intro do Big Picture: logo no centro, arco girando, revela a tela. */
+.bp-intro {
+  background: radial-gradient(120% 90% at 50% 38%, #141a2e 0%, #0a0d18 45%, #05060a 100%);
+  transition: opacity 520ms ease;
+}
+.bp-intro-leaving { opacity: 0; pointer-events: none; }
+.bp-intro-logo { animation: bp-intro-logo 1500ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes bp-intro-logo {
+  0% { opacity: 0; transform: scale(0.82); }
+  35% { opacity: 1; transform: scale(1); }
+  85% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+.bp-intro-ring {
+  position: absolute;
+  inset: -22px;
+  border-radius: 9999px;
+  border: 3px solid rgb(255 255 255 / 14%);
+  border-top-color: rgb(167 139 250);
+  border-right-color: rgb(167 139 250 / 55%);
+  animation: bp-intro-spin 900ms linear infinite;
+  filter: drop-shadow(0 0 14px rgb(139 92 246 / 45%));
+}
+@keyframes bp-intro-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .bp-intro-logo, .bp-intro-ring { animation: none; }
+}

@@ -308,6 +308,30 @@ function CoverCard({
   );
 }
 
+let bpAudio: AudioContext | null = null;
+let bpLastTick = 0;
+/** Tick suave de navegação, estilo console. */
+function bpTick() {
+  const now = performance.now();
+  if (now - bpLastTick < 70) return;
+  bpLastTick = now;
+  try {
+    bpAudio ??= new AudioContext();
+    if (bpAudio.state === "suspended") void bpAudio.resume().catch(() => {});
+    const osc = bpAudio.createOscillator();
+    const gain = bpAudio.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.018, bpAudio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, bpAudio.currentTime + 0.07);
+    osc.connect(gain).connect(bpAudio.destination);
+    osc.start();
+    osc.stop(bpAudio.currentTime + 0.08);
+  } catch {
+    // sem áudio, navegação segue muda
+  }
+}
+
 export function BigPicture() {
   const identity = useProfileIdentity();
   const navigate = useNavigate();
@@ -316,6 +340,8 @@ export function BigPicture() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   const [section, setSection] = useState<BpSection>("inicio");
+  // Intro estilo console: logo no centro com arco girando, depois revela.
+  const [intro, setIntro] = useState<"playing" | "leaving" | "done">("playing");
   const [installed, setInstalled] = useState<InstalledGame[]>([]);
   const [catalogFavorites, setCatalogFavorites] = useState<string[]>([]);
   const [focusIndex, setFocusIndex] = useState(0);
@@ -362,6 +388,36 @@ export function BigPicture() {
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const leave = window.setTimeout(() => setIntro("leaving"), reduced ? 150 : 1500);
+    const done = window.setTimeout(() => setIntro("done"), reduced ? 300 : 2050);
+    // Som de entrada suave (dois tons); se o navegador bloquear, silêncio.
+    try {
+      const ctx = new AudioContext();
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
+      gain.connect(ctx.destination);
+      [329.63, 493.88].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        osc.connect(gain);
+        osc.start(ctx.currentTime + i * 0.18);
+        osc.stop(ctx.currentTime + 1.15);
+      });
+      window.setTimeout(() => void ctx.close().catch(() => {}), 1400);
+    } catch {
+      // sem áudio: a intro segue visual
+    }
+    return () => {
+      window.clearTimeout(leave);
+      window.clearTimeout(done);
+    };
+  }, []);
+
   const exit = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
     void navigate({ to: "/" });
@@ -403,7 +459,9 @@ export function BigPicture() {
         const r = el.getBoundingClientRect();
         return { x: r.x, y: r.y, width: r.width, height: r.height };
       });
-      setFocusIndex(spatialNext(rects, current, direction));
+      const next = spatialNext(rects, current, direction);
+      if (next !== current) bpTick();
+      setFocusIndex(next);
     },
     [focusables, focusIndex],
   );
@@ -847,6 +905,29 @@ export function BigPicture() {
     >
       {/* Fundo do Início/detalhe com crossfade entre artes. */}
       <Backdrop src={bgGame ? homeArtFor(bgGame) : undefined} />
+
+      {intro !== "done" && (
+        <button
+          type="button"
+          aria-label="Pular intro"
+          onClick={() => setIntro("done")}
+          className={cn(
+            "bp-intro absolute inset-0 z-50 grid cursor-default place-items-center",
+            intro === "leaving" && "bp-intro-leaving",
+          )}
+        >
+          <span className="bp-intro-logo relative grid place-items-center">
+            <span className="bp-intro-ring" aria-hidden="true" />
+            <Image
+              src="/images/vyron-logo-v.webp"
+              alt="Vyron"
+              width={132}
+              height={132}
+              className="rounded-full"
+            />
+          </span>
+        </button>
+      )}
 
       <div className="relative flex h-full flex-col">
         {/* Topo */}
