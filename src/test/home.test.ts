@@ -29,6 +29,10 @@ describe("banners do Início", () => {
     expect(heroSlides.filter((s) => s.cta).map((s) => s.cta)).toEqual(["Jogar agora", "Conferir"]);
     for (const slide of heroSlides) {
       expect(slide.subtitle.length).toBeGreaterThan(0);
+      // Quebra do título fixada (máx. 2 linhas) e remontando o título:
+      // é o que impede o bloco enorme cobrindo a arte.
+      expect(slide.titleLines.length).toBeLessThanOrEqual(2);
+      expect(slide.titleLines.join(" ")).toBe(slide.title);
       // Enquadramento conferido banner a banner no corte do hero:
       // sem position o object-cover centraliza e come cabeça/logo.
       expect(slide.position).toMatch(/^(\d+% center|center \d+%)$/);

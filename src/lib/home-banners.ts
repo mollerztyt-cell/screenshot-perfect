@@ -1,5 +1,11 @@
 export type HeroSlide = {
   title: string;
+  /**
+   * Quebra do título fixada banner a banner, como no modelo: sem isso
+   * o navegador quebra onde couber e o título vira um bloco enorme
+   * cobrindo a arte (ex.: "Onimusha: Way / of the Sword").
+   */
+  titleLines: string[];
   subtitle: string;
   /** Sem cta = banner só de vitrine, como a maioria dos do modelo. */
   cta?: string;
@@ -24,6 +30,7 @@ export type HeroSlide = {
 export const heroSlides: HeroSlide[] = [
   {
     title: "Grand Theft Auto VI",
+    titleLines: ["Grand Theft", "Auto VI"],
     subtitle: "Em breve no Vyron Launcher!",
     art: () => import("./home-banners/banner-gta-vi"),
     position: "50% center",
@@ -31,6 +38,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: "Phantom Blade Zero",
+    titleLines: ["Phantom", "Blade Zero"],
     subtitle: "Já disponível!",
     art: () => import("./home-banners/banner-phantom-blade-zero"),
     position: "85% center",
@@ -38,6 +46,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: "EA SPORTS FC 27",
+    titleLines: ["EA SPORTS", "FC 27"],
     subtitle: "Já disponível no Stars Pack",
     cta: "Jogar agora",
     art: () => import("./home-banners/banner-fc-27"),
@@ -46,6 +55,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: "Onimusha: Way of the Sword",
+    titleLines: ["Onimusha:", "Way of the Sword"],
     subtitle: "Já disponível no catálogo",
     cta: "Conferir",
     art: () => import("./home-banners/banner-onimusha"),
@@ -54,6 +64,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: "The Legend of Zelda: Ocarina of Time",
+    titleLines: ["The Legend of Zelda:", "Ocarina of Time"],
     subtitle: "Disponível no catálogo",
     art: () => import("./home-banners/banner-zelda-ocarina"),
     position: "38% center",
@@ -61,6 +72,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: "Call of Duty: Modern Warfare 4",
+    titleLines: ["Call of Duty:", "Modern Warfare 4"],
     subtitle: "A guerra evoluiu. O campo de batalha nunca foi tão perigoso.",
     art: () => import("./home-banners/banner-cod-mw4"),
     position: "center 42%",
@@ -68,6 +80,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: "Donkey Kong: Bananza",
+    titleLines: ["Donkey Kong:", "Bananza"],
     subtitle: "Disponível na expansão Stars Pack",
     art: () => import("./home-banners/banner-donkey-kong-bananza"),
     position: "50% center",
@@ -75,6 +88,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: "Gears Of War: E-Day",
+    titleLines: ["Gears Of War:", "E-Day"],
     subtitle:
       "Prepare-se para uma batalha brutal e inesquecível, com muita ação, emoção e o início de uma das maiores histórias dos games. Disponível no pacote Stars Pack",
     art: () => import("./home-banners/banner-gears-e-day"),
@@ -83,6 +97,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: "Modo Mobile",
+    titleLines: ["Modo Mobile"],
     subtitle: "Em Breve",
     art: () => import("./home-banners/banner-modo-mobile"),
     position: "62% center",

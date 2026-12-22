@@ -103,7 +103,7 @@ export function HeroCarousel() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(1,1,2,0.88) 0%, rgba(1,1,2,0.45) 42%, transparent 72%), linear-gradient(180deg, rgba(1,1,2,0.7) 0%, transparent 22%)",
+            "linear-gradient(90deg, rgba(1,1,2,0.82) 0%, rgba(1,1,2,0.38) 34%, transparent 58%), linear-gradient(180deg, rgba(1,1,2,0.55) 0%, transparent 22%)",
         }}
       />
 
@@ -134,17 +134,27 @@ export function HeroCarousel() {
 
       <div
         key={slide.title}
-        className="rise-in absolute inset-y-0 left-0 z-10 flex max-w-[42rem] flex-col justify-center gap-4 px-[clamp(32px,4.5vw,72px)] pt-8 pb-20 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]"
+        className="rise-in absolute inset-y-0 left-0 z-10 flex w-full max-w-[36rem] flex-col justify-center gap-3 px-[clamp(28px,3.5vw,56px)] pt-8 pb-24 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]"
       >
-        <h1 className="text-[clamp(34px,min(4.4vw,7.5vh),72px)] leading-[0.98] font-bold tracking-[-0.035em] text-balance">
-          {slide.title}
+        {/* Título no tamanho do modelo (teto de 48px, não 72px) e com a
+            quebra fixada por banner: bloco estreito à esquerda, sem
+            cobrir o assunto da arte. */}
+        <h1
+          aria-label={slide.title}
+          className="text-[clamp(28px,min(2.6vw,4.8vh),48px)] leading-[1.04] font-bold tracking-[-0.03em]"
+        >
+          {slide.titleLines.map((line) => (
+            <span key={line} aria-hidden="true" className="block">
+              {line}
+            </span>
+          ))}
         </h1>
-        <p className="line-clamp-2 max-w-xl text-lg font-semibold text-pretty">{slide.subtitle}</p>
+        <p className="line-clamp-2 max-w-md text-base font-semibold text-pretty">{slide.subtitle}</p>
         {slide.cta ? (
           <Link
             to={slide.href}
             search={slide.search ?? {}}
-            className="mt-2 flex w-fit items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110"
+            className="mt-1.5 flex w-fit items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110"
           >
             {slide.cta}
             <ArrowRight className="size-4" aria-hidden="true" />
