@@ -24,6 +24,7 @@ import { IdentityAvatar } from "@/components/arena/identity-avatar";
 import { useProfileIdentity } from "@/lib/profile";
 import { DOWNLOAD_TOTAL_MB, useDownload } from "@/lib/download-store";
 import { unlockBigPictureAudio } from "@/lib/big-picture-audio";
+import { preloadBigPictureIntro } from "@/lib/big-picture-intro";
 import { cn } from "@/lib/utils";
 
 type RoutePath =
@@ -107,11 +108,26 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       to={item.href}
       aria-current={active ? "page" : undefined}
       data-pressed={pressed ? "true" : undefined}
+      // Big Picture: pré-carrega a intro (vídeo pesado) já no hover/foco,
+      // sem esperar o clique; com a intro desligada não baixa nada.
+      {...(item.href === "/big-picture" ? { preloadDelay: 0 } : {})}
+      onMouseEnter={() => {
+        if (item.href === "/big-picture") preloadBigPictureIntro();
+      }}
+      onFocus={() => {
+        if (item.href === "/big-picture") preloadBigPictureIntro();
+      }}
+      onPointerDown={() => {
+        if (item.href === "/big-picture") preloadBigPictureIntro();
+      }}
       onClick={() => {
         // Gesto real de abrir o Big Picture: destrava o áudio aqui,
         // sincronamente, pra intro tocar com som (na prévia/iframe o
         // gesto não conta mais quando a intro monta).
-        if (item.href === "/big-picture") unlockBigPictureAudio();
+        if (item.href === "/big-picture") {
+          preloadBigPictureIntro();
+          unlockBigPictureAudio();
+        }
         flashPress();
       }}
       className={cn(

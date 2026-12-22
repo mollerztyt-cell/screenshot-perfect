@@ -34,7 +34,12 @@ import {
   type BpPadAction,
   type BpSection,
 } from "@/lib/big-picture";
-import { bigPictureIntroPoster, bigPictureIntroVideo } from "@/lib/big-picture-intro-video";
+import {
+  loadBigPictureIntro,
+  peekBigPictureIntro,
+  type BigPictureIntroAssets,
+} from "@/lib/big-picture-intro";
+import { getSettings, updateSettings, useSettings } from "@/lib/settings";
 import {
   bigPictureAudioUnlocked,
   getBigPictureAudioContext,
@@ -339,6 +344,7 @@ function bpTick() {
 }
 
 export function BigPicture() {
+  const settings = useSettings();
   const identity = useProfileIdentity();
   const navigate = useNavigate();
   const pads = useGamepads({});
@@ -346,8 +352,15 @@ export function BigPicture() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   const [section, setSection] = useState<BpSection>("inicio");
-  // Intro em vídeo (controle se desenhando -> V do Vyron), depois revela.
-  const [intro, setIntro] = useState<"playing" | "leaving" | "done">("playing");
+  // Intro em vídeo (controle roxo -> VYRON BIG PICTURE), depois revela.
+  // Desligada nas Configurações/menu: entra direto, sem nem baixar o
+  // vídeo (ele é importado sob demanda, pré-carregado no hover do menu).
+  const [intro, setIntro] = useState<"playing" | "leaving" | "done">(() =>
+    getSettings().bigPictureIntro ? "playing" : "done",
+  );
+  const [introAssets, setIntroAssets] = useState<BigPictureIntroAssets | null>(() =>
+    peekBigPictureIntro(),
+  );
   const [installed, setInstalled] = useState<InstalledGame[]>([]);
   const [catalogFavorites, setCatalogFavorites] = useState<string[]>([]);
   const [focusIndex, setFocusIndex] = useState(0);
@@ -544,18 +557,33 @@ export function BigPicture() {
   }, [finishIntro, playIntro, setIntroSound]);
 
   useEffect(() => {
+    if (introRef.current !== "playing") return;
     introMountedAt.current = performance.now();
+    introSafetyTimer.current = window.setTimeout(() => finishIntro(true), 10_000);
+    // Vídeo sob demanda: normalmente já veio do pré-carregamento no
+    // hover do menu lateral; se não, carrega agora e toca ao chegar.
+    if (!introAssets) {
+      let cancelled = false;
+      loadBigPictureIntro()
+        .then((loaded) => {
+          if (!cancelled) setIntroAssets(loaded);
+        })
+        .catch(() => finishIntro(true));
+      return () => {
+        cancelled = true;
+        window.clearTimeout(introSafetyTimer.current);
+      };
+    }
     playIntro();
     // Segurança: se o vídeo travar sem tocar nem dar erro, revela a tela.
     // (Sem pulo por prefers-reduced-motion: a intro é o pedido do usuário
     // e o Windows com animações desligadas ligava isso sem ele saber.)
-    introSafetyTimer.current = window.setTimeout(() => finishIntro(true), 10_000);
     return () => {
       window.clearTimeout(introSafetyTimer.current);
       window.clearTimeout(introDoneTimer.current);
       window.clearInterval(introVolumeTimer.current);
     };
-  }, [finishIntro, playIntro]);
+  }, [finishIntro, playIntro, introAssets]);
 
   const exit = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
@@ -1088,46 +1116,48 @@ export function BigPicture() {
             intro === "leaving" && "bp-intro-leaving",
           )}
         >
-          <video
-            ref={introVideoCallbackRef}
-            src={bigPictureIntroVideo}
-            poster={bigPictureIntroPoster}
-            playsInline
-            preload="auto"
-            onCanPlay={playIntro}
-            onVolumeChange={(event) => {
-              // Estado segue o elemento de verdade: se o navegador
-              // forçou mudo, o aviso de ativar o som aparece.
-              const muted = event.currentTarget.muted;
-              if (introRef.current === "playing" && muted !== introMutedRef.current) {
-                introMutedRef.current = muted;
-                setIntroMuted(muted);
-              }
-            }}
-            onPlaying={() => {
-              introPlayBlocked.current = false;
-              // Segurança conta a partir de quando tocou de verdade.
-              window.clearTimeout(introSafetyTimer.current);
-              introSafetyTimer.current = window.setTimeout(() => finishIntro(true), 9_000);
-            }}
-            onEnded={() => finishIntro(true)}
-            onError={() => {
-              // Saindo/terminado: erro tardio não recarrega o vídeo
-              // (load() voltaria pro poster e piscaria durante o fade).
-              if (introRef.current !== "playing") return;
-              // Um erro transitório não some com a intro: recarrega e
-              // tenta de novo; só desiste no segundo erro.
-              const video = introVideoRef.current;
-              if (video && introErrorRetries.current < 1) {
-                introErrorRetries.current += 1;
-                video.load();
-                playIntro();
-                return;
-              }
-              finishIntro(true);
-            }}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          {introAssets && (
+            <video
+              ref={introVideoCallbackRef}
+              src={introAssets.video}
+              poster={introAssets.poster}
+              playsInline
+              preload="auto"
+              onCanPlay={playIntro}
+              onVolumeChange={(event) => {
+                // Estado segue o elemento de verdade: se o navegador
+                // forçou mudo, o aviso de ativar o som aparece.
+                const muted = event.currentTarget.muted;
+                if (introRef.current === "playing" && muted !== introMutedRef.current) {
+                  introMutedRef.current = muted;
+                  setIntroMuted(muted);
+                }
+              }}
+              onPlaying={() => {
+                introPlayBlocked.current = false;
+                // Segurança conta a partir de quando tocou de verdade.
+                window.clearTimeout(introSafetyTimer.current);
+                introSafetyTimer.current = window.setTimeout(() => finishIntro(true), 9_000);
+              }}
+              onEnded={() => finishIntro(true)}
+              onError={() => {
+                // Saindo/terminado: erro tardio não recarrega o vídeo
+                // (load() voltaria pro poster e piscaria durante o fade).
+                if (introRef.current !== "playing") return;
+                // Um erro transitório não some com a intro: recarrega e
+                // tenta de novo; só desiste no segundo erro.
+                const video = introVideoRef.current;
+                if (video && introErrorRetries.current < 1) {
+                  introErrorRetries.current += 1;
+                  video.load();
+                  playIntro();
+                  return;
+                }
+                finishIntro(true);
+              }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
           {introMuted && intro === "playing" && (
             <div className="absolute bottom-10 left-1/2 flex -translate-x-1/2 animate-pulse items-center gap-2.5 rounded-full bg-violet-600/90 px-5 py-2.5 text-sm font-bold text-white shadow-lg ring-1 ring-white/30 backdrop-blur">
               <VolumeX className="size-5" />
@@ -1697,11 +1727,31 @@ export function BigPicture() {
                   {item.label}
                 </button>
               ))}
+              <button
+                type="button"
+                data-bp
+                aria-pressed={settings.bigPictureIntro}
+                onMouseEnter={hoverTo(4)}
+                onClick={() => updateSettings({ bigPictureIntro: !settings.bigPictureIntro })}
+                className="group flex items-center justify-between gap-3 rounded-lg px-4 py-3.5 text-left text-[15px] font-bold outline-none focus:bg-white focus:text-black"
+              >
+                Intro ao entrar
+                <span
+                  className={cn(
+                    "shrink-0 rounded-full px-2.5 py-1 text-xs font-bold",
+                    settings.bigPictureIntro
+                      ? "bg-violet-500/20 text-violet-200 group-focus:bg-violet-500 group-focus:text-white"
+                      : "bg-black/50 text-white/40 group-focus:bg-black/10 group-focus:text-black/50",
+                  )}
+                >
+                  {settings.bigPictureIntro ? "Ligada" : "Desligada"}
+                </span>
+              </button>
               <div className="my-3 border-t border-white/10" />
               <button
                 type="button"
                 data-bp
-                onMouseEnter={hoverTo(4)}
+                onMouseEnter={hoverTo(5)}
                 onClick={exit}
                 className="rounded-lg px-4 py-3.5 text-left text-[15px] font-bold outline-none focus:bg-white focus:text-black"
               >
@@ -1710,7 +1760,7 @@ export function BigPicture() {
               <button
                 type="button"
                 data-bp
-                onMouseEnter={hoverTo(5)}
+                onMouseEnter={hoverTo(6)}
                 onClick={() => toast("Fechar o launcher é no app Windows; aqui é só fechar a aba.")}
                 className="rounded-lg px-4 py-3.5 text-left text-[15px] font-bold text-red-300 outline-none focus:bg-white focus:text-black"
               >

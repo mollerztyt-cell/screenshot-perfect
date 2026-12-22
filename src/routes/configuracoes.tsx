@@ -5,6 +5,7 @@ import {
   FolderDown,
   HardDrive,
   Info,
+  MonitorPlay,
   MonitorSmartphone,
   Power,
   ShieldCheck,
@@ -14,7 +15,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useComfort } from "@/lib/comfort";
-import { currentUser } from "@/lib/data";
+import { IdentityAvatar } from "@/components/arena/identity-avatar";
+import { useProfileIdentity } from "@/lib/profile";
 import { pageHead } from "@/lib/metadata";
 import {
   updateSettings,
@@ -122,6 +124,7 @@ function WindowsOnlyRow({
 function ConfiguracoesPage() {
   const settings = useSettings();
   const comfort = useComfort();
+  const identity = useProfileIdentity();
   const set = (patch: Partial<VyronSettings>) => updateSettings(patch);
 
   return (
@@ -158,19 +161,24 @@ function ConfiguracoesPage() {
               checked={settings.openLastTab}
               onChange={(next) => set({ openLastTab: next })}
             />
+            <ToggleRow
+              icon={MonitorPlay}
+              title="Intro do Big Picture"
+              description="Vídeo de entrada ao abrir o Big Picture. Desligado entra direto na tela."
+              checked={settings.bigPictureIntro}
+              onChange={(next) => set({ bigPictureIntro: next })}
+            />
           </div>
         </section>
 
         <section className={panel} aria-label="Conta">
           <SectionTitle icon={UserCircle}>Conta</SectionTitle>
           <div className="flex items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#2a3f8f] text-base font-bold">
-              {currentUser.initial}
-            </span>
+            <IdentityAvatar identity={identity} className="size-11 bg-[#2a3f8f] text-base font-bold" />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-bold">
-                {currentUser.name}
-                <span className="font-medium text-muted-foreground">#{currentUser.tag}</span>
+                {identity.name}
+                <span className="font-medium text-muted-foreground">#{identity.tag}</span>
               </span>
               <span className="block text-xs text-muted-foreground">
                 Perfil local — login de verdade vem com as contas.

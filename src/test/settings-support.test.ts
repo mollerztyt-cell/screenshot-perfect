@@ -25,12 +25,22 @@ describe("Configurações (preferências locais)", () => {
       notifications: false,
       interfaceSounds: true,
       openLastTab: true,
+      bigPictureIntro: true,
     });
     expect(getSettings()).toEqual({
       notifications: false,
       interfaceSounds: true,
       openLastTab: true,
+      bigPictureIntro: true,
     });
+  });
+
+  it("intro do Big Picture desliga, persiste e inválido cai no padrão", () => {
+    expect(getSettings().bigPictureIntro).toBe(true);
+    updateSettings({ bigPictureIntro: false });
+    expect(getSettings().bigPictureIntro).toBe(false);
+    window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ bigPictureIntro: "nao" }));
+    expect(getSettings().bigPictureIntro).toBe(true);
   });
 
   it("valor salvo inválido cai no padrão sem quebrar", () => {

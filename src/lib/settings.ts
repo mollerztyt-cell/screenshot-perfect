@@ -21,12 +21,15 @@ export type VyronSettings = {
   interfaceSounds: boolean;
   /** Ao abrir o Vyron, voltar pra última aba usada. */
   openLastTab: boolean;
+  /** Vídeo de entrada ao abrir o Big Picture. Desligado entra direto. */
+  bigPictureIntro: boolean;
 };
 
 export const DEFAULT_SETTINGS: VyronSettings = {
   notifications: true,
   interfaceSounds: true,
   openLastTab: false,
+  bigPictureIntro: true,
 };
 
 function readJson(key: string): unknown {
@@ -64,6 +67,10 @@ export function getSettings(): VyronSettings {
       typeof partial.openLastTab === "boolean"
         ? partial.openLastTab
         : DEFAULT_SETTINGS.openLastTab,
+    bigPictureIntro:
+      typeof partial.bigPictureIntro === "boolean"
+        ? partial.bigPictureIntro
+        : DEFAULT_SETTINGS.bigPictureIntro,
   };
 }
 
