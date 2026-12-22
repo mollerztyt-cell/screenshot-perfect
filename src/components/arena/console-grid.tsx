@@ -617,7 +617,7 @@ function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { tit
     if (notice && !initialGameId) setNoticeOpen(!noticeDismissed());
   }, [notice, initialGameId]);
   const [search, setSearch] = useState("");
-  const [visibleCount, setVisibleCount] = useState(384);
+  const [visibleCount, setVisibleCount] = useState(96);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   // Capa clicada: o foco volta pra ela ao fechar o detalhe.
   const detailReturnRef = useRef<HTMLElement | null>(null);
@@ -790,11 +790,11 @@ function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { tit
           <div ref={scrollRef} onScroll={loadMoreIfNearEnd} data-native-scroll className="relative flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-3 sm:px-14">
             {games.length ? (
               <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 12}px) / ${columns}))), 1fr))` }}>
-                {games.slice(0, visibleCount).map((game) => (
+                {games.slice(0, visibleCount).map((game, index) => (
                   <button type="button" key={game.id} onClick={(event) => { detailReturnRef.current = event.currentTarget; setSelectedGame(game.id); }} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-white/10 shadow-[0_14px_30px_-14px_rgba(0,0,0,.9)] transition hover:-translate-y-0.5 hover:ring-white/45 focus-visible:outline-2 focus-visible:outline-violet-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden rounded-[10px]">
                       <CoverCase title={game.title} console={title} />
-                      <Image src={game.cover} alt="" fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={game.cropTop ? { transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)` } : undefined} className="object-cover transition-[filter] duration-300 group-hover:brightness-110" />
+                      <Image priority={index < 32} src={game.cover} alt="" fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={game.cropTop ? { transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)` } : undefined} className="object-cover transition-[filter] duration-300 group-hover:brightness-110" />
                       {game.showTitle && (
                         <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2.5 pb-2 pt-8 text-[12px] font-semibold leading-tight text-white">{game.title}</span>
                       )}

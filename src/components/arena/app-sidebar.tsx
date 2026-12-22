@@ -328,15 +328,20 @@ function VyronLogo() {
       onFocus={replay}
       className="flex items-center gap-[10px] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      <img
-        key={animated ? play : "estatica"}
-        src={animated ? `/images/vyron-logo-animada.svg?n=${play}` : "/images/vyron-logo.svg"}
-        alt=""
-        width={44}
-        height={44}
-        draggable={false}
-        className="size-11 shrink-0"
-      />
+      <span className="relative size-11 shrink-0">
+        <img src="/images/vyron-logo.svg" alt="" width={44} height={44} draggable={false} className="absolute inset-0 size-11" />
+        {animated && (
+          <img
+            key={play}
+            src={`/images/vyron-logo-animada.svg?n=${play}`}
+            alt=""
+            width={44}
+            height={44}
+            draggable={false}
+            className="absolute inset-0 size-11"
+          />
+        )}
+      </span>
       {/* width/height na proporção do viewBox: sem eles o nome entrava
           com largura 0 e empurrava o layout ao carregar. */}
       <img

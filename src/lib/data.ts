@@ -28,12 +28,18 @@ function wideArtKey(title: string): string {
     .replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 }
 function withWideArt(games: Promise<Game[]>, art: Promise<{ wideArt: Record<string, string> }>): Promise<Game[]> {
-  return Promise.all([games, art.catch(() => ({ wideArt: {} as Record<string, string> }))]).then(([list, { wideArt }]) =>
-    list.map((g) => {
-      if (g.wideArt) return g;
-      const path = wideArt[wideArtKey(g.title)];
-      return path ? { ...g, wideArt: `https://media.rawg.io/media/${path}` } : g;
-    }));
+  // Biblioteca abre assim que o catálogo chega; arte larga anexa depois
+  // nos mesmos objetos (Big Picture lê quando focar).
+  return games.then((list) => {
+    art.then(({ wideArt }) => {
+      for (const g of list) {
+        if (g.wideArt) continue;
+        const path = wideArt[wideArtKey(g.title)];
+        if (path) g.wideArt = `https://media.rawg.io/media/${path}`;
+      }
+    }).catch(() => {});
+    return list;
+  });
 }
 
 export type ConsoleLibraryDef = { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> };
