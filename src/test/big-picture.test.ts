@@ -5,6 +5,8 @@ import {
   axisDirection,
   cycleSection,
   filterSearchGames,
+  homeArtFor,
+  homeRowOffset,
   spatialNext,
   type BpRect,
 } from "@/lib/big-picture";
@@ -79,5 +81,20 @@ describe("Big Picture gamepad", () => {
     expect(axisDirection(-0.9, 0)).toBe("left");
     expect(axisDirection(0, 0.9)).toBe("down");
     expect(axisDirection(0.1, -0.9)).toBe("up");
+  });
+});
+
+describe("Big Picture Início", () => {
+  it("arte larga por jogo instalado, capa como reserva", () => {
+    expect(homeArtFor({ id: "resident-evil-4-ps2", cover: "capa.jpg" })).toContain("image_bio4");
+    expect(homeArtFor({ id: "example-the-warriors-ps2", cover: "capa.jpg" })).toContain("tmdb");
+    expect(homeArtFor({ id: "outro", cover: "capa.jpg" })).toBe("capa.jpg");
+    expect(homeArtFor({ cover: "capa.jpg" })).toBe("capa.jpg");
+  });
+
+  it("fileira desliza mantendo o focado na primeira posição", () => {
+    expect(homeRowOffset(0, 176, 12)).toBe(0);
+    expect(homeRowOffset(1, 176, 12)).toBe(-188);
+    expect(homeRowOffset(3, 176, 12)).toBe(-564);
   });
 });

@@ -116,6 +116,34 @@ export const BP_PAD_BUTTONS: Record<number, BpPadAction> = {
   15: "right",
 };
 
+/**
+ * Arte larga do Início (fundo atrás da fileira "No seu PC"), por jogo
+ * instalado. Sem arte própria, o fundo usa a capa vertical.
+ */
+export const BP_HOME_ART: Record<string, string> = {
+  "resident-evil-4-ps2":
+    "https://the-last-escape.biohazardfrance.net/soluces/img_bio4/og_image/image_bio4.jpg",
+  "example-the-warriors-ps2": "https://image.tmdb.org/t/p/w1280/aS9retBbhh5FKF1wIXgIoP4R8X2.jpg",
+};
+
+export function homeArtFor(game: { id?: string; cover: string }): string {
+  return (game.id ? BP_HOME_ART[game.id] : undefined) ?? game.cover;
+}
+
+/** Minutos jogados dos exemplos do Início, como no modelo de console. */
+export const BP_HOME_PLAYED_MINUTES: Record<string, number> = {
+  "resident-evil-4-ps2": 6,
+  "example-the-warriors-ps2": 3,
+};
+
+/**
+ * A fileira do Início desliza pra esquerda: o jogo focado fica sempre na
+ * primeira posição e os anteriores saem pela borda.
+ */
+export function homeRowOffset(focusIndex: number, cardWidth: number, gap: number): number {
+  return 0 - Math.max(0, focusIndex) * (cardWidth + gap);
+}
+
 /** Analógico esquerdo vira direção quando passa do limiar. */
 export function axisDirection(x: number, y: number): BpDirection | null {
   const threshold = 0.55;

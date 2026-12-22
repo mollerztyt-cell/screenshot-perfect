@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Menu, Play, Search, Star } from "lucide-react";
+import { Menu, Star } from "lucide-react";
 import Image from "@/components/arena/image";
 import { useGamepads } from "@/components/arena/controller/use-gamepads";
 import { consoleLogos } from "@/lib/console-logos";
@@ -24,9 +24,12 @@ import {
   BP_PAD_BUTTONS,
   BP_SECTIONS,
   BP_SECTION_LABELS,
+  BP_HOME_PLAYED_MINUTES,
   axisDirection,
   cycleSection,
   filterSearchGames,
+  homeArtFor,
+  homeRowOffset,
   spatialNext,
   type BpDirection,
   type BpPadAction,
@@ -85,6 +88,7 @@ function CoverCard({
   onSelect,
   onHover,
   large = false,
+  hideTitle = false,
 }: {
   game: BpGame;
   subtitle?: string | undefined;
@@ -94,6 +98,7 @@ function CoverCard({
   onSelect: () => void;
   onHover: () => void;
   large?: boolean;
+  hideTitle?: boolean;
 }) {
   return (
     <button
@@ -129,8 +134,12 @@ function CoverCard({
           </span>
         )}
       </span>
-      <span className="mt-2 block truncate text-sm font-bold text-white">{game.title}</span>
-      {subtitle && <span className="block truncate text-xs text-white/50">{subtitle}</span>}
+      {!hideTitle && (
+        <>
+          <span className="mt-2 block truncate text-sm font-bold text-white">{game.title}</span>
+          {subtitle && <span className="block truncate text-xs text-white/50">{subtitle}</span>}
+        </>
+      )}
     </button>
   );
 }
@@ -209,7 +218,10 @@ export function BigPicture() {
     const el = items[Math.min(focusIndex, items.length - 1)];
     if (!el) return;
     el.focus({ preventScroll: true });
-    el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    // No Início a fileira desliza por transform; rolar a página quebraria isso.
+    if (viewKey !== "inicio") {
+      el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    }
   }, [focusIndex, viewKey, focusables, catalog, results, visibleCount]);
 
   const move = useCallback(
@@ -457,6 +469,16 @@ export function BigPicture() {
     section === "inicio" && !selectedConsole && !results
       ? installed[Math.min(focusIndex, installed.length - 1)]
       : undefined;
+  const detailInstalled = detail?.installedId
+    ? installed.find((g) => g.id === detail.installedId)
+    : undefined;
+  const bgGame = detailInstalled ?? (detail ? undefined : focusedInstalled);
+  const detailLogoKey = detail
+    ? Object.keys(consoleLogos).find(
+        (key) => key === detail.console || consoleLibraries[key]?.title === detail.console,
+      )
+    : undefined;
+  const detailLogo = detailLogoKey ? consoleLogos[detailLogoKey] : undefined;
   const downloadPct = Math.floor((download.downloadedMb / DOWNLOAD_TOTAL_MB) * 100);
   const padConnected = pads.length > 0;
 
@@ -511,16 +533,30 @@ export function BigPicture() {
   );
 
   return (
-    <div ref={rootRef} className="fixed inset-0 overflow-hidden bg-[#0a0a0d] text-white">
-      {/* Fundo do Início: arte do jogo focado, escurecida */}
-      {section === "inicio" && focusedInstalled && (
+    <div ref={rootRef} className="fixed inset-0 overflow-hidden bg-black text-white">
+      {/* Fundo do Início/detalhe: arte larga do jogo focado, ancorada à
+          direita e no topo, sumindo pro preto à esquerda e embaixo. */}
+      {bgGame && (
         <div className="absolute inset-0" aria-hidden="true">
-          <Image
-            src={focusedInstalled.cover}
-            alt=""
-            className="size-full scale-110 object-cover opacity-70 blur-[2px]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0d] via-[#0a0a0d]/35 to-black/60" />
+          <div
+            className="absolute top-0 right-0 h-[68%] w-[78%]"
+            style={{
+              maskImage:
+                "linear-gradient(to right, transparent 0%, black 38%), linear-gradient(to top, transparent 0%, black 45%)",
+              maskComposite: "intersect",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent 0%, black 38%), linear-gradient(to top, transparent 0%, black 45%)",
+              WebkitMaskComposite: "source-in",
+            }}
+          >
+            <Image
+              key={bgGame.id}
+              src={homeArtFor(bgGame)}
+              alt=""
+              className="size-full object-cover object-[center_top]"
+            />
+          </div>
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/70 to-transparent" />
         </div>
       )}
 
@@ -559,7 +595,7 @@ export function BigPicture() {
               onClick={() => handleAction("search")}
               className="flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white"
             >
-              <Search className="size-4" aria-hidden="true" /> Buscar
+              Buscar
               <span className="flex size-5 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-black">Y</span>
             </button>
             <span className="text-[15px] font-bold tabular-nums">{clock}</span>
@@ -576,7 +612,7 @@ export function BigPicture() {
         </header>
 
         {/* Conteúdo */}
-        <main data-bp-main="true" className="min-h-0 flex-1 overflow-y-auto px-10 pt-8 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <main data-bp-main="true" className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-10 pt-8 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {results ? (
             <>
               <h1 className="text-4xl font-extrabold tracking-tight">Resultados</h1>
@@ -627,31 +663,44 @@ export function BigPicture() {
               </div>
             </>
           ) : section === "inicio" ? (
-            <div className="flex h-full flex-col justify-end pb-2">
+            <div className="-mx-10 flex h-full flex-col justify-end px-10 pb-2">
               <h1 className="text-[15px] font-bold text-white/90">No seu PC</h1>
               {installed.length > 0 ? (
                 <>
-                  <div className="mt-3 flex gap-4">
-                    {installed.map((game, index) => (
-                      <div key={game.id} className="w-36 shrink-0 xl:w-44">
-                        <CoverCard
-                          game={installedAsBp(game)}
-                          favorite={game.favorite}
-                          favId={game.id}
-                          onHover={hoverTo(index)}
-                          onSelect={() => setDetail(installedAsBp(game))}
-                          large
-                        />
-                      </div>
-                    ))}
+                  <div className="mt-3 overflow-visible">
+                    <div
+                      className="flex gap-3 transition-transform duration-300 ease-out"
+                      style={{
+                        transform: `translateX(${homeRowOffset(Math.min(focusIndex, installed.length - 1), 176, 12)}px)`,
+                      }}
+                    >
+                      {installed.map((game, index) => (
+                        <div key={game.id} className="w-44 shrink-0">
+                          <CoverCard
+                            game={installedAsBp(game)}
+                            favorite={game.favorite}
+                            favId={game.id}
+                            onHover={hoverTo(index)}
+                            onSelect={() => setDetail(installedAsBp(game))}
+                            large
+                            hideTitle
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
                   {focusedInstalled && (
-                    <div className="mt-4">
-                      <p className="text-xl font-extrabold">{focusedInstalled.title}</p>
-                      <p className="mt-0.5 text-sm text-white/60">
+                    <div className="mt-5">
+                      <p className="text-[22px] leading-tight font-extrabold">
+                        {focusedInstalled.title}
+                      </p>
+                      <p className="mt-1 text-sm text-white/60">
                         {focusedInstalled.console}
                         {relativePlayed(focusedInstalled.lastPlayedAt)
                           ? ` · Jogado ${relativePlayed(focusedInstalled.lastPlayedAt)}`
+                          : ""}
+                        {BP_HOME_PLAYED_MINUTES[focusedInstalled.id]
+                          ? ` · ${BP_HOME_PLAYED_MINUTES[focusedInstalled.id]} min`
                           : ""}
                       </p>
                     </div>
@@ -795,11 +844,12 @@ export function BigPicture() {
             ) : (
               <>
                 <Prompt button="A" label="Selecionar" />
-                {(section === "inicio" || section === "biblioteca" || selectedConsole || results) && (
-                  <Prompt button="X" label="Favoritar" />
-                )}
+                {!detail &&
+                  (section === "inicio" || section === "biblioteca" || selectedConsole || results) && (
+                    <Prompt button="X" label="Favoritar" />
+                  )}
                 <Prompt button="Y" label="Buscar" />
-                {(section !== "inicio" || selectedConsole || results) && (
+                {(detail || section !== "inicio" || selectedConsole || results) && (
                   <Prompt button="B" label="Voltar" />
                 )}
                 <Prompt
@@ -871,20 +921,36 @@ export function BigPicture() {
 
       {/* Detalhe do jogo */}
       {detail && (
-        <div data-bp-overlay="true" className="absolute inset-0 z-20 flex items-center bg-black/80 backdrop-blur-sm">
-          <div className="mx-auto flex w-[min(880px,calc(100vw-5rem))] items-center gap-10">
-            <Image src={detail.cover} alt="" className="w-64 shrink-0 rounded-2xl" />
+        <div data-bp-overlay="true" className="absolute inset-0 z-20 flex items-center">
+          <div className="mx-auto flex w-[min(980px,calc(100vw-5rem))] items-center gap-12">
+            <Image src={detail.cover} alt="" className="w-60 shrink-0 rounded-lg shadow-2xl" />
             <div className="min-w-0">
-              <p className="text-sm font-bold tracking-wide text-white/50 uppercase">{detail.console}</p>
-              <h2 className="mt-2 text-4xl font-extrabold tracking-tight">{detail.title}</h2>
-              <p className="mt-3 text-[15px] text-white/60">
-                {detail.installedId
-                  ? "Instalado neste PC."
+              {detailLogo ? (
+                <Image src={detailLogo.src} alt={detail.console} className="h-7 object-contain" />
+              ) : (
+                <p className="text-sm font-bold tracking-wide text-white/50 uppercase">
+                  {detail.console}
+                </p>
+              )}
+              <h2 className="mt-3 text-5xl leading-[1.05] font-extrabold tracking-tight">
+                {detail.title}
+              </h2>
+              <p className="mt-4 text-[15px] text-white/70">
+                {detailInstalled
+                  ? `Instalado neste PC${
+                      BP_HOME_PLAYED_MINUTES[detailInstalled.id]
+                        ? ` · ${BP_HOME_PLAYED_MINUTES[detailInstalled.id]} min jogados`
+                        : ""
+                    }${
+                      relativePlayed(detailInstalled.lastPlayedAt)
+                        ? ` · Última vez ${relativePlayed(detailInstalled.lastPlayedAt)}`
+                        : ""
+                    }`
                   : detail.badge
                     ? `Disponível no catálogo · ${detail.badge}`
                     : "Disponível no catálogo."}
               </p>
-              <div className="mt-8 flex flex-col items-start gap-2.5">
+              <div className="mt-8 flex items-center gap-3">
                 <button
                   type="button"
                   data-bp
@@ -896,9 +962,8 @@ export function BigPicture() {
                         : "O download acontece no app Windows; nesta versão web é só o catálogo.",
                     )
                   }
-                  className="flex w-72 items-center gap-3 rounded-lg bg-white px-5 py-3.5 text-[15px] font-bold text-black outline-none focus:ring-2 focus:ring-violet-400"
+                  className="rounded-md bg-white px-7 py-3 text-[15px] font-bold text-black outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
                 >
-                  <Play className="size-5 fill-black" aria-hidden="true" />
                   {detail.installedId ? "Jogar" : "Baixar"}
                 </button>
                 <button
@@ -908,18 +973,9 @@ export function BigPicture() {
                   data-fav-key={detail.installedId ? undefined : `${detail.console}|${detail.title}`}
                   onMouseEnter={hoverTo(1)}
                   onClick={favoriteFocused}
-                  className="flex w-72 items-center gap-3 rounded-lg bg-white/10 px-5 py-3.5 text-[15px] font-bold outline-none focus:bg-white focus:text-black"
+                  className="rounded-md bg-white/15 px-7 py-3 text-[15px] font-bold outline-none backdrop-blur focus:bg-white focus:text-black"
                 >
-                  <Star className="size-5" aria-hidden="true" /> Favoritar
-                </button>
-                <button
-                  type="button"
-                  data-bp
-                  onMouseEnter={hoverTo(2)}
-                  onClick={() => setDetail(null)}
-                  className="flex w-72 items-center gap-3 rounded-lg bg-white/10 px-5 py-3.5 text-[15px] font-bold outline-none focus:bg-white focus:text-black"
-                >
-                  Voltar
+                  Favoritar
                 </button>
               </div>
             </div>
