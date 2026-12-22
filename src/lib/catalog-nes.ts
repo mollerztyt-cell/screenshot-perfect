@@ -7,7 +7,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Super Mario Bros.: The Lost Levels", "https://images.igdb.com/igdb/image/upload/t_cover_big/co67ht.jpg", false],
 ["Mario Golf (1984)", "https://images.launchbox-app.com/r2_9ae4763a-f713-4135-98d6-e6d5da73d876.png", false],
 ["Dr. Mario", "https://images.igdb.com/igdb/image/upload/t_cover_big/cobnx1.png", false],
-["The Legend of Zelda", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20%28USA%29%20%28Collector%27s%20Edition%29.png", false],
+["The Legend of Zelda", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20%28USA%29.png", false],
 ["BS The Legend of Zelda", "https://images.igdb.com/igdb/image/upload/t_cover_big/co2v04.png", false],
 ["Zelda II: The Adventure of Link", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Zelda%20II%20-%20The%20Adventure%20of%20Link%20%28USA%29%20%28Collector%27s%20Edition%29.png", false],
 ["Kirby's Adventure", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Kirby%27s%20Adventure%20%28USA%29%20%28Rev%201%29.png", false],

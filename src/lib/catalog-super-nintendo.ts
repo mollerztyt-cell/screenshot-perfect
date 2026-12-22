@@ -166,7 +166,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["X-Men: Mutant Apocalypse", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/X-Men%20-%20Mutant%20Apocalypse%20%28USA%29.png", false],
 ["Top Gear", "https://images.igdb.com/igdb/image/upload/t_cover_big/co63nv.jpg", false],
 ["Lufia II: Rise of the Sinistrals", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Lufia%20II%20-%20Rise%20of%20the%20Sinistrals%20%28USA%29.png", false],
-["Street Fighter II Turbo: Hyper Fighting", "https://images.launchbox-app.com/dee58976-fe93-470b-a026-e40f808d6d3b.png", false],
+["Street Fighter II Turbo: Hyper Fighting", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Street%20Fighter%20II%20Turbo%20%28USA%29.png", false],
 ["ActRaiser (1990)", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/ActRaiser%20%28USA%29.png", false],
 ["ALIEN³", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Alien%203%20%28USA%29.png", false],
 ["Shin Megami Tensei II", "https://retrocollection.s3.fr-par.scw.cloud/media-pool/f1cdf8cad9a1e8ae10470cd6e90e3db0a60fabbd.png", false],
