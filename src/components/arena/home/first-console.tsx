@@ -26,7 +26,6 @@ export function FirstConsolePicker({
 }) {
   const [choosing, setChoosing] = useState<string | null>(null);
   const [allOpen, setAllOpen] = useState(false);
-  const [query, setQuery] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const timerRef = useRef<number | null>(null);
 
@@ -48,22 +47,6 @@ export function FirstConsolePicker({
     setChoosing(name);
     timerRef.current = window.setTimeout(() => onChoose(name), 280);
   };
-
-  const filtered = useMemo(() => {
-    const q = query
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .toLowerCase()
-      .trim();
-    if (!q) return consoles;
-    return consoles.filter((c) =>
-      c.name
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .toLowerCase()
-        .includes(q),
-    );
-  }, [query]);
 
   return (
     <section
@@ -159,7 +142,49 @@ export function FirstConsolePicker({
         })}
       </div>
 
-      <Dialog.Root open={allOpen} onOpenChange={setAllOpen}>
+      <ConsolePickerDialog
+        open={allOpen}
+        onOpenChange={setAllOpen}
+        onChoose={(name) => choose(name, false)}
+      />
+    </section>
+  );
+}
+
+/**
+ * Janela "Foi outro": lista completa de consoles com busca. É a mesma
+ * janela do cartão "Qual foi seu primeiro console?" e do selo
+ * "Começou no <console>" do perfil, pra trocar ali mesmo.
+ */
+export function ConsolePickerDialog({
+  open,
+  onOpenChange,
+  onChoose,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onChoose: (consoleName: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+
+  const filtered = useMemo(() => {
+    const q = query
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+    if (!q) return consoles;
+    return consoles.filter((c) =>
+      c.name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .includes(q),
+    );
+  }, [query]);
+
+  return (
+      <Dialog.Root open={open} onOpenChange={onOpenChange}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0" />
           <Dialog.Content className="fixed left-1/2 top-1/2 z-[81] flex max-h-[calc(100dvh-32px)] w-[min(760px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#0d0b14] text-white shadow-2xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
@@ -205,8 +230,8 @@ export function FirstConsolePicker({
                         key={consoleOption.name}
                         type="button"
                         onClick={() => {
-                          setAllOpen(false);
-                          choose(consoleOption.name, false);
+                          onOpenChange(false);
+                          onChoose(consoleOption.name);
                         }}
                         aria-label={`Meu primeiro console foi ${consoleOption.name}`}
                         className="flex h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 transition-colors duration-200 hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -232,6 +257,5 @@ export function FirstConsolePicker({
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-    </section>
   );
 }

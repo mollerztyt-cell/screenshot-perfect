@@ -98,9 +98,11 @@ describe("continuar e recentes do Início", () => {
 
 describe("nostalgia do Início", () => {
   test("selo do console do coração", () => {
-    expect(sinceConsoleLabel("PS2")).toBe("Desde o PS2");
-    expect(sinceConsoleLabel("SWITCH 2")).toBe("Desde o Switch 2");
-    expect(sinceConsoleLabel("SUPER NINTENDO")).toBe("Desde o Super Nintendo");
+    expect(sinceConsoleLabel("PS2")).toBe("Começou no PS2");
+    expect(sinceConsoleLabel("PS5")).toBe("Começou no PS5");
+    expect(sinceConsoleLabel("PlayStation 5")).toBe("Começou no PS5");
+    expect(sinceConsoleLabel("SWITCH 2")).toBe("Começou no Switch 2");
+    expect(sinceConsoleLabel("SUPER NINTENDO")).toBe("Começou no Super Nintendo");
     expect(displayConsoleName("GAME BOY ADVANCE")).toBe("Game Boy Advance");
     expect(displayConsoleName("XBOX 360")).toBe("Xbox 360");
     expect(displayConsoleName("NES")).toBe("NES");

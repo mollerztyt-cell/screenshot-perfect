@@ -73,9 +73,9 @@ export function displayConsoleName(consoleName: string): string {
     .join(" ");
 }
 
-/** Selo de nostalgia ao lado do nome: "Desde o Switch 2". */
+/** Selo de nostalgia junto ao nome: "Começou no PS5". */
 export function sinceConsoleLabel(consoleName: string): string {
-  return `Desde o ${displayConsoleName(consoleName)}`;
+  return `Começou no ${shortConsoleName(consoleName)}`;
 }
 
 export type SaveMediaKind = "disco" | "cartucho";

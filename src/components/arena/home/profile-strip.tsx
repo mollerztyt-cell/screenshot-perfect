@@ -4,7 +4,8 @@ import { Play } from "lucide-react";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
 import { IdentityAvatar } from "@/components/arena/identity-avatar";
-import { greetingForDate, useProfileIdentity } from "@/lib/profile";
+import { ConsolePickerDialog } from "@/components/arena/home/first-console";
+import { greetingForDate, saveProfileConsole, useProfileIdentity } from "@/lib/profile";
 import { consoles } from "@/lib/data";
 import { loadInstalledGames, saveInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import {
@@ -17,13 +18,15 @@ import {
 
 /**
  * Faixa do perfil sobre o banner: avatar grande com selos, saudação pelo
- * horário, nome#tag e, ao lado, o cartão do save (lado direito livre
- * pra arte do banner).
+ * horário, nome (sem #tag aqui; ele fica na barra lateral, no Perfil e
+ * em Amigos), selo "Começou no <console>" embaixo do nome e, ao lado, o
+ * cartão do save (lado direito livre pra arte do banner).
  */
 export function ProfileStrip() {
   const identity = useProfileIdentity();
   const [now, setNow] = useState(() => new Date());
   const [games, setGames] = useState<InstalledGame[]>([]);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const heartColor = identity.console
     ? (consoles.find((c) => c.name === identity.console)?.color ?? "#8b5cf6")
     : null;
@@ -59,27 +62,29 @@ export function ProfileStrip() {
         </Link>
         <div className="min-w-0">
           <p className="text-sm font-semibold text-muted-foreground">{greetingForDate(now)}</p>
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-5xl font-extrabold tracking-[-0.045em] lg:text-6xl">
-            <span className="whitespace-nowrap">
-              {identity.name}
-              <span className="text-[0.36em] font-semibold tracking-normal text-primary">
-                #{identity.tag}
-              </span>
-            </span>
-            {identity.console ? (
-              <span
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/35 px-3 py-1 text-xs font-bold tracking-normal text-white/90 backdrop-blur-sm"
-                title="Console do coração"
-              >
-                <span
-                  aria-hidden="true"
-                  className="size-2 rounded-full"
-                  style={{ backgroundColor: heartColor ?? "#8b5cf6" }}
-                />
-                {sinceConsoleLabel(identity.console)}
-              </span>
-            ) : null}
+          <p className="whitespace-nowrap text-5xl font-extrabold tracking-[-0.045em] lg:text-6xl">
+            {identity.name}
           </p>
+          {identity.console ? (
+            <button
+              type="button"
+              onClick={() => setPickerOpen(true)}
+              aria-label="Trocar meu primeiro console"
+              className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/35 px-3 py-1 text-xs font-bold tracking-normal text-white/90 backdrop-blur-sm transition-colors duration-200 hover:border-primary/70 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+            >
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full"
+                style={{ backgroundColor: heartColor ?? "#8b5cf6" }}
+              />
+              {sinceConsoleLabel(identity.console)}
+            </button>
+          ) : null}
+          <ConsolePickerDialog
+            open={pickerOpen}
+            onOpenChange={setPickerOpen}
+            onChoose={saveProfileConsole}
+          />
         </div>
       </div>
 
