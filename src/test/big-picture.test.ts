@@ -3,6 +3,7 @@ import {
   BP_KEYBOARD_ROWS,
   BP_PAD_BUTTONS,
   axisDirection,
+  bpPadState,
   cycleSection,
   filterSearchGames,
   homeArtFor,
@@ -94,6 +95,62 @@ describe("Big Picture gamepad", () => {
     expect(BP_PAD_BUTTONS[4]).toBe("prevSection");
     expect(BP_PAD_BUTTONS[5]).toBe("nextSection");
     expect(BP_PAD_BUTTONS[9]).toBe("menu");
+  });
+
+  const pad = (
+    down: number[],
+    extra: Partial<Parameters<typeof bpPadState>[0]> = {},
+  ): Parameters<typeof bpPadState>[0] => ({
+    id: "Xbox 360 Controller (XInput STANDARD GAMEPAD)",
+    mapping: "standard",
+    buttons: Array.from({ length: 18 }, (_, i) => ({
+      pressed: down.includes(i),
+      value: down.includes(i) ? 1 : 0,
+    })),
+    axes: [0, 0, 0, 0],
+    ...extra,
+  });
+
+  it("standard: A seleciona, direcional vira direção, Home abre menu", () => {
+    expect(bpPadState(pad([0])).actions).toEqual(new Set(["select"]));
+    expect(bpPadState(pad([15])).direction).toBe("right");
+    expect(bpPadState(pad([16])).actions).toEqual(new Set(["menu"]));
+    expect(bpPadState(pad([8])).actions).toEqual(new Set(["back"]));
+  });
+
+  it("PlayStation sem standard (Firefox/Safari): ✕ é o botão 1", () => {
+    const ps = (down: number[], axes = [0, 0, 0, -1, -1, 0]) =>
+      pad(down, { id: "054c-09cc-Wireless Controller", mapping: "", axes });
+    expect(bpPadState(ps([1])).actions).toEqual(new Set(["select"]));
+    expect(bpPadState(ps([2])).actions).toEqual(new Set(["back"]));
+    expect(bpPadState(ps([0])).actions).toEqual(new Set(["favorite"]));
+    expect(bpPadState(ps([9])).actions).toEqual(new Set(["menu"]));
+    expect(bpPadState(ps([])).direction).toBeNull(); // gatilhos em -1 não andam
+    expect(bpPadState(ps([], [0, 0, 0.9, -1, -1, 0])).direction).toBe("right");
+  });
+
+  it("Xbox sem standard e genérico com direcional em eixo", () => {
+    const xbox = pad([7], { id: "045e-028e-Xbox 360 Controller", mapping: "" });
+    expect(bpPadState(xbox).actions).toEqual(new Set(["menu"]));
+    const generic = pad([], { id: "USB Gamepad", mapping: "", axes: [0, 0, 0, 0, 0, 0, 1, 0] });
+    expect(bpPadState(generic).direction).toBe("right");
+    const hat = pad([], {
+      id: "USB Gamepad",
+      mapping: "",
+      axes: [0, 0, 0, 0, 0, 0, 0, 0, 0, -1],
+    });
+    expect(bpPadState(hat).direction).toBe("up");
+  });
+
+  it("botão conta pelo valor mesmo sem pressed; analógico direito anda", () => {
+    const analog = pad([], { axes: [0, 0, -0.9, 0] });
+    expect(bpPadState(analog).direction).toBe("left");
+    const byValue = pad([]);
+    (byValue.buttons as { pressed: boolean; value: number }[])[0] = {
+      pressed: false,
+      value: 0.8,
+    };
+    expect(bpPadState(byValue).actions).toEqual(new Set(["select"]));
   });
 
   it("analógico só vira direção depois do limiar", () => {

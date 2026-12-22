@@ -113,12 +113,137 @@ export const BP_PAD_BUTTONS: Record<number, BpPadAction> = {
   3: "search", // Y / △
   4: "prevSection", // LB / L1
   5: "nextSection", // RB / R1
+  8: "back", // View / Share / Create
   9: "menu", // Start / Options
   12: "up",
   13: "down",
   14: "left",
   15: "right",
+  16: "menu", // Home / PS / Xbox
 };
+
+/**
+ * Nem todo navegador entrega Xbox/PS4/PS5 no "standard mapping": no
+ * Firefox/Safari e em vários controles genéricos/Bluetooth os índices
+ * mudam (no PlayStation o ✕ vira o botão 1, o direcional vira eixo…).
+ * Sem traduzir isso, o controle "não pega" pra quem não usa Chrome.
+ */
+const BP_PAD_BUTTONS_PLAYSTATION: Record<number, BpPadAction> = {
+  0: "favorite", // □
+  1: "select", // ✕
+  2: "back", // ○
+  3: "search", // △
+  4: "prevSection", // L1
+  5: "nextSection", // R1
+  8: "back", // Share / Create
+  9: "menu", // Options
+  12: "menu", // PS
+  14: "up",
+  15: "right",
+  16: "down",
+  17: "left",
+};
+
+const BP_PAD_BUTTONS_XBOX: Record<number, BpPadAction> = {
+  0: "select", // A
+  1: "back", // B
+  2: "favorite", // X
+  3: "search", // Y
+  4: "prevSection", // LB
+  5: "nextSection", // RB
+  6: "back", // View
+  7: "menu", // Menu
+  10: "up",
+  11: "right",
+  12: "down",
+  13: "left",
+};
+
+export type BpPadSnapshot = {
+  id?: string;
+  mapping?: string;
+  buttons: readonly { pressed: boolean; value: number }[];
+  axes: readonly number[];
+};
+
+function bpPadButtonMap(pad: BpPadSnapshot): Record<number, BpPadAction> {
+  if (pad.mapping === "standard") return BP_PAD_BUTTONS;
+  const id = (pad.id ?? "").toLowerCase();
+  if (
+    id.includes("054c") ||
+    id.includes("dualsense") ||
+    id.includes("dualshock") ||
+    id.includes("playstation") ||
+    id.includes("wireless controller")
+  ) {
+    return BP_PAD_BUTTONS_PLAYSTATION;
+  }
+  if (id.includes("045e") || id.includes("xbox") || id.includes("xinput")) {
+    return BP_PAD_BUTTONS_XBOX;
+  }
+  return BP_PAD_BUTTONS;
+}
+
+/** Direcional em eixo (hat switch) de controle genérico: valores discretos. */
+export function hatDirection(value: number): BpDirection | null {
+  const steps: [number, BpDirection][] = [
+    [-1, "up"],
+    [-0.714, "up"],
+    [-0.429, "right"],
+    [-0.143, "right"],
+    [0.143, "down"],
+    [0.429, "down"],
+    [0.714, "left"],
+    [1, "left"],
+  ];
+  for (const [step, direction] of steps) {
+    if (Math.abs(value - step) < 0.05) return direction;
+  }
+  return null;
+}
+
+export type BpPadState = {
+  /** Ações seguradas neste instante (sem direção: ela vai em `direction`). */
+  actions: Set<BpPadAction>;
+  direction: BpDirection | null;
+};
+
+/**
+ * Lê um controle qualquer (Xbox/PS4/PS5/genérico, standard ou não) e
+ * devolve ações + direção. Botão conta pelo valor também: gatilho e
+ * botão analógico de alguns controles não marcam `pressed`.
+ */
+export function bpPadState(pad: BpPadSnapshot): BpPadState {
+  const map = bpPadButtonMap(pad);
+  const actions = new Set<BpPadAction>();
+  let direction: BpDirection | null = null;
+  pad.buttons.forEach((button, index) => {
+    if (!button.pressed && button.value < 0.5) return;
+    const action = map[index];
+    if (!action) return;
+    if (action === "up" || action === "down" || action === "left" || action === "right") {
+      direction ??= action;
+    } else {
+      actions.add(action);
+    }
+  });
+  if (!direction) {
+    const axes = pad.axes;
+    // Analógico esquerdo, depois o direito (no PlayStation sem standard
+    // o direito fica nos eixos 2 e 5, com os gatilhos em 3 e 4).
+    const playstation = map === BP_PAD_BUTTONS_PLAYSTATION;
+    direction =
+      axisDirection(axes[0] ?? 0, axes[1] ?? 0) ??
+      axisDirection(axes[2] ?? 0, axes[playstation ? 5 : 3] ?? 0);
+  }
+  if (!direction && pad.mapping !== "standard") {
+    // Direcional como eixo em controle genérico (eixos 6/7) ou hat (9).
+    direction =
+      axisDirection(pad.axes[6] ?? 0, pad.axes[7] ?? 0) ??
+      (pad.axes.length >= 10 ? hatDirection(pad.axes[9] ?? 1.286) : null);
+  }
+  return { actions, direction };
+}
 
 /**
  * Arte larga do Início (fundo atrás da fileira "No seu PC"), por jogo
@@ -150,7 +275,7 @@ export function homeRowOffset(focusIndex: number, cardWidth: number, gap: number
 
 /** Analógico esquerdo vira direção quando passa do limiar. */
 export function axisDirection(x: number, y: number): BpDirection | null {
-  const threshold = 0.55;
+  const threshold = 0.45;
   if (Math.abs(x) < threshold && Math.abs(y) < threshold) return null;
   if (Math.abs(x) >= Math.abs(y)) return x > 0 ? "right" : "left";
   return y > 0 ? "down" : "up";

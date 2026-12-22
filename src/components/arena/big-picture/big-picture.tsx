@@ -20,11 +20,10 @@ import {
 } from "@/lib/download-store";
 import {
   BP_KEYBOARD_ROWS,
-  BP_PAD_BUTTONS,
   BP_SECTIONS,
   BP_SECTION_LABELS,
   BP_HOME_PLAYED_MINUTES,
-  axisDirection,
+  bpPadState,
   cycleSection,
   filterSearchGames,
   homeArtFor,
@@ -357,6 +356,9 @@ export function BigPicture() {
     // Tela cheia de verdade quando o navegador permite (clique no menu
     // lateral conta como gesto); sem permissão, fica em tela cheia da página.
     document.documentElement.requestFullscreen?.().catch(() => {});
+    // Foco na tela desde a entrada: sem foco, o navegador não entrega o
+    // controle (nem o teclado) pra página.
+    rootRef.current?.focus({ preventScroll: true });
     return () => window.clearInterval(timer);
   }, []);
 
@@ -595,49 +597,73 @@ export function BigPicture() {
   }, [searchOpen]);
 
   // Controle (Gamepad API): borda de subida + repetição no analógico/direcional.
+  // Lê TODOS os controles conectados (o primeiro pode ser um virtual parado,
+  // ex. DS4Windows, e o de verdade ser o segundo), aceita mapeamento fora do
+  // standard (Firefox/Safari/genérico) e não depende só do rAF, que pausa
+  // quando a janela perde o foco — o intervalo mantém a leitura viva.
   useEffect(() => {
     let frame = 0;
-    let pressed = new Set<number>();
+    let lastPollAt = 0;
+    const pressedByPad = new Map<number, Set<BpPadAction>>();
     let lastDirection: BpDirection | null = null;
     let lastMoveAt = 0;
     const poll = () => {
-      const pad = Array.from(navigator.getGamepads?.() ?? []).find((p) => p?.connected);
-      if (pad) {
-        const now = performance.now();
-        const down = new Set<number>();
-        pad.buttons.forEach((button, index) => {
-          if (button.pressed) down.add(index);
+      const now = performance.now();
+      if (now - lastPollAt < 8) return;
+      lastPollAt = now;
+      let direction: BpDirection | null = null;
+      const seen = new Set<number>();
+      for (const pad of navigator.getGamepads?.() ?? []) {
+        if (!pad?.connected) continue;
+        seen.add(pad.index);
+        const state = bpPadState(pad);
+        const pressed = pressedByPad.get(pad.index) ?? new Set<BpPadAction>();
+        state.actions.forEach((action) => {
+          if (!pressed.has(action)) actionRef.current(action);
         });
-        down.forEach((index) => {
-          if (pressed.has(index)) return;
-          const action = BP_PAD_BUTTONS[index];
-          if (action) actionRef.current(action);
-        });
-        // Repetição ao segurar direcional/analógico.
-        const dpad: BpDirection | null = down.has(12)
-          ? "up"
-          : down.has(13)
-            ? "down"
-            : down.has(14)
-              ? "left"
-              : down.has(15)
-                ? "right"
-                : null;
-        const direction = dpad ?? axisDirection(pad.axes[0] ?? 0, pad.axes[1] ?? 0);
-        if (direction && direction === lastDirection && now - lastMoveAt > 220) {
-          actionRef.current(direction);
-          lastMoveAt = now;
-        } else if (direction && direction !== lastDirection) {
-          if (!dpad) actionRef.current(direction);
-          lastMoveAt = now;
-        }
-        lastDirection = direction;
-        pressed = down;
+        pressedByPad.set(pad.index, state.actions);
+        direction ??= state.direction;
       }
-      frame = requestAnimationFrame(poll);
+      for (const index of pressedByPad.keys()) {
+        if (!seen.has(index)) pressedByPad.delete(index);
+      }
+      // Direção: anda na hora ao apertar/mudar e repete segurando.
+      if (direction && direction !== lastDirection) {
+        actionRef.current(direction);
+        lastMoveAt = now;
+      } else if (direction && now - lastMoveAt > 220) {
+        actionRef.current(direction);
+        lastMoveAt = now;
+      }
+      lastDirection = direction;
     };
-    frame = requestAnimationFrame(poll);
-    return () => cancelAnimationFrame(frame);
+    const loop = () => {
+      poll();
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
+    const timer = window.setInterval(poll, 16);
+    // O navegador só expõe o controle depois de um botão apertado com a
+    // página em foco; ao conectar, traz o foco pra cá e já lê na hora —
+    // o botão que conectou também conta como ação.
+    const onConnect = (event: GamepadEvent) => {
+      pressedByPad.delete(event.gamepad.index);
+      rootRef.current?.focus({ preventScroll: true });
+      lastPollAt = 0;
+      poll();
+    };
+    const onFocus = () => {
+      lastPollAt = 0;
+      poll();
+    };
+    window.addEventListener("gamepadconnected", onConnect);
+    window.addEventListener("focus", onFocus);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearInterval(timer);
+      window.removeEventListener("gamepadconnected", onConnect);
+      window.removeEventListener("focus", onFocus);
+    };
   }, []);
 
   const hoverTo = (index: number) => () => setFocusIndex(index);
@@ -813,7 +839,12 @@ export function BigPicture() {
   );
 
   return (
-    <div ref={rootRef} className="fixed inset-0 overflow-hidden bg-black text-white">
+    <div
+      ref={rootRef}
+      tabIndex={-1}
+      onPointerDown={() => rootRef.current?.focus({ preventScroll: true })}
+      className="fixed inset-0 overflow-hidden bg-black text-white outline-none"
+    >
       {/* Fundo do Início/detalhe com crossfade entre artes. */}
       <Backdrop src={bgGame ? homeArtFor(bgGame) : undefined} />
 
@@ -1128,7 +1159,7 @@ export function BigPicture() {
           <p className="text-[13px] font-semibold text-white/80">
             {padConnected
               ? "Controle conectado"
-              : "Ligue um controle — ou use as setas, Enter e Esc"}
+              : "Aperte qualquer botão do controle pra conectar — ou use as setas, Enter e Esc"}
           </p>
           <div className="flex items-center gap-6">
             {searchOpen ? (
