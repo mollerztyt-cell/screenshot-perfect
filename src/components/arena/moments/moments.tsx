@@ -253,7 +253,7 @@ export function MemoryCard({
                 className={cn("vm-block vm-block-save", active && "vm-block-active")}
               >
                 <CoverCase title={save.title} console={save.console} />
-                <Image src={save.cover} alt="" onError={hideBroken} className="vm-block-art" />
+                <Image cover src={save.cover} alt="" onError={hideBroken} className="vm-block-art" />
               </button>
             );
           })}

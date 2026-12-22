@@ -12,7 +12,7 @@ import {
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Gamepad2, Menu, Star, VolumeX } from "lucide-react";
-import Image from "@/components/arena/image";
+import Image, { coverSources } from "@/components/arena/image";
 import { rumble, useGamepads } from "@/components/arena/controller/use-gamepads";
 import {
   BP_LAUNCH_MS,
@@ -239,6 +239,7 @@ function CoverCard({
           )}
         />
         <Image
+          cover
           src={game.cover}
           alt=""
           priority={eager}
@@ -1420,7 +1421,7 @@ export function BigPicture() {
     if (menuOpen || searchOpen) return;
     preloadBpImages(
       preloadWindowUrls(
-        activeGames.map((g) => g.cover),
+        activeGames.map((g) => coverSources(g.cover)[0] ?? g.cover),
         mainFocusIndex,
         24,
       ),
@@ -1449,12 +1450,12 @@ export function BigPicture() {
   // Catálogo/resultados novos: aquece o começo da grade em segundo plano.
   useEffect(() => {
     if (catalogGames.length > 0) {
-      preloadBpImagesIdle(catalogGames.slice(0, 40).map((g) => g.cover));
+      preloadBpImagesIdle(catalogGames.slice(0, 40).map((g) => coverSources(g.cover)[0] ?? g.cover));
     }
   }, [catalogGames]);
   useEffect(() => {
     if (results && results.length > 0) {
-      preloadBpImagesIdle(results.slice(0, 40).map((g) => g.cover));
+      preloadBpImagesIdle(results.slice(0, 40).map((g) => coverSources(g.cover)[0] ?? g.cover));
     }
   }, [results]);
 
