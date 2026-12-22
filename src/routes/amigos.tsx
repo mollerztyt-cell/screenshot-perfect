@@ -132,7 +132,7 @@ function AmigosPage() {
   };
 
   return (
-    <div className="flex min-h-full flex-col px-6 pt-8 pb-6 lg:h-full lg:px-10">
+    <div className="flex min-h-full flex-col px-6 pt-8 pb-6 lg:h-dvh lg:px-10">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-[42px] leading-none font-extrabold tracking-[-0.03em]">Amigos</h1>
