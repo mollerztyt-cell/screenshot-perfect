@@ -102,7 +102,10 @@ export function useProfileIdentity(): ProfileIdentity {
 }
 
 /** Saudação do Início pelo horário local. */
-export function greetingForHour(hour: number): "Bom dia" | "Boa tarde" | "Boa noite" {
+export function greetingForHour(
+  hour: number,
+): "Boa madrugada" | "Bom dia" | "Boa tarde" | "Boa noite" {
+  if (hour >= 0 && hour < 5) return "Boa madrugada";
   if (hour >= 5 && hour < 12) return "Bom dia";
   if (hour >= 12 && hour < 18) return "Boa tarde";
   return "Boa noite";

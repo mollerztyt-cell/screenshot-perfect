@@ -6,6 +6,8 @@ export type InstalledGame = {
   favorite?: boolean;
   /** ISO date of last play session, if any. */
   lastPlayedAt?: string;
+  /** Minutos jogados acumulados, quando o app registra. */
+  playMinutes?: number;
   installedAt?: string;
 };
 
@@ -22,6 +24,7 @@ export function exampleInstalledGame(now = Date.now()): InstalledGame {
     // Same cover as the PlayStation 2 catalog.
     cover: "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg",
     lastPlayedAt: new Date(now - 9 * 60 * 60_000).toISOString(),
+    playMinutes: 3,
     installedAt: new Date(now - 9 * 60 * 60_000).toISOString(),
   };
 }
@@ -38,6 +41,7 @@ export function exampleResidentEvil4(now = Date.now()): InstalledGame {
     // Same clean vertical cover as Downloads and the PS2 catalog.
     cover: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg",
     lastPlayedAt: new Date(now - 26 * 60 * 60_000).toISOString(),
+    playMinutes: 6,
     installedAt: new Date(now - 26 * 60 * 60_000).toISOString(),
   };
 }

@@ -1004,3 +1004,16 @@ a:active {
   backface-visibility: hidden;
 }
 .bp-intro-leaving { opacity: 0; pointer-events: none; }
+
+@keyframes hero-dot-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.hero-dot-progress {
+  animation-name: hero-dot-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-dot-progress { animation: none; width: 100%; }
+}

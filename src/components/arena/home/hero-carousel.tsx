@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, Copy, Pause, Play } from "lucide-react";
 import Image from "@/components/arena/image";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { ToastButton } from "@/components/arena/toast-button";
+import { Link } from "@tanstack/react-router";
 import { heroSlides } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -27,11 +27,24 @@ export function HeroCarousel() {
     return () => motion.removeEventListener("change", updatePreference);
   }, []);
 
+  const [hovering, setHovering] = useState(false);
+  const [cycle, setCycle] = useState(0);
+  const SLIDE_MS = 6000;
+  const running = !paused && !hovering;
+
   useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % heroSlides.length), 7000);
-    return () => clearInterval(id);
-  }, [paused]);
+    if (!running) return;
+    const id = setTimeout(() => {
+      setIndex((i) => (i + 1) % heroSlides.length);
+      setCycle((c) => c + 1);
+    }, SLIDE_MS);
+    return () => clearTimeout(id);
+  }, [running, index, cycle]);
+
+  const goTo = (i: number) => {
+    setIndex(i);
+    setCycle((c) => c + 1);
+  };
 
   const slide = heroSlides[index] ?? heroSlides[0]!;
 
@@ -40,6 +53,10 @@ export function HeroCarousel() {
       aria-roledescription="carrossel"
       aria-label="Destaques"
       className="relative h-[max(620px,72.5dvh)] w-full overflow-hidden"
+      onMouseEnter={() => setHovering(true)}
+      onMouseLeave={() => setHovering(false)}
+      onFocus={() => setHovering(true)}
+      onBlur={() => setHovering(false)}
     >
       {heroSlides.map((s, i) => (
         <Image
@@ -51,8 +68,8 @@ export function HeroCarousel() {
           loading="eager"
           sizes="100vw"
           className={cn(
-            "object-cover object-center transition-opacity duration-500 ease-out motion-reduce:transition-none",
-            i === index ? "opacity-100" : "opacity-0",
+            "object-cover object-center transition-[opacity,transform] duration-[900ms] ease-out motion-reduce:transition-none",
+            i === index ? "scale-[1.04] opacity-100" : "scale-100 opacity-0",
           )}
         />
       ))}
@@ -85,14 +102,13 @@ export function HeroCarousel() {
           {slide.title}
         </h1>
         <p className="text-lg font-semibold">{slide.subtitle}</p>
-        <ToastButton
-          message={`Iniciando ${slide.title}`}
-          description="Preparando o emulador..."
+        <Link
+          to="/consoles"
           className="mt-2 flex w-fit items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110"
         >
-          Jogar agora
+          {slide.cta}
           <ArrowRight className="size-4" aria-hidden="true" />
-        </ToastButton>
+        </Link>
       </div>
 
       <div className="absolute right-8 bottom-[max(12rem,25%)] z-10 flex items-center gap-3">
@@ -101,14 +117,26 @@ export function HeroCarousel() {
             <button
               key={s.title}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => goTo(i)}
               aria-label={`Ir para o destaque ${i + 1}`}
               aria-current={i === index}
               className={cn(
-                "h-2 rounded-full transition-[width,background-color] duration-180 ease-out motion-reduce:transition-none",
-                i === index ? "w-8 bg-primary" : "w-2 bg-foreground/40 hover:bg-foreground/70",
+                "relative h-2 overflow-hidden rounded-full bg-foreground/30 transition-[width] duration-300 ease-out motion-reduce:transition-none hover:bg-foreground/50",
+                i === index ? "w-10" : "w-2",
               )}
-            />
+            >
+              {i === index ? (
+                <span
+                  key={cycle}
+                  aria-hidden="true"
+                  className="hero-dot-progress absolute inset-y-0 left-0 rounded-full bg-primary"
+                  style={{
+                    animationDuration: `${SLIDE_MS}ms`,
+                    animationPlayState: running ? "running" : "paused",
+                  }}
+                />
+              ) : null}
+            </button>
           ))}
         </div>
         <button

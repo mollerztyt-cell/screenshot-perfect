@@ -2,10 +2,10 @@
 
 import Image from "@/components/arena/image";
 import { useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Gift } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { newArrivals } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { ToastButton } from "@/components/arena/toast-button";
 
 export function GameRail() {
   const scroller = useRef<HTMLDivElement>(null);
@@ -52,10 +52,10 @@ export function GameRail() {
         {newArrivals.map((game, i) => {
           const premium = game.badge === "Stars Pack";
           return (
-            <ToastButton
+            <Link
               key={game.id}
-              message={game.title}
-              description={`${game.badge} · ${game.platform}`}
+              to="/consoles"
+              aria-label={`${game.title}, ${game.badge}, ${game.platform}`}
               className={cn(
                 "rise-in relative aspect-[183/277] w-48 shrink-0 snap-start overflow-hidden rounded-xl text-left ring-2 transition-[transform,translate,scale,box-shadow] duration-180 ease-out motion-reduce:transition-none motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20",
                 premium
@@ -71,10 +71,25 @@ export function GameRail() {
                 className="object-cover"
                 priority={i < 6}
               />
-              <span className="sr-only">
-                {game.title}, {game.badge}, {game.platform}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute top-0 right-3 flex h-8 w-6 items-start justify-center rounded-b-md pt-1.5 text-white shadow-lg",
+                  premium ? "bg-[#ff3d8b]" : "bg-emerald-500",
+                )}
+              >
+                <Gift className="size-3.5" />
               </span>
-            </ToastButton>
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/55 to-transparent p-3 pt-10">
+                <span className="block truncate text-sm font-bold text-white">{game.title}</span>
+                <span className="block truncate text-xs">
+                  <span className={premium ? "font-semibold text-[#ff7ab0]" : "font-semibold text-emerald-400"}>
+                    {game.badge}
+                  </span>
+                  <span className="text-white/70"> · {game.platform}</span>
+                </span>
+              </span>
+            </Link>
           );
         })}
       </div>

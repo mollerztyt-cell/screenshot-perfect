@@ -230,36 +230,23 @@ export const newArrivals: Game[] = [
   },
 ];
 
-export const continuePlaying = {
-  title: "The Texas Chain Saw Massacre",
-  cover: "/images/covers/real-texas-chainsaw.png",
-  platform: "PlayStation 5",
-  lastPlayed: "há 8 dias",
-};
-
-export const recentlyPlayed = [
-  {
-    id: "toy",
-    title: "Toy Story 3 Complete Edition",
-    cover: "/images/covers/real-toy-story-3.png",
-    meta: "há 8 dias · 11 min",
-  },
-];
-
 export const heroSlides = [
   {
     title: "EA SPORTS FC 27",
     subtitle: "Já disponível no Stars Pack",
+    cta: "Conferir",
     image: "/images/hero-football.png",
   },
   {
     title: "Crimson Resonance",
     subtitle: "Nova aventura no Switch 2",
+    cta: "Conferir",
     image: "/images/covers/crimson-resonance.png",
   },
   {
     title: "The Journey Home",
     subtitle: "Grátis pra todos os jogadores",
+    cta: "Jogar agora",
     image: "/images/covers/journey-home.png",
   },
 ];
