@@ -281,6 +281,7 @@ function MultiplayerPage() {
       <div className="relative z-10 flex flex-wrap items-center justify-center gap-4">
         <button
           type="button"
+          data-pad-first
           onClick={() => (hasComfort ? setCreateOpen(true) : setComfortOpen(true))}
           className="flex h-14 items-center gap-3 rounded-2xl bg-primary px-8 text-lg font-bold text-primary-foreground shadow-[0_12px_40px_-8px_var(--color-primary)] transition hover:brightness-110"
         >

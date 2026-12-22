@@ -162,6 +162,7 @@ export function ProfileStrip() {
           <button
             type="button"
             onClick={() => play(current)}
+            data-pad-first
             aria-label={`Continuar jogando ${current.title}`}
             className="relative flex h-[54px] shrink-0 items-center gap-2 rounded-[14px] bg-primary px-[26px] text-base font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-[filter] duration-200 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
           >

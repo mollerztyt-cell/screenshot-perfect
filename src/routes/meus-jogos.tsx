@@ -212,6 +212,7 @@ function GameBox({
       )}
       <button
         type="button"
+        data-pad-first
         aria-label={`Jogar ${game.title}`}
         onClick={() => onPlay(game)}
         className={cn(boxFaceClass, "block text-left focus-visible:outline-none")}
