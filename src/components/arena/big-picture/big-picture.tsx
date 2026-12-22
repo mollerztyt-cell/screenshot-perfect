@@ -28,6 +28,7 @@ import {
   type BpHomeItem,
   type BpInput,
   type BpScenery,
+  BP_ALL_CONSOLES,
 } from "@/components/arena/big-picture/bp-cinema";
 import { consoleLogos } from "@/lib/console-logos";
 import { assetUrl } from "@/lib/assets";
@@ -1521,6 +1522,15 @@ export function BigPicture() {
         trackPointer(event);
         rootRef.current?.focus({ preventScroll: true });
       }}
+      onClick={(event) => {
+        // Som do clique do mouse/toque: teclado e controle já tocam
+        // pelo handleAction, e o clique sintético do selectFocused
+        // (isTrusted falso) não pode tocar de novo.
+        if (!event.isTrusted || intro !== "done" || launching) return;
+        const el = (event.target as HTMLElement).closest("button, [role='button']");
+        if (!el || el.closest("[data-bp-own-sound]")) return;
+        sound("select");
+      }}
       className="fixed inset-0 overflow-hidden bg-black text-white outline-none"
     >
       {/* A tela inteira é o jogo em foco. */}
@@ -1737,7 +1747,7 @@ export function BigPicture() {
               onSelectConsole={(name, index) => {
                 setMainFocusIndex(index);
                 setSection("consoles");
-                openConsole(name);
+                if (name !== BP_ALL_CONSOLES) openConsole(name);
               }}
             />
           ) : section === "biblioteca" ? (
@@ -1903,7 +1913,10 @@ export function BigPicture() {
         <div
           data-bp-overlay="true"
           onClick={(event) => {
-            if (event.target === event.currentTarget) closeSearch();
+            if (event.target === event.currentTarget) {
+              if (event.isTrusted) sound("back");
+              closeSearch();
+            }
           }}
           className="absolute inset-0 z-20 bg-black/70 backdrop-blur-sm"
         >
@@ -2013,7 +2026,10 @@ export function BigPicture() {
           onClick={(event) => {
             // Mouse/toque também sai do detalhe: clicar fora fecha
             // (antes só Esc/B do controle fechavam).
-            if (event.target === event.currentTarget) setDetail(null);
+            if (event.target === event.currentTarget) {
+              if (event.isTrusted) sound("back");
+              setDetail(null);
+            }
           }}
           className="absolute inset-0 z-20 flex items-end px-14 pt-24 pb-[13vh]"
         >
@@ -2059,6 +2075,7 @@ export function BigPicture() {
                 <button
                   type="button"
                   data-bp
+                  data-bp-own-sound={detailInstalled ? true : undefined}
                   onMouseEnter={hoverTo(0)}
                   onClick={() => {
                     setOverlayFocusIndex(0);
@@ -2076,12 +2093,14 @@ export function BigPicture() {
                 <button
                   type="button"
                   data-bp
+                  data-bp-own-sound
                   data-fav-id={detailInstalled?.id}
                   data-fav-key={detailInstalled ? undefined : `${detail.console}|${detail.title}`}
                   onMouseEnter={hoverTo(1)}
-                  onClick={() => {
+                  onClick={(event) => {
                     // Direto no jogo aberto: depender do foco fazia o
                     // clique/toque sem hover não favoritar nada.
+                    if (event.isTrusted) sound("favorite");
                     setOverlayFocusIndex(1);
                     favoriteGame(detail);
                   }}
@@ -2100,7 +2119,10 @@ export function BigPicture() {
         <div
           data-bp-overlay="true"
           onClick={(event) => {
-            if (event.target === event.currentTarget) setMenuOpen(false);
+            if (event.target === event.currentTarget) {
+              if (event.isTrusted) sound("back");
+              setMenuOpen(false);
+            }
           }}
           className="absolute inset-0 z-20 bg-black/60 backdrop-blur-sm"
         >

@@ -452,6 +452,13 @@
   opacity: 0.82;
   transition: opacity 260ms ease;
 }
+.bpc-tile-all {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(14px, 1.8vh, 22px);
+  font-weight: 700;
+}
 .bpc-tile-focus {
   transform: scale(1.07);
   background: color-mix(in srgb, var(--bpc-tint) 52%, #120d1c);

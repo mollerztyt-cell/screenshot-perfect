@@ -4,7 +4,7 @@ import Image from "@/components/arena/image";
 import type { PadKind } from "@/components/arena/controller/use-gamepads";
 import { consoleLogos } from "@/lib/console-logos";
 import { consoleLibraries, consoles } from "@/lib/data";
-import { saveMediaKind } from "@/lib/home";
+import { isNostalgicConsole, saveMediaKind } from "@/lib/home";
 import type { InstalledGame } from "@/lib/installed-games";
 import { cn } from "@/lib/utils";
 import "./bp-cinema.css";
@@ -13,29 +13,47 @@ import "./bp-cinema.css";
 /* Consoles                                                            */
 /* ------------------------------------------------------------------ */
 
-/** Luz e ano de cada console da fileira do Início (1º lançamento). */
+/**
+ * Luz e ano (1º lançamento) dos consoles da fileira do Início, na ordem
+ * em que aparecem: dos mais novos pros mais antigos.
+ */
 const CONSOLE_MOOD: Record<string, { tint: string; year: number }> = {
+  PS5: { tint: "#2f6bff", year: 2020 },
+  "XBOX SERIES": { tint: "#1f8f3a", year: 2020 },
+  "SWITCH 2": { tint: "#d4202f", year: 2025 },
+  SWITCH: { tint: "#c81e2b", year: 2017 },
+  PS4: { tint: "#1d4fb8", year: 2013 },
+  "XBOX ONE": { tint: "#2c7d2f", year: 2013 },
+  PS3: { tint: "#39466e", year: 2006 },
+  "XBOX 360": { tint: "#5f9e2f", year: 2005 },
   PS2: { tint: "#2a5bd7", year: 2000 },
   PlayStation: { tint: "#5f6f9c", year: 1994 },
-  "SUPER NINTENDO": { tint: "#7a4fd0", year: 1990 },
-  "NINTENDO 64": { tint: "#1f9a4d", year: 1996 },
-  "MEGA DRIVE": { tint: "#c2242c", year: 1988 },
-  GAMECUBE: { tint: "#5a45c8", year: 2001 },
-  Dreamcast: { tint: "#e2571c", year: 1998 },
   PSP: { tint: "#3d6fb5", year: 2004 },
-  "GAME BOY ADVANCE": { tint: "#4338ca", year: 2001 },
+  "Wii U": { tint: "#1f86b0", year: 2012 },
   Wii: { tint: "#2ba3cf", year: 2006 },
-  "XBOX 360": { tint: "#5f9e2f", year: 2005 },
-  PS3: { tint: "#39466e", year: 2006 },
+  GAMECUBE: { tint: "#5a45c8", year: 2001 },
+  "NINTENDO 64": { tint: "#1f9a4d", year: 1996 },
+  "SUPER NINTENDO": { tint: "#7a4fd0", year: 1990 },
+  NES: { tint: "#b3262e", year: 1983 },
+  "3DS": { tint: "#c0243a", year: 2011 },
+  "NINTENDO DS": { tint: "#4d6a86", year: 2004 },
+  "GAME BOY ADVANCE": { tint: "#4338ca", year: 2001 },
+  "GAME BOY": { tint: "#6f8a1f", year: 1989 },
+  "MEGA DRIVE": { tint: "#c2242c", year: 1988 },
+  Dreamcast: { tint: "#e2571c", year: 1998 },
+  "SEGA SATURN": { tint: "#3a55b8", year: 1994 },
 };
+
+/** Última peça da fileira: leva pra aba com todos os consoles. */
+export const BP_ALL_CONSOLES = "__todos";
 
 const DEFAULT_TINT = "#6d3bd1";
 
-/** Consoles do Início: o do coração primeiro, depois os clássicos. */
+/** Consoles do Início: o do coração primeiro, depois do PS5 pra trás. */
 export function homeConsoleNames(heart?: string): string[] {
   const available = new Set(consoles.map((c) => c.name).filter((name) => consoleLibraries[name]));
   const ordered = [heart ?? "", ...Object.keys(CONSOLE_MOOD)];
-  return [...new Set(ordered)].filter((name) => available.has(name)).slice(0, 12);
+  return [...[...new Set(ordered)].filter((name) => available.has(name)), BP_ALL_CONSOLES];
 }
 
 export function consoleTint(name: string | undefined): string {
@@ -316,12 +334,7 @@ export function BpHome({
     <div className={cn("bpc-home", onConsoles && "bpc-home-consoles")}>
       <div className="bpc-hero" style={{ bottom: heroBottom, paddingInline: ROW_PAD }}>
         {onConsoles && consoleName ? (
-          <HeroText
-            key={`console-${consoleName}`}
-            kicker="Volte no tempo"
-            title={consoleLibraries[consoleName]?.title ?? consoleName}
-            meta={CONSOLE_MOOD[consoleName] ? `Desde ${CONSOLE_MOOD[consoleName].year}` : ""}
-          />
+          <HeroText key={`console-${consoleName}`} {...consoleHero(consoleName)} />
         ) : (
           focusedItem && <HeroFor key={focusedItem.key} item={focusedItem} />
         )}
@@ -416,7 +429,10 @@ export function BpHome({
           {consoleNames.map((name, index) => {
             const focused = onConsoles && index === consoleIndex;
             const logo = consoleLogos[name]?.src;
-            const title = consoleLibraries[name]?.title ?? name;
+            const isAll = name === BP_ALL_CONSOLES;
+            const title = isAll ? "Ver todos" : (consoleLibraries[name]?.title ?? name);
+            // Só carrega os logos perto do foco; o resto espera a vez.
+            const near = Math.abs(index - consoleIndex) <= 9;
             return (
               <button
                 key={name}
@@ -433,7 +449,16 @@ export function BpHome({
                   } as CSSProperties
                 }
               >
-                {logo ? <Image src={logo} alt="" priority /> : <span>{title}</span>}
+                {isAll ? (
+                  <span className="bpc-tile-all">
+                    <LayoutGrid aria-hidden="true" />
+                    {title}
+                  </span>
+                ) : logo ? (
+                  <Image src={logo} alt="" priority={near} />
+                ) : (
+                  <span>{title}</span>
+                )}
               </button>
             );
           })}
@@ -441,6 +466,23 @@ export function BpHome({
       </div>
     </div>
   );
+}
+
+function consoleHero(name: string): { kicker: string; title: string; meta: string } {
+  if (name === BP_ALL_CONSOLES) {
+    const total = consoles.filter((c) => consoleLibraries[c.name]).length;
+    return {
+      kicker: "Tem mais",
+      title: "Todos os consoles",
+      meta: `${total} consoles pra explorar`,
+    };
+  }
+  const year = CONSOLE_MOOD[name]?.year;
+  return {
+    kicker: isNostalgicConsole(name) ? "Volte no tempo" : "Escolha um console",
+    title: consoleLibraries[name]?.title ?? name,
+    meta: year ? `Desde ${year}` : "",
+  };
 }
 
 function CaseFace({ item }: { item: BpHomeItem }) {
