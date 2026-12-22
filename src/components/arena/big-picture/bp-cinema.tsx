@@ -17,7 +17,7 @@ import "./bp-cinema.css";
  * Luz e ano (1º lançamento) dos consoles da fileira do Início, na ordem
  * em que aparecem: dos mais novos pros mais antigos.
  */
-const CONSOLE_MOOD: Record<string, { tint: string; year: number }> = {
+export const CONSOLE_MOOD: Record<string, { tint: string; year: number }> = {
   PS5: { tint: "#2f6bff", year: 2020 },
   "XBOX SERIES": { tint: "#1f8f3a", year: 2020 },
   "SWITCH 2": { tint: "#d4202f", year: 2025 },

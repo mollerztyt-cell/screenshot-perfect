@@ -30,6 +30,14 @@ export type HeroSlide = {
  */
 export const heroSlides: HeroSlide[] = [
   {
+    title: "The Legend of Zelda: Ocarina of Time",
+    titleLines: ["The Legend of Zelda:", "Ocarina of Time"],
+    subtitle: "Disponível no catálogo",
+    art: () => import("./home-banners/banner-zelda-ocarina"),
+    position: "38% center",
+    href: "/consoles",
+  },
+  {
     title: "Grand Theft Auto VI",
     titleLines: ["Grand Theft", "Auto VI"],
     subtitle: "Em breve no Vyron Launcher!",
@@ -61,14 +69,6 @@ export const heroSlides: HeroSlide[] = [
     cta: "Conferir",
     art: () => import("./home-banners/banner-onimusha"),
     position: "80% center",
-    href: "/consoles",
-  },
-  {
-    title: "The Legend of Zelda: Ocarina of Time",
-    titleLines: ["The Legend of Zelda:", "Ocarina of Time"],
-    subtitle: "Disponível no catálogo",
-    art: () => import("./home-banners/banner-zelda-ocarina"),
-    position: "38% center",
     href: "/consoles",
   },
   {

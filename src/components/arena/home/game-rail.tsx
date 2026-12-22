@@ -5,6 +5,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import Image from "@/components/arena/image";
 import { FirstConsolePicker } from "@/components/arena/home/first-console";
+import { CoverCase, hideBroken } from "@/components/arena/moments/moments";
 import { consoleLibraries, newArrivals, type Game } from "@/lib/data";
 import {
   HOME_HEART_CONSOLE_EVENT,
@@ -461,6 +462,7 @@ function RailCard({
       <span
         className="relative block aspect-[183/277] overflow-hidden rounded-xl ring-2 ring-transparent transform-gpu transition-[transform,box-shadow] duration-200 ease-out motion-reduce:transition-none motion-safe:group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-primary/20 group-hover:ring-primary group-focus-visible:ring-primary"
       >
+        <CoverCase title={game.title} console={game.platform} />
         <Image
           src={game.cover}
           alt=""
@@ -475,6 +477,7 @@ function RailCard({
           }
           className="object-cover"
           priority={priority}
+          onError={hideBroken}
         />
       </span>
       <span className="relative block pt-2">

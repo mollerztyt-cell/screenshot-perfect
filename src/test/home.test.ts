@@ -31,11 +31,11 @@ const game = (id: string, lastPlayedAt?: string): InstalledGame => ({
 describe("banners do Início", () => {
   test("os 9 banners do modelo, na ordem e com os textos dele", () => {
     expect(heroSlides.map((s) => s.title)).toEqual([
+      "The Legend of Zelda: Ocarina of Time",
       "Grand Theft Auto VI",
       "Phantom Blade Zero",
       "EA SPORTS FC 27",
       "Onimusha: Way of the Sword",
-      "The Legend of Zelda: Ocarina of Time",
       "Call of Duty: Modern Warfare 4",
       "Donkey Kong: Bananza",
       "Gears Of War: E-Day",
