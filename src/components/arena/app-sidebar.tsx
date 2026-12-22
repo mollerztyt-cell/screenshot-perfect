@@ -20,8 +20,10 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
-import { currentUser } from "@/lib/data";
+import { IdentityAvatar } from "@/components/arena/identity-avatar";
+import { useProfileIdentity } from "@/lib/profile";
 import { DOWNLOAD_TOTAL_MB, useDownload } from "@/lib/download-store";
+import { unlockBigPictureAudio } from "@/lib/big-picture-audio";
 import { cn } from "@/lib/utils";
 
 type RoutePath =
@@ -105,7 +107,13 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       to={item.href}
       aria-current={active ? "page" : undefined}
       data-pressed={pressed ? "true" : undefined}
-      onClick={flashPress}
+      onClick={() => {
+        // Gesto real de abrir o Big Picture: destrava o áudio aqui,
+        // sincronamente, pra intro tocar com som (na prévia/iframe o
+        // gesto não conta mais quando a intro monta).
+        if (item.href === "/big-picture") unlockBigPictureAudio();
+        flashPress();
+      }}
       className={cn(
         "relative flex items-center gap-2 overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary border px-2.5 py-2 text-sm font-semibold whitespace-nowrap",
         active
@@ -150,6 +158,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
 }
 
 export function AppSidebar() {
+  const identity = useProfileIdentity();
   const [accountOpen, setAccountOpen] = useState(false);
   const pathname = useLocation({ select: (location) => location.pathname });
   const isActive = (href: RoutePath) =>
@@ -200,18 +209,16 @@ export function AppSidebar() {
 
       <Popover open={accountOpen} onOpenChange={setAccountOpen}><PopoverTrigger asChild><button type="button" className="mt-3 flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50"
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30">
-          {currentUser.initial}
-        </span>
+        <IdentityAvatar identity={identity} className="size-9 bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30" />
         <span className="min-w-0 flex-1 truncate text-sm font-bold">
-          {currentUser.name}
-          <span className="font-medium text-muted-foreground">#{currentUser.tag}</span>
+          {identity.name}
+          <span className="font-medium text-muted-foreground">#{identity.tag}</span>
         </span>
         <ChevronsUpDown className="size-4 text-muted-foreground" aria-hidden="true" />
         <span className="sr-only">Abrir menu da conta</span>
       </button></PopoverTrigger>
       <PopoverContent side="top" align="start" className="w-56 rounded-xl border border-white/10 bg-[#100d19] p-2">
-        <div className="flex items-center gap-3 border-b border-white/10 p-3"><span className="flex size-10 items-center justify-center rounded-full bg-blue-900 font-bold">{currentUser.initial}</span><div><p className="font-bold">{currentUser.name}</p><p className="text-xs text-muted-foreground">#{currentUser.tag}</p></div></div>
+        <div className="flex items-center gap-3 border-b border-white/10 p-3"><IdentityAvatar identity={identity} className="size-10 bg-blue-900 font-bold" /><div className="min-w-0"><p className="truncate font-bold">{identity.name}</p><p className="text-xs text-muted-foreground">#{identity.tag}</p></div></div>
         <Link to="/perfil" onClick={() => setAccountOpen(false)} aria-current={pathname === "/perfil" ? "page" : undefined} className="mt-2 flex items-center gap-3 rounded-lg bg-violet-900/50 p-3 text-sm font-bold"><UserCircle className="size-4"/> Meu perfil</Link>
         <Link to="/configuracoes" onClick={() => setAccountOpen(false)} aria-current={isActive("/configuracoes") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm", isActive("/configuracoes") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Settings className="size-4"/> Configurações</Link>
         <Link to="/suporte" onClick={() => setAccountOpen(false)} aria-current={isActive("/suporte") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm", isActive("/suporte") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Headphones className="size-4"/> Suporte</Link>

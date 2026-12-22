@@ -35,6 +35,11 @@ import {
   type BpSection,
 } from "@/lib/big-picture";
 import { bigPictureIntroPoster, bigPictureIntroVideo } from "@/lib/big-picture-intro-video";
+import {
+  bigPictureAudioUnlocked,
+  getBigPictureAudioContext,
+  unlockBigPictureAudio,
+} from "@/lib/big-picture-audio";
 import { cn } from "@/lib/utils";
 
 type BpGame = {
@@ -309,7 +314,6 @@ function CoverCard({
   );
 }
 
-let bpAudio: AudioContext | null = null;
 let bpLastTick = 0;
 /** Tick suave de navegação, estilo console. */
 function bpTick() {
@@ -317,7 +321,8 @@ function bpTick() {
   if (now - bpLastTick < 70) return;
   bpLastTick = now;
   try {
-    bpAudio ??= new AudioContext();
+    const bpAudio = getBigPictureAudioContext();
+    if (!bpAudio) return;
     if (bpAudio.state === "suspended") void bpAudio.resume().catch(() => {});
     const osc = bpAudio.createOscillator();
     const gain = bpAudio.createGain();
@@ -397,9 +402,10 @@ export function BigPicture() {
   const introPlayBlocked = useRef(false);
   const introErrorRetries = useRef(0);
   const introSafetyTimer = useRef<number | undefined>(undefined);
-  // Som da intro: tenta tocar com som (o clique que abriu o Big Picture
-  // costuma valer como gesto); se o navegador bloquear, toca mudo e o
-  // primeiro clique/tecla/controle desmuta em vez de pular.
+  // Som da intro: o clique em "Big Picture" no menu lateral já
+  // destravou o áudio (unlockBigPictureAudio, gesto real); aqui tenta
+  // tocar com som e, se o navegador bloquear mesmo assim, toca mudo e
+  // o primeiro clique/tecla/controle desmuta em vez de pular.
   const [introMuted, setIntroMuted] = useState(false);
   const introMutedRef = useRef(false);
   const introSoundTried = useRef(false);
@@ -414,6 +420,18 @@ export function BigPicture() {
     }
     introMutedRef.current = !on;
     setIntroMuted(!on);
+  }, []);
+
+  // Ref ESTÁVEL do vídeo: ref inline é chamado de novo a cada render e
+  // o antigo forçava muted=true toda vez — inclusive no render do
+  // clique que desmutava. Era isso que matava o som.
+  const introVideoCallbackRef = useCallback((video: HTMLVideoElement | null) => {
+    introVideoRef.current = video;
+    if (video) {
+      video.playsInline = true;
+      video.muted = introMutedRef.current;
+      video.defaultMuted = introMutedRef.current;
+    }
   }, []);
 
   // Termina a intro revelando a tela com fade (fim do vídeo ou pulo).
@@ -448,6 +466,11 @@ export function BigPicture() {
     const video = introVideoRef.current;
     if (!video || introRef.current !== "playing" || introPlayPending.current) return;
     video.playsInline = true;
+    // Reforça o contexto destravado no clique do menu (sem gesto aqui
+    // resume() só funciona se ele já foi liberado antes — é o caso).
+    if (bigPictureAudioUnlocked()) {
+      void getBigPictureAudioContext()?.resume().catch(() => {});
+    }
     introPlayPending.current = true;
     const attempt = (withSound: boolean) => {
       setIntroSound(withSound);
@@ -481,6 +504,8 @@ export function BigPicture() {
   const skipIntro = useCallback(() => {
     const video = introVideoRef.current;
     if (introPlayBlocked.current && video && video.paused && video.currentTime < 0.1) {
+      // Gesto de verdade agora: destrava e toca já com som.
+      unlockBigPictureAudio();
       introSoundTried.current = true;
       setIntroSound(true);
       introPlayPending.current = false;
@@ -488,7 +513,9 @@ export function BigPicture() {
       return;
     }
     if (video && introMutedRef.current && !video.paused) {
+      unlockBigPictureAudio();
       setIntroSound(true);
+      void video.play().catch(() => {});
       return;
     }
     finishIntro();
@@ -1016,23 +1043,21 @@ export function BigPicture() {
           )}
         >
           <video
-            ref={(video) => {
-              introVideoRef.current = video;
-              if (video) {
-                // muted na propriedade, antes de qualquer autoplay:
-                // só o atributo/prop do React não basta em todo navegador.
-                video.muted = true;
-                video.defaultMuted = true;
-                video.playsInline = true;
-              }
-            }}
+            ref={introVideoCallbackRef}
             src={bigPictureIntroVideo}
             poster={bigPictureIntroPoster}
-            autoPlay
-            muted
             playsInline
             preload="auto"
             onCanPlay={playIntro}
+            onVolumeChange={(event) => {
+              // Estado segue o elemento de verdade: se o navegador
+              // forçou mudo, o aviso de ativar o som aparece.
+              const muted = event.currentTarget.muted;
+              if (introRef.current === "playing" && muted !== introMutedRef.current) {
+                introMutedRef.current = muted;
+                setIntroMuted(muted);
+              }
+            }}
             onPlaying={() => {
               introPlayBlocked.current = false;
               // Segurança conta a partir de quando tocou de verdade.
@@ -1055,8 +1080,8 @@ export function BigPicture() {
             className="absolute inset-0 h-full w-full object-cover"
           />
           {introMuted && intro === "playing" && (
-            <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/55 px-4 py-2 text-[13px] font-semibold text-white/85 backdrop-blur">
-              <VolumeX className="size-4" />
+            <div className="absolute bottom-10 left-1/2 flex -translate-x-1/2 animate-pulse items-center gap-2.5 rounded-full bg-violet-600/90 px-5 py-2.5 text-sm font-bold text-white shadow-lg ring-1 ring-white/30 backdrop-blur">
+              <VolumeX className="size-5" />
               Clique para ativar o som
             </div>
           )}
