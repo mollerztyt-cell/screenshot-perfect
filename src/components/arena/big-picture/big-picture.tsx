@@ -397,6 +397,8 @@ export function BigPicture() {
   const introRef = useRef(intro);
   introRef.current = intro;
   const introDoneTimer = useRef<number | undefined>(undefined);
+  const introVolumeTimer = useRef<number | undefined>(undefined);
+  const introDoneAt = useRef(0);
   const introVideoRef = useRef<HTMLVideoElement | null>(null);
   const introMountedAt = useRef(0);
   const introPlayBlocked = useRef(false);
@@ -441,21 +443,40 @@ export function BigPicture() {
     if (introRef.current !== "playing") return;
     if (!force && performance.now() - introMountedAt.current < 700) return;
     window.clearTimeout(introSafetyTimer.current);
-    // Som acompanha o fade visual em vez de cortar seco.
-    const video = introVideoRef.current;
-    if (video && !video.muted && !video.paused) {
-      const startedAt = performance.now();
-      const fade = window.setInterval(() => {
-        const progress = (performance.now() - startedAt) / 400;
-        video.volume = Math.max(0, 1 - progress);
-        if (progress >= 1) {
-          window.clearInterval(fade);
-          video.pause();
-        }
-      }, 30);
-    }
+    // Marca "leaving" ANTES de mexer no vídeo: clique/tecla/controle que
+    // chegarem durante o fade são ignorados (não vazam pra tela de trás
+    // abrindo jogo/menu) e onError/onCanPlay não reiniciam o vídeo.
+    introRef.current = "leaving";
     setIntro("leaving");
-    introDoneTimer.current = window.setTimeout(() => setIntro("done"), 450);
+    const video = introVideoRef.current;
+    if (video) {
+      if (!video.muted && !video.paused && !video.ended) {
+        // Som desce rápido e o vídeo PAUSA ainda no começo do fade: o
+        // quadro congela e some suave, sem continuar tocando atrás do
+        // fade nem desmontar o decoder no meio da reprodução (era o
+        // tranco/piscada ao sair/pular).
+        const startedAt = performance.now();
+        const startVolume = video.volume;
+        introVolumeTimer.current = window.setInterval(() => {
+          const progress = Math.min(1, (performance.now() - startedAt) / 180);
+          video.volume = Math.max(0, startVolume * (1 - progress));
+          if (progress >= 1) {
+            window.clearInterval(introVolumeTimer.current);
+            video.pause();
+          }
+        }, 20);
+      } else {
+        video.pause();
+      }
+    }
+    introDoneTimer.current = window.setTimeout(() => {
+      introVideoRef.current?.pause();
+      introDoneAt.current = performance.now();
+      introRef.current = "done";
+      setIntro("done");
+      // Foco de volta na tela pra teclado/controle responderem na hora.
+      rootRef.current?.focus({ preventScroll: true });
+    }, 500);
   }, []);
 
   // Toca a intro de verdade, com som se der: o React não garante a
@@ -502,6 +523,7 @@ export function BigPicture() {
   // Clique/tecla/controle durante a intro: se o autoplay foi bloqueado,
   // toca com som; se está tocando mudo, desmuta; senão, pula.
   const skipIntro = useCallback(() => {
+    if (introRef.current !== "playing") return;
     const video = introVideoRef.current;
     if (introPlayBlocked.current && video && video.paused && video.currentTime < 0.1) {
       // Gesto de verdade agora: destrava e toca já com som.
@@ -531,6 +553,7 @@ export function BigPicture() {
     return () => {
       window.clearTimeout(introSafetyTimer.current);
       window.clearTimeout(introDoneTimer.current);
+      window.clearInterval(introVolumeTimer.current);
     };
   }, [finishIntro, playIntro]);
 
@@ -706,6 +729,9 @@ export function BigPicture() {
         skipIntro();
         return;
       }
+      // O botão que pulou a intro não pode agir na tela de trás logo
+      // em seguida (abrir o jogo focado): respiro curto pós-intro.
+      if (performance.now() - introDoneAt.current < 300) return;
       if (action === "up" || action === "down" || action === "left" || action === "right") {
         move(action);
       } else if (action === "select") {
@@ -744,6 +770,10 @@ export function BigPicture() {
         skipIntro();
         return;
       }
+      if (performance.now() - introDoneAt.current < 300) {
+        event.preventDefault();
+        return;
+      }
       const key = event.key;
       if (searchOpen && key.length === 1 && !event.ctrlKey && !event.metaKey) {
         // Na busca, letra digitada escreve (o teclado na tela é pro controle).
@@ -775,8 +805,23 @@ export function BigPicture() {
       event.preventDefault();
       actionRef.current(action);
     };
+    // Espaço/Enter soltos depois do pulo ativariam o botão focado atrás
+    // da intro (click dispara no keyup): engole o keyup durante a intro
+    // e no respiro logo depois dela.
+    const onKeyUp = (event: KeyboardEvent) => {
+      if (
+        introRef.current !== "done" ||
+        performance.now() - introDoneAt.current < 300
+      ) {
+        event.preventDefault();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keyup", onKeyUp);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKeyUp);
+    };
   }, [searchOpen, skipIntro]);
 
   // Controle (Gamepad API): borda de subida + repetição no analógico/direcional.
@@ -1036,6 +1081,7 @@ export function BigPicture() {
           role="button"
           tabIndex={-1}
           aria-label="Pular intro"
+          aria-hidden={intro === "leaving"}
           onClick={skipIntro}
           className={cn(
             "bp-intro absolute inset-0 z-50 cursor-default overflow-hidden bg-black",
@@ -1066,6 +1112,9 @@ export function BigPicture() {
             }}
             onEnded={() => finishIntro(true)}
             onError={() => {
+              // Saindo/terminado: erro tardio não recarrega o vídeo
+              // (load() voltaria pro poster e piscaria durante o fade).
+              if (introRef.current !== "playing") return;
               // Um erro transitório não some com a intro: recarrega e
               // tenta de novo; só desiste no segundo erro.
               const video = introVideoRef.current;
