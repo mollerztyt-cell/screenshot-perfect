@@ -36,7 +36,7 @@ export function exampleInstalledGame(now = Date.now()): InstalledGame {
 export function exampleResidentEvil4(now = Date.now()): InstalledGame {
   return {
     id: "resident-evil-4-ps2",
-    title: "Resident Evil 4 (Dublado) (BR)",
+    title: "Resident Evil 4",
     console: "PlayStation 2",
     // Same clean vertical cover as Downloads and the PS2 catalog.
     cover: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg",

@@ -1,5 +1,19 @@
 import { describe, expect, test } from "bun:test";
-import { continueGame, onlineExampleAt, recentlyPlayedGames, relativePlayedLabel, saveMediaKind, sinceConsoleLabel } from "@/lib/home";
+import {
+  continueGame,
+  FIRST_CONSOLE_OPTIONS,
+  fromYourTimeSubtitle,
+  isNostalgicConsole,
+  memoryCardSlots,
+  recentlyPlayedGames,
+  relativePlayedLabel,
+  resolveHomeRailTab,
+  saveMediaKind,
+  shortConsoleName,
+  sinceConsoleLabel,
+} from "@/lib/home";
+import { consoles } from "@/lib/data";
+import { consoleLogos } from "@/lib/console-logos";
 import { heroSlides } from "@/lib/home-banners";
 import type { InstalledGame } from "@/lib/installed-games";
 
@@ -49,21 +63,6 @@ describe("banners do Início", () => {
   });
 });
 
-describe("online de exemplo do Início", () => {
-  test("madrugada tem menos gente que a noite", () => {
-    const madrugada = onlineExampleAt(new Date(2026, 11, 22, 3, 0));
-    const noite = onlineExampleAt(new Date(2026, 11, 22, 20, 0));
-    expect(madrugada).toBeLessThan(noite);
-    expect(madrugada).toBeGreaterThan(0);
-  });
-
-  test("anda devagar: vizinhos de 20s não pulam", () => {
-    const a = onlineExampleAt(new Date(2026, 11, 22, 20, 0, 0));
-    const b = onlineExampleAt(new Date(2026, 11, 22, 20, 0, 20));
-    expect(Math.abs(b - a)).toBeLessThanOrEqual(20);
-  });
-});
-
 describe("tempo relativo do Início", () => {
   const now = new Date(2026, 11, 22, 12, 0).getTime();
   test("formatos como nos cartões", () => {
@@ -107,5 +106,80 @@ describe("nostalgia do Início", () => {
     for (const name of ["SUPER NINTENDO", "NES", "NINTENDO 64", "GAME BOY", "MEGA DRIVE", "ATARI 2600", "SWITCH"]) {
       expect(saveMediaKind(name)).toBe("cartucho");
     }
+  });
+});
+
+describe("fileira única do Início", () => {
+  test("aba inicial: lembra a última; sem memória, pelo console do coração", () => {
+    expect(resolveHomeRailTab(null, true)).toBe("tempo");
+    expect(resolveHomeRailTab(null, false)).toBe("chegados");
+    expect(resolveHomeRailTab("chegados", true)).toBe("chegados");
+    expect(resolveHomeRailTab("tempo", false)).toBe("tempo");
+    expect(resolveHomeRailTab("outra", true)).toBe("tempo");
+  });
+
+  test("nome curto do console embaixo da capa", () => {
+    expect(shortConsoleName("Nintendo Switch 2")).toBe("Switch 2");
+    expect(shortConsoleName("Nintendo Switch")).toBe("Switch");
+    expect(shortConsoleName("PlayStation 5")).toBe("PS5");
+    expect(shortConsoleName("PlayStation 2")).toBe("PS2");
+    expect(shortConsoleName("Xbox 360")).toBe("Xbox 360");
+  });
+
+  test("texto nostálgico só até a geração do PS3/Xbox 360", () => {
+    for (const name of ["PS2", "PS3", "XBOX 360", "SUPER NINTENDO", "GAME BOY", "PSP"]) {
+      expect(isNostalgicConsole(name)).toBe(true);
+    }
+    for (const name of ["SWITCH 2", "SWITCH", "PS5", "PS4", "XBOX SERIES", "XBOX ONE", "Wii U", "3DS"]) {
+      expect(isNostalgicConsole(name)).toBe(false);
+    }
+    expect(fromYourTimeSubtitle("PS2", "PlayStation 2")).toContain("voltar pro quarto");
+    expect(fromYourTimeSubtitle("SWITCH 2", "Nintendo Switch 2")).toBe(
+      "Jogos de Nintendo Switch 2",
+    );
+  });
+
+  test("12 opções do primeiro console, em ordem de época e com logo", () => {
+    expect(FIRST_CONSOLE_OPTIONS).toEqual([
+      "ATARI 2600",
+      "Master System",
+      "NES",
+      "MEGA DRIVE",
+      "SUPER NINTENDO",
+      "GAME BOY",
+      "PlayStation",
+      "NINTENDO 64",
+      "PS2",
+      "GAME BOY ADVANCE",
+      "PSP",
+      "XBOX 360",
+    ]);
+    const names = new Set(consoles.map((c) => c.name));
+    for (const name of FIRST_CONSOLE_OPTIONS) {
+      expect(names.has(name)).toBe(true);
+      expect(consoleLogos[name]?.src).toBeTruthy();
+    }
+  });
+
+  test("espaços do memory card: outros recentes + vazios até 4", () => {
+    const games = [
+      game("ultimo", "2026-12-22T01:00:00.000Z"),
+      game("meio", "2026-12-21T10:00:00.000Z"),
+      game("antigo", "2026-12-20T10:00:00.000Z"),
+      game("nunca"),
+    ];
+    expect(memoryCardSlots(games, "ultimo").map((g) => g?.id ?? null)).toEqual([
+      "meio",
+      "antigo",
+      null,
+      null,
+    ]);
+    expect(memoryCardSlots(games, "meio").map((g) => g?.id ?? null)).toEqual([
+      "ultimo",
+      "antigo",
+      null,
+      null,
+    ]);
+    expect(memoryCardSlots([], null)).toEqual([null, null, null, null]);
   });
 });

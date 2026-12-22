@@ -1521,7 +1521,7 @@ export function BigPicture() {
                     {download.completed ? "Download concluído" : "Baixando agora"}
                   </h1>
                   <p className="mt-2 text-sm text-white/60">
-                    Resident Evil 4 (Dublado) (BR) · PlayStation 2 · {downloadPct}%
+                    Resident Evil 4 · PlayStation 2 · {downloadPct}%
                     {download.paused && !download.completed ? " · Pausado" : ""}
                   </p>
                   <div className="mt-5 h-1.5 w-96 max-w-full overflow-hidden rounded-full bg-white/15">

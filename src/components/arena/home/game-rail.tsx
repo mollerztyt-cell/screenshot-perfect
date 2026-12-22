@@ -1,36 +1,227 @@
 "use client";
 
-import Image from "@/components/arena/image";
-import { useRef } from "react";
-import { ChevronLeft, ChevronRight, Gift } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { newArrivals } from "@/lib/data";
+import Image from "@/components/arena/image";
+import { FirstConsolePicker } from "@/components/arena/home/first-console";
+import { consoleLibraries, newArrivals, type Game } from "@/lib/data";
+import {
+  fromYourTimeSubtitle,
+  resolveHomeRailTab,
+  shortConsoleName,
+  type HomeRailTab,
+} from "@/lib/home";
+import { saveProfileConsole, useProfileIdentity } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
-export function GameRail() {
+const SKIP_KEY = "vyron.first-console-skipped";
+const TAB_KEY = "vyron.home-rail-tab";
+
+/**
+ * Bloco 3 do Início — um só:
+ * - sem console do coração e sem pular: o cartão "Qual foi seu
+ *   primeiro console?" ocupa este lugar;
+ * - senão: uma fileira só, com as abas "Do seu tempo" e
+ *   "Recém-chegados" (lembra a última aba usada).
+ */
+export function HomeRailBlock() {
+  const identity = useProfileIdentity();
+  const [skipped, setSkipped] = useState<boolean | null>(null);
+  const [tab, setTab] = useState<HomeRailTab | null>(null);
+  const [tempoGames, setTempoGames] = useState<Game[]>([]);
+  const [tempoFailed, setTempoFailed] = useState(false);
+  const [pickerFocus, setPickerFocus] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
+  const tempoTabRef = useRef<HTMLButtonElement>(null);
+  const chegadosTabRef = useRef<HTMLButtonElement>(null);
+  const focusTabRef = useRef<HomeRailTab | null>(null);
+
+  const heartConsole = identity.console;
+  const library = heartConsole ? consoleLibraries[heartConsole] : undefined;
+
+  useEffect(() => {
+    let wasSkipped = false;
+    let storedTab: string | null = null;
+    try {
+      wasSkipped = window.localStorage.getItem(SKIP_KEY) === "1";
+      storedTab = window.localStorage.getItem(TAB_KEY);
+    } catch {
+      // sem storage, vale o padrão desta visita
+    }
+    setSkipped(wasSkipped);
+    setTab((current) => current ?? resolveHomeRailTab(storedTab, Boolean(heartConsole)));
+    // Só na entrada: depois quem manda é o clique/lembrança da aba.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Jogos do console do coração, sob demanda.
+  useEffect(() => {
+    let cancelled = false;
+    setTempoGames([]);
+    setTempoFailed(false);
+    if (!heartConsole) return;
+    if (!library) {
+      setTempoFailed(true);
+      return;
+    }
+    library
+      .load()
+      .then((loaded) => {
+        if (!cancelled) setTempoGames(loaded.slice(0, 12));
+      })
+      .catch(() => {
+        if (!cancelled) setTempoFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [heartConsole, library]);
+
+  // Depois de escolher/pular, o foco vai pra aba que abriu.
+  useEffect(() => {
+    if (!focusTabRef.current || tab !== focusTabRef.current) return;
+    const target = tab === "tempo" ? tempoTabRef.current : chegadosTabRef.current;
+    if (target) {
+      focusTabRef.current = null;
+      target.focus();
+    }
+  }, [tab, skipped, heartConsole]);
+
+  const pickTab = (next: HomeRailTab) => {
+    setTab(next);
+    scroller.current?.scrollTo({ left: 0 });
+    try {
+      window.localStorage.setItem(TAB_KEY, next);
+    } catch {
+      // lembrar a aba é só um carinho; sem storage, segue a visita
+    }
+  };
+
+  const chooseConsole = (name: string) => {
+    try {
+      window.localStorage.removeItem(SKIP_KEY);
+      window.localStorage.setItem(TAB_KEY, "tempo");
+    } catch {
+      // segue só com a gravação do perfil
+    }
+    setSkipped(false);
+    focusTabRef.current = "tempo";
+    setTab("tempo");
+    saveProfileConsole(name);
+  };
+
+  const skip = () => {
+    setSkipped(true);
+    focusTabRef.current = "chegados";
+    pickTab("chegados");
+    try {
+      window.localStorage.setItem(SKIP_KEY, "1");
+    } catch {
+      // pular vale ao menos nesta visita
+    }
+  };
+
+  const reopenPicker = () => {
+    try {
+      window.localStorage.removeItem(SKIP_KEY);
+    } catch {
+      // reabre ao menos nesta visita
+    }
+    setPickerFocus(true);
+    setSkipped(false);
+  };
+
   const scroll = (dir: 1 | -1) => {
     const rail = scroller.current;
     if (!rail) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     rail.scrollBy({
-      left: dir * Math.max(208, rail.clientWidth - 208),
+      left: dir * Math.max(190, rail.clientWidth - 190),
       behavior: reduceMotion ? "instant" : "smooth",
     });
   };
 
+  // Altura reservada enquanto lê o storage: a página não pula.
+  if (skipped === null || tab === null) {
+    return <div aria-hidden="true" className="h-[348px]" />;
+  }
+
+  if (!heartConsole && !skipped) {
+    return (
+      <FirstConsolePicker onChoose={chooseConsole} onSkip={skip} focusHeading={pickerFocus} />
+    );
+  }
+
+  const tempo = tab === "tempo";
+  const games = tempo ? tempoGames : newArrivals;
+
   return (
-    <section aria-labelledby="recem-chegados">
-      <div className="mb-5 flex items-center justify-between">
-        <h2 id="recem-chegados" className="text-xl font-bold">
-          Recém-chegados
-        </h2>
-        <div className="flex gap-2">
+    <section aria-label="Jogos em destaque">
+      <div className="flex flex-wrap items-center gap-3">
+        <div
+          role="tablist"
+          aria-label="Fileira de jogos"
+          className="flex rounded-full border border-white/10 bg-card/60 p-1 backdrop-blur"
+        >
+          <button
+            ref={tempoTabRef}
+            type="button"
+            role="tab"
+            id="aba-do-seu-tempo"
+            aria-selected={tempo}
+            aria-controls="painel-fileira"
+            onClick={() => pickTab("tempo")}
+            className={cn(
+              "rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+              tempo ? "bg-primary text-primary-foreground" : "text-white/65 hover:text-white",
+            )}
+          >
+            Do seu tempo
+          </button>
+          <button
+            ref={chegadosTabRef}
+            type="button"
+            role="tab"
+            id="aba-recem-chegados"
+            aria-selected={!tempo}
+            aria-controls="painel-fileira"
+            onClick={() => pickTab("chegados")}
+            className={cn(
+              "rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+              !tempo ? "bg-primary text-primary-foreground" : "text-white/65 hover:text-white",
+            )}
+          >
+            Recém-chegados
+          </button>
+        </div>
+
+        {tempo && heartConsole ? (
+          <Link
+            to="/consoles"
+            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-card/60 px-4 py-2.5 text-sm font-bold transition-colors duration-200 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Ver o console
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        ) : null}
+        {!heartConsole ? (
+          <button
+            type="button"
+            onClick={reopenPicker}
+            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-card/60 px-4 py-2.5 text-sm font-bold text-white/75 transition-colors duration-200 hover:border-primary/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <Heart className="size-4 text-violet-300" aria-hidden="true" />
+            Escolher meu primeiro console
+          </button>
+        ) : null}
+
+        <div className="ml-auto flex gap-2">
           <button
             type="button"
             onClick={() => scroll(-1)}
             aria-label="Anterior"
-            className="flex size-11 items-center justify-center rounded-full border border-border bg-card/60 hover:bg-secondary"
+            className="flex size-10 items-center justify-center rounded-full border border-border bg-card/60 transition-colors duration-200 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
@@ -38,61 +229,108 @@ export function GameRail() {
             type="button"
             onClick={() => scroll(1)}
             aria-label="Próximo"
-            className="flex size-11 items-center justify-center rounded-full border border-border bg-card/60 hover:bg-secondary"
+            className="flex size-10 items-center justify-center rounded-full border border-border bg-card/60 transition-colors duration-200 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <ChevronRight className="size-4" aria-hidden="true" />
           </button>
         </div>
       </div>
 
+      <p className="mt-2.5 truncate text-sm text-muted-foreground">
+        {tempo
+          ? heartConsole
+            ? fromYourTimeSubtitle(heartConsole, library?.title ?? heartConsole)
+            : "Escolha seu primeiro console e os jogos dele aparecem aqui."
+          : "O que acabou de chegar no catálogo."}
+      </p>
+
       <div
-        ref={scroller}
-        className="no-scrollbar -mx-2 flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain px-2 py-2 [scrollbar-width:none]"
+        id="painel-fileira"
+        role="tabpanel"
+        aria-labelledby={tempo ? "aba-do-seu-tempo" : "aba-recem-chegados"}
       >
-        {newArrivals.map((game, i) => {
-          const premium = game.badge === "Stars Pack";
-          return (
-            <Link
-              key={game.id}
-              to="/consoles"
-              aria-label={`${game.title}, ${game.badge}, ${game.platform}`}
-              className={cn(
-                "rise-in relative aspect-[183/277] w-48 shrink-0 snap-start overflow-hidden rounded-xl text-left ring-2 transform-gpu transition-[transform,box-shadow] duration-200 ease-out motion-reduce:transition-none motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20",
-                premium
-                  ? "ring-[#ff3d8b] shadow-lg shadow-[#ff3d8b]/25"
-                  : "ring-transparent hover:ring-primary",
-              )}
+        {tempo && !heartConsole ? (
+          <div className="mt-3 flex h-[266px] flex-col items-center justify-center gap-3 rounded-[22px] border border-dashed border-white/12 bg-card/40 px-6 text-center">
+            <Heart className="size-7 text-violet-300" aria-hidden="true" />
+            <p className="max-w-sm text-sm text-muted-foreground">
+              Qual foi seu primeiro console? A gente separa os jogos do seu tempo aqui.
+            </p>
+            <button
+              type="button"
+              onClick={reopenPicker}
+              className="rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <Image
-                src={game.cover}
-                alt=""
-                fill
-                sizes="192px"
-                className="object-cover"
-                priority={i < 6}
-              />
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute top-0 right-3 flex h-8 w-6 items-start justify-center rounded-b-md pt-1.5 text-white shadow-lg",
-                  premium ? "bg-[#ff3d8b]" : "bg-emerald-500",
-                )}
-              >
-                <Gift className="size-3.5" />
-              </span>
-              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/55 to-transparent p-3 pt-10">
-                <span className="block truncate text-sm font-bold text-white">{game.title}</span>
-                <span className="block truncate text-xs">
-                  <span className={premium ? "font-semibold text-[#ff7ab0]" : "font-semibold text-emerald-400"}>
-                    {game.badge}
-                  </span>
-                  <span className="text-white/70"> · {game.platform}</span>
-                </span>
-              </span>
-            </Link>
-          );
-        })}
+              Escolher meu primeiro console
+            </button>
+          </div>
+        ) : tempo && tempoFailed ? (
+          <p className="mt-3 flex h-[266px] items-center justify-center rounded-[22px] border border-white/10 bg-card/50 px-6 text-center text-sm text-muted-foreground">
+            Não deu pra carregar os jogos desse console agora.
+          </p>
+        ) : tempo && games.length === 0 ? (
+          <div className="mt-3 flex gap-4 overflow-hidden" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, i) => (
+              <div key={i} className="w-44 shrink-0">
+                <div className="aspect-[183/277] animate-pulse rounded-xl bg-white/5 motion-reduce:animate-none" />
+                <div className="mt-2 h-4 w-3/4 animate-pulse rounded bg-white/5 motion-reduce:animate-none" />
+                <div className="mt-1.5 h-3 w-1/2 animate-pulse rounded bg-white/5 motion-reduce:animate-none" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div
+            ref={scroller}
+            className="no-scrollbar -mx-2 mt-3 flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain px-2 pb-1 [scrollbar-width:none]"
+          >
+            {games.map((game, i) => (
+              <RailCard key={`${tab}-${game.id}`} game={game} priority={i < 6} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
+  );
+}
+
+/**
+ * Capa da fileira: título, console (nome curto) e etiqueta embaixo da
+ * arte, nunca sobre ela.
+ */
+function RailCard({ game, priority }: { game: Game; priority: boolean }) {
+  const premium = game.badge === "Stars Pack";
+  const consoleName = shortConsoleName(game.platform);
+  return (
+    <Link
+      to="/consoles"
+      aria-label={`${game.title}, ${game.badge}, ${game.platform}`}
+      className="group rise-in w-44 shrink-0 snap-start rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    >
+      <span
+        className={cn(
+          "relative block aspect-[183/277] overflow-hidden rounded-xl ring-2 transform-gpu transition-[transform,box-shadow] duration-200 ease-out motion-reduce:transition-none motion-safe:group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-primary/20",
+          premium
+            ? "ring-[#ff3d8b] shadow-lg shadow-[#ff3d8b]/25"
+            : "ring-transparent group-hover:ring-primary",
+        )}
+      >
+        <Image
+          src={game.cover}
+          alt=""
+          fill
+          sizes="176px"
+          className="object-cover"
+          priority={priority}
+        />
+      </span>
+      <span className="block px-0.5 pt-2">
+        <span className="block truncate text-sm font-bold text-white">{game.title}</span>
+        <span className="block truncate text-xs">
+          <span className={premium ? "font-semibold text-[#ff7ab0]" : "font-semibold text-emerald-400"}>
+            {game.badge}
+          </span>
+          <span className="text-white/60"> · {consoleName}</span>
+        </span>
+      </span>
+    </Link>
   );
 }

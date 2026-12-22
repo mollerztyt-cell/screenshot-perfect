@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Play } from "lucide-react";
 import { toast } from "sonner";
@@ -9,7 +9,7 @@ import { consoles } from "@/lib/data";
 import { loadInstalledGames, saveInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import {
   continueGame,
-  onlineExampleAt,
+  memoryCardSlots,
   relativePlayedLabel,
   saveMediaKind,
   sinceConsoleLabel,
@@ -17,15 +17,19 @@ import {
 } from "@/lib/home";
 
 /**
- * Faixa do perfil sobre o hero, como no modelo: avatar grande com selos,
- * saudação pelo horário, nome#tag, online e cartão "Continuar jogando"
- * com o último jogo de verdade da lista de instalados.
- * O número de online é exemplo rotulado — presença real só com contas.
+ * Faixa do perfil sobre o banner: avatar grande com selos, saudação pelo
+ * horário, nome#tag e o cartão do save com os espaços do memory card.
+ * Clicar num espaço troca o save principal, com a mídia entrando e saindo.
  */
 export function ProfileStrip() {
   const identity = useProfileIdentity();
   const [now, setNow] = useState(() => new Date());
   const [games, setGames] = useState<InstalledGame[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // "in": a mídia do save atual desliza pra dentro da capa;
+  // "out": a mídia do novo save desliza pra fora por um instante.
+  const [mediaPhase, setMediaPhase] = useState<"normal" | "in" | "out">("normal");
+  const swapTimers = useRef<number[]>([]);
 
   useEffect(() => {
     setGames(loadInstalledGames());
@@ -33,7 +37,11 @@ export function ProfileStrip() {
     return () => clearInterval(id);
   }, []);
 
-  const current = continueGame(games);
+  useEffect(() => () => swapTimers.current.forEach((t) => window.clearTimeout(t)), []);
+
+  const current =
+    games.find((g) => g.id === selectedId && g.lastPlayedAt) ?? continueGame(games);
+  const slots = memoryCardSlots(games, current?.id ?? null);
   const heartColor = identity.console
     ? (consoles.find((c) => c.name === identity.console)?.color ?? "#8b5cf6")
     : null;
@@ -49,18 +57,43 @@ export function ProfileStrip() {
     });
   };
 
+  const swapSave = (game: InstalledGame) => {
+    if (game.id === current?.id) return;
+    swapTimers.current.forEach((t) => window.clearTimeout(t));
+    swapTimers.current = [];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      setSelectedId(game.id);
+      setMediaPhase("normal");
+      return;
+    }
+    // O disco/cartucho atual entra, o novo sai e volta pra capa:
+    // 150ms + 150ms, sem segurar o clique (outro clique só retargeta).
+    setMediaPhase("in");
+    swapTimers.current.push(
+      window.setTimeout(() => {
+        setSelectedId(game.id);
+        setMediaPhase("out");
+      }, 150),
+      window.setTimeout(() => setMediaPhase("normal"), 320),
+    );
+  };
+
   return (
     <div className="relative flex flex-col gap-6 xl:flex-row xl:items-end xl:gap-10">
       {heartColor ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-6 -bottom-16 top-0 opacity-70 transition-opacity duration-300 motion-reduce:transition-none"
+          className="pointer-events-none absolute -top-24 -left-32 h-[380px] w-[600px] transition-opacity duration-300 motion-reduce:transition-none"
           style={{
-            background: `radial-gradient(560px 260px at 14% 55%, ${heartColor}30, transparent 70%), radial-gradient(640px 280px at 62% 60%, rgb(139 92 246 / 0.20), transparent 72%)`,
+            // Brilho bem fraco (10% da cor do console) saindo de trás do
+            // avatar e sumindo aos poucos, sem borda reta: o degradê já
+            // chega transparente antes de qualquer beirada do bloco.
+            background: `radial-gradient(closest-side, ${heartColor}1a, transparent)`,
           }}
         />
       ) : null}
-      <div className="relative flex shrink-0 items-end gap-5">
+      <div className="relative flex min-w-0 items-end gap-5">
         <Link to="/perfil" aria-label="Abrir meu perfil" className="relative shrink-0">
           <IdentityAvatar
             identity={identity}
@@ -68,10 +101,10 @@ export function ProfileStrip() {
             className="size-32 bg-gradient-to-br from-[#2a3f8f] to-[#1a2350] text-6xl font-black shadow-[0_0_0_4px_#010102,0_0_0_7px_var(--primary),0_0_36px_-6px_var(--primary)]"
           />
         </Link>
-        <div>
+        <div className="min-w-0">
           <p className="text-sm font-semibold text-muted-foreground">{greetingForDate(now)}</p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-5xl font-extrabold tracking-[-0.045em] lg:text-6xl">
-            <span>
+            <span className="whitespace-nowrap">
               {identity.name}
               <span className="text-[0.36em] font-semibold tracking-normal text-primary">
                 #{identity.tag}
@@ -91,19 +124,11 @@ export function ProfileStrip() {
               </span>
             ) : null}
           </p>
-          <p className="mt-1 flex items-center gap-2 text-sm font-semibold">
-            <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-            </span>
-            {onlineExampleAt(now)} online
-            <span className="text-xs font-medium text-muted-foreground">(exemplo)</span>
-          </p>
         </div>
       </div>
 
       {current ? (
-        <div className="group relative flex w-full min-w-0 flex-1 items-center gap-4 overflow-hidden rounded-[22px] border border-white/10 p-3.5 shadow-2xl">
+        <div className="group relative flex w-full min-w-0 flex-1 items-center gap-3 overflow-hidden rounded-[22px] border border-white/10 p-3.5 shadow-2xl min-[1500px]:gap-4 xl:min-w-[35rem]">
           <Image
             src={current.cover}
             alt=""
@@ -114,7 +139,7 @@ export function ProfileStrip() {
           <div aria-hidden="true" className="absolute inset-0 bg-background/45" />
           {/* Capa com a mídia guardada atrás: no hover/foco ela desliza pra fora. */}
           <div className="relative h-[102px] w-[112px] shrink-0" aria-hidden="true">
-            <SaveMedia kind={saveMediaKind(current.console)} />
+            <SaveMedia kind={saveMediaKind(current.console)} phase={mediaPhase} />
             <Image
               src={current.cover}
               alt=""
@@ -123,24 +148,68 @@ export function ProfileStrip() {
               className="absolute left-0 top-0 z-10 aspect-[2/3] h-[102px] w-[68px] rounded-lg object-cover shadow-xl"
             />
           </div>
-          <div className="relative min-w-0 flex-1">
+          <div className="relative min-w-0 flex-1 min-[1500px]:min-w-[7.5rem]">
             <p className="text-xs font-bold uppercase tracking-wider text-violet-200/90">
               Seu último save
             </p>
             <p className="truncate text-xl font-bold">{current.title}</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="truncate text-xs text-muted-foreground">
               {current.console} · {relativePlayedLabel(current.lastPlayedAt, now.getTime())}
               {current.playMinutes ? ` · ${current.playMinutes} min jogados` : ""}
             </p>
-            <p className="mt-1 text-xs text-white/60">
+            <p className="mt-1 hidden text-xs text-white/60 min-[1500px]:block">
               Guardado no memory card, do jeitinho que você deixou.
             </p>
           </div>
+
+          {/* Espaços do memory card: os outros jogos recentes. */}
+          <div className="relative hidden shrink-0 flex-col gap-1.5 sm:flex">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-white/50">
+              Memory card
+            </p>
+            <div className="flex gap-2">
+              {slots.map((slot, i) =>
+                slot ? (
+                  <button
+                    key={slot.id}
+                    type="button"
+                    onClick={() => swapSave(slot)}
+                    aria-label={`Trocar o save para ${slot.title}, jogado ${relativePlayedLabel(slot.lastPlayedAt, now.getTime())}`}
+                    title={slot.title}
+                    className="group/slot flex w-9 flex-col min-[1500px]:w-11 items-center gap-1 rounded-lg p-0.5 transition-[transform,background-color] duration-200 ease-out hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary motion-reduce:transition-none motion-safe:hover:-translate-y-0.5"
+                  >
+                    <Image
+                      src={slot.cover}
+                      alt=""
+                      width={40}
+                      height={60}
+                      className="h-12 w-8 rounded-md object-cover shadow-lg ring-1 ring-white/15 transition-[box-shadow] duration-200 group-hover/slot:ring-primary min-[1500px]:h-[60px] min-[1500px]:w-10"
+                    />
+                    <span className="w-full truncate text-center text-[9px] font-semibold text-white/65 min-[1500px]:text-[10px]">
+                      {relativePlayedLabel(slot.lastPlayedAt, now.getTime())}
+                    </span>
+                  </button>
+                ) : (
+                  <div
+                    key={`vazio-${i}`}
+                    aria-hidden="true"
+                    className="flex w-9 flex-col items-center gap-1 p-0.5 min-[1500px]:w-11"
+                  >
+                    <span className="flex h-12 w-8 items-center justify-center rounded-md border border-dashed border-white/15 bg-black/25 text-white/25 min-[1500px]:h-[60px] min-[1500px]:w-10">
+                      <span className="size-1.5 rounded-full bg-current" />
+                    </span>
+                    <span className="text-[9px] font-semibold text-white/30 min-[1500px]:text-[10px]">vazio</span>
+                  </div>
+                ),
+              )}
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={() => play(current)}
             aria-label={`Continuar jogando ${current.title}`}
-            className="relative flex h-[54px] shrink-0 items-center gap-2 rounded-[14px] bg-primary px-[26px] text-base font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-[filter] duration-200 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+            className="relative flex h-[54px] shrink-0 items-center gap-2 rounded-[14px] bg-primary px-4 text-base min-[1500px]:px-[26px] font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-[filter] duration-200 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
           >
             <Play className="size-4 fill-current" aria-hidden="true" />
             Jogar
@@ -169,16 +238,33 @@ export function ProfileStrip() {
 /**
  * Mídia genérica do save (desenho original, sem logo de fabricante):
  * disco nos consoles de CD/DVD, cartucho nos de cartucho. Fica guardada
- * atrás da capa e desliza pra fora no hover e no foco do cartão.
+ * atrás da capa e desliza pra fora no hover e no foco do cartão; na
+ * troca de save ela entra e sai (phase "in"/"out").
  */
-function SaveMedia({ kind }: { kind: SaveMediaKind }) {
+function SaveMedia({
+  kind,
+  phase,
+}: {
+  kind: SaveMediaKind;
+  phase: "normal" | "in" | "out";
+}) {
   const slide =
-    "transition-transform duration-300 ease-out motion-reduce:transition-none motion-safe:group-hover:translate-x-[44px] motion-safe:group-focus-within:translate-x-[44px]";
+    phase === "in"
+      ? "translate-x-0 transition-transform duration-150 ease-in motion-reduce:transition-none"
+      : phase === "out"
+        ? "translate-x-[44px] transition-transform duration-150 ease-out motion-reduce:transition-none"
+        : "transition-transform duration-300 ease-out motion-reduce:transition-none motion-safe:group-hover:translate-x-[44px] motion-safe:group-focus-within:translate-x-[44px]";
   if (kind === "disco") {
     return (
       <svg
         viewBox="0 0 100 100"
-        className={`absolute left-[2px] top-[5px] size-[92px] drop-shadow-xl motion-safe:group-hover:rotate-[24deg] motion-safe:group-focus-within:rotate-[24deg] ${slide}`}
+        className={`absolute left-[2px] top-[5px] size-[92px] drop-shadow-xl ${
+          phase === "normal"
+            ? "motion-safe:group-hover:rotate-[24deg] motion-safe:group-focus-within:rotate-[24deg]"
+            : phase === "out"
+              ? "rotate-[24deg]"
+              : ""
+        } ${slide}`}
         aria-hidden="true"
       >
         <defs>
@@ -202,7 +288,13 @@ function SaveMedia({ kind }: { kind: SaveMediaKind }) {
   return (
     <svg
       viewBox="0 0 72 96"
-      className={`absolute left-[3px] top-[6px] h-[90px] w-[68px] drop-shadow-xl motion-safe:group-hover:-rotate-3 motion-safe:group-focus-within:-rotate-3 ${slide}`}
+      className={`absolute left-[3px] top-[6px] h-[90px] w-[68px] drop-shadow-xl ${
+        phase === "normal"
+          ? "motion-safe:group-hover:-rotate-3 motion-safe:group-focus-within:-rotate-3"
+          : phase === "out"
+            ? "-rotate-3"
+            : ""
+      } ${slide}`}
       aria-hidden="true"
     >
       <rect x="3" y="3" width="66" height="90" rx="7" fill="#2a2735" stroke="rgb(255 255 255 / 0.22)" strokeWidth="1.5" />

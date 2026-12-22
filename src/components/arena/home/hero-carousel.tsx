@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [pixStatus, setPixStatus] = useState("");
-  const [pixOpen, setPixOpen] = useState(true);
+  const [pixOpen, setPixOpen] = useState(false);
   const copyPix = async () => {
     try {
       await navigator.clipboard.writeText("00020126460014br.gov.bcb.pix0124contato.zyvo@outlook.com5204000053039865802BR5912CELONIR Reis6009Sao Paulo62230519daqr5417096113823676304AEDE");
@@ -64,7 +64,7 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carrossel"
       aria-label="Destaques"
-      className="relative h-[65vh] min-h-[380px] w-full overflow-hidden"
+      className="relative h-[45vh] min-h-[300px] w-full overflow-hidden"
     >
       {heroSlides.map((s, i) => {
         const total = heroSlides.length;

@@ -97,7 +97,7 @@ function DownloadsPage() {
                   PLAYSTATION 2
                 </p>
                 <h1 className="mt-1.5 text-4xl font-extrabold tracking-tight text-white lg:text-[40px] lg:leading-[1.05]">
-                  Resident Evil 4 (Dublado) (BR)
+                  Resident Evil 4
                 </h1>
                 <div className="mt-6 flex flex-wrap items-center gap-6">
                   {completed ? (
@@ -272,7 +272,7 @@ function DownloadsPage() {
           <h2 className="text-sm font-bold text-white">Todos os downloads</h2>
           <ul className="mt-3 space-y-2 text-sm text-zinc-400">
             <li className="flex flex-wrap justify-between gap-2">
-              <span className="font-semibold text-zinc-200">Resident Evil 4 (Dublado) (BR)</span>
+              <span className="font-semibold text-zinc-200">Resident Evil 4</span>
               <span>{completed ? "instalado" : paused ? "pausado" : `${fmt(pct, 0)}% · ${fmtEta(eta)}`}</span>
             </li>
             <li>Nada esperando na fila.</li>
@@ -287,7 +287,7 @@ function DownloadsPage() {
           style={{ width: `${pct}%` }}
         />
         <p>
-          <span className="font-bold text-white">Resident Evil 4 (Dublado) (BR)</span>
+          <span className="font-bold text-white">Resident Evil 4</span>
           <span className="ml-3">{completed ? "instalado" : paused ? "pausado" : fmtEta(eta)}</span>
           <span className="ml-3">faltam {fmtSize(DOWNLOAD_TOTAL_MB - downloaded)}</span>
           <span className="ml-3">{Math.round(speed)} Mbps</span>

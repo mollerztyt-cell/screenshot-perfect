@@ -5,7 +5,7 @@ import { loadInstalledGames, saveInstalledGames } from "@/lib/installed-games";
 // (percentual + barrinha no item Downloads) leem daqui, então o download
 // continua progredindo mesmo fora da aba.
 export const DOWNLOAD_TOTAL_MB = 4198; // 4,1 GB
-export const DOWNLOAD_GAME_NAME = "Resident Evil 4 (Dublado) (BR)";
+export const DOWNLOAD_GAME_NAME = "Resident Evil 4";
 // Capa vertical limpa do RE4 (IGDB): Leon mirando, título inteiro, sem
 // faixa de console. A anterior era o scan completo da caixa (frente+verso),
 // que aparecia cortado/espelhado no card.
