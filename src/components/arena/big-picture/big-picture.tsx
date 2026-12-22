@@ -1,0 +1,1006 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { toast } from "sonner";
+import { Menu, Play, Search, Star } from "lucide-react";
+import Image from "@/components/arena/image";
+import { useGamepads } from "@/components/arena/controller/use-gamepads";
+import { consoleLogos } from "@/lib/console-logos";
+import { consoleLibraries, consoles, currentUser, type Game } from "@/lib/data";
+import {
+  loadInstalledGames,
+  saveInstalledGames,
+  type InstalledGame,
+} from "@/lib/installed-games";
+import {
+  DOWNLOAD_COVER,
+  DOWNLOAD_TOTAL_MB,
+  toggleDownloadPaused,
+  useDownload,
+} from "@/lib/download-store";
+import {
+  BP_KEYBOARD_ROWS,
+  BP_PAD_BUTTONS,
+  BP_SECTIONS,
+  BP_SECTION_LABELS,
+  axisDirection,
+  cycleSection,
+  filterSearchGames,
+  spatialNext,
+  type BpDirection,
+  type BpPadAction,
+  type BpSection,
+} from "@/lib/big-picture";
+import { cn } from "@/lib/utils";
+
+type BpGame = {
+  title: string;
+  cover: string;
+  console: string;
+  badge?: string | undefined;
+  installedId?: string | undefined;
+  cropTop?: number | undefined;
+};
+
+const CATALOG_FAVORITES_KEY = "vyron.bigPictureFavorites";
+const PAGE_SIZE = 120;
+
+function loadCatalogFavorites(): string[] {
+  try {
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(CATALOG_FAVORITES_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function relativePlayed(iso?: string): string | null {
+  if (!iso) return null;
+  const hours = Math.floor((Date.now() - new Date(iso).getTime()) / 3_600_000);
+  if (!Number.isFinite(hours) || hours < 0) return null;
+  if (hours < 1) return "agora há pouco";
+  if (hours < 24) return `há ${hours} h`;
+  const days = Math.floor(hours / 24);
+  return days === 1 ? "há 1 dia" : `há ${days} dias`;
+}
+
+function Prompt({ button, label }: { button: string; label: string }) {
+  return (
+    <span className="flex items-center gap-2 text-[13px] font-semibold text-white/85">
+      <span className="flex size-6 items-center justify-center rounded-full bg-white text-[11px] font-extrabold text-black">
+        {button}
+      </span>
+      {label}
+    </span>
+  );
+}
+
+function CoverCard({
+  game,
+  subtitle,
+  favorite,
+  favId,
+  favKey,
+  onSelect,
+  onHover,
+  large = false,
+}: {
+  game: BpGame;
+  subtitle?: string | undefined;
+  favorite?: boolean | undefined;
+  favId?: string | undefined;
+  favKey?: string | undefined;
+  onSelect: () => void;
+  onHover: () => void;
+  large?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      data-bp
+      data-fav-id={favId}
+      data-fav-key={favKey}
+      onClick={onSelect}
+      onMouseEnter={onHover}
+      className="group w-full text-left outline-none"
+    >
+      <span
+        className={cn(
+          "relative block overflow-hidden rounded-xl bg-white/5 ring-white transition duration-150 group-focus:ring-2",
+          large ? "aspect-[3/4]" : "aspect-[3/4]",
+        )}
+      >
+        <Image
+          src={game.cover}
+          alt=""
+          className="absolute inset-0 size-full object-cover"
+          style={
+            game.cropTop
+              ? {
+                  transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)`,
+                }
+              : undefined
+          }
+        />
+        {favorite && (
+          <span className="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-black/60">
+            <Star className="size-4 fill-amber-300 text-amber-300" aria-hidden="true" />
+          </span>
+        )}
+      </span>
+      <span className="mt-2 block truncate text-sm font-bold text-white">{game.title}</span>
+      {subtitle && <span className="block truncate text-xs text-white/50">{subtitle}</span>}
+    </button>
+  );
+}
+
+export function BigPicture() {
+  const navigate = useNavigate();
+  const pads = useGamepads({});
+  const download = useDownload();
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  const [section, setSection] = useState<BpSection>("inicio");
+  const [installed, setInstalled] = useState<InstalledGame[]>([]);
+  const [catalogFavorites, setCatalogFavorites] = useState<string[]>([]);
+  const [focusIndex, setFocusIndex] = useState(0);
+  const [clock, setClock] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [searching, setSearching] = useState(false);
+  const [results, setResults] = useState<BpGame[] | null>(null);
+  const [selectedConsole, setSelectedConsole] = useState<string | null>(null);
+  const [catalog, setCatalog] = useState<Game[] | null>(null);
+  const [catalogLoading, setCatalogLoading] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [detail, setDetail] = useState<BpGame | null>(null);
+
+  const overlayOpen = menuOpen || searchOpen || detail !== null;
+  const viewKey = detail
+    ? "detail"
+    : searchOpen
+      ? "search"
+      : menuOpen
+        ? "menu"
+        : results
+          ? "results"
+          : selectedConsole
+            ? `console-${selectedConsole}`
+            : section;
+
+  useEffect(() => {
+    setInstalled(loadInstalledGames());
+    setCatalogFavorites(loadCatalogFavorites());
+    const update = () =>
+      setClock(
+        new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+      );
+    update();
+    const timer = window.setInterval(update, 15_000);
+    // Tela cheia de verdade quando o navegador permite (clique no menu
+    // lateral conta como gesto); sem permissão, fica em tela cheia da página.
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const exit = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    void navigate({ to: "/" });
+  }, [navigate]);
+
+  const focusables = useCallback((): HTMLElement[] => {
+    const root = rootRef.current;
+    if (!root) return [];
+    const scope = overlayOpen
+      ? root.querySelector('[data-bp-overlay="true"]')
+      : root.querySelector('[data-bp-main="true"]');
+    return Array.from((scope ?? root).querySelectorAll<HTMLElement>("[data-bp]:not([disabled])"));
+  }, [overlayOpen]);
+
+  // Mantém o foco visual no item atual sempre que a tela muda.
+  useEffect(() => {
+    setFocusIndex(0);
+  }, [viewKey]);
+
+  useEffect(() => {
+    const items = focusables();
+    const el = items[Math.min(focusIndex, items.length - 1)];
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  }, [focusIndex, viewKey, focusables, catalog, results, visibleCount]);
+
+  const move = useCallback(
+    (direction: BpDirection) => {
+      const items = focusables();
+      if (items.length === 0) return;
+      const current = Math.min(focusIndex, items.length - 1);
+      const rects = items.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+      });
+      setFocusIndex(spatialNext(rects, current, direction));
+    },
+    [focusables, focusIndex],
+  );
+
+  const toggleInstalledFavorite = useCallback((id: string) => {
+    setInstalled((games) => {
+      const next = games.map((g) => (g.id === id ? { ...g, favorite: !g.favorite } : g));
+      saveInstalledGames(next);
+      const game = next.find((g) => g.id === id);
+      toast(game?.favorite ? "Adicionado aos favoritos" : "Removido dos favoritos");
+      return next;
+    });
+  }, []);
+
+  const toggleCatalogFavorite = useCallback((key: string) => {
+    setCatalogFavorites((favorites) => {
+      const next = favorites.includes(key)
+        ? favorites.filter((f) => f !== key)
+        : [...favorites, key];
+      try {
+        window.localStorage.setItem(CATALOG_FAVORITES_KEY, JSON.stringify(next));
+      } catch {
+        // sem storage: mantém só na sessão
+      }
+      toast(next.includes(key) ? "Adicionado aos favoritos" : "Removido dos favoritos");
+      return next;
+    });
+  }, []);
+
+  const favoriteFocused = useCallback(() => {
+    const el = focusables()[focusIndex];
+    const favId = el?.dataset['favId'];
+    const favKey = el?.dataset['favKey'];
+    if (favId) toggleInstalledFavorite(favId);
+    else if (favKey) toggleCatalogFavorite(favKey);
+  }, [focusables, focusIndex, toggleInstalledFavorite, toggleCatalogFavorite]);
+
+  const openConsole = useCallback((name: string) => {
+    setSelectedConsole(name);
+    setCatalog(null);
+    setVisibleCount(PAGE_SIZE);
+    setCatalogLoading(true);
+    const def = consoleLibraries[name];
+    if (!def) {
+      setCatalogLoading(false);
+      setCatalog([]);
+      return;
+    }
+    def
+      .load()
+      .then((games) => setCatalog(games))
+      .catch(() => setCatalog([]))
+      .finally(() => setCatalogLoading(false));
+  }, []);
+
+  const runSearch = useCallback(async () => {
+    if (query.trim().length < 2 || searching) return;
+    setSearching(true);
+    try {
+      const entries = Object.entries(consoleLibraries);
+      const loaded = await Promise.allSettled(
+        entries.map(async ([name, def]) => {
+          const games = await def.load();
+          return games.map(
+            (g): BpGame => ({
+              title: g.title,
+              cover: g.cover,
+              console: def.title,
+              badge: g.badge,
+              cropTop: g.cropTop,
+              installedId: installed.find(
+                (i) => i.title === g.title && i.console === def.title,
+              )?.id,
+            }),
+          );
+        }),
+      );
+      const all = loaded.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
+      setResults(filterSearchGames(all, query));
+      setSearchOpen(false);
+      setVisibleCount(PAGE_SIZE);
+    } finally {
+      setSearching(false);
+    }
+  }, [query, searching, installed]);
+
+  const back = useCallback(() => {
+    if (detail) return setDetail(null);
+    if (searchOpen) return setSearchOpen(false);
+    if (menuOpen) return setMenuOpen(false);
+    if (results) return setResults(null);
+    if (selectedConsole) {
+      setSelectedConsole(null);
+      setCatalog(null);
+      return;
+    }
+    if (section !== "inicio") return setSection("inicio");
+    setMenuOpen(true);
+  }, [detail, searchOpen, menuOpen, results, selectedConsole, section]);
+
+  const changeSection = useCallback((next: BpSection) => {
+    setSection(next);
+    setSelectedConsole(null);
+    setCatalog(null);
+    setResults(null);
+    setDetail(null);
+    setMenuOpen(false);
+    setSearchOpen(false);
+  }, []);
+
+  const selectFocused = useCallback(() => {
+    focusables()[focusIndex]?.click();
+  }, [focusables, focusIndex]);
+
+  const handleAction = useCallback(
+    (action: BpPadAction) => {
+      if (action === "up" || action === "down" || action === "left" || action === "right") {
+        move(action);
+      } else if (action === "select") {
+        selectFocused();
+      } else if (action === "back") {
+        back();
+      } else if (action === "favorite") {
+        if (searchOpen) setQuery((q) => q.slice(0, -1));
+        else favoriteFocused();
+      } else if (action === "search") {
+        if (searchOpen) setQuery((q) => `${q} `);
+        else {
+          setMenuOpen(false);
+          setDetail(null);
+          setSearchOpen(true);
+        }
+      } else if (action === "prevSection" || action === "nextSection") {
+        if (!overlayOpen) changeSection(cycleSection(section, action === "nextSection" ? 1 : -1));
+      } else if (action === "menu") {
+        setSearchOpen(false);
+        setDetail(null);
+        setMenuOpen((open) => !open);
+      }
+    },
+    [move, selectFocused, back, favoriteFocused, searchOpen, overlayOpen, changeSection, section],
+  );
+
+  const actionRef = useRef(handleAction);
+  actionRef.current = handleAction;
+
+  // Teclado
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const key = event.key;
+      if (searchOpen && key.length === 1 && !event.ctrlKey && !event.metaKey) {
+        // Na busca, letra digitada escreve (o teclado na tela é pro controle).
+        if (key === " ") event.preventDefault();
+        setQuery((q) => q + key.toUpperCase());
+        return;
+      }
+      const map: Record<string, BpPadAction> = {
+        ArrowUp: "up",
+        ArrowDown: "down",
+        ArrowLeft: "left",
+        ArrowRight: "right",
+        Enter: "select",
+        Escape: "back",
+        Backspace: searchOpen ? "favorite" : "back",
+        x: "favorite",
+        X: "favorite",
+        y: "search",
+        Y: "search",
+        m: "menu",
+        M: "menu",
+        q: "prevSection",
+        Q: "prevSection",
+        e: "nextSection",
+        E: "nextSection",
+      };
+      const action = map[key];
+      if (!action) return;
+      event.preventDefault();
+      actionRef.current(action);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [searchOpen]);
+
+  // Controle (Gamepad API): borda de subida + repetição no analógico/direcional.
+  useEffect(() => {
+    let frame = 0;
+    let pressed = new Set<number>();
+    let lastDirection: BpDirection | null = null;
+    let lastMoveAt = 0;
+    const poll = () => {
+      const pad = Array.from(navigator.getGamepads?.() ?? []).find((p) => p?.connected);
+      if (pad) {
+        const now = performance.now();
+        const down = new Set<number>();
+        pad.buttons.forEach((button, index) => {
+          if (button.pressed) down.add(index);
+        });
+        down.forEach((index) => {
+          if (pressed.has(index)) return;
+          const action = BP_PAD_BUTTONS[index];
+          if (action) actionRef.current(action);
+        });
+        // Repetição ao segurar direcional/analógico.
+        const dpad: BpDirection | null = down.has(12)
+          ? "up"
+          : down.has(13)
+            ? "down"
+            : down.has(14)
+              ? "left"
+              : down.has(15)
+                ? "right"
+                : null;
+        const direction = dpad ?? axisDirection(pad.axes[0] ?? 0, pad.axes[1] ?? 0);
+        if (direction && direction === lastDirection && now - lastMoveAt > 220) {
+          actionRef.current(direction);
+          lastMoveAt = now;
+        } else if (direction && direction !== lastDirection) {
+          if (!dpad) actionRef.current(direction);
+          lastMoveAt = now;
+        }
+        lastDirection = direction;
+        pressed = down;
+      }
+      frame = requestAnimationFrame(poll);
+    };
+    frame = requestAnimationFrame(poll);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const hoverTo = (index: number) => () => setFocusIndex(index);
+  const focusedInstalled =
+    section === "inicio" && !selectedConsole && !results
+      ? installed[Math.min(focusIndex, installed.length - 1)]
+      : undefined;
+  const downloadPct = Math.floor((download.downloadedMb / DOWNLOAD_TOTAL_MB) * 100);
+  const padConnected = pads.length > 0;
+
+  const installedAsBp = (game: InstalledGame): BpGame => ({
+    title: game.title,
+    cover: game.cover,
+    console: game.console,
+    installedId: game.id,
+  });
+
+  const catalogTitle = selectedConsole
+    ? (consoleLibraries[selectedConsole]?.title ?? selectedConsole)
+    : null;
+  const installedInConsole = catalogTitle
+    ? installed.filter((g) => g.console === catalogTitle).length
+    : 0;
+
+  const gameGrid = (games: BpGame[], subtitleFor: (g: BpGame) => string | undefined) => (
+    <>
+      <div className="grid grid-cols-4 gap-5 lg:grid-cols-6 xl:grid-cols-8">
+        {games.slice(0, visibleCount).map((game, index) => {
+          const favKey = `${game.console}|${game.title}`;
+          const isFavorite = game.installedId
+            ? installed.find((g) => g.id === game.installedId)?.favorite
+            : catalogFavorites.includes(favKey);
+          return (
+            <CoverCard
+              key={`${favKey}-${index}`}
+              game={game}
+              subtitle={subtitleFor(game)}
+              favorite={isFavorite}
+              favId={game.installedId}
+              favKey={game.installedId ? undefined : favKey}
+              onHover={hoverTo(index)}
+              onSelect={() => setDetail(game)}
+            />
+          );
+        })}
+      </div>
+      {games.length > visibleCount && (
+        <button
+          type="button"
+          data-bp
+          onMouseEnter={hoverTo(visibleCount)}
+          onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+          className="mt-8 rounded-lg bg-white/10 px-6 py-3 text-sm font-bold text-white outline-none focus:bg-white focus:text-black"
+        >
+          Mostrar mais ({games.length - visibleCount} restantes)
+        </button>
+      )}
+    </>
+  );
+
+  return (
+    <div ref={rootRef} className="fixed inset-0 overflow-hidden bg-[#0a0a0d] text-white">
+      {/* Fundo do Início: arte do jogo focado, escurecida */}
+      {section === "inicio" && focusedInstalled && (
+        <div className="absolute inset-0" aria-hidden="true">
+          <Image
+            src={focusedInstalled.cover}
+            alt=""
+            className="size-full scale-110 object-cover opacity-70 blur-[2px]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0d] via-[#0a0a0d]/35 to-black/60" />
+        </div>
+      )}
+
+      <div className="relative flex h-full flex-col">
+        {/* Topo */}
+        <header className="flex items-center gap-6 px-10 pt-6">
+          <div className="flex items-center gap-2.5">
+            <Image src="/images/vyron-logo-v.webp" alt="Vyron" width={34} height={34} className="rounded-full" />
+            <span className="text-[11px] font-bold tracking-widest text-white/50">BETA</span>
+          </div>
+          <nav aria-label="Seções" className="mx-auto flex items-center gap-7">
+            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white/60">LB</span>
+            {BP_SECTIONS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                tabIndex={-1}
+                onClick={() => changeSection(item)}
+                aria-current={section === item ? "page" : undefined}
+                className={cn(
+                  "border-b-2 pb-1 text-[15px] font-bold transition",
+                  section === item && !selectedConsole && !results
+                    ? "border-violet-400 text-white"
+                    : "border-transparent text-white/45 hover:text-white",
+                )}
+              >
+                {BP_SECTION_LABELS[item]}
+              </button>
+            ))}
+            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white/60">RB</span>
+          </nav>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              tabIndex={-1}
+              onClick={() => handleAction("search")}
+              className="flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white"
+            >
+              <Search className="size-4" aria-hidden="true" /> Buscar
+              <span className="flex size-5 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-black">Y</span>
+            </button>
+            <span className="text-[15px] font-bold tabular-nums">{clock}</span>
+            <button
+              type="button"
+              tabIndex={-1}
+              onClick={() => handleAction("menu")}
+              aria-label="Menu"
+              className="flex size-9 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold"
+            >
+              {currentUser.initial}
+            </button>
+          </div>
+        </header>
+
+        {/* Conteúdo */}
+        <main data-bp-main="true" className="min-h-0 flex-1 overflow-y-auto px-10 pt-8 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {results ? (
+            <>
+              <h1 className="text-4xl font-extrabold tracking-tight">Resultados</h1>
+              <p className="mt-1.5 text-sm text-white/50">
+                {results.length} {results.length === 1 ? "jogo encontrado" : "jogos encontrados"} para “{query.trim()}”
+              </p>
+              <div className="mt-7">
+                {results.length > 0 ? (
+                  gameGrid(results, (g) => g.console)
+                ) : (
+                  <p className="text-white/60">Nenhum jogo com esse nome. Tente outra busca.</p>
+                )}
+              </div>
+            </>
+          ) : selectedConsole ? (
+            <>
+              <div className="flex h-16 items-center">
+                {consoleLogos[selectedConsole] ? (
+                  <Image
+                    src={consoleLogos[selectedConsole].src}
+                    alt={catalogTitle ?? selectedConsole}
+                    className="max-h-16 max-w-56 object-contain"
+                  />
+                ) : (
+                  <h1 className="text-4xl font-extrabold tracking-tight">{catalogTitle}</h1>
+                )}
+              </div>
+              <p className="mt-2 text-sm text-white/50">
+                {catalogLoading
+                  ? "Carregando jogos…"
+                  : `${(catalog?.length ?? 0).toLocaleString("pt-BR")} jogos · ${installedInConsole} no seu PC`}
+              </p>
+              <div className="mt-7">
+                {catalog &&
+                  gameGrid(
+                    catalog.map((g) => ({
+                      title: g.title,
+                      cover: g.cover,
+                      console: catalogTitle ?? selectedConsole,
+                      badge: g.badge,
+                      cropTop: g.cropTop,
+                      installedId: installed.find(
+                        (i) => i.title === g.title && i.console === catalogTitle,
+                      )?.id,
+                    })),
+                    (g) => (g.installedId ? "Instalado" : undefined),
+                  )}
+              </div>
+            </>
+          ) : section === "inicio" ? (
+            <div className="flex h-full flex-col justify-end pb-2">
+              <h1 className="text-[15px] font-bold text-white/90">No seu PC</h1>
+              {installed.length > 0 ? (
+                <>
+                  <div className="mt-3 flex gap-4">
+                    {installed.map((game, index) => (
+                      <div key={game.id} className="w-36 shrink-0 xl:w-44">
+                        <CoverCard
+                          game={installedAsBp(game)}
+                          favorite={game.favorite}
+                          favId={game.id}
+                          onHover={hoverTo(index)}
+                          onSelect={() => setDetail(installedAsBp(game))}
+                          large
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  {focusedInstalled && (
+                    <div className="mt-4">
+                      <p className="text-xl font-extrabold">{focusedInstalled.title}</p>
+                      <p className="mt-0.5 text-sm text-white/60">
+                        {focusedInstalled.console}
+                        {relativePlayed(focusedInstalled.lastPlayedAt)
+                          ? ` · Jogado ${relativePlayed(focusedInstalled.lastPlayedAt)}`
+                          : ""}
+                      </p>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="mt-4">
+                  <p className="text-white/60">Nenhum jogo instalado ainda.</p>
+                  <button
+                    type="button"
+                    data-bp
+                    onClick={() => changeSection("consoles")}
+                    className="mt-4 rounded-lg bg-white px-6 py-3 text-sm font-bold text-black outline-none focus:ring-2 focus:ring-violet-400"
+                  >
+                    Escolher um jogo
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : section === "biblioteca" ? (
+            <>
+              <h1 className="text-4xl font-extrabold tracking-tight">Biblioteca</h1>
+              <p className="mt-1.5 text-sm text-white/50">
+                {installed.length} {installed.length === 1 ? "jogo instalado" : "jogos instalados"} neste PC
+              </p>
+              <div className="mt-7 grid grid-cols-4 gap-5 lg:grid-cols-6 xl:grid-cols-8">
+                {installed.map((game, index) => (
+                  <CoverCard
+                    key={game.id}
+                    game={installedAsBp(game)}
+                    subtitle={game.console}
+                    favorite={game.favorite}
+                    favId={game.id}
+                    onHover={hoverTo(index)}
+                    onSelect={() => setDetail(installedAsBp(game))}
+                  />
+                ))}
+              </div>
+              {installed.length === 0 && (
+                <p className="mt-7 text-white/60">Nenhum jogo instalado ainda.</p>
+              )}
+            </>
+          ) : section === "consoles" ? (
+            <>
+              <h1 className="text-4xl font-extrabold tracking-tight">Consoles</h1>
+              <p className="mt-1.5 text-sm text-white/50">Escolha uma plataforma</p>
+              <div className="mt-6 grid grid-cols-3 gap-x-6 gap-y-4 lg:grid-cols-6">
+                {consoles
+                  .filter((console_) => consoleLibraries[console_.name])
+                  .map((console_, index) => (
+                    <button
+                      key={console_.name}
+                      type="button"
+                      data-bp
+                      onMouseEnter={hoverTo(index)}
+                      onClick={() => openConsole(console_.name)}
+                      aria-label={consoleLibraries[console_.name]?.title ?? console_.name}
+                      className="group flex aspect-[4/3] items-center justify-center rounded-2xl p-5 outline-none transition focus:bg-white/[0.06] focus:ring-2 focus:ring-white"
+                    >
+                      {consoleLogos[console_.name]?.src ? (
+                        <Image
+                          src={consoleLogos[console_.name]?.src ?? ""}
+                          alt=""
+                          className="max-h-full max-w-full object-contain"
+                        />
+                      ) : (
+                        <span className="text-center text-lg font-extrabold" style={{ color: console_.color }}>
+                          {consoleLibraries[console_.name]?.title ?? console_.name}
+                        </span>
+                      )}
+                    </button>
+                  ))}
+              </div>
+            </>
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              {download.active || download.completed ? (
+                <>
+                  <Image src={DOWNLOAD_COVER} alt="" className="w-36 rounded-xl" />
+                  <h1 className="mt-6 text-3xl font-extrabold tracking-tight">
+                    {download.completed ? "Download concluído" : "Baixando agora"}
+                  </h1>
+                  <p className="mt-2 text-sm text-white/60">
+                    Resident Evil 4 (Dublado) (BR) · PlayStation 2 · {downloadPct}%
+                    {download.paused && !download.completed ? " · Pausado" : ""}
+                  </p>
+                  <div className="mt-5 h-1.5 w-96 max-w-full overflow-hidden rounded-full bg-white/15">
+                    <div className="h-full rounded-full bg-violet-400 transition-[width]" style={{ width: `${downloadPct}%` }} />
+                  </div>
+                  {!download.completed && (
+                    <button
+                      type="button"
+                      data-bp
+                      onClick={toggleDownloadPaused}
+                      className="mt-7 rounded-lg bg-white px-6 py-3 text-sm font-bold text-black outline-none focus:ring-2 focus:ring-violet-400"
+                    >
+                      {download.paused ? "Continuar download" : "Pausar download"}
+                    </button>
+                  )}
+                </>
+              ) : (
+                <>
+                  <h1 className="text-3xl font-extrabold tracking-tight">Nada baixando agora</h1>
+                  <p className="mt-2 text-sm text-white/60">
+                    Quando você baixar um jogo, ele aparece aqui com o progresso.
+                  </p>
+                  <button
+                    type="button"
+                    data-bp
+                    onClick={() => changeSection("consoles")}
+                    className="mt-7 rounded-lg bg-white px-6 py-3 text-sm font-bold text-black outline-none focus:ring-2 focus:ring-violet-400"
+                  >
+                    Escolher um jogo
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+        </main>
+
+        {/* Rodapé de prompts */}
+        <footer className="flex items-center justify-between px-10 pb-6">
+          <p className="text-[13px] font-semibold text-white/80">
+            {padConnected
+              ? "Controle conectado"
+              : "Ligue um controle — ou use as setas, Enter e Esc"}
+          </p>
+          <div className="flex items-center gap-6">
+            {searchOpen ? (
+              <>
+                <Prompt button="A" label="Digitar" />
+                <Prompt button="X" label="Apagar" />
+                <Prompt button="Y" label="Espaço" />
+                <Prompt button="B" label="Fechar a busca" />
+              </>
+            ) : menuOpen ? (
+              <>
+                <Prompt button="A" label="Selecionar" />
+                <Prompt button="B" label="Fechar o menu" />
+              </>
+            ) : (
+              <>
+                <Prompt button="A" label="Selecionar" />
+                {(section === "inicio" || section === "biblioteca" || selectedConsole || results) && (
+                  <Prompt button="X" label="Favoritar" />
+                )}
+                <Prompt button="Y" label="Buscar" />
+                {(section !== "inicio" || selectedConsole || results) && (
+                  <Prompt button="B" label="Voltar" />
+                )}
+                <Prompt
+                  button="≡"
+                  label="Menu"
+                />
+              </>
+            )}
+          </div>
+        </footer>
+      </div>
+
+      {/* Busca com teclado na tela */}
+      {searchOpen && (
+        <div data-bp-overlay="true" className="absolute inset-0 z-20 bg-black/70 backdrop-blur-sm">
+          <div className="absolute top-24 left-10 w-[560px] max-w-[calc(100vw-5rem)] rounded-2xl bg-[#141419] p-6">
+            <h2 className="text-xl font-extrabold">Buscar em todos os jogos</h2>
+            <div className="mt-4 flex h-14 items-center rounded-lg bg-black/60 px-4 text-lg">
+              {query ? (
+                <span className="font-semibold">{query}</span>
+              ) : (
+                <span className="text-white/40">Digite o nome do jogo</span>
+              )}
+              <span className="ml-auto h-6 w-0.5 animate-pulse bg-white" aria-hidden="true" />
+            </div>
+            <div className="mt-4 flex flex-col gap-1.5">
+              {BP_KEYBOARD_ROWS.map((row, rowIndex) => (
+                <div key={rowIndex} className="grid grid-cols-10 gap-1.5">
+                  {row.map((letter, colIndex) => {
+                    const index = rowIndex * 10 + colIndex;
+                    return (
+                      <button
+                        key={letter}
+                        type="button"
+                        data-bp
+                        onMouseEnter={hoverTo(index)}
+                        onClick={() => setQuery((q) => q + letter)}
+                        className="flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-[15px] font-bold outline-none focus:bg-white focus:text-black"
+                      >
+                        {letter}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+              <div className="grid grid-cols-10 gap-1.5">
+                <button type="button" data-bp onMouseEnter={hoverTo(40)} onClick={() => setQuery((q) => `${q} `)} className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black">Espaço</button>
+                <button type="button" data-bp onMouseEnter={hoverTo(41)} onClick={() => setQuery((q) => q.slice(0, -1))} className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black">Apagar</button>
+                <button type="button" data-bp onMouseEnter={hoverTo(42)} onClick={() => setQuery("")} className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black">Limpar</button>
+                <button
+                  type="button"
+                  data-bp
+                  disabled={query.trim().length < 2 || searching}
+                  onMouseEnter={hoverTo(43)}
+                  onClick={() => void runSearch()}
+                  className="col-span-4 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black disabled:opacity-40"
+                >
+                  {searching ? "Buscando…" : "Ver resultados"}
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="absolute top-56 right-16 hidden text-right lg:block">
+            <p className="text-[15px] text-white/80">Escreva pelo menos 2 letras.</p>
+            <p className="mt-1 text-[15px] text-white/80">A busca olha todos os consoles.</p>
+          </div>
+        </div>
+      )}
+
+      {/* Detalhe do jogo */}
+      {detail && (
+        <div data-bp-overlay="true" className="absolute inset-0 z-20 flex items-center bg-black/80 backdrop-blur-sm">
+          <div className="mx-auto flex w-[min(880px,calc(100vw-5rem))] items-center gap-10">
+            <Image src={detail.cover} alt="" className="w-64 shrink-0 rounded-2xl" />
+            <div className="min-w-0">
+              <p className="text-sm font-bold tracking-wide text-white/50 uppercase">{detail.console}</p>
+              <h2 className="mt-2 text-4xl font-extrabold tracking-tight">{detail.title}</h2>
+              <p className="mt-3 text-[15px] text-white/60">
+                {detail.installedId
+                  ? "Instalado neste PC."
+                  : detail.badge
+                    ? `Disponível no catálogo · ${detail.badge}`
+                    : "Disponível no catálogo."}
+              </p>
+              <div className="mt-8 flex flex-col items-start gap-2.5">
+                <button
+                  type="button"
+                  data-bp
+                  onMouseEnter={hoverTo(0)}
+                  onClick={() =>
+                    toast(
+                      detail.installedId
+                        ? "O jogo abre pelo app Windows; nesta versão web ainda não inicia."
+                        : "O download acontece no app Windows; nesta versão web é só o catálogo.",
+                    )
+                  }
+                  className="flex w-72 items-center gap-3 rounded-lg bg-white px-5 py-3.5 text-[15px] font-bold text-black outline-none focus:ring-2 focus:ring-violet-400"
+                >
+                  <Play className="size-5 fill-black" aria-hidden="true" />
+                  {detail.installedId ? "Jogar" : "Baixar"}
+                </button>
+                <button
+                  type="button"
+                  data-bp
+                  data-fav-id={detail.installedId}
+                  data-fav-key={detail.installedId ? undefined : `${detail.console}|${detail.title}`}
+                  onMouseEnter={hoverTo(1)}
+                  onClick={favoriteFocused}
+                  className="flex w-72 items-center gap-3 rounded-lg bg-white/10 px-5 py-3.5 text-[15px] font-bold outline-none focus:bg-white focus:text-black"
+                >
+                  <Star className="size-5" aria-hidden="true" /> Favoritar
+                </button>
+                <button
+                  type="button"
+                  data-bp
+                  onMouseEnter={hoverTo(2)}
+                  onClick={() => setDetail(null)}
+                  className="flex w-72 items-center gap-3 rounded-lg bg-white/10 px-5 py-3.5 text-[15px] font-bold outline-none focus:bg-white focus:text-black"
+                >
+                  Voltar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Menu lateral */}
+      {menuOpen && (
+        <div data-bp-overlay="true" className="absolute inset-0 z-20 bg-black/60 backdrop-blur-sm">
+          <aside className="absolute top-0 right-0 flex h-full w-[380px] max-w-[90vw] flex-col bg-[#121217] px-7 py-8">
+            <div className="flex items-center gap-3.5">
+              <span className="flex size-12 items-center justify-center rounded-full bg-[#2a3f8f] text-base font-bold">
+                {currentUser.initial}
+              </span>
+              <div>
+                <p className="text-[15px] font-bold">
+                  {currentUser.name}
+                  <span className="font-medium text-white/50">#{currentUser.tag}</span>
+                </p>
+                <p className="text-[13px] text-white/50">
+                  {clock} · {padConnected ? "Controle conectado" : "Sem controle"}
+                </p>
+              </div>
+            </div>
+            <nav className="mt-8 flex flex-col gap-1 border-t border-white/10 pt-5" aria-label="Menu do Big Picture">
+              {[
+                { label: "Continuar", action: () => setMenuOpen(false) },
+                {
+                  label: "Buscar jogos",
+                  action: () => {
+                    setMenuOpen(false);
+                    setSearchOpen(true);
+                  },
+                },
+                { label: "Downloads", action: () => changeSection("downloads") },
+                {
+                  label: "Mapear controle",
+                  action: () => {
+                    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+                    void navigate({ to: "/controle" });
+                  },
+                },
+              ].map((item, index) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  data-bp
+                  onMouseEnter={hoverTo(index)}
+                  onClick={item.action}
+                  className="rounded-lg px-4 py-3.5 text-left text-[15px] font-bold outline-none focus:bg-white focus:text-black"
+                >
+                  {item.label}
+                </button>
+              ))}
+              <div className="my-3 border-t border-white/10" />
+              <button
+                type="button"
+                data-bp
+                onMouseEnter={hoverTo(4)}
+                onClick={exit}
+                className="rounded-lg px-4 py-3.5 text-left text-[15px] font-bold outline-none focus:bg-white focus:text-black"
+              >
+                Sair do Big Picture
+              </button>
+              <button
+                type="button"
+                data-bp
+                onMouseEnter={hoverTo(5)}
+                onClick={() => toast("Fechar o launcher é no app Windows; aqui é só fechar a aba.")}
+                className="rounded-lg px-4 py-3.5 text-left text-[15px] font-bold text-red-300 outline-none focus:bg-white focus:text-black"
+              >
+                Fechar o launcher
+              </button>
+            </nav>
+            <p className="mt-auto flex items-center gap-2 text-[13px] text-white/40">
+              <Menu className="size-4" aria-hidden="true" /> Big Picture do Vyron
+            </p>
+          </aside>
+        </div>
+      )}
+    </div>
+  );
+}

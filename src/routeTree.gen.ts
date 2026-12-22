@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AmigosRouteImport } from './routes/amigos'
+import { Route as BigPictureRouteImport } from './routes/big-picture'
 import { Route as CelularRouteImport } from './routes/celular'
 import { Route as ConexoesRouteImport } from './routes/conexoes'
 import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
@@ -33,6 +34,11 @@ const IndexRoute = IndexRouteImport.update({
 const AmigosRoute = AmigosRouteImport.update({
   id: '/amigos',
   path: '/amigos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BigPictureRoute = BigPictureRouteImport.update({
+  id: '/big-picture',
+  path: '/big-picture',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CelularRoute = CelularRouteImport.update({
@@ -104,6 +110,7 @@ const SuporteRoute = SuporteRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/amigos': typeof AmigosRoute
+  '/big-picture': typeof BigPictureRoute
   '/celular': typeof CelularRoute
   '/conexoes': typeof ConexoesRoute
   '/configuracoes': typeof ConfiguracoesRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/amigos': typeof AmigosRoute
+  '/big-picture': typeof BigPictureRoute
   '/celular': typeof CelularRoute
   '/conexoes': typeof ConexoesRoute
   '/configuracoes': typeof ConfiguracoesRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/amigos': typeof AmigosRoute
+  '/big-picture': typeof BigPictureRoute
   '/celular': typeof CelularRoute
   '/conexoes': typeof ConexoesRoute
   '/configuracoes': typeof ConfiguracoesRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/amigos'
+    | '/big-picture'
     | '/celular'
     | '/conexoes'
     | '/configuracoes'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/amigos'
+    | '/big-picture'
     | '/celular'
     | '/conexoes'
     | '/configuracoes'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/amigos'
+    | '/big-picture'
     | '/celular'
     | '/conexoes'
     | '/configuracoes'
@@ -210,6 +222,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AmigosRoute: typeof AmigosRoute
+  BigPictureRoute: typeof BigPictureRoute
   CelularRoute: typeof CelularRoute
   ConexoesRoute: typeof ConexoesRoute
   ConfiguracoesRoute: typeof ConfiguracoesRoute
@@ -239,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/amigos'
       fullPath: '/amigos'
       preLoaderRoute: typeof AmigosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/big-picture': {
+      id: '/big-picture'
+      path: '/big-picture'
+      fullPath: '/big-picture'
+      preLoaderRoute: typeof BigPictureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/celular': {
@@ -338,6 +358,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AmigosRoute: AmigosRoute,
+  BigPictureRoute: BigPictureRoute,
   CelularRoute: CelularRoute,
   ConexoesRoute: ConexoesRoute,
   ConfiguracoesRoute: ConfiguracoesRoute,

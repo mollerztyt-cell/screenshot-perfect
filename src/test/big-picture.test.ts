@@ -1,0 +1,83 @@
+import { describe, expect, it } from "vitest";
+import {
+  BP_KEYBOARD_ROWS,
+  BP_PAD_BUTTONS,
+  axisDirection,
+  cycleSection,
+  filterSearchGames,
+  spatialNext,
+  type BpRect,
+} from "@/lib/big-picture";
+
+describe("Big Picture sections", () => {
+  it("LB/RB gira pelas seções com volta nas pontas", () => {
+    expect(cycleSection("inicio", 1)).toBe("biblioteca");
+    expect(cycleSection("downloads", 1)).toBe("inicio");
+    expect(cycleSection("inicio", -1)).toBe("downloads");
+  });
+});
+
+describe("Big Picture spatial navigation", () => {
+  // Grade 3x2 de cards 100x140 com respiro de 20.
+  const rects: BpRect[] = [0, 1].flatMap((row) =>
+    [0, 1, 2].map((col) => ({ x: col * 120, y: row * 160, width: 100, height: 140 })),
+  );
+
+  it("setas andam pela grade", () => {
+    expect(spatialNext(rects, 0, "right")).toBe(1);
+    expect(spatialNext(rects, 0, "down")).toBe(3);
+    expect(spatialNext(rects, 4, "up")).toBe(1);
+    expect(spatialNext(rects, 4, "left")).toBe(3);
+  });
+
+  it("sem vizinho na direção, fica onde está", () => {
+    expect(spatialNext(rects, 0, "left")).toBe(0);
+    expect(spatialNext(rects, 0, "up")).toBe(0);
+    expect(spatialNext(rects, 5, "right")).toBe(5);
+    expect(spatialNext(rects, 5, "down")).toBe(5);
+  });
+});
+
+describe("Big Picture search", () => {
+  const games = [
+    { title: "Pokémon Legends Z-A", cover: "a", console: "Nintendo Switch 2" },
+    { title: "Pokemon Quest", cover: "b", console: "Nintendo Switch" },
+    { title: "Pokemon Quest", cover: "b", console: "Nintendo Switch" },
+    { title: "Resident Evil 4", cover: "c", console: "PlayStation 2" },
+  ];
+
+  it("acha sem acento e sem repetir título+console", () => {
+    const results = filterSearchGames(games, "pokemon");
+    expect(results.map((g) => g.title)).toEqual(["Pokémon Legends Z-A", "Pokemon Quest"]);
+  });
+
+  it("menos de 2 letras não busca", () => {
+    expect(filterSearchGames(games, "p")).toEqual([]);
+    expect(filterSearchGames(games, " ")).toEqual([]);
+  });
+
+  it("teclado na tela tem 4 linhas de 10 teclas", () => {
+    expect(BP_KEYBOARD_ROWS).toHaveLength(4);
+    BP_KEYBOARD_ROWS.forEach((row) => expect(row).toHaveLength(10));
+  });
+});
+
+describe("Big Picture gamepad", () => {
+  it("botões padrão viram ações", () => {
+    expect(BP_PAD_BUTTONS[0]).toBe("select");
+    expect(BP_PAD_BUTTONS[1]).toBe("back");
+    expect(BP_PAD_BUTTONS[2]).toBe("favorite");
+    expect(BP_PAD_BUTTONS[3]).toBe("search");
+    expect(BP_PAD_BUTTONS[4]).toBe("prevSection");
+    expect(BP_PAD_BUTTONS[5]).toBe("nextSection");
+    expect(BP_PAD_BUTTONS[9]).toBe("menu");
+  });
+
+  it("analógico só vira direção depois do limiar", () => {
+    expect(axisDirection(0.2, 0.1)).toBeNull();
+    expect(axisDirection(0.9, 0.1)).toBe("right");
+    expect(axisDirection(-0.9, 0)).toBe("left");
+    expect(axisDirection(0, 0.9)).toBe("down");
+    expect(axisDirection(0.1, -0.9)).toBe("up");
+  });
+});

@@ -10,6 +10,7 @@ import {
   House,
   Library,
   Monitor,
+  MonitorPlay,
   Plug,
   ShoppingBag,
   Smartphone,
@@ -34,6 +35,7 @@ type RoutePath =
   | "/downloads"
   | "/emuladores"
   | "/controle"
+  | "/big-picture"
   | "/loja"
   | "/indique"
   | "/configuracoes"
@@ -61,6 +63,7 @@ const playNav: NavItem[] = [
 const systemNav: NavItem[] = [
   { href: "/emuladores", label: "Emuladores", icon: Cpu },
   { href: "/controle", label: "Controle", icon: Gamepad2 },
+  { href: "/big-picture", label: "Big Picture", icon: MonitorPlay },
   { href: "/loja", label: "Loja", icon: ShoppingBag, dot: true },
 ];
 

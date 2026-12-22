@@ -163,16 +163,21 @@ function RootComponent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const standaloneComfort = useLocation({ select: (location) => location.pathname === "/loja" && (location.search as Record<string, unknown>).produto === "comfort" });
+  const bigPicture = pathname === "/big-picture";
 
   return (
     <QueryClientProvider client={queryClient}>
       <Starfield />
-      {pathname !== "/controle" && <GlobalControllerNotice />}
+      {pathname !== "/controle" && !bigPicture && <GlobalControllerNotice />}
       <div className="relative z-10 flex h-dvh overflow-hidden">
-        {!standaloneComfort && <AppSidebar />}
+        {!standaloneComfort && !bigPicture && <AppSidebar />}
         <main
           data-scroll-restoration-id="vyron-main"
-          className="relative min-w-0 flex-1 overflow-y-auto overscroll-y-contain"
+          className={
+            bigPicture
+              ? "relative min-w-0 flex-1 overflow-hidden"
+              : "relative min-w-0 flex-1 overflow-y-auto overscroll-y-contain"
+          }
         >
           <div key={pathname} className="page-in min-h-full">
             <Outlet />
