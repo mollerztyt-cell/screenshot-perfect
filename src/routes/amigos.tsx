@@ -6,57 +6,143 @@ export const Route = createFileRoute("/amigos")({
     pageHead("Amigos", "Encontre amigos pelo perfil e acompanhe suas conversas no Vyron."),
 });
 
-import { useEffect, useMemo, useState } from "react";
-import { Check, Search, UserPlus, Users } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowUp,
+  Check,
+  Search,
+  ShieldCheck,
+  UserPlus,
+  Users,
+  X,
+} from "lucide-react";
+import { toast } from "sonner";
+import {
+  EXAMPLE_PROFILES,
+  acceptRequest,
+  appendMessage,
+  cancelRequest,
+  declineRequest,
+  sendRequest,
+  unfriend,
+  updateFriends,
+  useFriendsState,
+  type FriendProfile,
+} from "@/lib/friends";
+import { cn } from "@/lib/utils";
 
-// Perfis de exemplo enquanto não há contas de verdade (Supabase depois).
-const EXAMPLE_PROFILES = [
-  { tag: "Nozes#4666", online: true },
-  { tag: "Gacs#3124", online: true },
-  { tag: "Rafa#2048", online: false },
+const AVATAR_GRADIENTS = [
+  "from-violet-500 to-fuchsia-900",
+  "from-blue-500 to-indigo-900",
+  "from-emerald-500 to-teal-900",
+  "from-amber-500 to-orange-900",
+  "from-rose-500 to-red-900",
 ];
 
-const REQUESTS_KEY = "vyron.friendRequests";
+function gradientFor(id: string): string {
+  let hash = 0;
+  for (const ch of id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return AVATAR_GRADIENTS[hash % AVATAR_GRADIENTS.length];
+}
+
+function Avatar({
+  profile,
+  className = "size-10 text-sm",
+}: {
+  profile: FriendProfile;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "relative grid shrink-0 place-items-center rounded-full bg-gradient-to-br font-black text-white",
+        gradientFor(profile.id),
+        className,
+      )}
+      aria-hidden="true"
+    >
+      {profile.name.charAt(0).toUpperCase()}
+      <span
+        className={cn(
+          "absolute right-0 bottom-0 size-[30%] min-h-2.5 min-w-2.5 rounded-full ring-2 ring-[#0b0b10]",
+          profile.online ? "bg-emerald-400" : "bg-zinc-500",
+        )}
+      />
+    </span>
+  );
+}
+
+function statusText(profile: FriendProfile): string {
+  return profile.online ? (profile.activity ?? "On-line agora") : "Off-line";
+}
+
+function NameTag({ profile, className }: { profile: FriendProfile; className?: string }) {
+  return (
+    <span className={cn("min-w-0 truncate font-extrabold tracking-tight", className)}>
+      {profile.name}
+      <span className="font-semibold text-muted-foreground">#{profile.tag}</span>
+    </span>
+  );
+}
 
 function AmigosPage() {
+  const state = useFriendsState();
   const [query, setQuery] = useState("");
-  const [requested, setRequested] = useState<string[]>([]);
+  const [draft, setDraft] = useState("");
+  const [confirmUnfriend, setConfirmUnfriend] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const selected = state.friends.find((f) => f.id === state.selectedId) ?? null;
+  const onlineCount = state.friends.filter((f) => f.online).length;
+  const messages = selected ? (state.messages[selected.id] ?? []) : [];
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(REQUESTS_KEY);
-      if (raw) setRequested(JSON.parse(raw) as string[]);
-    } catch {
-      /* storage indisponível */
-    }
-  }, []);
+    setConfirmUnfriend(false);
+    setDraft("");
+  }, [state.selectedId]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ block: "end" });
+  }, [messages.length, state.selectedId]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return EXAMPLE_PROFILES.filter((p) => p.tag.toLowerCase().includes(q));
+    return EXAMPLE_PROFILES.filter((p) =>
+      `${p.name}#${p.tag}`.toLowerCase().includes(q),
+    );
   }, [query]);
 
-  const toggleRequest = (tag: string) => {
-    const next = requested.includes(tag)
-      ? requested.filter((t) => t !== tag)
-      : [...requested, tag];
-    setRequested(next);
-    try {
-      window.localStorage.setItem(REQUESTS_KEY, JSON.stringify(next));
-    } catch {
-      /* storage indisponível */
-    }
+  const relationOf = (profile: FriendProfile) => {
+    if (state.friends.some((f) => f.id === profile.id)) return "friend" as const;
+    if (state.incoming.some((p) => p.id === profile.id)) return "incoming" as const;
+    if (state.outgoing.some((p) => p.id === profile.id)) return "outgoing" as const;
+    return "none" as const;
+  };
+
+  const accept = (profile: FriendProfile) => {
+    updateFriends((s) => acceptRequest(s, profile.id));
+    toast(`Você e ${profile.name} agora são amigos`);
+  };
+
+  const sendMessage = () => {
+    if (!selected || !draft.trim()) return;
+    updateFriends((s) => appendMessage(s, selected.id, draft));
+    setDraft("");
   };
 
   return (
-    <div className="flex min-h-full flex-col px-6 pt-10 pb-6 lg:px-10">
+    <div className="flex min-h-full flex-col px-6 pt-8 pb-6 lg:h-full lg:px-10">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-bold">Amigos</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Adicione amigos pelo perfil deles.</p>
+          <h1 className="text-[42px] leading-none font-extrabold tracking-[-0.03em]">Amigos</h1>
+          <p className="mt-2 text-sm font-medium text-muted-foreground">
+            {state.friends.length === 0
+              ? "Adicione amigos pelo perfil deles."
+              : `${state.friends.length} ${state.friends.length === 1 ? "amigo" : "amigos"} · ${onlineCount} on-line`}
+          </p>
         </div>
-        <div className="relative mt-6 w-full max-w-xs">
+        <div className="relative mt-1 w-full max-w-[340px]">
           <label htmlFor="profile-search" className="sr-only">
             Procurar perfil
           </label>
@@ -68,80 +154,342 @@ function AmigosPage() {
             id="profile-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Procurar perfil (nome#tag)"
-            className="h-11 w-full rounded-xl border border-border bg-background pl-10 pr-3 text-sm font-semibold placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            placeholder="Procurar perfil"
+            className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] pr-3 pl-10 text-sm font-semibold placeholder:text-muted-foreground focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/25 focus:outline-none"
           />
+          {query.trim() ? (
+            <section
+              aria-label="Resultados da busca"
+              className="absolute top-full right-0 left-0 z-20 mt-2 overflow-hidden rounded-2xl border border-white/10 bg-[#121218] shadow-2xl shadow-black/60"
+            >
+              {results.length === 0 ? (
+                <p className="p-4 text-sm text-muted-foreground">
+                  Nenhum perfil encontrado para “{query.trim()}”. Confira o nome#tag.
+                </p>
+              ) : (
+                <ul className="divide-y divide-white/[0.06]">
+                  {results.map((profile) => {
+                    const relation = relationOf(profile);
+                    return (
+                      <li key={profile.id} className="flex items-center gap-3 p-3">
+                        <Avatar profile={profile} />
+                        <span className="min-w-0 flex-1">
+                          <NameTag profile={profile} className="block text-sm" />
+                          <span className="block text-xs text-muted-foreground">
+                            {statusText(profile)}
+                          </span>
+                        </span>
+                        {relation === "friend" ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              updateFriends((s) => ({ ...s, selectedId: profile.id }));
+                              setQuery("");
+                            }}
+                            className="shrink-0 rounded-lg bg-white/10 px-3 py-2 text-xs font-bold hover:bg-white/15"
+                          >
+                            Conversar
+                          </button>
+                        ) : relation === "incoming" ? (
+                          <button
+                            type="button"
+                            onClick={() => accept(profile)}
+                            className="shrink-0 rounded-lg bg-violet-600 px-3 py-2 text-xs font-bold text-white hover:bg-violet-500"
+                          >
+                            Aceitar pedido
+                          </button>
+                        ) : relation === "outgoing" ? (
+                          <button
+                            type="button"
+                            onClick={() => updateFriends((s) => cancelRequest(s, profile.id))}
+                            className="flex shrink-0 items-center gap-1 rounded-lg bg-white/10 px-3 py-2 text-xs font-bold text-muted-foreground hover:bg-white/15"
+                          >
+                            <Check className="size-3.5" aria-hidden="true" />
+                            Pedido enviado
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              updateFriends((s) => sendRequest(s, profile));
+                              toast(`Pedido enviado para ${profile.name}#${profile.tag}`);
+                            }}
+                            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-2 text-xs font-bold text-white hover:bg-violet-500"
+                          >
+                            <UserPlus className="size-3.5" aria-hidden="true" />
+                            Adicionar amigo
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          ) : null}
         </div>
       </header>
 
-      {query.trim() ? (
-        <section aria-label="Resultados da busca" className="mt-6 max-w-xl">
-          {results.length === 0 ? (
-            <p className="rounded-2xl bg-card/60 p-5 text-sm text-muted-foreground">
-              Nenhum perfil encontrado para “{query.trim()}”. Confira o nome#tag.
-            </p>
-          ) : (
-            <ul className="space-y-2">
-              {results.map((p) => {
-                const sent = requested.includes(p.tag);
-                return (
+      <div className="mt-7 flex min-h-0 flex-1 flex-col gap-6 lg:flex-row">
+        <aside className="w-full shrink-0 lg:w-[330px] lg:overflow-y-auto lg:pr-1">
+          {state.incoming.length > 0 ? (
+            <section aria-label="Pedidos de amizade">
+              <p className="mb-3 flex items-center gap-2 px-1 text-sm font-bold text-muted-foreground">
+                Pedidos
+                <span className="grid min-h-5 min-w-5 place-items-center rounded-full bg-red-500 px-1 text-[11px] font-black text-white">
+                  {state.incoming.length}
+                </span>
+              </p>
+              <ul className="space-y-2">
+                {state.incoming.map((profile) => (
                   <li
-                    key={p.tag}
-                    className="flex items-center gap-3 rounded-2xl bg-card/60 p-4"
+                    key={profile.id}
+                    className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.045] p-3"
                   >
-                    <span className="relative grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-800 font-black text-white">
-                      {p.tag.charAt(0)}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute right-0 bottom-0 size-3 rounded-full ring-2 ring-card ${p.online ? "bg-emerald-400" : "bg-zinc-500"}`}
-                      />
-                    </span>
+                    <Avatar profile={profile} className="size-11 text-base" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-bold">{p.tag}</span>
+                      <NameTag profile={profile} className="block text-[15px]" />
                       <span className="block text-xs text-muted-foreground">
-                        {p.online ? "On-line agora" : "Off-line"}
+                        Quer ser seu amigo
                       </span>
                     </span>
                     <button
                       type="button"
-                      aria-pressed={sent}
-                      onClick={() => toggleRequest(p.tag)}
-                      className={`flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
-                        sent
-                          ? "bg-white/10 text-muted-foreground hover:bg-white/15"
-                          : "bg-primary text-primary-foreground hover:brightness-110"
-                      }`}
+                      aria-label={`Aceitar pedido de ${profile.name}`}
+                      onClick={() => accept(profile)}
+                      className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-600 text-white transition hover:bg-violet-500"
                     >
-                      {sent ? <Check className="size-4" /> : <UserPlus className="size-4" />}
-                      {sent ? "Pedido enviado" : "Adicionar amigo"}
+                      <Check className="size-5" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Recusar pedido de ${profile.name}`}
+                      onClick={() => updateFriends((s) => declineRequest(s, profile.id))}
+                      className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-muted-foreground transition hover:bg-white/[0.12] hover:text-foreground"
+                    >
+                      <X className="size-5" aria-hidden="true" />
                     </button>
                   </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-      ) : null}
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
-      <div className="mt-6 flex flex-1 flex-col gap-6 lg:flex-row">
-        <aside className="w-full lg:w-80">
-          <p className="mb-3 px-1 text-sm font-semibold text-muted-foreground">
-            Amigos <span className="text-foreground">0</span>
-          </p>
-          <div className="flex flex-col items-center gap-3 rounded-2xl bg-card/60 p-5 text-center">
-            <UserPlus className="size-5 text-muted-foreground" aria-hidden="true" />
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Procure alguém pelo nome#tag lá em cima, abra o perfil e toque em{" "}
-              <b className="text-foreground">Adicionar amigo</b>.
+          <section aria-label="Lista de amigos" className={state.incoming.length ? "mt-6" : ""}>
+            <p className="mb-3 px-1 text-sm font-bold text-muted-foreground">
+              Amigos <span className="text-foreground">{state.friends.length}</span>
             </p>
-          </div>
+            {state.friends.length === 0 ? (
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.035] px-5 py-7 text-center">
+                <UserPlus className="size-5 text-muted-foreground" aria-hidden="true" />
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Procure alguém pelo nome#tag lá em cima, abra o perfil e toque em{" "}
+                  <b className="text-foreground">Adicionar amigo</b>.
+                </p>
+              </div>
+            ) : (
+              <ul className="space-y-1.5">
+                {state.friends.map((profile) => {
+                  const active = profile.id === state.selectedId;
+                  const last = state.messages[profile.id]?.at(-1);
+                  return (
+                    <li key={profile.id}>
+                      <button
+                        type="button"
+                        aria-current={active ? "true" : undefined}
+                        onClick={() =>
+                          updateFriends((s) => ({ ...s, selectedId: profile.id }))
+                        }
+                        className={cn(
+                          "flex w-full items-center gap-3 rounded-2xl p-3 text-left transition",
+                          active
+                            ? "bg-white/[0.09] ring-1 ring-white/10"
+                            : "hover:bg-white/[0.05]",
+                        )}
+                      >
+                        <Avatar profile={profile} className="size-11 text-base" />
+                        <span className="min-w-0 flex-1">
+                          <NameTag profile={profile} className="block text-[15px]" />
+                          <span className="block truncate text-xs text-muted-foreground">
+                            {last ? last.text : statusText(profile)}
+                          </span>
+                        </span>
+                        {profile.online ? (
+                          <span className="shrink-0 text-[11px] font-bold text-emerald-400">
+                            On-line
+                          </span>
+                        ) : null}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            {state.outgoing.length > 0 ? (
+              <div className="mt-6">
+                <p className="mb-3 px-1 text-sm font-bold text-muted-foreground">
+                  Pedidos enviados{" "}
+                  <span className="text-foreground">{state.outgoing.length}</span>
+                </p>
+                <ul className="space-y-1.5">
+                  {state.outgoing.map((profile) => (
+                    <li
+                      key={profile.id}
+                      className="flex items-center gap-3 rounded-2xl p-3 opacity-70"
+                    >
+                      <Avatar profile={profile} className="size-10 text-sm" />
+                      <span className="min-w-0 flex-1">
+                        <NameTag profile={profile} className="block text-sm" />
+                        <span className="block text-xs text-muted-foreground">
+                          Aguardando resposta
+                        </span>
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={`Cancelar pedido para ${profile.name}`}
+                        onClick={() => updateFriends((s) => cancelRequest(s, profile.id))}
+                        className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/[0.07] text-muted-foreground hover:bg-white/[0.12] hover:text-foreground"
+                      >
+                        <X className="size-4" aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
         </aside>
+
         <section
-          aria-label="Conversas"
-          className="flex min-h-96 flex-1 flex-col items-center justify-center gap-3 rounded-3xl bg-card/40"
+          aria-label="Conversa"
+          className="flex min-h-[520px] min-w-0 flex-1 flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.025] lg:min-h-0"
         >
-          <Users className="size-6 text-muted-foreground" aria-hidden="true" />
-          <p className="text-sm text-muted-foreground">Suas conversas com amigos aparecem aqui.</p>
+          {!selected ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
+              <Users className="size-6 text-muted-foreground" aria-hidden="true" />
+              <p className="text-sm text-muted-foreground">
+                Suas conversas com amigos aparecem aqui.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="flex items-center gap-3 border-b border-white/[0.07] px-5 py-4">
+                <Avatar profile={selected} className="size-11 text-base" />
+                <span className="min-w-0 flex-1">
+                  <NameTag profile={selected} className="block text-[17px]" />
+                  <span className="block text-xs text-muted-foreground">
+                    {statusText(selected)}
+                  </span>
+                </span>
+                {confirmUnfriend ? (
+                  <span className="flex shrink-0 items-center gap-2">
+                    <span className="hidden text-xs font-semibold text-muted-foreground sm:block">
+                      Desfazer mesmo?
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        updateFriends((s) => unfriend(s, selected.id));
+                        toast(`Amizade com ${selected.name} desfeita`);
+                      }}
+                      className="rounded-lg bg-red-500/90 px-3 py-2 text-xs font-bold text-white hover:bg-red-500"
+                    >
+                      Desfazer
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmUnfriend(false)}
+                      className="rounded-lg bg-white/[0.08] px-3 py-2 text-xs font-bold hover:bg-white/[0.13]"
+                    >
+                      Cancelar
+                    </button>
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmUnfriend(true)}
+                    className="shrink-0 rounded-lg bg-white/[0.07] px-3.5 py-2.5 text-xs font-bold text-muted-foreground transition hover:bg-white/[0.12] hover:text-foreground"
+                  >
+                    Desfazer amizade
+                  </button>
+                )}
+              </div>
+
+              <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6">
+                {messages.length === 0 ? (
+                  <div className="flex h-full flex-col items-center justify-center text-center">
+                    <Avatar profile={selected} className="size-16 text-2xl" />
+                    <p className="mt-5 text-lg font-extrabold tracking-tight">
+                      Vocês agora são amigos
+                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Mande a primeira mensagem.
+                    </p>
+                  </div>
+                ) : (
+                  <ul className="mx-auto flex max-w-3xl flex-col gap-2">
+                    {messages.map((message) => (
+                      <li
+                        key={message.id}
+                        className={cn(
+                          "max-w-[75%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed break-words whitespace-pre-wrap",
+                          message.from === "me"
+                            ? "self-end rounded-br-md bg-violet-600 text-white"
+                            : "self-start rounded-bl-md bg-white/[0.08]",
+                        )}
+                      >
+                        {message.text}
+                        <span
+                          className={cn(
+                            "mt-1 block text-right text-[10px] tabular-nums",
+                            message.from === "me" ? "text-white/60" : "text-muted-foreground",
+                          )}
+                        >
+                          {new Date(message.at).toLocaleTimeString("pt-BR", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </span>
+                      </li>
+                    ))}
+                    <div ref={messagesEndRef} />
+                  </ul>
+                )}
+              </div>
+
+              <div className="px-4 pb-4">
+                <div className="flex items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.05] p-1.5 focus-within:border-violet-400/50">
+                  <label htmlFor="friend-message" className="sr-only">
+                    Mensagem pra {selected.name}
+                  </label>
+                  <input
+                    id="friend-message"
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") sendMessage();
+                    }}
+                    placeholder={`Mensagem pra ${selected.name}`}
+                    className="h-11 min-w-0 flex-1 bg-transparent px-3 text-sm font-medium placeholder:text-muted-foreground focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    aria-label="Enviar mensagem"
+                    disabled={!draft.trim()}
+                    onClick={sendMessage}
+                    className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-600 text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    <ArrowUp className="size-5" aria-hidden="true" />
+                  </button>
+                </div>
+                <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] text-muted-foreground/80">
+                  <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
+                  A equipe do Vyron pode ler as conversas para manter a comunidade segura.
+                </p>
+              </div>
+            </>
+          )}
         </section>
       </div>
     </div>

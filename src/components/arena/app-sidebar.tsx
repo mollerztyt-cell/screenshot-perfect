@@ -24,6 +24,7 @@ import { IdentityAvatar } from "@/components/arena/identity-avatar";
 import { useProfileIdentity } from "@/lib/profile";
 import { DOWNLOAD_TOTAL_MB, useDownload } from "@/lib/download-store";
 import { unlockBigPictureAudio } from "@/lib/big-picture-audio";
+import { useFriendsState } from "@/lib/friends";
 import { preloadBigPictureIntro } from "@/lib/big-picture-intro";
 import { cn } from "@/lib/utils";
 
@@ -73,6 +74,8 @@ const systemNav: NavItem[] = [
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon;
   const download = useDownload();
+  const friends = useFriendsState();
+  const friendRequests = item.href === "/amigos" ? friends.incoming.length : 0;
   const downloadPct =
     item.href === "/downloads" && download.active
       ? Math.floor((download.downloadedMb / DOWNLOAD_TOTAL_MB) * 100)
@@ -155,6 +158,14 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       {item.badge === "BETA" && (
         <span className="rounded-full bg-gold px-2 py-1 text-[10px] leading-none font-bold tracking-wide text-background">
           BETA
+        </span>
+      )}
+      {friendRequests > 0 && (
+        <span
+          aria-label={`${friendRequests} ${friendRequests === 1 ? "pedido de amizade" : "pedidos de amizade"}`}
+          className="grid min-h-5 min-w-5 shrink-0 place-items-center rounded-full bg-red-500 px-1 text-[11px] leading-none font-black text-white"
+        >
+          {friendRequests}
         </span>
       )}
       {downloadPct !== null && (
