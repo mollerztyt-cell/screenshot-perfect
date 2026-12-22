@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Menu, Star } from "lucide-react";
+import { Menu, Star, VolumeX } from "lucide-react";
 import Image from "@/components/arena/image";
 import { useGamepads } from "@/components/arena/controller/use-gamepads";
 import { consoleLogos } from "@/lib/console-logos";
@@ -397,6 +397,24 @@ export function BigPicture() {
   const introPlayBlocked = useRef(false);
   const introErrorRetries = useRef(0);
   const introSafetyTimer = useRef<number | undefined>(undefined);
+  // Som da intro: tenta tocar com som (o clique que abriu o Big Picture
+  // costuma valer como gesto); se o navegador bloquear, toca mudo e o
+  // primeiro clique/tecla/controle desmuta em vez de pular.
+  const [introMuted, setIntroMuted] = useState(false);
+  const introMutedRef = useRef(false);
+  const introSoundTried = useRef(false);
+  const introPlayPending = useRef(false);
+
+  const setIntroSound = useCallback((on: boolean) => {
+    const video = introVideoRef.current;
+    if (video) {
+      video.muted = !on;
+      video.defaultMuted = !on;
+      if (on) video.volume = 1;
+    }
+    introMutedRef.current = !on;
+    setIntroMuted(!on);
+  }, []);
 
   // Termina a intro revelando a tela com fade (fim do vídeo ou pulo).
   // Pulo por clique/tecla/controle nos primeiros 700ms é ignorado: é o
@@ -405,43 +423,76 @@ export function BigPicture() {
     if (introRef.current !== "playing") return;
     if (!force && performance.now() - introMountedAt.current < 700) return;
     window.clearTimeout(introSafetyTimer.current);
+    // Som acompanha o fade visual em vez de cortar seco.
+    const video = introVideoRef.current;
+    if (video && !video.muted && !video.paused) {
+      const startedAt = performance.now();
+      const fade = window.setInterval(() => {
+        const progress = (performance.now() - startedAt) / 400;
+        video.volume = Math.max(0, 1 - progress);
+        if (progress >= 1) {
+          window.clearInterval(fade);
+          video.pause();
+        }
+      }, 30);
+    }
     setIntro("leaving");
     introDoneTimer.current = window.setTimeout(() => setIntro("done"), 450);
   }, []);
 
-  // Toca a intro de verdade: o React não garante a propriedade `muted`
-  // antes do navegador avaliar o autoplay (o vídeo nasce "com som" e o
-  // autoplay é bloqueado, ficando tela preta). Força muted/playsInline
-  // na propriedade e chama play() explicitamente.
+  // Toca a intro de verdade, com som se der: o React não garante a
+  // propriedade `muted` antes do navegador avaliar o autoplay, então
+  // tudo é forçado na propriedade e o play() é explícito. Sem permissão
+  // pra som, cai pra mudo (autoplay mudo é sempre permitido).
   const playIntro = useCallback(() => {
     const video = introVideoRef.current;
-    if (!video || introRef.current !== "playing") return;
-    video.muted = true;
-    video.defaultMuted = true;
+    if (!video || introRef.current !== "playing" || introPlayPending.current) return;
     video.playsInline = true;
-    video.play().then(
-      () => {
-        introPlayBlocked.current = false;
-      },
-      () => {
-        // Autoplay bloqueado (iframe da prévia, política do navegador):
-        // o poster fica na tela e o primeiro clique/tecla/controle toca
-        // o vídeo em vez de pular a intro.
-        introPlayBlocked.current = true;
-      },
-    );
-  }, []);
+    introPlayPending.current = true;
+    const attempt = (withSound: boolean) => {
+      setIntroSound(withSound);
+      return video.play().then(
+        () => {
+          introPlayPending.current = false;
+          introPlayBlocked.current = false;
+        },
+        () => {
+          if (withSound) {
+            // Autoplay com som bloqueado: toca mudo, desmuta no 1º gesto.
+            return attempt(false);
+          }
+          introPlayPending.current = false;
+          // Nem mudo tocou (iframe da prévia): o poster fica na tela e o
+          // primeiro clique/tecla/controle toca o vídeo, já com som.
+          introPlayBlocked.current = true;
+        },
+      );
+    };
+    if (!introSoundTried.current) {
+      introSoundTried.current = true;
+      void attempt(true);
+    } else {
+      void attempt(!introMutedRef.current);
+    }
+  }, [setIntroSound]);
 
   // Clique/tecla/controle durante a intro: se o autoplay foi bloqueado,
-  // toca; senão, pula.
+  // toca com som; se está tocando mudo, desmuta; senão, pula.
   const skipIntro = useCallback(() => {
     const video = introVideoRef.current;
     if (introPlayBlocked.current && video && video.paused && video.currentTime < 0.1) {
+      introSoundTried.current = true;
+      setIntroSound(true);
+      introPlayPending.current = false;
       playIntro();
       return;
     }
+    if (video && introMutedRef.current && !video.paused) {
+      setIntroSound(true);
+      return;
+    }
     finishIntro();
-  }, [finishIntro, playIntro]);
+  }, [finishIntro, playIntro, setIntroSound]);
 
   useEffect(() => {
     introMountedAt.current = performance.now();
@@ -1003,6 +1054,12 @@ export function BigPicture() {
             }}
             className="absolute inset-0 h-full w-full object-cover"
           />
+          {introMuted && intro === "playing" && (
+            <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/55 px-4 py-2 text-[13px] font-semibold text-white/85 backdrop-blur">
+              <VolumeX className="size-4" />
+              Clique para ativar o som
+            </div>
+          )}
         </div>
       )}
 
