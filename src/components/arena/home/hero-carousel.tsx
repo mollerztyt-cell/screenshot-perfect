@@ -76,12 +76,30 @@ export function HeroCarousel() {
           WebkitMaskImage: "linear-gradient(180deg, #000 72%, transparent 100%)",
         }}
       >
+        {heroSlides.map((s, i) => {
+          const total = heroSlides.length;
+          const mounted = i === index || i === (index + 1) % total || i === (index + total - 1) % total;
+          if (!mounted || !arts[i]) return null;
+          return (
+            <Image
+              key={s.title}
+              src={arts[i]!}
+              alt=""
+              fill
+              priority={i === index}
+              loading="eager"
+              sizes="100vw"
+              style={{ objectPosition: s.position }}
+              className={cn("hero-art object-cover", i === index ? "opacity-100" : "opacity-0")}
+            />
+          );
+        })}
         <div
           className="absolute inset-0"
           style={{
             // Escurecimento da esquerda (título) e topo sutil, como antes.
             background:
-              "linear-gradient(90deg, rgba(1,1,2,0.88) 0%, rgba(1,1,2,0.45) 34%, transparent 58%), linear-gradient(180deg, rgba(1,1,2,0.7) 0%, transparent 22%)",
+              "linear-gradient(90deg, rgba(1,1,2,0.82) 0%, rgba(1,1,2,0.38) 34%, transparent 58%), linear-gradient(180deg, rgba(1,1,2,0.55) 0%, transparent 22%)",
           }}
         />
       </div>
