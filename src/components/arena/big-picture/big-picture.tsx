@@ -1,6 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Menu, Star, VolumeX } from "lucide-react";
@@ -24,10 +32,12 @@ import {
   BP_SECTION_LABELS,
   BP_HOME_PLAYED_MINUTES,
   bpPadState,
+  bpRevealScrollTop,
   cycleSection,
   filterSearchGames,
   homeArtFor,
   homeRowOffset,
+  isParkedPointer,
   preloadWindowUrls,
   spatialNext,
   type BpDirection,
@@ -244,7 +254,7 @@ function CoverCard({
   onSelect: () => void;
   // Sem onHover, passar o mouse não muda o foco (fileira do Início:
   // só controle/teclado move, igual ao modelo de console).
-  onHover?: (() => void) | undefined;
+  onHover?: ((event: ReactMouseEvent) => void) | undefined;
   large?: boolean;
   hideTitle?: boolean;
   /** Perto do foco: carrega já (o resto espera a vez, sem travar a tela). */
@@ -364,6 +374,15 @@ export function BigPicture() {
   const [installed, setInstalled] = useState<InstalledGame[]>([]);
   const [catalogFavorites, setCatalogFavorites] = useState<string[]>([]);
   const [focusIndex, setFocusIndex] = useState(0);
+  // Mouse parado não rouba o foco do controle/teclado: ao andar pelo
+  // controle, a grade rola por baixo do cursor e o navegador dispara
+  // mouseenter no card que passou embaixo dele — era o foco "puxando
+  // pra esquerda" ao descer depois de andar pra direita. Guardamos
+  // onde o cursor estava e ignoramos hover nesse ponto até o mouse
+  // se mexer de verdade.
+  const pointerRef = useRef<{ x: number; y: number } | null>(null);
+  const parkedPointerRef = useRef<{ x: number; y: number } | null>(null);
+  const hoverSuppressedUntilRef = useRef(0);
   const [clock, setClock] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -604,14 +623,46 @@ export function BigPicture() {
     setFocusIndex(0);
   }, [viewKey]);
 
+  const lastViewKeyRef = useRef(viewKey);
   useEffect(() => {
+    const viewChanged = lastViewKeyRef.current !== viewKey;
+    lastViewKeyRef.current = viewKey;
     const items = focusables();
-    const el = items[Math.min(focusIndex, items.length - 1)];
+    // Tela nova: foco já cai no primeiro item (o reset do focusIndex
+    // vem no próximo render; sem isso rolava pro índice velho antes).
+    const index = viewChanged ? 0 : Math.min(focusIndex, items.length - 1);
+    const el = items[index];
     if (!el) return;
     el.focus({ preventScroll: true });
     // No Início a fileira desliza por transform; rolar a página quebraria isso.
-    if (viewKey !== "inicio") {
-      el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    if (viewKey === "inicio") return;
+    // Rolagem só vertical e suave, no contêiner que rola: o
+    // scrollIntoView com inline "nearest" também mexia na horizontal
+    // e puxava a grade de lado ao descer de fileira.
+    let scroller: HTMLElement | null = el.parentElement;
+    while (scroller && scroller !== rootRef.current) {
+      const overflowY = window.getComputedStyle(scroller).overflowY;
+      if (
+        (overflowY === "auto" || overflowY === "scroll") &&
+        scroller.scrollHeight > scroller.clientHeight + 1
+      ) {
+        break;
+      }
+      scroller = scroller.parentElement;
+    }
+    if (!scroller || scroller === rootRef.current) return;
+    const itemRect = el.getBoundingClientRect();
+    const scrollerRect = scroller.getBoundingClientRect();
+    const target = bpRevealScrollTop({
+      scrollTop: scroller.scrollTop,
+      viewportHeight: scroller.clientHeight,
+      itemTop: itemRect.top - scrollerRect.top,
+      itemHeight: itemRect.height,
+      margin: 28,
+    });
+    if (Math.abs(target - scroller.scrollTop) > 1) {
+      // Tela nova entra já no lugar; navegar dentro dela rola suave.
+      scroller.scrollTo({ top: target, behavior: viewChanged ? "auto" : "smooth" });
     }
     // installed entra nas deps: os jogos carregam depois da montagem e
     // o foco precisa cair no primeiro assim que eles aparecem.
@@ -760,6 +811,11 @@ export function BigPicture() {
       // O botão que pulou a intro não pode agir na tela de trás logo
       // em seguida (abrir o jogo focado): respiro curto pós-intro.
       if (performance.now() - introDoneAt.current < 300) return;
+      // Controle/teclado no comando: hover do mouse parado fica
+      // suspenso até o mouse se mexer (a rolagem suave leva ~meio
+      // segundo; 700ms cobre o mouseenter da grade passando embaixo).
+      parkedPointerRef.current = pointerRef.current ? { ...pointerRef.current } : null;
+      hoverSuppressedUntilRef.current = performance.now() + 700;
       if (action === "up" || action === "down" || action === "left" || action === "right") {
         move(action);
       } else if (action === "select") {
@@ -922,7 +978,35 @@ export function BigPicture() {
     };
   }, []);
 
-  const hoverTo = (index: number) => () => setFocusIndex(index);
+  // Hover só move o foco se o mouse se mexeu de verdade. Mouse parado
+  // com a grade rolando por baixo dispara mouseenter sozinho; esse é
+  // ignorado (senão descer na grade puxava o foco pra coluna do cursor).
+  const hoverTo = (index: number) => (event: ReactMouseEvent) => {
+    if (
+      performance.now() < hoverSuppressedUntilRef.current &&
+      (parkedPointerRef.current === null ||
+        isParkedPointer(parkedPointerRef.current, { x: event.clientX, y: event.clientY }))
+    ) {
+      return;
+    }
+    setFocusIndex(index);
+  };
+  const trackPointer = (event: ReactPointerEvent) => {
+    const previous = pointerRef.current;
+    pointerRef.current = { x: event.clientX, y: event.clientY };
+    // Movimento real do mouse devolve o hover na hora (rolagem por
+    // baixo do cursor parado não gera pointermove).
+    if (
+      performance.now() < hoverSuppressedUntilRef.current &&
+      (!previous ||
+        !isParkedPointer(previous, pointerRef.current) ||
+        (parkedPointerRef.current !== null &&
+          !isParkedPointer(parkedPointerRef.current, pointerRef.current)))
+    ) {
+      parkedPointerRef.current = null;
+      hoverSuppressedUntilRef.current = 0;
+    }
+  };
   const focusedInstalled =
     section === "inicio" && !selectedConsole && !results
       ? installed[Math.min(focusIndex, installed.length - 1)]
@@ -1098,7 +1182,11 @@ export function BigPicture() {
     <div
       ref={rootRef}
       tabIndex={-1}
-      onPointerDown={() => rootRef.current?.focus({ preventScroll: true })}
+      onPointerMove={trackPointer}
+      onPointerDown={(event) => {
+        trackPointer(event);
+        rootRef.current?.focus({ preventScroll: true });
+      }}
       className="fixed inset-0 overflow-hidden bg-black text-white outline-none"
     >
       {/* Fundo do Início/detalhe com crossfade entre artes. */}

@@ -4,10 +4,12 @@ import {
   BP_PAD_BUTTONS,
   axisDirection,
   bpPadState,
+  bpRevealScrollTop,
   cycleSection,
   filterSearchGames,
   homeArtFor,
   homeRowOffset,
+  isParkedPointer,
   preloadWindowUrls,
   spatialNext,
   type BpRect,
@@ -39,6 +41,116 @@ describe("Big Picture spatial navigation", () => {
     expect(spatialNext(rects, 0, "up")).toBe(0);
     expect(spatialNext(rects, 5, "right")).toBe(5);
     expect(spatialNext(rects, 5, "down")).toBe(5);
+  });
+
+  it("andar pra direita e depois pra baixo mantém a coluna", () => {
+    // Grade 8 colunas igual à de jogos (xl), 3 fileiras.
+    const grid: BpRect[] = [0, 1, 2].flatMap((row) =>
+      Array.from({ length: 8 }, (_, col) => ({
+        x: col * 220,
+        y: row * 360,
+        width: 200,
+        height: 340,
+      })),
+    );
+    let index = 0;
+    index = spatialNext(grid, index, "right");
+    index = spatialNext(grid, index, "right");
+    index = spatialNext(grid, index, "right");
+    expect(index).toBe(3);
+    index = spatialNext(grid, index, "down");
+    expect(index).toBe(11); // mesma coluna, não volta pra esquerda
+    index = spatialNext(grid, index, "down");
+    expect(index).toBe(19);
+    expect(spatialNext(grid, index, "up")).toBe(11);
+    expect(spatialNext(grid, 11, "left")).toBe(10);
+  });
+
+  it("alinhado na coluna ganha de diagonal mais perto", () => {
+    const rects2: BpRect[] = [
+      { x: 0, y: 0, width: 100, height: 140 },
+      { x: 60, y: 150, width: 100, height: 140 }, // diagonal perto
+      { x: 0, y: 300, width: 100, height: 140 }, // mesma coluna
+    ];
+    expect(spatialNext(rects2, 0, "down")).toBe(2);
+  });
+
+  it("última fileira incompleta: desce pro item mais próximo dela", () => {
+    const grid: BpRect[] = [
+      ...[0, 1].flatMap((row) =>
+        Array.from({ length: 8 }, (_, col) => ({
+          x: col * 220,
+          y: row * 360,
+          width: 200,
+          height: 340,
+        })),
+      ),
+      ...Array.from({ length: 3 }, (_, col) => ({
+        x: col * 220,
+        y: 720,
+        width: 200,
+        height: 340,
+      })),
+    ];
+    // Da coluna 5 da fileira do meio, sem coluna 5 embaixo: cai no
+    // último item (coluna 2), o mais à direita que existe.
+    expect(spatialNext(grid, 13, "down")).toBe(18);
+  });
+});
+
+describe("Big Picture rolagem e hover", () => {
+  it("revela o item de baixo rolando só o necessário", () => {
+    // Item começa a 700 numa área de 800, altura 340: base em 1040,
+    // precisa descer até a base caber com respiro de 28.
+    expect(
+      bpRevealScrollTop({
+        scrollTop: 0,
+        viewportHeight: 800,
+        itemTop: 700,
+        itemHeight: 340,
+        margin: 28,
+      }),
+    ).toBe(268);
+  });
+
+  it("item já visível não rola (andar de lado não puxa a tela)", () => {
+    expect(
+      bpRevealScrollTop({
+        scrollTop: 500,
+        viewportHeight: 800,
+        itemTop: 100,
+        itemHeight: 340,
+        margin: 28,
+      }),
+    ).toBe(500);
+  });
+
+  it("item acima da área rola pra cima até o respiro, sem passar do topo", () => {
+    expect(
+      bpRevealScrollTop({
+        scrollTop: 720,
+        viewportHeight: 800,
+        itemTop: -200,
+        itemHeight: 340,
+        margin: 28,
+      }),
+    ).toBe(492);
+    expect(
+      bpRevealScrollTop({
+        scrollTop: 100,
+        viewportHeight: 800,
+        itemTop: -200,
+        itemHeight: 340,
+        margin: 28,
+      }),
+    ).toBe(0);
+  });
+
+  it("mouse parado no mesmo ponto não rouba o foco; mexido, libera", () => {
+    expect(isParkedPointer({ x: 300, y: 400 }, { x: 300, y: 400 })).toBe(true);
+    expect(isParkedPointer({ x: 300, y: 400 }, { x: 303, y: 402 })).toBe(true);
+    expect(isParkedPointer({ x: 300, y: 400 }, { x: 420, y: 400 })).toBe(false);
+    expect(isParkedPointer(null, { x: 300, y: 400 })).toBe(false);
   });
 });
 

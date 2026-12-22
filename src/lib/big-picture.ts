@@ -21,15 +21,24 @@ export type BpRect = { x: number; y: number; width: number; height: number };
 export type BpDirection = "up" | "down" | "left" | "right";
 
 /**
- * Navegação espacial: a partir do item focado, acha o vizinho mais próximo
- * na direção pedida (centro a centro, penalizando desvio perpendicular).
- * Devolve o índice atual quando não há vizinho naquela direção.
+ * Navegação espacial: a partir do item focado, acha o vizinho na direção
+ * pedida mantendo a coluna (cima/baixo) ou a linha (esquerda/direita).
+ * Candidato alinhado na mesma coluna/linha sempre ganha de um diagonal
+ * mais perto — sem isso, andar pra direita e depois pra baixo puxava o
+ * foco de volta pra esquerda. Sem alinhado (ex.: última fileira
+ * incompleta), cai pro vizinho mais próximo, penalizando o desvio
+ * perpendicular. Devolve o índice atual quando não há vizinho.
  */
 export function spatialNext(rects: BpRect[], current: number, direction: BpDirection): number {
   const from = rects[current];
   if (!from) return current;
   const cx = from.x + from.width / 2;
   const cy = from.y + from.height / 2;
+  const vertical = direction === "up" || direction === "down";
+  // Mesma coluna/linha: centro dentro de metade do item focado.
+  const alignTolerance = Math.max(12, (vertical ? from.width : from.height) / 2);
+  let bestAligned = current;
+  let bestAlignedScore = Infinity;
   let best = current;
   let bestScore = Infinity;
   rects.forEach((rect, index) => {
@@ -39,15 +48,70 @@ export function spatialNext(rects: BpRect[], current: number, direction: BpDirec
     const primary =
       direction === "left" ? -dx : direction === "right" ? dx : direction === "up" ? -dy : dy;
     if (primary <= 8) return;
-    const perpendicular =
-      direction === "left" || direction === "right" ? Math.abs(dy) : Math.abs(dx);
+    const perpendicular = vertical ? Math.abs(dx) : Math.abs(dy);
+    if (perpendicular <= alignTolerance) {
+      const score = primary + perpendicular;
+      if (score < bestAlignedScore) {
+        bestAlignedScore = score;
+        bestAligned = index;
+      }
+    }
     const score = primary + perpendicular * 2;
     if (score < bestScore) {
       bestScore = score;
       best = index;
     }
   });
-  return best;
+  return bestAligned !== current ? bestAligned : best;
+}
+
+/**
+ * Rolagem vertical pra revelar o item focado, sem mexer na horizontal
+ * (o `scrollIntoView` com `inline: "nearest"` puxava a grade de lado).
+ * `itemTop` é relativo ao topo da área visível do contêiner; devolve o
+ * `scrollTop` destino — o atual quando o item já está visível com
+ * respiro. Como o destino é absoluto, repetir o comando no meio da
+ * animação suave só retargeta, sem pulo de volta.
+ */
+export function bpRevealScrollTop({
+  scrollTop,
+  viewportHeight,
+  itemTop,
+  itemHeight,
+  margin = 24,
+}: {
+  scrollTop: number;
+  viewportHeight: number;
+  itemTop: number;
+  itemHeight: number;
+  margin?: number;
+}): number {
+  let target = scrollTop;
+  if (itemTop < margin) {
+    target = scrollTop + itemTop - margin;
+  } else if (itemTop + itemHeight > viewportHeight - margin) {
+    target = scrollTop + itemTop + itemHeight - (viewportHeight - margin);
+    // Item mais alto que a área visível: alinha pelo topo, não pela base.
+    if (itemHeight > viewportHeight - margin * 2) target = scrollTop + itemTop - margin;
+  }
+  return Math.max(0, target);
+}
+
+export type BpPointerSpot = { x: number; y: number };
+
+/**
+ * O mouse está parado no mesmo lugar de quando o controle/teclado
+ * andou? Nesse caso o `mouseenter` veio da grade rolando por baixo do
+ * cursor, não de movimento do usuário — e não pode roubar o foco
+ * (era o "puxa pra esquerda" ao descer na grade).
+ */
+export function isParkedPointer(
+  parked: BpPointerSpot | null,
+  point: BpPointerSpot,
+  tolerance = 4,
+): boolean {
+  if (!parked) return false;
+  return Math.abs(point.x - parked.x) <= tolerance && Math.abs(point.y - parked.y) <= tolerance;
 }
 
 /** Teclado na tela da busca, igual ao modelo de console. */
