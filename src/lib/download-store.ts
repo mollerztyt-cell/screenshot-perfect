@@ -122,6 +122,19 @@ export function useDownloadCompleted(): boolean {
   );
 }
 
+/**
+ * Só o "tem download em andamento" (pausado conta): quem assina não
+ * re-renderiza a cada segundo, só quando começa/termina/cancela.
+ * É o que "Meus jogos" usa pra mostrar o jogo baixando.
+ */
+export function useDownloadActive(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => state.active,
+    () => state.active,
+  );
+}
+
 export function toggleDownloadPaused() {
   state = { ...state, paused: !state.paused };
   emit();

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/meus-jogos")({
   validateSearch: (
@@ -24,43 +24,148 @@ import {
   type InstalledGame,
 } from "@/lib/installed-games";
 import { cn } from "@/lib/utils";
-import { DOWNLOAD_GAME_ID, useDownloadCompleted } from "@/lib/download-store";
+import {
+  DOWNLOAD_COVER,
+  DOWNLOAD_GAME_CONSOLE,
+  DOWNLOAD_GAME_ID,
+  DOWNLOAD_GAME_NAME,
+  DOWNLOAD_TOTAL_MB,
+  useDownload,
+  useDownloadActive,
+  useDownloadCompleted,
+} from "@/lib/download-store";
+import { relativePlayedLabel, shortConsoleName } from "@/lib/home";
 import {
   chunkShelfRows,
+  consoleBandColor,
+  groupGamesByConsole,
   MY_GAMES_VIEW_STORAGE_KEY,
   parseMyGamesView,
+  shelfBoardWidth,
+  spineBandTextColor,
   spinesPerShelf,
   type MyGamesView,
 } from "@/lib/my-games-shelf";
 import { toast } from "sonner";
 
-function relativePlayed(iso?: string): string {
-  if (!iso) return "nunca jogado";
-  const diff = Date.now() - new Date(iso).getTime();
-  const minutes = Math.floor(diff / 60_000);
-  if (minutes < 1) return "agora";
-  if (minutes < 60) return `há ${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `há ${hours} h`;
-  const days = Math.floor(hours / 24);
-  if (days === 1) return "ontem";
-  return `há ${days} dias`;
+/** Porcentagem do download, igual à barra lateral e à tela Downloads. */
+function useDownloadPercent(): { percent: number; paused: boolean } {
+  const { downloadedMb, paused } = useDownload();
+  return {
+    percent: Math.min(100, Math.floor((downloadedMb / DOWNLOAD_TOTAL_MB) * 100)),
+    paused,
+  };
 }
 
+/** Faixa do topo da lombada: cor do console com o nome curto (PS2). */
+function SpineBand({ label }: { label: string }) {
+  const color = consoleBandColor(label);
+  return (
+    <span
+      aria-hidden
+      title={label}
+      style={{ backgroundColor: color, color: spineBandTextColor(color) }}
+      className={cn(
+        "grid h-10 w-full shrink-0 place-items-center px-0.5 text-center font-black tracking-wide",
+        label.length > 12
+          ? "text-[8px] leading-[1.05]"
+          : label.length > 7
+            ? "text-[9px] leading-[1.05]"
+            : "text-[11px] leading-none",
+      )}
+    >
+      <span className="max-w-full break-words">{label}</span>
+    </span>
+  );
+}
 
+/** Lombada do jogo baixando: escurecida, com a porcentagem, leva a Downloads. */
+function DownloadingSpine({ game }: { game: InstalledGame }) {
+  const { percent, paused } = useDownloadPercent();
+  const label = shortConsoleName(game.console);
+  return (
+    <Link
+      to="/downloads"
+      aria-label={`Baixando ${game.title}, ${percent}%. Ver o download`}
+      className="relative flex h-60 w-14 flex-col overflow-hidden rounded-[5px] bg-gradient-to-r from-[#101014] via-[#1d1d24] to-[#101014] ring-1 ring-white/15 transition-transform duration-200 group-hover:-translate-y-2.5 group-focus-within:-translate-y-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transform-none motion-reduce:transition-none"
+    >
+      <SpineBand label={label} />
+      <span aria-hidden className="relative flex w-full flex-1 items-center justify-center px-1 py-6 opacity-55">
+        <span className="max-h-full overflow-hidden text-[13px] font-bold tracking-wide whitespace-nowrap text-white [text-overflow:ellipsis] [writing-mode:vertical-rl]">
+          {game.title}
+        </span>
+      </span>
+      <span
+        aria-hidden
+        className="absolute inset-x-1 top-1/2 -translate-y-1/2 rounded-lg bg-black/75 px-1 py-1.5 text-center"
+      >
+        <span className="block text-sm leading-none font-black text-white">{percent}%</span>
+        <span className="mt-1 block text-[9px] leading-none font-semibold tracking-wide text-white/70 uppercase">
+          {paused ? "Pausado" : "Baixando"}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/** Capa do jogo baixando no modo Capas: escurecida, com a porcentagem. */
+function DownloadingCover({ game }: { game: InstalledGame }) {
+  const { percent, paused } = useDownloadPercent();
+  return (
+    <figure className="group min-w-0">
+      <Link
+        to="/downloads"
+        aria-label={`Baixando ${game.title}, ${percent}%. Ver o download`}
+        className="relative block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <img
+          src={game.cover}
+          alt=""
+          loading="lazy"
+          className="aspect-[3/4] w-full rounded-2xl object-cover brightness-[.45] transition duration-200 group-hover:ring-2 group-hover:ring-violet-400"
+        />
+        <span
+          aria-hidden
+          className="absolute inset-0 grid place-items-center text-center"
+        >
+          <span>
+            <span className="block text-3xl font-black text-white drop-shadow">{percent}%</span>
+            <span className="mt-1 block text-xs font-semibold tracking-wide text-white/80 uppercase">
+              {paused ? "Pausado" : "Baixando"}
+            </span>
+          </span>
+        </span>
+        <span aria-hidden className="absolute inset-x-3 bottom-3 h-1.5 overflow-hidden rounded-full bg-white/25">
+          <span
+            className="block h-full rounded-full bg-primary transition-[width] duration-500 motion-reduce:transition-none"
+            style={{ width: `${percent}%` }}
+          />
+        </span>
+      </Link>
+      <figcaption className="mt-2 truncate text-sm font-semibold">{game.title}</figcaption>
+      <p className="truncate text-sm text-muted-foreground">
+        {shortConsoleName(game.console)} · {paused ? "download pausado" : "baixando"}
+      </p>
+    </figure>
+  );
+}
 
 /**
- * Estante: os jogos em pé, mostrando a lombada. No hover/foco a caixa
- * desliza pra fora e vira, mostrando a capa com as ações.
+ * Estante: uma prateleira por console, com os jogos em pé mostrando a
+ * lombada de caixa de verdade (faixa do console, fundo escuro, título
+ * na vertical). No hover/foco a caixa desliza pra fora e vira,
+ * mostrando a capa com as ações.
  */
 function GameShelf({
   games,
+  downloading,
   justInstalledId,
   onPlay,
   onToggleFavorite,
   onRemove,
 }: {
   games: InstalledGame[];
+  downloading: boolean;
   justInstalledId: string | null;
   onPlay: (g: InstalledGame) => void;
   onToggleFavorite: (id: string) => void;
@@ -79,129 +184,159 @@ function GameShelf({
     return () => observer.disconnect();
   }, []);
 
-  const rows = chunkShelfRows(games, perShelf);
+  const shelves = groupGamesByConsole(games);
 
   return (
-    <div ref={shelfRef}>
-      {rows.map((row, rowIndex) => (
-        <div key={rowIndex} className="relative mb-12 last:mb-2">
-          <ul className="flex items-end gap-2.5 px-2">
-            {row.map((g, index) => {
-              const flipLeft = index >= perShelf - 3;
-              const justInstalled = g.id === justInstalledId;
-              return (
-                <li
-                  key={g.id}
-                  className={cn(
-                    "group relative shrink-0 [perspective:700px] hover:z-30 focus-within:z-30",
-                    justInstalled && "shelf-drop",
-                  )}
-                >
-                  {justInstalled && (
-                    <span className="absolute -top-4 left-1/2 z-40 -translate-x-1/2 rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-primary-foreground shadow-lg">
-                      Pronto pra jogar
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    aria-label={`Jogar ${g.title}`}
-                    onClick={() => onPlay(g)}
-                    className="relative block h-60 w-14 overflow-hidden rounded-[5px] ring-1 ring-white/15 transition-transform duration-200 group-hover:-translate-y-2.5 group-focus-within:-translate-y-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transform-none motion-reduce:transition-none"
-                  >
-                    <img
-                      src={g.cover}
-                      alt=""
-                      loading="lazy"
-                      className="absolute inset-0 size-full scale-110 object-cover"
-                    />
-                    <span
-                      aria-hidden
-                      className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/70"
-                    />
-                    <span
-                      aria-hidden
-                      className="absolute inset-0 flex items-center justify-center px-1 py-8"
-                    >
-                      <span className="max-h-full overflow-hidden text-[13px] font-bold tracking-wide whitespace-nowrap text-white [text-overflow:ellipsis] [writing-mode:vertical-rl]">
-                        {g.title}
-                      </span>
-                    </span>
-                    {g.favorite && (
-                      <Star
-                        aria-hidden
-                        className="absolute top-2 left-1/2 size-3.5 -translate-x-1/2 fill-amber-300 text-amber-300 drop-shadow"
-                      />
-                    )}
-                  </button>
+    <div ref={shelfRef} className="flex flex-wrap items-start gap-x-10 gap-y-10">
+      {shelves.map((shelf) => {
+        const rows = chunkShelfRows(shelf.games, perShelf);
+        const widest = Math.min(shelf.games.length, perShelf);
+        const installedCount = shelf.games.filter(
+          (g) => !(downloading && g.id === DOWNLOAD_GAME_ID),
+        ).length;
+        const downloadingHere = shelf.games.length - installedCount;
+        return (
+          <section
+            key={shelf.label}
+            aria-label={`Prateleira ${shelf.label}`}
+            className="max-w-full"
+            style={{ width: shelfBoardWidth(widest) }}
+          >
+            <h2 className="mb-3 flex items-baseline gap-2 text-lg font-bold">
+              {shelf.label}
+              <span className="text-sm font-semibold text-muted-foreground">
+                {installedCount > 0
+                  ? `${installedCount} ${installedCount === 1 ? "jogo" : "jogos"}`
+                  : "baixando"}
+                {installedCount > 0 && downloadingHere > 0 ? " · 1 baixando" : ""}
+              </span>
+            </h2>
+            {rows.map((row, rowIndex) => (
+              <div
+                key={rowIndex}
+                className="relative mb-8 last:mb-2"
+                style={{ width: shelfBoardWidth(row.length), maxWidth: "100%" }}
+              >
+                <ul className="flex items-end gap-2.5 px-2">
+                  {row.map((g, index) => {
+                    const boardWidth = shelfBoardWidth(row.length);
+                    const remaining = boardWidth - (index * 66 + 56 + 8);
+                    const flipLeft = remaining < 176;
+                    const justInstalled = g.id === justInstalledId;
+                    const isDownloading = downloading && g.id === DOWNLOAD_GAME_ID;
+                    return (
+                      <li
+                        key={g.id}
+                        className={cn(
+                          "group relative shrink-0 [perspective:700px] hover:z-30 focus-within:z-30",
+                          justInstalled && "shelf-drop",
+                        )}
+                      >
+                        {justInstalled && (
+                          <span className="absolute -top-4 left-1/2 z-40 -translate-x-1/2 rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-primary-foreground shadow-lg">
+                            Pronto pra jogar
+                          </span>
+                        )}
+                        {isDownloading ? (
+                          <DownloadingSpine game={g} />
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              aria-label={`Jogar ${g.title}`}
+                              onClick={() => onPlay(g)}
+                              className="relative flex h-60 w-14 flex-col overflow-hidden rounded-[5px] bg-gradient-to-r from-[#101014] via-[#23232c] to-[#101014] ring-1 ring-white/15 transition-transform duration-200 group-hover:-translate-y-2.5 group-focus-within:-translate-y-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transform-none motion-reduce:transition-none"
+                            >
+                              <SpineBand label={shelf.label} />
+                              <span
+                                aria-hidden
+                                className="relative flex w-full flex-1 items-center justify-center px-1 py-6"
+                              >
+                                <span className="max-h-full overflow-hidden text-[13px] font-bold tracking-wide whitespace-nowrap text-white [text-overflow:ellipsis] [writing-mode:vertical-rl]">
+                                  {g.title}
+                                </span>
+                              </span>
+                              {g.favorite && (
+                                <Star
+                                  aria-hidden
+                                  className="absolute bottom-2 left-1/2 size-3.5 -translate-x-1/2 fill-amber-300 text-amber-300 drop-shadow"
+                                />
+                              )}
+                            </button>
 
-                  {/* A caixa virada: capa inteira ao lado da lombada. */}
-                  <div
-                    className={cn(
-                      "pointer-events-none absolute bottom-0 z-30 opacity-0 transition-[opacity,transform] duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 motion-reduce:transition-none",
-                      flipLeft
-                        ? "right-full origin-bottom-right pr-2.5 [transform:translateX(10px)_rotateY(24deg)_scale(.96)] group-hover:[transform:none] group-focus-within:[transform:none]"
-                        : "left-full origin-bottom-left pl-2.5 [transform:translateX(-10px)_rotateY(-24deg)_scale(.96)] group-hover:[transform:none] group-focus-within:[transform:none]",
-                    )}
-                  >
-                    <div className="relative aspect-[3/4] w-40 overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/20">
-                      <img
-                        src={g.cover}
-                        alt=""
-                        loading="lazy"
-                        className="absolute inset-0 size-full object-cover"
-                      />
-                      <div
-                        aria-hidden
-                        className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 p-3">
-                        <p className="line-clamp-2 text-sm leading-tight font-bold text-white">
-                          {g.title}
-                        </p>
-                        <p className="mt-0.5 truncate text-xs text-white/70">
-                          {g.console} · {relativePlayed(g.lastPlayedAt)}
-                        </p>
-                        <div className="mt-2.5 flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            aria-label={`Jogar ${g.title}`}
-                            onClick={() => onPlay(g)}
-                            className="grid size-9 place-items-center rounded-full bg-violet-600 transition hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                          >
-                            <Play className="size-4 fill-white text-white" />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label={g.favorite ? `Desfavoritar ${g.title}` : `Favoritar ${g.title}`}
-                            aria-pressed={!!g.favorite}
-                            onClick={() => onToggleFavorite(g.id)}
-                            className="grid size-9 place-items-center rounded-full bg-black/55 text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                          >
-                            <Star className={cn("size-4", g.favorite && "fill-amber-300 text-amber-300")} />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label={`Remover ${g.title}`}
-                            onClick={() => onRemove(g)}
-                            className="grid size-9 place-items-center rounded-full bg-black/55 text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                          >
-                            <Trash2 className="size-4" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          {/* A tábua da prateleira. */}
-          <div
-            aria-hidden
-            className="mt-0 h-3 rounded-[3px] bg-gradient-to-b from-[#3a2c22] via-[#241a13] to-[#120d09] shadow-[0_18px_28px_-12px_rgba(0,0,0,.9)] ring-1 ring-white/5"
-          />
-        </div>
-      ))}
+                            {/* A caixa virada: capa inteira ao lado da lombada. */}
+                            <div
+                              className={cn(
+                                "pointer-events-none absolute bottom-0 z-30 opacity-0 transition-[opacity,transform] duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 motion-reduce:transition-none",
+                                flipLeft
+                                  ? "right-full origin-bottom-right pr-2.5 [transform:translateX(10px)_rotateY(24deg)_scale(.96)] group-hover:[transform:none] group-focus-within:[transform:none]"
+                                  : "left-full origin-bottom-left pl-2.5 [transform:translateX(-10px)_rotateY(-24deg)_scale(.96)] group-hover:[transform:none] group-focus-within:[transform:none]",
+                              )}
+                            >
+                              <div className="relative aspect-[3/4] w-40 overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/20">
+                                <img
+                                  src={g.cover}
+                                  alt=""
+                                  loading="lazy"
+                                  className="absolute inset-0 size-full object-cover"
+                                />
+                                <div
+                                  aria-hidden
+                                  className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"
+                                />
+                                <div className="absolute inset-x-0 bottom-0 p-3">
+                                  <p className="line-clamp-2 text-sm leading-tight font-bold text-white">
+                                    {g.title}
+                                  </p>
+                                  <p className="mt-0.5 truncate text-xs text-white/70">
+                                    {g.console} · {relativePlayedLabel(g.lastPlayedAt)}
+                                  </p>
+                                  <div className="mt-2.5 flex items-center gap-1.5">
+                                    <button
+                                      type="button"
+                                      aria-label={`Jogar ${g.title}`}
+                                      onClick={() => onPlay(g)}
+                                      className="grid size-9 place-items-center rounded-full bg-violet-600 transition hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                    >
+                                      <Play className="size-4 fill-white text-white" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      aria-label={g.favorite ? `Desfavoritar ${g.title}` : `Favoritar ${g.title}`}
+                                      aria-pressed={!!g.favorite}
+                                      onClick={() => onToggleFavorite(g.id)}
+                                      className="grid size-9 place-items-center rounded-full bg-black/55 text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                    >
+                                      <Star className={cn("size-4", g.favorite && "fill-amber-300 text-amber-300")} />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      aria-label={`Remover ${g.title}`}
+                                      onClick={() => onRemove(g)}
+                                      className="grid size-9 place-items-center rounded-full bg-black/55 text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                    >
+                                      <Trash2 className="size-4" />
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+                {/* A tábua da prateleira, só da largura dos jogos dela. */}
+                <div
+                  aria-hidden
+                  className="mt-0 h-3 rounded-[3px] bg-gradient-to-b from-[#3a2c22] via-[#241a13] to-[#120d09] shadow-[0_18px_28px_-12px_rgba(0,0,0,.9)] ring-1 ring-white/5"
+                />
+              </div>
+            ))}
+          </section>
+        );
+      })}
     </div>
   );
 }
@@ -214,15 +349,16 @@ function MeusJogosPage() {
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [sort, setSort] = useState<"recent" | "az">(ordenar === "az" ? "az" : "recent");
   const [pendingDelete, setPendingDelete] = useState<InstalledGame | null>(null);
-  const [view, setView] = useState<MyGamesView>("capas");
+  const [view, setView] = useState<MyGamesView>("estante");
   const [justInstalledId, setJustInstalledId] = useState<string | null>(null);
   const downloadCompleted = useDownloadCompleted();
+  const downloadActive = useDownloadActive();
 
   useEffect(() => {
     try {
       setView(parseMyGamesView(window.localStorage.getItem(MY_GAMES_VIEW_STORAGE_KEY)));
     } catch {
-      // Storage indisponível: fica em Capas.
+      // Storage indisponível: fica na Estante, o padrão.
     }
   }, []);
 
@@ -303,16 +439,28 @@ function MeusJogosPage() {
     );
   }, [games, query, consoleFilter, favoritesOnly, sort]);
 
-  const continuePlaying = useMemo(
-    () =>
-      [...visible]
-        .filter((g) => g.lastPlayedAt)
-        .sort((a, b) => (b.lastPlayedAt ?? "").localeCompare(a.lastPlayedAt ?? ""))
-        .slice(0, 4),
-    [visible],
-  );
+  // O jogo baixando aparece nos dois modos (escurecido, com a
+  // porcentagem), respeitando os filtros da tela. Ao terminar ele
+  // entra em Meus jogos de verdade e o aviso "Pronto pra jogar" assume.
+  const downloadingGame: InstalledGame = {
+    id: DOWNLOAD_GAME_ID,
+    title: DOWNLOAD_GAME_NAME,
+    console: DOWNLOAD_GAME_CONSOLE,
+    cover: DOWNLOAD_COVER,
+  };
+  const queryText = query.trim().toLowerCase();
+  const showDownloading =
+    downloadActive &&
+    !demo &&
+    !games.some((g) => g.id === DOWNLOAD_GAME_ID) &&
+    !favoritesOnly &&
+    (games.length <= 1 ||
+      consoleFilter === "all" ||
+      shortConsoleName(consoleFilter) === shortConsoleName(DOWNLOAD_GAME_CONSOLE)) &&
+    (!queryText || DOWNLOAD_GAME_NAME.toLowerCase().includes(queryText));
+  const visibleAll = showDownloading ? [downloadingGame, ...visible] : visible;
 
-  if (games.length === 0) {
+  if (games.length === 0 && !showDownloading) {
     return (
       <div className="px-6 pt-10 lg:px-40">
         <h1 className="text-3xl font-bold">Meus jogos</h1>
@@ -425,47 +573,13 @@ function MeusJogosPage() {
         </div>
       </div>
 
-      {continuePlaying.length > 0 && (
-        <section className="mt-8">
-          <h2 className="text-lg font-bold">Continue jogando</h2>
-          <div className="mt-3 flex flex-wrap gap-4">
-            {continuePlaying.map((g) => (
-              <div
-                key={g.id}
-                className="flex w-full max-w-md items-center gap-4 rounded-3xl bg-gradient-to-r from-amber-900/40 via-card to-card p-4"
-              >
-                <img
-                  src={g.cover}
-                  alt=""
-                  className="h-24 w-[72px] shrink-0 rounded-2xl object-cover"
-                  loading="lazy"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-lg font-bold">{g.title}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {g.console} · {relativePlayed(g.lastPlayedAt)}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  aria-label={`Jogar ${g.title}`}
-                  onClick={() => playGame(g)}
-                  className="grid size-14 shrink-0 place-items-center rounded-full bg-violet-600 shadow-[0_0_24px_rgba(124,58,237,.55)] transition hover:bg-violet-500"
-                >
-                  <Play className="size-6 fill-white text-white" />
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
       <section className="mt-10">
-        {visible.length === 0 ? (
+        {visibleAll.length === 0 ? (
           <p className="text-muted-foreground">Nenhum jogo encontrado com esses filtros.</p>
         ) : view === "estante" ? (
           <GameShelf
-            games={visible}
+            games={visibleAll}
+            downloading={showDownloading}
             justInstalledId={justInstalledId}
             onPlay={playGame}
             onToggleFavorite={toggleFavorite}
@@ -473,7 +587,10 @@ function MeusJogosPage() {
           />
         ) : (
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
-            {visible.map((g) => (
+            {visibleAll.map((g) =>
+              showDownloading && g.id === DOWNLOAD_GAME_ID ? (
+                <DownloadingCover key={g.id} game={g} />
+              ) : (
               <figure
                 key={g.id}
                 className={cn("group min-w-0", g.id === justInstalledId && "shelf-drop")}
@@ -539,8 +656,12 @@ function MeusJogosPage() {
                 <figcaption className="mt-2 truncate text-sm font-semibold">
                   {g.title}
                 </figcaption>
+                <p className="truncate text-sm text-muted-foreground">
+                  {relativePlayedLabel(g.lastPlayedAt)} · {g.playMinutes ?? 0} min jogados
+                </p>
               </figure>
-            ))}
+              ),
+            )}
           </div>
         )}
       </section>
