@@ -175,193 +175,199 @@ function MultiplayerPage() {
   }
 
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden xl:flex-row">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center gap-[clamp(28px,5vh,56px)] overflow-hidden px-6 py-8 sm:px-8">
+      {/* Brilho roxo centralizado atrás dos lugares. */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_35%,_color-mix(in_oklch,var(--color-primary)_38%,transparent)_0%,_color-mix(in_oklch,var(--color-primary)_14%,transparent)_45%,_transparent_80%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,_color-mix(in_oklch,var(--color-foreground)_4%,transparent)_0px,_color-mix(in_oklch,var(--color-foreground)_4%,transparent)_1px,_transparent_1px,_transparent_14px)] [mask-image:linear-gradient(to_bottom,black_0%,black_60%,transparent_95%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent"
+        className="pointer-events-none absolute top-[42%] left-1/2 h-[560px] w-[min(980px,92%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse_55%_55%_at_50%_50%,_color-mix(in_oklch,var(--color-primary)_42%,transparent)_0%,_color-mix(in_oklch,var(--color-primary)_16%,transparent)_48%,_transparent_78%)]"
         aria-hidden="true"
       />
 
-      <aside className="relative z-20 order-2 flex w-full max-w-[400px] shrink-0 flex-col gap-10 px-8 pt-6 pb-10 xl:order-1 xl:pb-6">
-        <button
-          type="button"
-          onClick={openTutorial}
-          className="flex w-fit cursor-pointer items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-1.5 text-sm font-bold backdrop-blur transition hover:bg-background/80"
-        >
-          <span className="flex size-7 items-center justify-center rounded-full bg-primary">
-            <Play className="size-3 fill-current" aria-hidden="true" />
-          </span>
-          Tutorial <span className="text-xs font-medium text-muted-foreground">1 min</span>
-        </button>
+      <button
+        type="button"
+        onClick={openTutorial}
+        className="absolute top-6 left-6 z-20 flex cursor-pointer items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-1.5 text-sm font-bold backdrop-blur transition hover:bg-background/80"
+      >
+        <span className="flex size-7 items-center justify-center rounded-full bg-primary">
+          <Play className="size-3 fill-current" aria-hidden="true" />
+        </span>
+        Tutorial <span className="text-xs font-medium text-muted-foreground">1 min</span>
+      </button>
 
-        <div className="flex flex-col gap-5 pl-3">
-          <h2 className="flex items-center gap-3 text-lg font-bold">
-            Salas abertas
-            <button
-              type="button"
-              aria-label="Atualizar salas"
-              aria-busy={refreshing}
-              onClick={refreshRooms}
-              className="text-muted-foreground transition hover:text-foreground"
-            >
-              <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
-            </button>
-          </h2>
+      <div className="relative z-10 text-center">
+        <h1 className="text-[44px] leading-none font-black tracking-[-0.03em]">Multiplayer</h1>
+        <p className="mt-3 text-base text-white/60">Seu sofá, com os amigos de qualquer lugar.</p>
+      </div>
 
-          {roomList.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nenhuma sala aberta agora.</p>
-          ) : (
-            <ul className="flex flex-col gap-3">
-              {roomList.map((room, index) => {
-                const full = room.players >= room.max;
-                return (
-                  <li key={room.id} className="flex items-center gap-4 rounded-2xl border border-white/5 bg-black/55 p-2.5 shadow-[0_18px_45px_-24px_rgb(0_0_0/0.9)] backdrop-blur">
-                    <Image src={room.cover} alt={`Capa de ${room.game}`} width={60} height={76} className="h-[76px] w-[60px] shrink-0 rounded-lg object-cover" />
-                    <div className="min-w-0 flex-1">
-                      <p className="flex min-w-0 items-center gap-2 text-[17px] leading-tight font-bold">
-                        <span className="truncate">{room.name ?? `Sala de ${room.host}`}</span>
-                        {room.private ? (
-                          <span className="flex shrink-0 items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-white/55">
-                            <Lock className="size-2.5" aria-hidden="true" />
-                            Privada
-                          </span>
-                        ) : (
-                          <span className="flex shrink-0 items-center gap-1 rounded bg-emerald-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
-                            <Globe className="size-2.5" aria-hidden="true" />
-                            Pública
-                          </span>
-                        )}
-                      </p>
-                      <p className="mt-1 truncate text-sm text-white/45">{room.game}</p>
-                      <p className="mt-2.5 flex items-center gap-1.5 text-[13px] font-semibold text-white/45">
-                        <span
-                          aria-hidden="true"
-                          className={`flex size-[18px] shrink-0 items-center justify-center rounded-full text-[9px] font-black text-white ${index % 2 === 0 ? "bg-gradient-to-br from-violet-500 to-indigo-800" : "bg-gradient-to-br from-amber-500 to-rose-800"}`}
-                        >
-                          {room.host.charAt(0)}
-                        </span>
-                        <span className="truncate">
-                          {room.host}
-                          <span className="font-medium text-white/35">#{room.tag}</span>
-                        </span>
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 flex-col items-end gap-2 self-stretch py-0.5">
-                      <button
-                        type="button"
-                        disabled={full}
-                        onClick={() => joinListedRoom(room)}
-                        className={
-                          full
-                            ? "h-9 w-[86px] cursor-not-allowed rounded-[10px] bg-white/[0.07] text-sm font-bold text-white/70"
-                            : "h-9 w-[86px] rounded-[10px] bg-primary text-sm font-bold text-primary-foreground shadow-[0_8px_28px_-8px_var(--color-primary)] transition hover:brightness-110"
-                        }
-                      >
-                        {full ? "Cheia" : "Entrar"}
-                      </button>
-                      <span className="mt-auto flex items-center gap-1 pr-1 text-xs font-semibold text-white/45">
-                        <Users className="size-3.5" aria-hidden="true" />
-                        {room.players}/{room.max}
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-      </aside>
-
-      <section className="relative z-10 order-1 flex min-w-0 flex-1 flex-col items-center justify-center gap-14 px-6 py-16 xl:order-2">
-        <h1 className="text-4xl font-bold tracking-tight">Multiplayer</h1>
-
-        <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-8 2xl:gap-10">
-          <div className="flex w-[120px] flex-col items-center">
-            <div className="relative">
-              <IdentityAvatar identity={identity} comfortBadge="md" badgeClassName="right-2 bottom-2" className="size-[104px] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]" />
-              <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
-            </div>
-            <p className="mt-5 max-w-full truncate text-base font-bold">
-              {identity.name}
-              <span className="font-medium text-muted-foreground">#{identity.tag}</span>
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">Você</p>
+      <div className="relative z-10 flex flex-wrap items-start justify-center gap-[clamp(24px,5vw,72px)]">
+        <div className="flex w-[clamp(104px,14vh,148px)] flex-col items-center">
+          <div className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-3 left-1/2 h-8 w-[85%] -translate-x-1/2 rounded-full bg-[#1fa2ff]/45 blur-xl"
+            />
+            <IdentityAvatar
+              identity={identity}
+              className="relative size-[clamp(104px,14vh,148px)] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-[clamp(2.75rem,6vh,4rem)] font-black shadow-[0_0_36px_-6px_#1fa2ff] ring-[3px] ring-[#1fa2ff]"
+            />
+            <span className="absolute -bottom-2.5 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#1fa2ff] px-2.5 py-0.5 text-[11px] font-black text-black">
+              P1
+            </span>
           </div>
-          {[
-            { label: "P2", ring: "border-violet-400/50 text-violet-300 group-hover:border-violet-300", badge: "bg-violet-400" },
-            { label: "P3", ring: "border-emerald-400/50 text-emerald-300 group-hover:border-emerald-300", badge: "bg-emerald-400" },
-            { label: "P4", ring: "border-amber-400/50 text-amber-300 group-hover:border-amber-300", badge: "bg-amber-400" },
-          ].map((slot) => (
-            <button
-              key={slot.label}
-              type="button"
-              onClick={() => (hasComfort ? setCreateOpen(true) : setComfortOpen(true))}
-              aria-label={`Abrir sala no lugar ${slot.label}`}
-              className="group flex w-[120px] flex-col items-center"
-            >
-              <span className="relative">
-                <span className={`flex size-[104px] items-center justify-center rounded-full border-2 bg-black/35 backdrop-blur transition group-hover:bg-black/55 ${slot.ring}`}>
-                  <Gamepad2 className="size-10" aria-hidden="true" />
-                </span>
-                <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold text-background ${slot.badge}`}>{slot.label}</span>
-              </span>
-              <span className="mt-5 text-base font-bold text-white/45 transition group-hover:text-white/80">Vazio</span>
-              <span className="mt-1 text-sm text-muted-foreground">Abrir sala</span>
-            </button>
-          ))}
+          <p className="mt-6 max-w-full truncate text-base font-bold">{identity.name}</p>
+          <p className="mt-1 text-sm text-muted-foreground">Você</p>
         </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        {[
+          { label: "P2", color: "#a78bfa" },
+          { label: "P3", color: "#34d399" },
+          { label: "P4", color: "#fbbf24" },
+        ].map((slot) => (
           <button
+            key={slot.label}
             type="button"
             onClick={() => (hasComfort ? setCreateOpen(true) : setComfortOpen(true))}
-            className="flex h-[52px] items-center gap-3 rounded-xl bg-primary px-8 text-lg font-bold text-primary-foreground shadow-[0_12px_40px_-8px_var(--color-primary)] transition hover:brightness-110"
+            aria-label={`Abrir sala no lugar ${slot.label}`}
+            className="group flex w-[clamp(104px,14vh,148px)] flex-col items-center"
           >
-            <Gamepad2 className="size-5" aria-hidden="true" />
-            Abrir sala
-            <span className="flex items-center gap-1 rounded-full bg-primary-foreground/20 px-2.5 py-1 text-xs">
-              <Gem className="size-3" aria-hidden="true" />
-              Comfort
-            </span>
-          </button>
-          <span className="text-sm text-muted-foreground">ou</span>
-          <div className="flex flex-col items-center gap-2">
-            <form
-              className={`flex h-[52px] overflow-hidden rounded-xl border bg-background/80 transition ${codeError ? "border-red-400/70 shadow-[0_0_0_3px_rgb(248_113_113/0.15)]" : "border-border"}`}
-              onSubmit={(e) => {
-                e.preventDefault();
-                joinByCode();
-              }}
-            >
-              <label htmlFor="room-code" className="sr-only">
-                Código da sala
-              </label>
-              <input
-                id="room-code"
-                value={joinCode}
-                onChange={(e) => {
-                  setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6));
-                  setCodeError(false);
-                }}
-                placeholder="Código"
-                maxLength={6}
-                autoComplete="off"
-                className="w-[168px] bg-transparent px-4 text-lg font-bold uppercase tracking-[0.18em] placeholder:font-semibold placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground focus:outline-none"
+            <span className="relative block">
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-3 left-1/2 h-8 w-[85%] -translate-x-1/2 rounded-full opacity-45 blur-xl transition group-hover:opacity-70"
+                style={{ backgroundColor: slot.color }}
               />
-              <button type="submit" aria-label="Entrar na sala" className="flex w-[52px] items-center justify-center border-l border-border transition hover:bg-secondary active:scale-95">
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </button>
-            </form>
-            {codeError && <p className="text-[13px] font-bold text-red-300">O código tem 6 letras.</p>}
-          </div>
+              <span
+                className="relative flex size-[clamp(104px,14vh,148px)] items-center justify-center rounded-full border-2 bg-black/45 backdrop-blur transition group-hover:bg-black/65"
+                style={{ borderColor: slot.color, color: slot.color, boxShadow: `0 0 36px -10px ${slot.color}` }}
+              >
+                <Gamepad2 className="size-[clamp(2.5rem,5.5vh,3.5rem)]" aria-hidden="true" />
+              </span>
+              <span
+                className="absolute -bottom-2.5 left-1/2 z-10 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[11px] font-black text-black"
+                style={{ backgroundColor: slot.color }}
+              >
+                {slot.label}
+              </span>
+            </span>
+            <span className="mt-6 text-base font-bold text-white">Vazio</span>
+            <span className="mt-1 text-sm text-muted-foreground">Abrir sala</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="relative z-10 flex flex-wrap items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => (hasComfort ? setCreateOpen(true) : setComfortOpen(true))}
+          className="flex h-14 items-center gap-3 rounded-2xl bg-primary px-8 text-lg font-bold text-primary-foreground shadow-[0_12px_40px_-8px_var(--color-primary)] transition hover:brightness-110"
+        >
+          Abrir sala
+          <span className="flex items-center gap-1 rounded-full bg-primary-foreground/20 px-2.5 py-1 text-xs">
+            <Gem className="size-3" aria-hidden="true" />
+            Comfort
+          </span>
+        </button>
+        <span className="text-sm text-muted-foreground">ou</span>
+        <div className="relative">
+          <form
+            className={`flex h-14 overflow-hidden rounded-2xl border bg-black/55 backdrop-blur transition ${codeError ? "border-red-400/70 shadow-[0_0_0_3px_rgb(248_113_113/0.15)]" : "border-white/10"}`}
+            onSubmit={(e) => {
+              e.preventDefault();
+              joinByCode();
+            }}
+          >
+            <label htmlFor="room-code" className="sr-only">
+              Código da sala
+            </label>
+            <input
+              id="room-code"
+              value={joinCode}
+              onChange={(e) => {
+                setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6));
+                setCodeError(false);
+              }}
+              placeholder="Código"
+              maxLength={6}
+              autoComplete="off"
+              className="w-[176px] bg-transparent px-5 text-lg font-bold tracking-[0.18em] uppercase placeholder:font-semibold placeholder:tracking-normal placeholder:normal-case placeholder:text-white/70 focus:outline-none"
+            />
+            <button
+              type="submit"
+              aria-label="Entrar na sala"
+              className="flex w-[52px] items-center justify-center transition hover:bg-white/5 active:scale-95"
+            >
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </button>
+          </form>
+          {codeError && (
+            <p className="absolute top-full left-1/2 mt-2 -translate-x-1/2 text-[13px] font-bold whitespace-nowrap text-red-300">
+              O código tem 6 letras.
+            </p>
+          )}
         </div>
+      </div>
+
+      <section className="relative z-10 w-full max-w-[1240px]">
+        <h2 className="flex items-center gap-3 text-lg font-extrabold">
+          Salas abertas
+          <button
+            type="button"
+            aria-label="Atualizar salas"
+            aria-busy={refreshing}
+            onClick={refreshRooms}
+            className="text-muted-foreground transition hover:text-foreground"
+          >
+            <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
+          </button>
+        </h2>
+
+        {roomList.length === 0 ? (
+          <p className="mt-5 text-sm text-muted-foreground">Nenhuma sala aberta agora.</p>
+        ) : (
+          <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {roomList.map((room) => {
+              const full = room.players >= room.max;
+              return (
+                <li
+                  key={room.id}
+                  className={`flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-black/55 p-3 shadow-[0_18px_45px_-24px_rgb(0_0_0/0.9)] backdrop-blur ${full ? "opacity-55" : ""}`}
+                >
+                  <Image
+                    src={room.cover}
+                    alt={`Capa de ${room.game}`}
+                    width={66}
+                    height={88}
+                    className="h-[88px] w-[66px] shrink-0 rounded-lg object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[17px] leading-tight font-bold whitespace-nowrap">
+                      {room.name ?? `Sala de ${room.host}`}
+                    </p>
+                    <p className="mt-1 truncate text-sm text-white/45">{room.game}</p>
+                    <p className="mt-2.5 flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-white/50">
+                      {room.private ? (
+                        <Lock className="size-3.5 shrink-0 text-amber-200/60" aria-hidden="true" />
+                      ) : (
+                        <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-sky-400" />
+                      )}
+                      {room.private ? "Privada" : "Pública"} · {room.players}/{room.max} jogadores
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={full}
+                    onClick={() => joinListedRoom(room)}
+                    className={
+                      full
+                        ? "h-10 w-[72px] shrink-0 cursor-not-allowed rounded-xl bg-white/[0.08] text-sm font-bold text-white/80"
+                        : "h-10 w-[72px] shrink-0 rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-[0_8px_28px_-8px_var(--color-primary)] transition hover:brightness-110"
+                    }
+                  >
+                    {full ? "Cheia" : "Entrar"}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
 
       <button
