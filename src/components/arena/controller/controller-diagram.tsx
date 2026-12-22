@@ -41,7 +41,11 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
   const shoulderLabels = pad?.kind === "playstation" ? ["L2", "R2", "L1", "R1"] : pad?.kind === "nintendo" ? ["ZL", "ZR", "L", "R"] : ["LT", "RT", "LB", "RB"];
   // Unique per instance: the tester and the mapping wizard can render two
   // diagrams at once, and a shared clip id would clip one with the other's shell.
-  const clipId = `pad-shell-clip-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const clipId = `pad-shell-clip-${uid}`;
+  // Gradient ids are document-global too: two diagrams mounted at once
+  // (tester + mapping wizard) would share the first one's fills.
+  const grad = (name: string) => `pad-${name}-${uid}`;
 
   const face = [
     { i: 3, cx: 392, cy: 112, label: labels[3] },
@@ -66,37 +70,37 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
       aria-label={pad ? `Diagrama do ${pad.id}` : "Diagrama do controle"}
     >
       <defs>
-        <linearGradient id="pad-body" x1="0%" y1="0%" x2="18%" y2="100%">
+        <linearGradient id={grad("body")} x1="0%" y1="0%" x2="18%" y2="100%">
           <stop offset="0%" stopColor={kind === "playstation" ? "#dedce5" : kind === "xbox" ? "#41454a" : kind === "nintendo" ? "#55535b" : "#474151"} />
           <stop offset="14%" stopColor={kind === "playstation" ? "#b8b5c4" : "#302d3b"} />
           <stop offset="44%" stopColor={kind === "playstation" ? "#85818f" : "#1a1923"} />
           <stop offset="78%" stopColor="#111018" />
           <stop offset="100%" stopColor={kind === "playstation" ? "#b9b5c4" : "#282333"} />
         </linearGradient>
-        <radialGradient id="pad-light" cx="50%" cy="5%" r="90%">
+        <radialGradient id={grad("light")} cx="50%" cy="5%" r="90%">
           <stop offset="0%" stopColor="#a778f5" stopOpacity={pad ? 0.17 : 0.09} />
           <stop offset="100%" stopColor="#8c48ff" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="pad-key" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id={grad("key")} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#65606f" />
           <stop offset="28%" stopColor="#3a3744" />
           <stop offset="100%" stopColor="#1e1c27" />
         </linearGradient>
-        <radialGradient id="pad-stick" cx="35%" cy="25%" r="80%">
+        <radialGradient id={grad("stick")} cx="35%" cy="25%" r="80%">
           <stop offset="0%" stopColor="#686272" />
           <stop offset="64%" stopColor="#34313e" />
           <stop offset="100%" stopColor="#17151f" />
         </radialGradient>
-        <linearGradient id="pad-edge" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id={grad("edge")} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#8a829a" />
           <stop offset="40%" stopColor="#514b60" />
           <stop offset="100%" stopColor="#746981" />
         </linearGradient>
-        <radialGradient id="pad-grip" cx="45%" cy="22%" r="80%">
+        <radialGradient id={grad("grip")} cx="45%" cy="22%" r="80%">
           <stop offset="0%" stopColor="#5b4d73" stopOpacity=".26" />
           <stop offset="100%" stopColor="#14111c" stopOpacity=".52" />
         </radialGradient>
-        <pattern id="pad-grip-texture" width="5" height="5" patternUnits="userSpaceOnUse">
+        <pattern id={grad("grip-texture")} width="5" height="5" patternUnits="userSpaceOnUse">
           <circle cx="2.5" cy="2.5" r=".65" fill="#baabd0" opacity=".1" />
         </pattern>
         <clipPath id={clipId}>
@@ -136,8 +140,8 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
         {!pad && <path d={shell} className="pad-shell-glow" fill="none" stroke="#a26aff" strokeWidth="6" aria-hidden="true" />}
         <path
           d={shell}
-          fill="url(#pad-body)"
-          stroke={pad ? "#9d6aff" : "url(#pad-edge)"}
+          fill={`url(#${grad("body")})`}
+          stroke={pad ? "#9d6aff" : `url(#${grad("edge")})`}
           strokeWidth="2"
           style={{ filter: pad ? "drop-shadow(0 0 9px rgb(145 82 255 / 0.25))" : "drop-shadow(0 12px 12px rgb(0 0 0 / 0.5))" }}
         />
@@ -145,18 +149,18 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
             fixed coordinates wider than some layouts (PlayStation especially),
             so without the clip the texture leaks past the outline. */}
         <g clipPath={`url(#${clipId})`} pointerEvents="none">
-          <path d={shell} fill="url(#pad-light)" />
+          <path d={shell} fill={`url(#${grad("light")})`} />
           <path d="M45 169 Q65 66 132 66 H388 Q455 66 475 169" fill="none" stroke="#d3b9f7" strokeOpacity=".2" strokeWidth="2" strokeLinecap="round" />
           {["M29 181 Q42 145 69 171 Q89 195 100 238 L112 263 Q81 323 59 339 Q27 354 18 322 Q12 285 29 181 Z", "M491 181 Q478 145 451 171 Q431 195 420 238 L408 263 Q439 323 461 339 Q493 354 502 322 Q508 285 491 181 Z"].map((grip, i) => (
             <g key={i}>
-              <path d={grip} fill="url(#pad-grip)" stroke="#65596f" strokeOpacity=".24" />
-              <path d={grip} fill="url(#pad-grip-texture)" />
+              <path d={grip} fill={`url(#${grad("grip")})`} stroke="#65596f" strokeOpacity=".24" />
+              <path d={grip} fill={`url(#${grad("grip-texture")})`} />
             </g>
           ))}
           <path d="M130 70 H390" fill="none" stroke="#d5c1ec" strokeOpacity=".08" strokeWidth="1.3" strokeLinecap="round" />
         </g>
         {/* Redraw the outline over the clipped decoration so the contour stays crisp. */}
-        <path d={shell} fill="none" stroke={pad ? "#9d6aff" : "url(#pad-edge)"} strokeWidth="2" pointerEvents="none" />
+        <path d={shell} fill="none" stroke={pad ? "#9d6aff" : `url(#${grad("edge")})`} strokeWidth="2" pointerEvents="none" />
         <text x="147" y="48" textAnchor="middle" fontSize="10" fontWeight="600" fill={on(4) ? ACTIVE : "#a8a3b5"}>{shoulderLabels[2]}</text>
         <text x="373" y="48" textAnchor="middle" fontSize="10" fontWeight="600" fill={on(5) ? ACTIVE : "#a8a3b5"}>{shoulderLabels[3]}</text>
 
@@ -171,13 +175,13 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
             width="22"
             height="22"
             rx="4"
-            fill={hlFill(d.i, on(d.i) ? ACTIVE : "url(#pad-key)")}
+            fill={hlFill(d.i, on(d.i) ? ACTIVE : `url(#${grad("key")})`)}
             data-pad-lit={on(d.i) ? "true" : "false"}
             stroke={hl(d.i) ? "#bfe2ff" : on(d.i) ? "#b995ff" : "#4e4859"}
             strokeWidth=".65"
           />
         ))}
-        <rect x="118" y="132" width="22" height="22" fill="url(#pad-key)" />
+        <rect x="118" y="132" width="22" height="22" fill={`url(#${grad("key")})`} />
         </g>
 
         <rect
@@ -212,7 +216,7 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
         {face.map((b) => (
           <g key={b.i}>
             <circle cx={b.cx} cy={b.cy + 1.5} r="17.4" fill="#100e17" stroke="#514858" strokeOpacity=".75" />
-            <circle cx={b.cx} cy={b.cy} r="15" data-pad-lit={on(b.i) ? "true" : "false"} fill={hlFill(b.i, on(b.i) ? ACTIVE : "url(#pad-key)")} stroke={hl(b.i) ? "#bfe2ff" : on(b.i) ? "#c6a2ff" : "#71677c"} className={hlClass(b.i)} strokeWidth="1.1" />
+            <circle cx={b.cx} cy={b.cy} r="15" data-pad-lit={on(b.i) ? "true" : "false"} fill={hlFill(b.i, on(b.i) ? ACTIVE : `url(#${grad("key")})`)} stroke={hl(b.i) ? "#bfe2ff" : on(b.i) ? "#c6a2ff" : "#71677c"} className={hlClass(b.i)} strokeWidth="1.1" />
             <path d={`M${b.cx - 10} ${b.cy - 6} Q${b.cx} ${b.cy - 16} ${b.cx + 10} ${b.cy - 6}`} fill="none" stroke="#e3d3fa" strokeOpacity={on(b.i) ? ".35" : ".18"} strokeWidth="1" strokeLinecap="round" />
             <text
               x={b.cx}
@@ -247,7 +251,7 @@ export function ControllerDiagram({ pad, className, highlight, onHighlightClick 
               cx={s.cx + axis(s.x)}
               cy={226 + axis(s.y)}
               r="20"
-              fill={hlFill(s.press, on(s.press) ? ACTIVE : "url(#pad-stick)")}
+              fill={hlFill(s.press, on(s.press) ? ACTIVE : `url(#${grad("stick")})`)}
               data-pad-lit={on(s.press) || Math.abs(axis(s.x)) + Math.abs(axis(s.y)) > 1 ? "true" : "false"}
               stroke={Math.abs(axis(s.x)) + Math.abs(axis(s.y)) > 1 ? ACTIVE : IDLE}
               strokeWidth="2"

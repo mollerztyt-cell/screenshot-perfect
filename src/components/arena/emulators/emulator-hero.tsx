@@ -13,12 +13,16 @@ export function EmulatorHero({
   emulator: Emulator;
   installed: boolean;
 }) {
-  const [failedFor, setFailedFor] = useState<string | null>(null);
-  const artFailed = failedFor === emulator.id;
+  // Falha do fundo e falha do logo são independentes: um arquivo quebrado
+  // não pode esconder o outro, que carregou bem.
+  const [failedArtFor, setFailedArtFor] = useState<string | null>(null);
+  const [failedLogoFor, setFailedLogoFor] = useState<string | null>(null);
+  const artFailed = failedArtFor === emulator.id;
+  const logoFailed = failedLogoFor === emulator.id;
   const heroPath = `/images/emulators/hero-${emulator.id}.png`;
   const logoPath = `/images/emulators/logo-${emulator.id}.png`;
   const bgSrc = emulator.art ?? (hasAsset(heroPath) ? heroPath : null);
-  const showLogo = emulator.logo !== null && hasAsset(logoPath) && !artFailed;
+  const showLogo = emulator.logo !== null && hasAsset(logoPath) && !logoFailed;
   const showArtIcon = !showLogo && emulator.art !== undefined && !artFailed;
 
   return (
@@ -31,7 +35,7 @@ export function EmulatorHero({
     >
       {bgSrc !== null && !artFailed ? (
         <Image
-          onError={() => setFailedFor(emulator.id)}
+          onError={() => setFailedArtFor(emulator.id)}
           key={`art-${emulator.id}`}
           src={bgSrc}
           alt=""
@@ -58,7 +62,7 @@ export function EmulatorHero({
             height={emulator.logo.height}
             className="max-w-full object-contain object-left"
             style={{ height: Math.min(emulator.logo.height, 80), width: "auto" }}
-            onError={() => setFailedFor(emulator.id)}
+            onError={() => setFailedLogoFor(emulator.id)}
           />
         ) : showArtIcon ? (
           <div className="flex items-center gap-4">
@@ -68,7 +72,7 @@ export function EmulatorHero({
               width={80}
               height={80}
               className="size-20 rounded-2xl bg-black/30 object-contain p-1.5 shadow-2xl"
-              onError={() => setFailedFor(emulator.id)}
+              onError={() => setFailedArtFor(emulator.id)}
             />
             <h2 className="text-5xl font-extrabold tracking-[-0.03em] xl:text-[56px] text-balance">{emulator.name}</h2>
           </div>

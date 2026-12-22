@@ -72,7 +72,7 @@ export function EarningsSimulator() {
           </div>
           <ToastButton
             message="Candidatura de criador em breve"
-            description="O programa de criadores abre junto com as contas Vyron. Seu código de amigo já vale."
+            description="O programa de criadores abre junto com as contas Vyron — seu código definitivo vem com a conta."
             className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-700 to-violet-500 px-5 py-3 text-sm font-bold text-destructive-foreground shadow-lg shadow-violet-600/30 transition hover:brightness-110"
           >
             Quero ser criador

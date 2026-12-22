@@ -40,6 +40,7 @@ import {
   homeArtFor,
   homeRowOffset,
   isParkedPointer,
+  normalizeSearch,
   preloadWindowUrls,
   spatialNext,
   type BpDirection,
@@ -83,7 +84,9 @@ function preloadBpImage(src: string | undefined, priority = false) {
   const img = new window.Image();
   img.decoding = "async";
   if (priority) img.fetchPriority = "high";
-  img.onerror = () => preloadedImages.delete(url);
+  // Erro fica marcado como "já tentou": apagar do conjunto fazia
+  // capa quebrada (403) ser pedida de novo a cada movimento do foco.
+  // A <img> de verdade ainda tenta quando o card aparece.
   img.src = url;
   void img.decode?.().catch(() => {});
 }
@@ -99,7 +102,7 @@ function preloadBpImagesIdle(urls: string[]) {
   if ("requestIdleCallback" in window) {
     window.requestIdleCallback(run, { timeout: 1500 });
   } else {
-    window.setTimeout(run, 250);
+    setTimeout(run, 250);
   }
 }
 
@@ -174,12 +177,14 @@ function Backdrop({ src }: { src?: string | undefined }) {
   const [current, setCurrent] = useState<string | undefined>(src);
   const [previous, setPrevious] = useState<string | undefined>(undefined);
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (src === current) return;
     setPrevious(current);
     setCurrent(src);
     setLoaded(false);
+    setFailed(false);
     // current fora das deps de propósito: só reage à troca de arte pedida.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src]);
@@ -192,7 +197,7 @@ function Backdrop({ src }: { src?: string | undefined }) {
   }, [loaded, previous, current]);
 
   if (!current && !previous) return null;
-  const layer = (layerSrc: string, visible: boolean, onLoad?: () => void) => (
+  const layer = (layerSrc: string, visible: boolean, onLoad?: () => void, onError?: () => void) => (
     <div
       key={layerSrc}
       className={cn(
@@ -213,6 +218,7 @@ function Backdrop({ src }: { src?: string | undefined }) {
         alt=""
         priority
         onLoad={onLoad}
+        onError={onError}
         ref={(el) => {
           if (onLoad && el?.complete && el.naturalWidth > 0) onLoad();
         }}
@@ -226,7 +232,19 @@ function Backdrop({ src }: { src?: string | undefined }) {
   return (
     <div className="absolute inset-0" aria-hidden="true">
       {previous && previous !== current && layer(previous, Boolean(current && !loaded))}
-      {current && layer(current, loaded, () => setLoaded(true))}
+      {current &&
+        layer(
+          current,
+          loaded && !failed,
+          () => setLoaded(true),
+          // Arte nova quebrou (hotlink 403): sem isso a anterior
+          // ficava pra sempre atrás do jogo focado — fundo do jogo
+          // errado. Marca carregada pra anterior sair e esconde a quebrada.
+          () => {
+            setFailed(true);
+            setLoaded(true);
+          },
+        )}
       <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/70 to-transparent" />
     </div>
   );
@@ -340,7 +358,13 @@ function bpTick() {
   try {
     const bpAudio = getBigPictureAudioContext();
     if (!bpAudio) return;
-    if (bpAudio.state === "suspended") void bpAudio.resume().catch(() => {});
+    if (bpAudio.state !== "running") {
+      // Suspenso (sem gesto ainda): tenta retomar e NÃO agenda o
+      // oscilador — agendado com o relógio parado, ele tocaria junto
+      // com todos os outros ticks acumulados quando o som destravar.
+      void bpAudio.resume().catch(() => {});
+      return;
+    }
     const osc = bpAudio.createOscillator();
     const gain = bpAudio.createGain();
     osc.type = "sine";
@@ -375,7 +399,11 @@ export function BigPicture() {
   );
   const [installed, setInstalled] = useState<InstalledGame[]>([]);
   const [catalogFavorites, setCatalogFavorites] = useState<string[]>([]);
-  const [focusIndex, setFocusIndex] = useState(0);
+  // Foco da tela de trás e do overlay são separados: abrir detalhe/
+  // menu/busca e voltar não pode jogar o foco pro primeiro jogo da
+  // grade (nem trocar o fundo do Início enquanto o menu está aberto).
+  const [mainFocusIndex, setMainFocusIndex] = useState(0);
+  const [overlayFocusIndex, setOverlayFocusIndex] = useState(0);
   // Mouse parado não rouba o foco do controle/teclado: ao andar pelo
   // controle, a grade rola por baixo do cursor e o navegador dispara
   // mouseenter no card que passou embaixo dele — era o foco "puxando
@@ -391,8 +419,11 @@ export function BigPicture() {
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [results, setResults] = useState<BpGame[] | null>(null);
-  // Console da busca que gerou os resultados (null = busca geral).
+  // Console da busca que gerou os resultados (null = busca geral) e o
+  // termo que gerou: digitar mais letras durante a busca não pode
+  // trocar o título dos resultados que estão na tela.
   const [resultsConsole, setResultsConsole] = useState<string | null>(null);
+  const [searchedQuery, setSearchedQuery] = useState("");
   const [selectedConsole, setSelectedConsole] = useState<string | null>(null);
   const [catalog, setCatalog] = useState<Game[] | null>(null);
   const [catalogLoading, setCatalogLoading] = useState(false);
@@ -400,17 +431,22 @@ export function BigPicture() {
   const [detail, setDetail] = useState<BpGame | null>(null);
 
   const overlayOpen = menuOpen || searchOpen || detail !== null;
-  const viewKey = detail
-    ? "detail"
-    : searchOpen
-      ? "search"
-      : menuOpen
-        ? "menu"
-        : results
-          ? "results"
-          : selectedConsole
-            ? `console-${selectedConsole}`
-            : section;
+  const overlayKind = detail ? "detail" : searchOpen ? "search" : menuOpen ? "menu" : null;
+  // Tela de trás do overlay: é ela que decide resetar o foco principal.
+  const baseKey = results ? "results" : selectedConsole ? `console-${selectedConsole}` : section;
+  const viewKey = overlayKind ?? baseKey;
+  const focusIndex = overlayOpen ? overlayFocusIndex : mainFocusIndex;
+  const setFocusIndex = useCallback(
+    (index: number) => {
+      if (overlayOpen) setOverlayFocusIndex(index);
+      else setMainFocusIndex(index);
+    },
+    [overlayOpen],
+  );
+  // Gerações de carga: resposta velha (console/busca anterior) que
+  // chega depois não pode sobrescrever a tela atual.
+  const catalogTokenRef = useRef(0);
+  const searchTokenRef = useRef(0);
 
   useEffect(() => {
     setInstalled(loadInstalledGames());
@@ -425,8 +461,19 @@ export function BigPicture() {
     // Foco na tela desde a entrada: sem foco, o navegador não entrega o
     // controle (nem o teclado) pra página.
     rootRef.current?.focus({ preventScroll: true });
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      // Sair pelo voltar do navegador também sai da tela cheia;
+      // sem isso a página anterior ficava fullscreen sem o Big Picture.
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    };
   }, []);
+
+  // Download que termina com o Big Picture aberto entra nos
+  // instalados na hora (Biblioteca/Início/detalhe), sem precisar sair e voltar.
+  useEffect(() => {
+    if (download.completed) setInstalled(loadInstalledGames());
+  }, [download.completed]);
 
   const introRef = useRef(intro);
   introRef.current = intro;
@@ -446,6 +493,18 @@ export function BigPicture() {
   const introMutedRef = useRef(false);
   const introSoundTried = useRef(false);
   const introPlayPending = useRef(false);
+
+  // Desmontar no meio da intro (voltar do navegador) não deixa timer
+  // nem vídeo tocando atrás da próxima tela.
+  useEffect(
+    () => () => {
+      window.clearTimeout(introSafetyTimer.current);
+      window.clearTimeout(introDoneTimer.current);
+      window.clearInterval(introVolumeTimer.current);
+      introVideoRef.current?.pause();
+    },
+    [],
+  );
 
   const setIntroSound = useCallback((on: boolean) => {
     const video = introVideoRef.current;
@@ -524,10 +583,12 @@ export function BigPicture() {
     // Reforça o contexto destravado no clique do menu (sem gesto aqui
     // resume() só funciona se ele já foi liberado antes — é o caso).
     if (bigPictureAudioUnlocked()) {
-      void getBigPictureAudioContext()?.resume().catch(() => {});
+      void getBigPictureAudioContext()
+        ?.resume()
+        .catch(() => {});
     }
     introPlayPending.current = true;
-    const attempt = (withSound: boolean) => {
+    const attempt = (withSound: boolean): Promise<void> => {
       setIntroSound(withSound);
       return video.play().then(
         () => {
@@ -543,6 +604,7 @@ export function BigPicture() {
           // Nem mudo tocou (iframe da prévia): o poster fica na tela e o
           // primeiro clique/tecla/controle toca o vídeo, já com som.
           introPlayBlocked.current = true;
+          return Promise.resolve();
         },
       );
     };
@@ -620,21 +682,54 @@ export function BigPicture() {
     return Array.from((scope ?? root).querySelectorAll<HTMLElement>("[data-bp]:not([disabled])"));
   }, [overlayOpen]);
 
-  // Mantém o foco visual no item atual sempre que a tela muda.
+  // Item focado sumiu/desabilitou (ex.: "Ver resultados" ao apagar
+  // letras, "Mostrar mais" ao expandir tudo): foco cai no último
+  // item que existe, em vez de ficar fora da lista com o A morto.
+  // Roda antes dos resets abaixo pra eles ganharem na troca de tela.
   useEffect(() => {
-    setFocusIndex(0);
-  }, [viewKey]);
-
-  const lastViewKeyRef = useRef(viewKey);
-  useEffect(() => {
-    const viewChanged = lastViewKeyRef.current !== viewKey;
-    lastViewKeyRef.current = viewKey;
     const items = focusables();
-    // Tela nova: foco já cai no primeiro item (o reset do focusIndex
-    // vem no próximo render; sem isso rolava pro índice velho antes).
-    const index = viewChanged ? 0 : Math.min(focusIndex, items.length - 1);
+    if (items.length > 0 && focusIndex > items.length - 1) {
+      setFocusIndex(items.length - 1);
+    }
+  });
+
+  // Tela de trás nova começa no primeiro item; overlay novo também.
+  // Fechar overlay NÃO reseta: volta pro jogo onde estava.
+  useEffect(() => {
+    setMainFocusIndex(0);
+  }, [baseKey]);
+  useEffect(() => {
+    if (overlayKind) setOverlayFocusIndex(0);
+  }, [overlayKind]);
+
+  const lastViewRef = useRef({ base: baseKey, overlay: overlayKind });
+  // Tela nova ainda sem itens (catálogo carregando): o reset de
+  // foco/scroll fica pendente até os itens chegarem, senão a grade
+  // nova nascia rolada da posição da tela anterior e voltava suave.
+  const pendingBaseResetRef = useRef(false);
+  useEffect(() => {
+    const baseChanged = lastViewRef.current.base !== baseKey;
+    const overlayChanged = lastViewRef.current.overlay !== overlayKind;
+    lastViewRef.current = { base: baseKey, overlay: overlayKind };
+    if (baseChanged) pendingBaseResetRef.current = true;
+    const items = focusables();
+    // Tela/overlay novo: foco já cai no primeiro item (o reset do
+    // índice vem no próximo render; sem isso rolava pro índice velho
+    // antes). Fechando overlay, o índice é o restaurado da tela.
+    const index =
+      pendingBaseResetRef.current || (overlayChanged && overlayKind)
+        ? 0
+        : Math.min(focusIndex, items.length - 1);
     const el = items[index];
-    if (!el) return;
+    if (!el) {
+      // Tela sem item focável (resultados vazios, download concluído,
+      // catálogo carregando): foco fica na raiz, não num botão que
+      // sumiu nem no cabeçalho clicado com o mouse.
+      rootRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    const baseReset = pendingBaseResetRef.current;
+    if (!overlayKind) pendingBaseResetRef.current = false;
     el.focus({ preventScroll: true });
     // No Início a fileira desliza por transform; rolar a página quebraria isso.
     if (viewKey === "inicio") return;
@@ -664,11 +759,24 @@ export function BigPicture() {
     });
     if (Math.abs(target - scroller.scrollTop) > 1) {
       // Tela nova entra já no lugar; navegar dentro dela rola suave.
-      scroller.scrollTo({ top: target, behavior: viewChanged ? "auto" : "smooth" });
+      scroller.scrollTo({ top: target, behavior: baseReset ? "auto" : "smooth" });
     }
     // installed entra nas deps: os jogos carregam depois da montagem e
     // o foco precisa cair no primeiro assim que eles aparecem.
-  }, [focusIndex, viewKey, focusables, catalog, results, visibleCount, installed]);
+    // download idem: ao concluir, o botão de pausar some da tela.
+  }, [
+    focusIndex,
+    viewKey,
+    baseKey,
+    overlayKind,
+    focusables,
+    catalog,
+    results,
+    visibleCount,
+    installed,
+    download.active,
+    download.completed,
+  ]);
 
   const move = useCallback(
     (direction: BpDirection) => {
@@ -680,46 +788,83 @@ export function BigPicture() {
         return { x: r.x, y: r.y, width: r.width, height: r.height };
       });
       const next = spatialNext(rects, current, direction);
-      if (next !== current) bpTick();
+      if (next !== current && settings.interfaceSounds) bpTick();
       setFocusIndex(next);
     },
-    [focusables, focusIndex],
+    [focusables, focusIndex, setFocusIndex, settings.interfaceSounds],
   );
 
-  const toggleInstalledFavorite = useCallback((id: string) => {
-    setInstalled((games) => {
-      const next = games.map((g) => (g.id === id ? { ...g, favorite: !g.favorite } : g));
+  // Sem efeito colateral dentro do updater do setState (o React pode
+  // chamá-lo duas vezes: toast/save duplicados).
+  const toggleInstalledFavorite = useCallback(
+    (id: string) => {
+      const next = installed.map((g) => (g.id === id ? { ...g, favorite: !g.favorite } : g));
+      setInstalled(next);
       saveInstalledGames(next);
       const game = next.find((g) => g.id === id);
       toast(game?.favorite ? "Adicionado aos favoritos" : "Removido dos favoritos");
-      return next;
-    });
-  }, []);
+    },
+    [installed],
+  );
 
-  const toggleCatalogFavorite = useCallback((key: string) => {
-    setCatalogFavorites((favorites) => {
-      const next = favorites.includes(key)
-        ? favorites.filter((f) => f !== key)
-        : [...favorites, key];
+  const toggleCatalogFavorite = useCallback(
+    (key: string) => {
+      const next = catalogFavorites.includes(key)
+        ? catalogFavorites.filter((f) => f !== key)
+        : [...catalogFavorites, key];
+      setCatalogFavorites(next);
       try {
         window.localStorage.setItem(CATALOG_FAVORITES_KEY, JSON.stringify(next));
       } catch {
         // sem storage: mantém só na sessão
       }
       toast(next.includes(key) ? "Adicionado aos favoritos" : "Removido dos favoritos");
-      return next;
-    });
-  }, []);
+    },
+    [catalogFavorites],
+  );
+
+  // Instalado correspondente a um jogo de catálogo/resultados. O
+  // installedId capturado na busca envelhece (download concluiu
+  // depois), então título+console também casa.
+  const installedMatch = useCallback(
+    (game: BpGame): InstalledGame | undefined =>
+      installed.find((g) => g.id === game.installedId) ??
+      installed.find((g) => g.title === game.title && g.console === game.console),
+    [installed],
+  );
+
+  const favoriteGame = useCallback(
+    (game: BpGame) => {
+      const match = installedMatch(game);
+      if (match) toggleInstalledFavorite(match.id);
+      else toggleCatalogFavorite(`${game.console}|${game.title}`);
+    },
+    [installedMatch, toggleInstalledFavorite, toggleCatalogFavorite],
+  );
 
   const favoriteFocused = useCallback(() => {
-    const el = focusables()[focusIndex];
+    // No detalhe, X favorita o jogo aberto mesmo com o foco no Jogar.
+    if (detail) {
+      favoriteGame(detail);
+      return;
+    }
+    const items = focusables();
+    const el = items[Math.min(focusIndex, items.length - 1)];
     const favId = el?.dataset["favId"];
     const favKey = el?.dataset["favKey"];
     if (favId) toggleInstalledFavorite(favId);
     else if (favKey) toggleCatalogFavorite(favKey);
-  }, [focusables, focusIndex, toggleInstalledFavorite, toggleCatalogFavorite]);
+  }, [
+    detail,
+    favoriteGame,
+    focusables,
+    focusIndex,
+    toggleInstalledFavorite,
+    toggleCatalogFavorite,
+  ]);
 
   const openConsole = useCallback((name: string) => {
+    const token = ++catalogTokenRef.current;
     setSelectedConsole(name);
     setCatalog(null);
     setVisibleCount(PAGE_SIZE);
@@ -730,15 +875,26 @@ export function BigPicture() {
       setCatalog([]);
       return;
     }
+    // Abrir A, voltar e abrir B: a resposta de A chegando depois não
+    // pode virar o catálogo de B (nem desligar o "carregando" dele).
     def
       .load()
-      .then((games) => setCatalog(games))
-      .catch(() => setCatalog([]))
-      .finally(() => setCatalogLoading(false));
+      .then((games) => {
+        if (catalogTokenRef.current === token) setCatalog(games);
+      })
+      .catch(() => {
+        if (catalogTokenRef.current === token) setCatalog([]);
+      })
+      .finally(() => {
+        if (catalogTokenRef.current === token) setCatalogLoading(false);
+      });
   }, []);
 
   const runSearch = useCallback(async () => {
-    if (query.trim().length < 2 || searching) return;
+    // Mesmo critério do filtro: "a-" tem 2 caracteres mas 1 letra.
+    if (normalizeSearch(query).length < 2 || searching) return;
+    const token = ++searchTokenRef.current;
+    const searched = query;
     setSearching(true);
     try {
       // Dentro da área de um console, a busca é só dele; fora, é geral.
@@ -762,8 +918,12 @@ export function BigPicture() {
         }),
       );
       const all = loaded.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
-      setResults(filterSearchGames(all, query, 120, scopeTitle));
+      // Fechou a busca (voltar/menu/clique fora) enquanto carregava:
+      // os resultados não podem pipocar na tela depois.
+      if (searchTokenRef.current !== token) return;
+      setResults(filterSearchGames(all, searched, 120, scopeTitle));
       setResultsConsole(scopeTitle);
+      setSearchedQuery(searched.trim());
       setSearchOpen(false);
       setVisibleCount(PAGE_SIZE);
     } finally {
@@ -771,38 +931,62 @@ export function BigPicture() {
     }
   }, [query, searching, installed, selectedConsole]);
 
+  // Fechar a busca sem concluir invalida a busca em andamento.
+  const closeSearch = useCallback(() => {
+    searchTokenRef.current += 1;
+    setSearchOpen(false);
+  }, []);
+
   const back = useCallback(() => {
     if (detail) return setDetail(null);
-    if (searchOpen) return setSearchOpen(false);
+    if (searchOpen) return closeSearch();
     if (menuOpen) return setMenuOpen(false);
     if (results) {
       setResults(null);
       setResultsConsole(null);
+      setVisibleCount(PAGE_SIZE);
       return;
     }
     if (selectedConsole) {
+      catalogTokenRef.current += 1;
       setSelectedConsole(null);
       setCatalog(null);
+      setCatalogLoading(false);
       return;
     }
     if (section !== "inicio") return setSection("inicio");
     setMenuOpen(true);
-  }, [detail, searchOpen, menuOpen, results, selectedConsole, section]);
+  }, [detail, searchOpen, menuOpen, results, selectedConsole, section, closeSearch]);
 
-  const changeSection = useCallback((next: BpSection) => {
-    setSection(next);
-    setSelectedConsole(null);
-    setCatalog(null);
-    setResults(null);
-    setResultsConsole(null);
-    setDetail(null);
-    setMenuOpen(false);
-    setSearchOpen(false);
-  }, []);
+  const changeSection = useCallback(
+    (next: BpSection) => {
+      catalogTokenRef.current += 1;
+      closeSearch();
+      setSection(next);
+      setSelectedConsole(null);
+      setCatalog(null);
+      setCatalogLoading(false);
+      setResults(null);
+      setResultsConsole(null);
+      setDetail(null);
+      setMenuOpen(false);
+    },
+    [closeSearch],
+  );
 
   const selectFocused = useCallback(() => {
-    focusables()[focusIndex]?.click();
+    const items = focusables();
+    items[Math.min(focusIndex, items.length - 1)]?.click();
   }, [focusables, focusIndex]);
+
+  // Digitar na busca: teto de tamanho (a caixa estourava e empurrava
+  // o cursor pra fora) e sem espaço no começo/duplicado.
+  const appendQuery = useCallback((text: string) => {
+    setQuery((q) => {
+      if (text === " " && (q.length === 0 || q.endsWith(" "))) return q;
+      return (q + text).slice(0, 64);
+    });
+  }, []);
 
   const handleAction = useCallback(
     (action: BpPadAction) => {
@@ -828,7 +1012,7 @@ export function BigPicture() {
         if (searchOpen) setQuery((q) => q.slice(0, -1));
         else favoriteFocused();
       } else if (action === "search") {
-        if (searchOpen) setQuery((q) => `${q} `);
+        if (searchOpen) appendQuery(" ");
         else {
           setMenuOpen(false);
           setDetail(null);
@@ -837,12 +1021,24 @@ export function BigPicture() {
       } else if (action === "prevSection" || action === "nextSection") {
         if (!overlayOpen) changeSection(cycleSection(section, action === "nextSection" ? 1 : -1));
       } else if (action === "menu") {
-        setSearchOpen(false);
+        if (searchOpen) closeSearch();
         setDetail(null);
         setMenuOpen((open) => !open);
       }
     },
-    [move, selectFocused, back, favoriteFocused, searchOpen, overlayOpen, changeSection, section, skipIntro],
+    [
+      move,
+      selectFocused,
+      back,
+      favoriteFocused,
+      searchOpen,
+      overlayOpen,
+      changeSection,
+      section,
+      skipIntro,
+      appendQuery,
+      closeSearch,
+    ],
   );
 
   const actionRef = useRef(handleAction);
@@ -851,6 +1047,9 @@ export function BigPicture() {
   // Teclado
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      // Modificador sozinho (Shift/Ctrl/Alt/CapsLock) não é comando:
+      // não pula a intro nem faz nada na tela.
+      if (["Shift", "Control", "Alt", "Meta", "CapsLock"].includes(event.key)) return;
       if (introRef.current !== "done") {
         event.preventDefault();
         skipIntro();
@@ -860,11 +1059,20 @@ export function BigPicture() {
         event.preventDefault();
         return;
       }
+      // Tab escapava do overlay pra grade atrás (foco do DOM divergia
+      // do foco visual); aqui quem navega é seta/controle.
+      if (event.key === "Tab") {
+        event.preventDefault();
+        return;
+      }
+      // Atalho do navegador/sistema (Ctrl+X, Alt+seta…) não vira
+      // ação do Big Picture.
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       const key = event.key;
-      if (searchOpen && key.length === 1 && !event.ctrlKey && !event.metaKey) {
+      if (searchOpen && key.length === 1) {
         // Na busca, letra digitada escreve (o teclado na tela é pro controle).
         if (key === " ") event.preventDefault();
-        setQuery((q) => q + key.toUpperCase());
+        appendQuery(key.toUpperCase());
         return;
       }
       const map: Record<string, BpPadAction> = {
@@ -889,16 +1097,23 @@ export function BigPicture() {
       const action = map[key];
       if (!action) return;
       event.preventDefault();
+      // Segurar a tecla só repete direção (e apagar na busca):
+      // Enter segurado re-clicava atrás do overlay, Esc segurado
+      // voltava camadas e abria/fechava o menu, X alternava favorito.
+      const repeatable =
+        action === "up" ||
+        action === "down" ||
+        action === "left" ||
+        action === "right" ||
+        (searchOpen && action === "favorite");
+      if (event.repeat && !repeatable) return;
       actionRef.current(action);
     };
     // Espaço/Enter soltos depois do pulo ativariam o botão focado atrás
     // da intro (click dispara no keyup): engole o keyup durante a intro
     // e no respiro logo depois dela.
     const onKeyUp = (event: KeyboardEvent) => {
-      if (
-        introRef.current !== "done" ||
-        performance.now() - introDoneAt.current < 300
-      ) {
+      if (introRef.current !== "done" || performance.now() - introDoneAt.current < 300) {
         event.preventDefault();
       }
     };
@@ -908,7 +1123,7 @@ export function BigPicture() {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [searchOpen, skipIntro]);
+  }, [searchOpen, skipIntro, appendQuery]);
 
   // Controle (Gamepad API): borda de subida + repetição no analógico/direcional.
   // Lê TODOS os controles conectados (o primeiro pode ser um virtual parado,
@@ -1011,11 +1226,9 @@ export function BigPicture() {
   };
   const focusedInstalled =
     section === "inicio" && !selectedConsole && !results
-      ? installed[Math.min(focusIndex, installed.length - 1)]
+      ? installed[Math.min(mainFocusIndex, installed.length - 1)]
       : undefined;
-  const detailInstalled = detail?.installedId
-    ? installed.find((g) => g.id === detail.installedId)
-    : undefined;
+  const detailInstalled = detail ? installedMatch(detail) : undefined;
   const bgGame = detailInstalled ?? (detail ? undefined : focusedInstalled);
   const detailLogoKey = detail
     ? Object.keys(consoleLogos).find(
@@ -1023,7 +1236,10 @@ export function BigPicture() {
       )
     : undefined;
   const detailLogo = detailLogoKey ? consoleLogos[detailLogoKey] : undefined;
-  const downloadPct = Math.floor((download.downloadedMb / DOWNLOAD_TOTAL_MB) * 100);
+  const downloadPct = Math.min(
+    100,
+    Math.max(0, Math.floor((download.downloadedMb / DOWNLOAD_TOTAL_MB) * 100)),
+  );
   const padConnected = pads.length > 0;
 
   const installedAsBp = (game: InstalledGame): BpGame => ({
@@ -1086,21 +1302,21 @@ export function BigPicture() {
     preloadBpImages(
       preloadWindowUrls(
         activeGames.map((g) => g.cover),
-        focusIndex,
+        mainFocusIndex,
         24,
       ),
       9,
     );
     if (section === "inicio" && !selectedConsole && !results) {
       installed
-        .slice(Math.max(0, focusIndex - 1), focusIndex + 4)
+        .slice(Math.max(0, mainFocusIndex - 1), mainFocusIndex + 4)
         .forEach((game) => preloadBpImage(homeArtFor(game), true));
     }
     // activeGames é derivado das deps abaixo; incluí-lo recriaria o efeito
     // a cada render sem mudar as URLs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    focusIndex,
+    mainFocusIndex,
     section,
     selectedConsole,
     results,
@@ -1137,31 +1353,35 @@ export function BigPicture() {
   // leva sozinha (capas já pré-carregadas), sem botão no meio do caminho.
   useEffect(() => {
     if (overlayOpen || (!results && !selectedConsole)) return;
-    if (focusIndex >= visibleCount - 16 && visibleCount < activeGames.length) {
+    if (mainFocusIndex >= visibleCount - 16 && visibleCount < activeGames.length) {
       setVisibleCount((count) => Math.min(count + PAGE_SIZE, activeGames.length));
     }
-  }, [focusIndex, visibleCount, results, selectedConsole, overlayOpen, activeGames.length]);
+  }, [mainFocusIndex, visibleCount, results, selectedConsole, overlayOpen, activeGames.length]);
 
   const gameGrid = (games: BpGame[], subtitleFor: (g: BpGame) => string | undefined) => (
     <>
       <div className="grid grid-cols-4 gap-5 lg:grid-cols-6 xl:grid-cols-8">
         {games.slice(0, visibleCount).map((game, index) => {
           const favKey = `${game.console}|${game.title}`;
-          const isFavorite = game.installedId
-            ? installed.find((g) => g.id === game.installedId)?.favorite
-            : catalogFavorites.includes(favKey);
+          const match = installedMatch(game);
+          const isFavorite = match ? match.favorite : catalogFavorites.includes(favKey);
           return (
             <CoverCard
               key={`${favKey}-${index}`}
               game={game}
               subtitle={subtitleFor(game)}
               favorite={isFavorite}
-              favId={game.installedId}
-              favKey={game.installedId ? undefined : favKey}
-              focused={!overlayOpen && index === focusIndex}
-              eager={Math.abs(index - focusIndex) <= 16}
+              favId={match?.id}
+              favKey={match ? undefined : favKey}
+              focused={!overlayOpen && index === mainFocusIndex}
+              eager={Math.abs(index - mainFocusIndex) <= 16}
               onHover={hoverTo(index)}
-              onSelect={() => setDetail(game)}
+              onSelect={() => {
+                // Clique/toque sem hover: voltar do detalhe cai
+                // neste jogo, não no foco velho do controle.
+                setMainFocusIndex(index);
+                setDetail(game);
+              }}
             />
           );
         })}
@@ -1171,7 +1391,10 @@ export function BigPicture() {
           type="button"
           data-bp
           onMouseEnter={hoverTo(visibleCount)}
-          onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+          onClick={() => {
+            setMainFocusIndex(visibleCount);
+            setVisibleCount((count) => count + PAGE_SIZE);
+          }}
           className="mt-8 rounded-lg bg-white/10 px-6 py-3 text-sm font-bold text-white outline-none focus:bg-white focus:text-black"
         >
           Mostrar mais ({games.length - visibleCount} restantes)
@@ -1309,7 +1532,12 @@ export function BigPicture() {
               aria-label="Menu"
               className="flex size-9 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold"
             >
-              <IdentityAvatar identity={identity} comfortBadge="xs" wrapperClassName="size-full" className="size-full" />
+              <IdentityAvatar
+                identity={identity}
+                comfortBadge="xs"
+                wrapperClassName="size-full"
+                className="size-full"
+              />
             </button>
           </div>
         </header>
@@ -1329,7 +1557,7 @@ export function BigPicture() {
               <h1 className="text-4xl font-extrabold tracking-tight">Resultados</h1>
               <p className="mt-1.5 text-sm text-white/50">
                 {results.length} {results.length === 1 ? "jogo encontrado" : "jogos encontrados"}{" "}
-                para “{query.trim()}”{resultsConsole ? ` no ${resultsConsole}` : ""}
+                para “{searchedQuery}”{resultsConsole ? ` no ${resultsConsole}` : ""}
               </p>
               <div className="mt-7">
                 {results.length > 0 ? (
@@ -1390,7 +1618,7 @@ export function BigPicture() {
                     <div
                       className="flex gap-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                       style={{
-                        transform: `translateX(${homeRowOffset(Math.min(focusIndex, installed.length - 1), 176, 12)}px)`,
+                        transform: `translateX(${homeRowOffset(Math.min(mainFocusIndex, installed.length - 1), 176, 12)}px)`,
                       }}
                     >
                       {installed.map((game, index) => (
@@ -1401,9 +1629,12 @@ export function BigPicture() {
                             game={installedAsBp(game)}
                             favorite={game.favorite}
                             favId={game.id}
-                            focused={!overlayOpen && index === focusIndex}
+                            focused={!overlayOpen && index === mainFocusIndex}
                             eager
-                            onSelect={() => setDetail(installedAsBp(game))}
+                            onSelect={() => {
+                              setMainFocusIndex(index);
+                              setDetail(installedAsBp(game));
+                            }}
                             large
                             hideTitle
                           />
@@ -1457,10 +1688,13 @@ export function BigPicture() {
                     subtitle={game.console}
                     favorite={game.favorite}
                     favId={game.id}
-                    focused={!overlayOpen && index === focusIndex}
+                    focused={!overlayOpen && index === mainFocusIndex}
                     eager
                     onHover={hoverTo(index)}
-                    onSelect={() => setDetail(installedAsBp(game))}
+                    onSelect={() => {
+                      setMainFocusIndex(index);
+                      setDetail(installedAsBp(game));
+                    }}
                   />
                 ))}
               </div>
@@ -1598,14 +1832,20 @@ export function BigPicture() {
 
       {/* Busca com teclado na tela */}
       {searchOpen && (
-        <div data-bp-overlay="true" className="absolute inset-0 z-20 bg-black/70 backdrop-blur-sm">
+        <div
+          data-bp-overlay="true"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeSearch();
+          }}
+          className="absolute inset-0 z-20 bg-black/70 backdrop-blur-sm"
+        >
           <div className="rise-in absolute top-24 left-10 w-[560px] max-w-[calc(100vw-5rem)] rounded-2xl bg-[#141419] p-6">
             <h2 className="text-xl font-extrabold">
               {selectedConsole ? `Buscar no ${catalogTitle}` : "Buscar em todos os jogos"}
             </h2>
             <div className="mt-4 flex h-14 items-center rounded-lg bg-black/60 px-4 text-lg">
               {query ? (
-                <span className="font-semibold">{query}</span>
+                <span className="min-w-0 truncate font-semibold">{query}</span>
               ) : (
                 <span className="text-white/40">Digite o nome do jogo</span>
               )}
@@ -1622,7 +1862,10 @@ export function BigPicture() {
                         type="button"
                         data-bp
                         onMouseEnter={hoverTo(index)}
-                        onClick={() => setQuery((q) => q + letter)}
+                        onClick={() => {
+                          setOverlayFocusIndex(index);
+                          appendQuery(letter);
+                        }}
                         className="flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-[15px] font-bold outline-none focus:bg-white focus:text-black"
                       >
                         {letter}
@@ -1636,7 +1879,10 @@ export function BigPicture() {
                   type="button"
                   data-bp
                   onMouseEnter={hoverTo(40)}
-                  onClick={() => setQuery((q) => `${q} `)}
+                  onClick={() => {
+                    setOverlayFocusIndex(40);
+                    appendQuery(" ");
+                  }}
                   className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black"
                 >
                   Espaço
@@ -1645,7 +1891,10 @@ export function BigPicture() {
                   type="button"
                   data-bp
                   onMouseEnter={hoverTo(41)}
-                  onClick={() => setQuery((q) => q.slice(0, -1))}
+                  onClick={() => {
+                    setOverlayFocusIndex(41);
+                    setQuery((q) => q.slice(0, -1));
+                  }}
                   className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black"
                 >
                   Apagar
@@ -1654,7 +1903,10 @@ export function BigPicture() {
                   type="button"
                   data-bp
                   onMouseEnter={hoverTo(42)}
-                  onClick={() => setQuery("")}
+                  onClick={() => {
+                    setOverlayFocusIndex(42);
+                    setQuery("");
+                  }}
                   className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black"
                 >
                   Limpar
@@ -1662,9 +1914,12 @@ export function BigPicture() {
                 <button
                   type="button"
                   data-bp
-                  disabled={query.trim().length < 2 || searching}
+                  disabled={normalizeSearch(query).length < 2 || searching}
                   onMouseEnter={hoverTo(43)}
-                  onClick={() => void runSearch()}
+                  onClick={() => {
+                    setOverlayFocusIndex(43);
+                    void runSearch();
+                  }}
                   className="col-span-4 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black disabled:opacity-40"
                 >
                   {searching ? "Buscando…" : "Ver resultados"}
@@ -1685,7 +1940,15 @@ export function BigPicture() {
 
       {/* Detalhe do jogo */}
       {detail && (
-        <div data-bp-overlay="true" className="absolute inset-0 z-20 flex items-center pt-24 pb-20">
+        <div
+          data-bp-overlay="true"
+          onClick={(event) => {
+            // Mouse/toque também sai do detalhe: clicar fora fecha
+            // (antes só Esc/B do controle fechavam).
+            if (event.target === event.currentTarget) setDetail(null);
+          }}
+          className="absolute inset-0 z-20 flex items-center pt-24 pb-20"
+        >
           <div className="bp-detail-in mx-auto flex w-[min(1180px,calc(100vw-5rem))] items-center gap-16">
             <FadeImage
               src={detail.cover}
@@ -1729,26 +1992,30 @@ export function BigPicture() {
                   type="button"
                   data-bp
                   onMouseEnter={hoverTo(0)}
-                  onClick={() =>
+                  onClick={() => {
+                    setOverlayFocusIndex(0);
                     toast(
-                      detail.installedId
+                      detailInstalled
                         ? "O jogo abre pelo app Windows; nesta versão web ainda não inicia."
                         : "O download acontece no app Windows; nesta versão web é só o catálogo.",
-                    )
-                  }
+                    );
+                  }}
                   className="h-[54px] rounded-md bg-white px-9 text-base font-bold text-black outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
                 >
-                  {detail.installedId ? "Jogar" : "Baixar"}
+                  {detailInstalled ? "Jogar" : "Baixar"}
                 </button>
                 <button
                   type="button"
                   data-bp
-                  data-fav-id={detail.installedId}
-                  data-fav-key={
-                    detail.installedId ? undefined : `${detail.console}|${detail.title}`
-                  }
+                  data-fav-id={detailInstalled?.id}
+                  data-fav-key={detailInstalled ? undefined : `${detail.console}|${detail.title}`}
                   onMouseEnter={hoverTo(1)}
-                  onClick={favoriteFocused}
+                  onClick={() => {
+                    // Direto no jogo aberto: depender do foco fazia o
+                    // clique/toque sem hover não favoritar nada.
+                    setOverlayFocusIndex(1);
+                    favoriteGame(detail);
+                  }}
                   className="h-[54px] rounded-md bg-[#26262b]/90 px-9 text-base font-bold outline-none focus:bg-white focus:text-black"
                 >
                   Favoritar
@@ -1761,7 +2028,13 @@ export function BigPicture() {
 
       {/* Menu lateral */}
       {menuOpen && (
-        <div data-bp-overlay="true" className="absolute inset-0 z-20 bg-black/60 backdrop-blur-sm">
+        <div
+          data-bp-overlay="true"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setMenuOpen(false);
+          }}
+          className="absolute inset-0 z-20 bg-black/60 backdrop-blur-sm"
+        >
           <aside className="invite-slide-in absolute top-0 right-0 flex h-full w-[380px] max-w-[90vw] flex-col bg-[#121217] px-7 py-8">
             <div className="flex items-center gap-3.5">
               <IdentityAvatar
@@ -1806,7 +2079,10 @@ export function BigPicture() {
                   type="button"
                   data-bp
                   onMouseEnter={hoverTo(index)}
-                  onClick={item.action}
+                  onClick={() => {
+                    setOverlayFocusIndex(index);
+                    item.action();
+                  }}
                   className="rounded-lg px-4 py-3.5 text-left text-[15px] font-bold outline-none focus:bg-white focus:text-black"
                 >
                   {item.label}
@@ -1817,7 +2093,10 @@ export function BigPicture() {
                 data-bp
                 aria-pressed={settings.bigPictureIntro}
                 onMouseEnter={hoverTo(4)}
-                onClick={() => updateSettings({ bigPictureIntro: !settings.bigPictureIntro })}
+                onClick={() => {
+                  setOverlayFocusIndex(4);
+                  updateSettings({ bigPictureIntro: !settings.bigPictureIntro });
+                }}
                 className="group flex items-center justify-between gap-3 rounded-lg px-4 py-3.5 text-left text-[15px] font-bold outline-none focus:bg-white focus:text-black"
               >
                 Intro ao entrar
@@ -1837,7 +2116,10 @@ export function BigPicture() {
                 type="button"
                 data-bp
                 onMouseEnter={hoverTo(5)}
-                onClick={exit}
+                onClick={() => {
+                  setOverlayFocusIndex(5);
+                  exit();
+                }}
                 className="rounded-lg px-4 py-3.5 text-left text-[15px] font-bold outline-none focus:bg-white focus:text-black"
               >
                 Sair do Big Picture
@@ -1846,7 +2128,10 @@ export function BigPicture() {
                 type="button"
                 data-bp
                 onMouseEnter={hoverTo(6)}
-                onClick={() => toast("Fechar o launcher é no app Windows; aqui é só fechar a aba.")}
+                onClick={() => {
+                  setOverlayFocusIndex(6);
+                  toast("Fechar o launcher é no app Windows; aqui é só fechar a aba.");
+                }}
                 className="rounded-lg px-4 py-3.5 text-left text-[15px] font-bold text-red-300 outline-none focus:bg-white focus:text-black"
               >
                 Fechar o launcher

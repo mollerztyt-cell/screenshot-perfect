@@ -4,12 +4,7 @@ import Image from "@/components/arena/image";
 import { useEffect, useState } from "react";
 import { ChevronDown, Lock } from "lucide-react";
 import { ComfortCompareHeader, ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
-import {
-  COMFORT_GRAPHICS_PRESETS,
-  hasComfort,
-  isComfortGraphicsPreset,
-  useComfort,
-} from "@/lib/comfort";
+import { COMFORT_GRAPHICS_PRESETS, isComfortGraphicsPreset, useComfort } from "@/lib/comfort";
 import { hasAsset } from "@/lib/assets";
 import {
   customGraphicsFromLevel,
@@ -41,7 +36,7 @@ function Segmented({
   onChange: (id: string) => void;
   className?: string;
   compact?: boolean;
-  lockedIds?: readonly string[];
+  lockedIds?: readonly string[] | undefined;
 }) {
   return (
     <div
@@ -138,43 +133,63 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   const [comfortOpen, setComfortOpen] = useState(false);
   // Escolha extra (Filtro de TV / Renderizador): padrão é a primeira opção.
   const [choice, setChoice] = useState(() => validatedEmulatorChoice(emulator, undefined));
-  const activePreset = graphicsPresets.find((p) => p.id === preset) ?? graphicsPresets[0]!;
-  const isCustom = preset === "personalizado";
+  // `preset` é a preferência salva; o nível que vale é derivado do Comfort.
+  // Sem Comfort, nível acima do Baixo cai pra Baixo na tela (inclusive se o
+  // Comfort sair com a tela aberta), mas o salvo continua guardado: voltar o
+  // Comfort restaura o nível, e mexer no Filtro de TV não apaga a preferência.
+  const effectivePreset =
+    isComfortGraphicsPreset(preset) && !comfort ? "baixo" : preset;
+  const activePreset =
+    graphicsPresets.find((p) => p.id === effectivePreset) ?? graphicsPresets[0]!;
+  const isCustom = effectivePreset === "personalizado";
 
-  // Recupera o nível salvo deste emulador (só no cliente, pra não divergir do SSR).
+  // Recupera o nível salvo deste emulador (só no cliente, pra não divergir do SSR)
+  // e acompanha mudanças feitas em outra aba, pra uma não sobrescrever a outra.
   useEffect(() => {
-    setChoice(validatedEmulatorChoice(emulator, undefined));
-    try {
-      const raw = window.localStorage.getItem(storageKey);
-      if (!raw) return;
-      const parsed: unknown = JSON.parse(raw);
-      if (!parsed || typeof parsed !== "object") return;
-      const stored = parsed as { preset?: unknown; custom?: unknown; choice?: unknown };
-      if (emulator.choice && stored.choice !== undefined) {
-        setChoice(validatedEmulatorChoice(emulator, stored.choice));
-        setSaved(true);
-      }
-      if (
-        typeof stored.preset === "string" &&
-        graphicsPresets.some((p) => p.id === stored.preset)
-      ) {
-        // Nível acima do Baixo salvo só vale com o Comfort ativo; sem ele, cai pra Baixo.
-        setPreset(
-          isComfortGraphicsPreset(stored.preset) && !hasComfort() ? "baixo" : stored.preset,
-        );
-        setSaved(true);
-      }
-      if (stored.custom && typeof stored.custom === "object") {
-        const entries = Object.entries(stored.custom as Record<string, unknown>).filter(
-          (entry): entry is [string, string] => typeof entry[1] === "string",
-        );
-        if (entries.length > 0) {
-          setCustom(sanitizeCustomGraphics(emulator, Object.fromEntries(entries)));
+    const load = () => {
+      try {
+        const raw = window.localStorage.getItem(storageKey);
+        if (!raw) {
+          setPreset(graphicsPresets[0]?.id ?? "baixo");
+          setCustom({});
+          setChoice(validatedEmulatorChoice(emulator, undefined));
+          setSaved(false);
+          return;
         }
+        const parsed: unknown = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return;
+        const stored = parsed as { preset?: unknown; custom?: unknown; choice?: unknown };
+        let hasSaved = false;
+        if (emulator.choice && stored.choice !== undefined) {
+          setChoice(validatedEmulatorChoice(emulator, stored.choice));
+          hasSaved = true;
+        }
+        if (
+          typeof stored.preset === "string" &&
+          graphicsPresets.some((p) => p.id === stored.preset)
+        ) {
+          setPreset(stored.preset);
+          hasSaved = true;
+        }
+        if (stored.custom && typeof stored.custom === "object") {
+          const entries = Object.entries(stored.custom as Record<string, unknown>).filter(
+            (entry): entry is [string, string] => typeof entry[1] === "string",
+          );
+          const clean = sanitizeCustomGraphics(emulator, Object.fromEntries(entries));
+          setCustom(clean);
+          if (Object.keys(clean).length > 0) hasSaved = true;
+        }
+        setSaved(hasSaved);
+      } catch {
+        /* storage indisponível */
       }
-    } catch {
-      /* storage indisponível */
-    }
+    };
+    load();
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === storageKey || e.key === null) load();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [storageKey]);
 
@@ -186,19 +201,20 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
     nextCustom: Record<string, string>,
     nextChoice: string = choice,
   ) => {
-    setSaved(true);
     try {
       window.localStorage.setItem(
         storageKey,
         JSON.stringify({ preset: nextPreset, custom: nextCustom, choice: nextChoice }),
       );
+      // Só afirma "Salvo" depois de gravar de verdade.
+      setSaved(true);
     } catch {
-      /* storage indisponível */
+      setSaved(false);
     }
   };
 
   const changePreset = (next: string) => {
-    if (next === preset) return;
+    if (next === effectivePreset) return;
     if (isComfortGraphicsPreset(next) && !comfort) {
       setComfortOpen(true);
       return;
@@ -207,7 +223,7 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
     // Entrar no Personalizado começa igual ao nível que estava: copia os
     // valores daquele nível item a item, pra pessoa ajustar a partir dali.
     if (next === "personalizado") {
-      nextCustom = customGraphicsFromLevel(emulator, preset);
+      nextCustom = customGraphicsFromLevel(emulator, effectivePreset);
       setCustom(nextCustom);
     }
     setPreset(next);
@@ -215,12 +231,15 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   };
 
   const changeCustom = (label: string, value: string) => {
+    // Dropdown só existe no Personalizado efetivo (Comfort ativo).
+    if (!isCustom) return;
     const nextCustom = { ...custom, [label]: value };
     setCustom(nextCustom);
     persist(preset, nextCustom);
   };
 
-  // Filtro de TV / Renderizador não muda com o nível: só a própria escolha salva.
+  // Filtro de TV / Renderizador não muda com o nível: salva a escolha sem
+  // tocar na preferência de nível guardada (mesmo se ela estiver travada).
   const changeChoice = (next: string) => {
     if (next === choice) return;
     setChoice(next);
@@ -242,7 +261,7 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
       <Segmented
         label="Qualidade gráfica"
         options={graphicsPresets}
-        value={preset}
+        value={effectivePreset}
         onChange={changePreset}
         lockedIds={comfort ? undefined : COMFORT_GRAPHICS_PRESETS}
         className="mt-4"
@@ -262,7 +281,7 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
         {settings.map((s) => {
           const value = isCustom
             ? validatedCustomValue(emulator, s, custom[s.label])
-            : graphicsPresetValue(emulator, preset, s);
+            : graphicsPresetValue(emulator, effectivePreset, s);
           const options = isCustom ? customGraphicsOptions(emulator, s) : null;
           const off = value === "Desligado";
           return (
@@ -356,6 +375,38 @@ const onOff = [
   { id: "off", label: "Desligado" },
 ];
 
+type Adjustments = { renderer: string; vsync: string; showFps: string; fastBoot: string };
+
+const adjustmentDefaults: Adjustments = {
+  renderer: "d3d11",
+  vsync: "on",
+  showFps: "off",
+  fastBoot: "on",
+};
+
+const adjustmentOptions: Record<keyof Adjustments, readonly string[]> = {
+  renderer: ["vulkan", "d3d11", "d3d12", "opengl"],
+  vsync: ["on", "off"],
+  showFps: ["on", "off"],
+  fastBoot: ["on", "off"],
+};
+
+/** Ajustes salvos já validados item a item; valor fora das opções volta ao padrão. */
+function validatedAdjustments(stored: unknown): { values: Adjustments; hasSaved: boolean } {
+  const values = { ...adjustmentDefaults };
+  if (!stored || typeof stored !== "object") return { values, hasSaved: false };
+  const record = stored as Record<string, unknown>;
+  let hasSaved = false;
+  for (const key of Object.keys(adjustmentDefaults) as (keyof Adjustments)[]) {
+    const value = record[key];
+    if (typeof value === "string" && adjustmentOptions[key].includes(value)) {
+      values[key] = value;
+      hasSaved = true;
+    }
+  }
+  return { values, hasSaved };
+}
+
 export function AdjustmentsPanel({
   emulator,
   installed,
@@ -363,11 +414,49 @@ export function AdjustmentsPanel({
   emulator: Emulator;
   installed: boolean;
 }) {
-  const [renderer, setRenderer] = useState("d3d11");
-  const [vsync, setVsync] = useState("on");
-  const [showFps, setShowFps] = useState("off");
-  const [fastBoot, setFastBoot] = useState("on");
+  const storageKey = `vyron.adjustments.${emulator.id}`;
+  const [values, setValues] = useState<Adjustments>(adjustmentDefaults);
+  const [saved, setSaved] = useState(false);
   const consoleName = emulator.consoles[0]?.name ?? "console";
+  // Ryujinx já tem o Renderizador (Vulkan/OpenGL) no painel Gráficos; repetir
+  // aqui com D3D11/D3D12 criava dois controles brigando pelo mesmo ajuste.
+  const showRenderer = emulator.choice?.label !== "Renderizador";
+
+  // Recupera os ajustes deste emulador e acompanha outra aba (mesmo padrão
+  // do painel Gráficos). Antes era só useState: o selo dizia "Salvo", mas
+  // trocar de emulador ou recarregar apagava tudo.
+  useEffect(() => {
+    const load = () => {
+      try {
+        const raw = window.localStorage.getItem(storageKey);
+        const { values: loaded, hasSaved } = validatedAdjustments(
+          raw ? (JSON.parse(raw) as unknown) : null,
+        );
+        setValues(loaded);
+        setSaved(hasSaved);
+      } catch {
+        /* storage indisponível */
+      }
+    };
+    load();
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === storageKey || e.key === null) load();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [storageKey]);
+
+  const change = (key: keyof Adjustments) => (next: string) => {
+    if (next === values[key]) return;
+    const nextValues = { ...values, [key]: next };
+    setValues(nextValues);
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(nextValues));
+      setSaved(true);
+    } catch {
+      setSaved(false);
+    }
+  };
 
   return (
     <section className={panel} aria-labelledby="ajustes-title">
@@ -375,44 +464,48 @@ export function AdjustmentsPanel({
         <h3 id="ajustes-title" className="text-base font-bold tracking-tight">
           Ajustes
         </h3>
-        <span className="text-right text-xs font-medium text-muted-foreground">
-          Salvo · vale ao abrir pelo launcher
-        </span>
+        {saved ? (
+          <span className="text-right text-xs font-medium text-muted-foreground">
+            Salvo · vale ao abrir pelo launcher
+          </span>
+        ) : null}
       </div>
       {installed ? (
         <div>
-          <AdjustmentRow
-            label="Renderizador"
-            description="Troque se o jogo fechar sozinho ou a imagem sair errada."
-            options={[
-              { id: "vulkan", label: "Vulkan" },
-              { id: "d3d11", label: "D3D11" },
-              { id: "d3d12", label: "D3D12" },
-              { id: "opengl", label: "OpenGL" },
-            ]}
-            value={renderer}
-            onChange={setRenderer}
-          />
+          {showRenderer ? (
+            <AdjustmentRow
+              label="Renderizador"
+              description="Troque se o jogo fechar sozinho ou a imagem sair errada."
+              options={[
+                { id: "vulkan", label: "Vulkan" },
+                { id: "d3d11", label: "D3D11" },
+                { id: "d3d12", label: "D3D12" },
+                { id: "opengl", label: "OpenGL" },
+              ]}
+              value={values.renderer}
+              onChange={change("renderer")}
+            />
+          ) : null}
           <AdjustmentRow
             label="VSync"
             description="Evita a imagem cortada. Desligado pode dar um pouco mais de velocidade."
             options={onOff}
-            value={vsync}
-            onChange={setVsync}
+            value={values.vsync}
+            onChange={change("vsync")}
           />
           <AdjustmentRow
             label="Mostrar FPS"
             description="Mostra os quadros por segundo no canto da tela, durante o jogo."
             options={onOff}
-            value={showFps}
-            onChange={setShowFps}
+            value={values.showFps}
+            onChange={change("showFps")}
           />
           <AdjustmentRow
             label="Início rápido"
             description={`Pula a tela de abertura do ${consoleName}.`}
             options={onOff}
-            value={fastBoot}
-            onChange={setFastBoot}
+            value={values.fastBoot}
+            onChange={change("fastBoot")}
           />
         </div>
       ) : (

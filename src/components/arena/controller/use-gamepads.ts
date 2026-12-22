@@ -75,22 +75,49 @@ type PadEvents = {
   onDisconnect?: (pad: PadState) => void;
 };
 
-// Keep connection identity across route unmounts. Native disconnect events
-// clear the identity even while the controller screen is closed.
-const connectedAcrossRoutes = new Map<number, string>();
+/**
+ * O que mudou entre o estado conhecido e a leitura atual. Troca de
+ * controle no mesmo índice sem frame de ausência conta como desconectar
+ * o velho e conectar o novo.
+ */
+export function diffPads(
+  known: ReadonlyMap<number, PadState>,
+  list: readonly PadState[],
+): { connected: PadState[]; disconnected: PadState[] } {
+  const connected: PadState[] = [];
+  const disconnected: PadState[] = [];
+  const present = new Map(list.map((p) => [p.index, p]));
+  for (const [index, pad] of known) {
+    const current = present.get(index);
+    if (!current || current.id !== pad.id) disconnected.push(pad);
+  }
+  for (const pad of list) {
+    if (known.get(pad.index)?.id !== pad.id) connected.push(pad);
+  }
+  return { connected, disconnected };
+}
+
+// Connection identity lives at module level so returning to a screen with
+// the same pad still plugged in does not re-celebrate it. Every mounted
+// consumer is notified: with a per-consumer check, whichever poll ran
+// first marked the pad known and the others never saw the connect.
+const knownPads = new Map<number, PadState>();
+const subscribers = new Set<{ current: PadEvents }>();
 let trackingDisconnects = false;
 
 function ensureDisconnectTracking() {
   if (trackingDisconnects) return;
   trackingDisconnects = true;
   window.addEventListener("gamepaddisconnected", (event) => {
-    connectedAcrossRoutes.delete(event.gamepad.index);
+    // Nobody polling: forget the pad so a reconnect is celebrated when a
+    // screen mounts again. With subscribers, their poll sees the absence
+    // and broadcasts the disconnect with the last known state.
+    if (subscribers.size === 0) knownPads.delete(event.gamepad.index);
   });
 }
 
 export function useGamepads(events: PadEvents) {
   const [pads, setPads] = useState<PadState[]>([]);
-  const known = useRef(new Map<number, PadState>());
   const eventsRef = useRef(events);
 
   useEffect(() => {
@@ -99,22 +126,19 @@ export function useGamepads(events: PadEvents) {
 
   useEffect(() => {
     ensureDisconnectTracking();
+    subscribers.add(eventsRef);
     let frame = 0;
     let lastKey = "";
     const poll = () => {
       const list = readPads();
-      const present = new Set(list.map((p) => p.index));
-      for (const pad of list) {
-        const isNew = connectedAcrossRoutes.get(pad.index) !== pad.id;
-        known.current.set(pad.index, pad);
-        connectedAcrossRoutes.set(pad.index, pad.id);
-        if (isNew) eventsRef.current.onConnect?.(pad);
+      const { connected, disconnected } = diffPads(knownPads, list);
+      knownPads.clear();
+      for (const pad of list) knownPads.set(pad.index, pad);
+      for (const pad of disconnected) {
+        for (const sub of subscribers) sub.current.onDisconnect?.(pad);
       }
-      for (const [index, pad] of known.current) {
-        if (present.has(index)) continue;
-        known.current.delete(index);
-        connectedAcrossRoutes.delete(index);
-        eventsRef.current.onDisconnect?.(pad);
+      for (const pad of connected) {
+        for (const sub of subscribers) sub.current.onConnect?.(pad);
       }
 
       const key = JSON.stringify(list);
@@ -125,7 +149,10 @@ export function useGamepads(events: PadEvents) {
       frame = requestAnimationFrame(poll);
     };
     frame = requestAnimationFrame(poll);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      subscribers.delete(eventsRef);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return pads;

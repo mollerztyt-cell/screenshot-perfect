@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { ComfortCompareHeader, ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { useComfort } from "@/lib/comfort";
+import { useModalFocus } from "@/lib/use-modal-focus";
 import { ControllerDiagram, type DiagramHighlight } from "./controller-diagram";
 import type { PadState } from "./use-gamepads";
 
@@ -99,6 +100,83 @@ export const MAPPING_STEPS: Step[] = [
 
 const REMOVED_PROFILES = new Set(["Arcade", "Invertido"]);
 
+/** Só o perfil Padrão é livre; os demais são do Comfort (criar E usar). */
+export function canUseProfile(name: string, comfort: boolean): boolean {
+  return name === DEFAULT_PROFILE || comfort;
+}
+
+/**
+ * Eixos em repouso em relação à posição capturada no início do mapeamento.
+ * Controles genéricos expõem gatilho como eixo parado em -1 (e analógico
+ * gasto tem drift): comparar com zero travaria o assistente esperando um
+ * neutro que nunca vem.
+ */
+export function axesAtRest(axes: readonly number[], baseline: readonly number[]): boolean {
+  return axes.every((a, i) => Math.abs(a - (baseline[i] ?? 0)) < 0.35);
+}
+
+/**
+ * Eixo aceito num passo de analógico: direção certa (empurrar pra direita
+ * não vale pro passo "esquerda"), eixo ainda não usado em outro passo e
+ * movimento de verdade a partir do repouso — eixo de gatilho parado em -1
+ * tem desvio zero e não é capturado como se fosse o analógico.
+ */
+export function pickAxisInput(
+  axes: readonly number[],
+  baseline: readonly number[],
+  expectedSign: 1 | -1,
+  usedAxes: ReadonlySet<number>,
+): { type: "axis"; index: number; sign: 1 | -1 } | null {
+  for (let i = 0; i < axes.length; i++) {
+    const value = axes[i] ?? 0;
+    const rest = baseline[i] ?? 0;
+    if (usedAxes.has(i)) continue;
+    if (Math.sign(value) !== expectedSign || Math.abs(value) <= 0.6) continue;
+    if (Math.abs(value - rest) <= 0.4) continue;
+    return { type: "axis", index: i, sign: expectedSign };
+  }
+  return null;
+}
+
+const PAD_KINDS = new Set(["xbox", "playstation", "nintendo", "generic"]);
+
+function sanitizeMapping(value: unknown, profile: string): ControllerMapping | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const raw = value as Record<string, unknown>;
+  const rawMapping = raw["mapping"];
+  if (!rawMapping || typeof rawMapping !== "object" || Array.isArray(rawMapping)) return null;
+  const mapping: Record<string, MappedInput> = {};
+  for (const [stepId, input] of Object.entries(rawMapping as Record<string, unknown>)) {
+    if (input === null) {
+      mapping[stepId] = null;
+      continue;
+    }
+    if (!input || typeof input !== "object") continue;
+    const entry = input as Record<string, unknown>;
+    const type = entry["type"];
+    const index = entry["index"];
+    const sign = entry["sign"];
+    if (!Number.isInteger(index) || (index as number) < 0) continue;
+    if (type === "button") mapping[stepId] = { type: "button", index: index as number };
+    else if (type === "axis" && (sign === 1 || sign === -1)) {
+      mapping[stepId] = { type: "axis", index: index as number, sign };
+    }
+  }
+  const padId = raw["padId"];
+  const kind = raw["kind"];
+  const updatedAt = raw["updatedAt"];
+  return {
+    profile,
+    padId: typeof padId === "string" ? padId : null,
+    kind:
+      typeof kind === "string" && PAD_KINDS.has(kind)
+        ? (kind as ControllerMapping["kind"])
+        : null,
+    mapping,
+    updatedAt: typeof updatedAt === "string" ? updatedAt : "",
+  };
+}
+
 export function loadStoredMappings(): StoredMappings {
   const fallback: StoredMappings = {
     activeProfile: DEFAULT_PROFILE,
@@ -109,32 +187,39 @@ export function loadStoredMappings(): StoredMappings {
     const raw = localStorage.getItem(MAPPING_STORAGE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<StoredMappings>;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return fallback;
     // Migração: "Arcade"/"Invertido" não existem mais — descarta os dois
     // (nome e mapeamento) e mantém "Padrão" + perfis criados pelo usuário.
+    // Nome normalizado igual ao da criação (trim, sem duplicar por caixa):
+    // storage editado/corrompido não pode virar perfil-fantasma.
     const names: string[] = [DEFAULT_PROFILE];
-    for (const name of parsed.profileNames ?? []) {
-      if (
-        typeof name === "string" &&
-        name.trim() &&
-        !REMOVED_PROFILES.has(name) &&
-        !names.includes(name) &&
-        names.length < MAX_PROFILES
-      ) {
-        names.push(name);
-      }
+    const addName = (value: unknown): string | null => {
+      if (typeof value !== "string") return null;
+      const name = value.trim();
+      if (!name || REMOVED_PROFILES.has(name)) return null;
+      const existing = names.find((n) => n.toLowerCase() === name.toLowerCase());
+      if (existing) return existing;
+      if (names.length >= MAX_PROFILES) return null;
+      names.push(name);
+      return name;
+    };
+    if (Array.isArray(parsed.profileNames)) {
+      for (const name of parsed.profileNames) addName(name);
     }
     const profiles: Record<string, ControllerMapping | undefined> = {};
-    for (const [name, mapping] of Object.entries(parsed.profiles ?? {})) {
-      if (!mapping || REMOVED_PROFILES.has(name)) continue;
-      if (!names.includes(name)) {
-        if (names.length >= MAX_PROFILES) continue;
-        names.push(name);
+    if (parsed.profiles && typeof parsed.profiles === "object" && !Array.isArray(parsed.profiles)) {
+      for (const [rawName, value] of Object.entries(parsed.profiles)) {
+        const name = addName(rawName);
+        if (!name) continue;
+        const mapping = sanitizeMapping(value, name);
+        if (mapping) profiles[name] = mapping;
       }
-      profiles[name] = { ...mapping, profile: name };
     }
+    const storedActive = parsed.activeProfile;
     const activeProfile =
-      parsed.activeProfile && names.includes(parsed.activeProfile)
-        ? parsed.activeProfile
+      typeof storedActive === "string"
+        ? (names.find((n) => n.toLowerCase() === storedActive.trim().toLowerCase()) ??
+          DEFAULT_PROFILE)
         : DEFAULT_PROFILE;
     return { activeProfile, profileNames: names, profiles };
   } catch {
@@ -168,9 +253,20 @@ export function ControllerMapping({ pad }: Props) {
   const [newProfileName, setNewProfileName] = useState("");
   const [profileError, setProfileError] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
+  const mapButtonRef = useRef<HTMLButtonElement>(null);
+  // Esc continua no efeito compartilhado abaixo (fecha assistente,
+  // "Controle ensinado" e Comfort); o hook aqui só prende o Tab.
+  const mappingDialogRef = useModalFocus({ open });
+  const doneDialogRef = useModalFocus({ open: done, restoreTo: mapButtonRef });
   const mappingRef = useRef<Record<string, MappedInput>>({});
   const armedRef = useRef(true);
   const prevButtonsRef = useRef<boolean[]>([]);
+  // Controle presente ao abrir o assistente: se ele cair no meio, o
+  // mapeamento espera ele voltar em vez de ouvir outro controle que
+  // estiver plugado (e gravar o padId errado no fim).
+  const startPadRef = useRef<{ index: number; id: string; kind: PadState["kind"] } | null>(null);
+  const axisBaselineRef = useRef<number[]>([]);
+  const axisStableRef = useRef<{ key: string; frames: number }>({ key: "", frames: 0 });
 
   const saved = mappings[profile] ?? null;
 
@@ -182,6 +278,22 @@ export function ControllerMapping({ pad }: Props) {
     setProfileNames(stored.profileNames);
     setMappings(stored.profiles);
   }, []);
+
+  // Outra aba mexeu nos perfis: recarrega em vez de sobrescrever com o
+  // estado velho desta aba no próximo persist. Com o assistente aberto,
+  // não troca o perfil debaixo do mapeamento em andamento.
+  useEffect(() => {
+    if (open) return;
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== MAPPING_STORAGE_KEY) return;
+      const stored = loadStoredMappings();
+      setProfile(stored.activeProfile);
+      setProfileNames(stored.profileNames);
+      setMappings(stored.profiles);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [open]);
 
   const persist = useCallback(
     (next: Partial<StoredMappings>) => {
@@ -198,16 +310,20 @@ export function ControllerMapping({ pad }: Props) {
 
   const finish = useCallback(
     (mapping: Record<string, MappedInput>) => {
-      const result: ControllerMapping = {
-        profile,
-        padId: pad?.id ?? null,
-        kind: pad?.kind ?? null,
-        mapping,
-        updatedAt: new Date().toISOString(),
-      };
-      const nextMappings = { ...mappings, [profile]: result };
-      setMappings(nextMappings);
-      persist({ profiles: nextMappings });
+      // Pulou todos os passos: não grava mapeamento vazio por cima do
+      // anterior nem marca o perfil como "Seu mapeamento" sem nada dentro.
+      if (Object.values(mapping).some((input) => input !== null)) {
+        const result: ControllerMapping = {
+          profile,
+          padId: startPadRef.current?.id ?? pad?.id ?? null,
+          kind: startPadRef.current?.kind ?? pad?.kind ?? null,
+          mapping,
+          updatedAt: new Date().toISOString(),
+        };
+        const nextMappings = { ...mappings, [profile]: result };
+        setMappings(nextMappings);
+        persist({ profiles: nextMappings });
+      }
       setOpen(false);
       setDone(true);
     },
@@ -230,9 +346,19 @@ export function ControllerMapping({ pad }: Props) {
   );
 
   const start = () => {
+    // Perfil extra ativo sem Comfort (ex.: criado com ?comfort=1 ou flag
+    // perdida): mapear nele também é do Comfort, não só criar.
+    if (!canUseProfile(profile, comfort)) {
+      setComfortOpen(true);
+      return;
+    }
     mappingRef.current = {};
     armedRef.current = false;
     prevButtonsRef.current = [];
+    startPadRef.current = pad ? { index: pad.index, id: pad.id, kind: pad.kind } : null;
+    const live = pad ? navigator.getGamepads?.()[pad.index] : null;
+    axisBaselineRef.current = live ? [...live.axes] : [];
+    axisStableRef.current = { key: "", frames: 0 };
     setStepIndex(0);
     setDone(false);
     setOpen(true);
@@ -244,19 +370,45 @@ export function ControllerMapping({ pad }: Props) {
     let frame = 0;
     const poll = () => {
       frame = requestAnimationFrame(poll);
+      const startPad = startPadRef.current;
+      const candidate = startPad
+        ? navigator.getGamepads?.()[startPad.index]
+        : ((pad ? navigator.getGamepads?.()[pad.index] : null) ??
+          Array.from(navigator.getGamepads?.() ?? []).find((p) => p) ??
+          null);
+      // Começou com controle: só ouve ele. Caiu no meio, espera voltar
+      // (prevButtons limpo pra botão segurado na reconexão não contar).
       const gamepad =
-        (pad ? navigator.getGamepads?.()[pad.index] : null) ??
-        Array.from(navigator.getGamepads?.() ?? []).find((p) => p) ??
-        null;
+        candidate && (!startPad || candidate.id === startPad.id) ? candidate : null;
       if (!gamepad) {
         armedRef.current = true;
+        prevButtonsRef.current = [];
         return;
       }
+      if (axisBaselineRef.current.length !== gamepad.axes.length) {
+        axisBaselineRef.current = [...gamepad.axes];
+      }
       const pressed = gamepad.buttons.map((b) => b.pressed || b.value > 0.5);
-      const axesNeutral = gamepad.axes.every((a) => Math.abs(a) < 0.35);
+      // Repouso capturado com analógico segurado (ou controle que entrou
+      // no meio do assistente) ficaria errado pra sempre: eixo parado,
+      // sem botão apertado, por ~1/3s vira o novo repouso.
+      const axesKey = gamepad.axes.map((a) => Math.round(a * 20)).join(",");
+      if (!pressed.some(Boolean) && axesKey === axisStableRef.current.key) {
+        axisStableRef.current.frames += 1;
+      } else {
+        axisStableRef.current = { key: axesKey, frames: 0 };
+      }
+      if (
+        axisStableRef.current.frames >= 20 &&
+        !axesAtRest(gamepad.axes, axisBaselineRef.current)
+      ) {
+        axisBaselineRef.current = [...gamepad.axes];
+      }
       if (!armedRef.current) {
         // Espera soltar tudo pra um aperto não vazar pro próximo passo.
-        if (!pressed.some(Boolean) && axesNeutral) armedRef.current = true;
+        if (!pressed.some(Boolean) && axesAtRest(gamepad.axes, axisBaselineRef.current)) {
+          armedRef.current = true;
+        }
         prevButtonsRef.current = pressed;
         return;
       }
@@ -267,11 +419,19 @@ export function ControllerMapping({ pad }: Props) {
           .filter((m): m is { type: "button"; index: number } => m?.type === "button")
           .map((m) => m.index),
       );
-      if (current.highlight.type === "axis") {
-        const axisIndex = gamepad.axes.findIndex((a) => Math.abs(a) > 0.6);
-        if (axisIndex >= 0) {
-          advance({ type: "axis", index: axisIndex, sign: (gamepad.axes[axisIndex] ?? 0) > 0 ? 1 : -1 });
-        }
+      if (current.highlight.type === "axis" && current.simulated.type === "axis") {
+        const usedAxes = new Set(
+          Object.values(mappingRef.current)
+            .filter((m): m is { type: "axis"; index: number; sign: 1 | -1 } => m?.type === "axis")
+            .map((m) => m.index),
+        );
+        const input = pickAxisInput(
+          gamepad.axes,
+          axisBaselineRef.current,
+          current.simulated.sign,
+          usedAxes,
+        );
+        if (input) advance(input);
       } else {
         const pressedIndex = pressed.findIndex(
           (isPressed, i) => isPressed && !prevButtonsRef.current[i] && !usedButtons.has(i),
@@ -319,6 +479,11 @@ export function ControllerMapping({ pad }: Props) {
   }, [closeMenu, menuOpen]);
 
   const selectProfile = (name: string) => {
+    if (!canUseProfile(name, comfort)) {
+      closeMenu();
+      setComfortOpen(true);
+      return;
+    }
     setProfile(name);
     persist({ activeProfile: name });
     closeMenu();
@@ -363,6 +528,7 @@ export function ControllerMapping({ pad }: Props) {
           O popup "Perfis deste controle" abre ACIMA do dropdown ao clicar. */}
       <div className="mt-4 flex w-full flex-wrap items-center justify-end gap-3">
         <button
+          ref={mapButtonRef}
           type="button"
           onClick={start}
           className="flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-[#1f8fff] px-6 text-[15px] font-bold whitespace-nowrap text-white shadow-[0_10px_30px_rgb(31_143_255/0.35)] transition hover:bg-[#3aa0ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f8fff]"
@@ -555,10 +721,12 @@ export function ControllerMapping({ pad }: Props) {
 
       {open && step && (
         <div
+          ref={mappingDialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label="Mapear botões do controle"
-          className="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-black/85 px-6 py-8"
+          className="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-black/85 px-6 py-8 outline-none"
         >
           <button
             type="button"
@@ -633,10 +801,12 @@ export function ControllerMapping({ pad }: Props) {
       {done && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-6 backdrop-blur-sm">
           <div
+            ref={doneDialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label="Controle ensinado"
-            className="relative w-full max-w-md rounded-3xl border border-white/10 bg-[#100f16] px-8 py-10 text-center shadow-2xl"
+            className="relative w-full max-w-md rounded-3xl border border-white/10 bg-[#100f16] px-8 py-10 text-center shadow-2xl outline-none"
           >
             <button
               type="button"
