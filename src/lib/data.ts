@@ -246,21 +246,26 @@ export type HeroSlide = {
  * Banners do Início: os mesmos 9 do modelo, na mesma ordem e com os
  * mesmos textos visíveis (conferidos ao vivo em 2026-12-22), com artes
  * largas públicas equivalentes — nenhum arquivo extraído do Arena.
+ * Cada arte foi conferida banner a banner contra o modelo aberto no PC
+ * e no corte real do hero (conteúdo de 1920px menos a sidebar, altura
+ * de 64dvh, como lá): assunto à direita, título à esquerda, sem cabeça
+ * ou logo comido pelo corte — o `position` de cada uma é o
+ * enquadramento conferido, não o centro padrão do object-cover.
  */
 export const heroSlides: HeroSlide[] = [
   {
     title: "Grand Theft Auto VI",
     subtitle: "Em breve no Vyron Launcher!",
     image: "https://rockstarintel.com/wp-content/uploads/2024/01/GTA-VI-Page-v2.png",
-    position: "center",
+    position: "50% center",
     href: "/consoles",
   },
   {
     title: "Phantom Blade Zero",
     subtitle: "Já disponível!",
     image:
-      "https://image.api.playstation.com/vulcan/ap/rnd/202607/2822/2e7f037c0e242212e93966c33635161904a4daaa0c97b16a.jpg",
-    position: "72% center",
+      "https://cdn.gadgetpilipinas.net/wp-content/uploads/2026/10/phantom-blade-zero-rtx-spark-key-art.webp",
+    position: "center 0%",
     href: "/consoles",
   },
   {
@@ -268,54 +273,55 @@ export const heroSlides: HeroSlide[] = [
     subtitle: "Já disponível no Stars Pack",
     cta: "Jogar agora",
     image:
-      "https://drop-assets.ea.com/images/7yoMZ6xTTBIOiJzyuuaS9l/7df7927425c4bcfda0b1603453f2ec44/EA_FC27_STD_KeyArt_RGB_16-9_3840x2160__1_.jpg?im=AspectCrop=(16,9),xPosition=0.5,yPosition=0.5",
-    position: "center",
+      "https://drop-assets.ea.com/images/19pEISzDIp6IF142w1mOeY/754ffc1e73f08114adfe1b2edf3d4994/New_Project__10_.png?im=AspectCrop%3D%2816%2C9%29%2CxPosition%3D0.5%2CyPosition%3D0.5",
+    position: "center 0%",
     href: "/consoles",
   },
   {
     title: "Onimusha: Way of the Sword",
     subtitle: "Já disponível no catálogo",
     cta: "Conferir",
-    image: "https://cdn.ixbt.site/ixbt-data/1295818/media-pnfqupcjbsulgman0mjoxkpb.png",
-    position: "center",
+    image:
+      "https://gamingally.net/content/images/2026/09/onimusha--way-of-the-sword-pre-order-rewards-GamingAlly.webp",
+    position: "center 12%",
     href: "/consoles",
   },
   {
     title: "The Legend of Zelda: Ocarina of Time",
     subtitle: "Disponível no catálogo",
     image: "https://cdn.mos.cms.futurecdn.net/y6SGjGUiqnmToi4yH3aZTG.jpg",
-    position: "center",
+    position: "center 0%",
     href: "/consoles",
   },
   {
     title: "Call of Duty: Modern Warfare 4",
     subtitle: "A guerra evoluiu. O campo de batalha nunca foi tão perigoso.",
     image:
-      "https://computergallery.nl/wp-content/uploads/2026/07/call-of-duty-modern-warfare-4-scaled.jpg",
-    position: "68% center",
+      "https://gmedia.playstation.com/is/image/SIEPDC/COD-Modern-Warfare-4-beta-hero-desktop-01-en-25aug26?$4000px$",
+    position: "50% center",
     href: "/consoles",
   },
   {
     title: "Donkey Kong: Bananza",
     subtitle: "Disponível na expansão Stars Pack",
-    image: "https://media.rawg.io/media/games/db4/db4348b029d2cdaf826d7536bd75b71c.jpg",
-    position: "center",
+    image:
+      "https://www.gematsu.com/wp-content/uploads/2025/04/Game-Page-Featured_Donkey-Kong-Bananza.jpg",
+    position: "center 8%",
     href: "/consoles",
   },
   {
     title: "Gears Of War: E-Day",
     subtitle:
       "Prepare-se para uma batalha brutal e inesquecível, com muita ação, emoção e o início de uma das maiores histórias dos games. Disponível no pacote Stars Pack",
-    image:
-      "https://img.goodfon.com/wallpaper/nbig/4/cb/gears-of-war-e-day-gears-of-war-e-day-xbox-microsoft-weapon.webp",
-    position: "center",
+    image: "https://gamepass.es/uploads/noticias/n2312_aa4c6cf48bbc.webp",
+    position: "center 18%",
     href: "/consoles",
   },
   {
     title: "Modo Mobile",
     subtitle: "Em Breve",
     image: "/images/mobile-hands-cinematic.webp",
-    position: "center",
+    position: "center 55%",
     href: "/celular",
   },
 ];

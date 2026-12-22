@@ -14,7 +14,7 @@ function HomePage() {
   return (
     <div className="pb-16">
       <HeroCarousel />
-      <div className="relative z-10 -mt-36 px-6 lg:px-8">
+      <div className="relative z-10 -mt-14 px-6 lg:px-8">
         <ProfileStrip />
       </div>
       <div className="mt-12 flex flex-col gap-12 px-6 lg:px-8">

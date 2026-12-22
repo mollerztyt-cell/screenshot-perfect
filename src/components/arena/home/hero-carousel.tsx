@@ -57,7 +57,7 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carrossel"
       aria-label="Destaques"
-      className="relative h-[max(620px,72.5dvh)] w-full overflow-hidden"
+      className="relative h-[max(560px,64dvh)] w-full overflow-hidden"
     >
       {heroSlides.map((s, i) => {
         const total = heroSlides.length;
@@ -81,7 +81,7 @@ export function HeroCarousel() {
         );
       })}
       <div className="absolute inset-0 bg-linear-to-r from-background/80 via-background/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-t from-background via-background/80 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-background via-background/80 to-transparent" />
 
       <div className="absolute top-5 right-6 z-10 w-[216px] rounded-2xl border border-white/10 bg-[#17141e]/90 p-4 text-white shadow-2xl">
         <button
@@ -110,12 +110,12 @@ export function HeroCarousel() {
 
       <div
         key={slide.title}
-        className="rise-in absolute top-[max(13rem,25dvh)] left-6 z-10 flex max-w-3xl flex-col gap-4 lg:left-[4.5rem]"
+        className="rise-in absolute top-[max(12rem,25dvh)] left-6 z-10 flex max-w-[38rem] flex-col gap-4 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] lg:left-12"
       >
-        <h1 className="text-5xl font-black tracking-tight text-balance lg:text-7xl">
+        <h1 className="text-5xl leading-[0.98] font-black tracking-tight text-balance lg:text-[4rem]">
           {slide.title}
         </h1>
-        <p className="max-w-2xl text-lg font-semibold text-pretty">{slide.subtitle}</p>
+        <p className="line-clamp-2 max-w-xl text-lg font-semibold text-pretty">{slide.subtitle}</p>
         {slide.cta ? (
           <Link
             to={slide.href}
@@ -128,7 +128,7 @@ export function HeroCarousel() {
         ) : null}
       </div>
 
-      <div className="absolute right-8 bottom-[max(12rem,25%)] z-10 flex items-center gap-3">
+      <div className="absolute right-8 bottom-[max(6.75rem,10.5dvh)] z-10 flex items-center gap-3">
         <div className="flex items-center gap-2">
           {heroSlides.map((s, i) => (
             <button
