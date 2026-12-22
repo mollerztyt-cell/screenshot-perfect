@@ -5,7 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
 
 export const COMFORT_CHECKLIST = [
-  "Baixo/Médio/Alto/Ultra em cada emulador",
+  "Médio/Alto/Ultra/Personalizado em cada emulador",
   "Steam, Epic, EA, Ubisoft, Battle.net e Xbox no launcher",
   "Salas de Multiplayer pros amigos jogarem no seu PC",
   "Capa própria e foto animada no perfil",

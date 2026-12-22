@@ -47,10 +47,10 @@ describe("Vyron Comfort (compra simulada)", () => {
     expect(window.localStorage.getItem(COMFORT_STORAGE_KEY)).toBeNull();
   });
 
-  it("só Ultra e Personalizado são travados", () => {
+  it("só o Baixo é livre; Médio, Alto, Ultra e Personalizado são travados", () => {
     expect(isComfortGraphicsPreset("baixo")).toBe(false);
-    expect(isComfortGraphicsPreset("medio")).toBe(false);
-    expect(isComfortGraphicsPreset("alto")).toBe(false);
+    expect(isComfortGraphicsPreset("medio")).toBe(true);
+    expect(isComfortGraphicsPreset("alto")).toBe(true);
     expect(isComfortGraphicsPreset("ultra")).toBe(true);
     expect(isComfortGraphicsPreset("personalizado")).toBe(true);
   });

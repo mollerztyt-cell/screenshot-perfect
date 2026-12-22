@@ -8,8 +8,8 @@ import { useEffect, useState } from "react";
 export const COMFORT_STORAGE_KEY = "vyron.comfortOwned";
 const COMFORT_EVENT = "vyron:comfort-changed";
 
-/** Níveis de Gráficos que só liberam com o Comfort. */
-export const COMFORT_GRAPHICS_PRESETS = ["ultra", "personalizado"] as const;
+/** Níveis de Gráficos que só liberam com o Comfort (só o Baixo é livre). */
+export const COMFORT_GRAPHICS_PRESETS = ["medio", "alto", "ultra", "personalizado"] as const;
 
 export function isComfortGraphicsPreset(preset: string): boolean {
   return (COMFORT_GRAPHICS_PRESETS as readonly string[]).includes(preset);
