@@ -9,10 +9,13 @@ import { consoleLibraries, newArrivals, type Game } from "@/lib/data";
 import {
   fromYourTimeSubtitle,
   homeRailTabLabel,
+  recentlyPlayedGames,
+  relativePlayedLabel,
   resolveHomeRailTab,
   shortConsoleName,
   type HomeRailTab,
 } from "@/lib/home";
+import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import { saveProfileConsole, useProfileIdentity } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
@@ -23,8 +26,8 @@ const TAB_KEY = "vyron.home-rail-tab";
  * Bloco 3 do Início — um só:
  * - sem console do coração e sem pular: o cartão "Qual foi seu
  *   primeiro console?" ocupa este lugar;
- * - senão: uma fileira só, com as abas "Do seu tempo" e
- *   "Recém-chegados" (lembra a última aba usada).
+ * - senão: uma fileira só, com as abas do console escolhido,
+ *   "Recém-chegados" e "Memory card" (lembra a última aba usada).
  */
 export function HomeRailBlock() {
   const identity = useProfileIdentity();
@@ -33,9 +36,11 @@ export function HomeRailBlock() {
   const [tempoGames, setTempoGames] = useState<Game[]>([]);
   const [tempoFailed, setTempoFailed] = useState(false);
   const [pickerFocus, setPickerFocus] = useState(false);
+  const [memoryGames, setMemoryGames] = useState<InstalledGame[]>([]);
   const scroller = useRef<HTMLDivElement>(null);
   const tempoTabRef = useRef<HTMLButtonElement>(null);
   const chegadosTabRef = useRef<HTMLButtonElement>(null);
+  const memoryTabRef = useRef<HTMLButtonElement>(null);
   const focusTabRef = useRef<HomeRailTab | null>(null);
 
   const heartConsole = identity.console;
@@ -50,6 +55,7 @@ export function HomeRailBlock() {
     } catch {
       // sem storage, vale o padrão desta visita
     }
+    setMemoryGames(recentlyPlayedGames(loadInstalledGames(), 12));
     setSkipped(wasSkipped);
     setTab((current) => current ?? resolveHomeRailTab(storedTab, Boolean(heartConsole)));
     // Só na entrada: depois quem manda é o clique/lembrança da aba.
@@ -82,7 +88,12 @@ export function HomeRailBlock() {
   // Depois de escolher/pular, o foco vai pra aba que abriu.
   useEffect(() => {
     if (!focusTabRef.current || tab !== focusTabRef.current) return;
-    const target = tab === "tempo" ? tempoTabRef.current : chegadosTabRef.current;
+    const target =
+      tab === "tempo"
+        ? tempoTabRef.current
+        : tab === "memory"
+          ? memoryTabRef.current
+          : chegadosTabRef.current;
     if (target) {
       focusTabRef.current = null;
       target.focus();
@@ -155,6 +166,7 @@ export function HomeRailBlock() {
   }
 
   const tempo = tab === "tempo";
+  const memory = tab === "memory";
   const games = tempo ? tempoGames : newArrivals;
 
   return (
@@ -185,15 +197,32 @@ export function HomeRailBlock() {
             type="button"
             role="tab"
             id="aba-recem-chegados"
-            aria-selected={!tempo}
+            aria-selected={tab === "chegados"}
             aria-controls="painel-fileira"
             onClick={() => pickTab("chegados")}
             className={cn(
               "rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-              !tempo ? "bg-primary text-primary-foreground" : "text-white/65 hover:text-white",
+              tab === "chegados"
+                ? "bg-primary text-primary-foreground"
+                : "text-white/65 hover:text-white",
             )}
           >
             Recém-chegados
+          </button>
+          <button
+            ref={memoryTabRef}
+            type="button"
+            role="tab"
+            id="aba-memory-card"
+            aria-selected={memory}
+            aria-controls="painel-fileira"
+            onClick={() => pickTab("memory")}
+            className={cn(
+              "rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+              memory ? "bg-primary text-primary-foreground" : "text-white/65 hover:text-white",
+            )}
+          >
+            Memory card
           </button>
         </div>
 
@@ -238,11 +267,13 @@ export function HomeRailBlock() {
       </div>
 
       {(() => {
-        const subtitle = tempo
-          ? heartConsole
-            ? fromYourTimeSubtitle(heartConsole, library?.title ?? heartConsole)
-            : "Escolha seu primeiro console e os jogos dele aparecem aqui."
-          : "O que acabou de chegar no catálogo.";
+        const subtitle = memory
+          ? "Jogos jogados recentemente, guardados no memory card."
+          : tempo
+            ? heartConsole
+              ? fromYourTimeSubtitle(heartConsole, library?.title ?? heartConsole)
+              : "Escolha seu primeiro console e os jogos dele aparecem aqui."
+            : "O que acabou de chegar no catálogo.";
         return subtitle ? (
           <p className="mt-2.5 truncate text-sm text-muted-foreground">{subtitle}</p>
         ) : null;
@@ -251,9 +282,35 @@ export function HomeRailBlock() {
       <div
         id="painel-fileira"
         role="tabpanel"
-        aria-labelledby={tempo ? "aba-do-seu-tempo" : "aba-recem-chegados"}
+        aria-labelledby={tempo ? "aba-do-seu-tempo" : memory ? "aba-memory-card" : "aba-recem-chegados"}
       >
-        {tempo && !heartConsole ? (
+        {memory ? (
+          memoryGames.length === 0 ? (
+            <p className="mt-3 flex h-[357px] items-center justify-center rounded-[22px] border border-white/10 bg-card/50 px-6 text-center text-sm text-muted-foreground">
+              Nenhum jogo jogado ainda — o memory card está vazio.
+            </p>
+          ) : (
+            <div
+              ref={scroller}
+              className="no-scrollbar -mx-2 mt-1 flex snap-x snap-proximity scroll-pl-2 gap-4 overflow-x-auto overscroll-x-contain px-2 pb-2 pt-3 [scrollbar-width:none]"
+            >
+              {memoryGames.map((game, i) => (
+                <RailCard
+                  key={`memory-${game.id}`}
+                  game={{
+                    id: game.id,
+                    title: game.title,
+                    cover: game.cover,
+                    badge: relativePlayedLabel(game.lastPlayedAt),
+                    platform: game.console,
+                  }}
+                  priority={i < 6}
+                  memory
+                />
+              ))}
+            </div>
+          )
+        ) : tempo && !heartConsole ? (
           <div className="mt-3 flex h-[357px] flex-col items-center justify-center gap-3 rounded-[22px] border border-dashed border-white/12 bg-card/40 px-6 text-center">
             <Heart className="size-7 text-violet-300" aria-hidden="true" />
             <p className="max-w-sm text-sm text-muted-foreground">
@@ -300,12 +357,21 @@ export function HomeRailBlock() {
  * Capa da fileira: título, console (nome curto) e etiqueta embaixo da
  * arte, nunca sobre ela.
  */
-function RailCard({ game, priority }: { game: Game; priority: boolean }) {
+function RailCard({
+  game,
+  priority,
+  memory = false,
+}: {
+  game: Game;
+  priority: boolean;
+  memory?: boolean;
+}) {
   const premium = game.badge === "Stars Pack";
   const consoleName = shortConsoleName(game.platform);
   return (
     <Link
-      to="/consoles"
+      to={memory ? "/meus-jogos" : "/consoles"}
+      search={memory ? { ordenar: "recentes" as const } : undefined}
       aria-label={`${game.title}, ${game.badge}, ${game.platform}`}
       className="group rise-in w-[194px] shrink-0 snap-start rounded-xl text-left focus-visible:outline-none"
     >
@@ -332,10 +398,21 @@ function RailCard({ game, priority }: { game: Game; priority: boolean }) {
           {game.title}
         </span>
         <span className="block truncate text-xs">
-          <span className={premium ? "font-semibold text-[#ff7ab0]" : "font-semibold text-emerald-400"}>
-            {game.badge}
-          </span>
-          <span className="text-white/60"> · {consoleName}</span>
+          {memory ? (
+            <>
+              <span className="text-white/60">{consoleName} · </span>
+              <span className="font-semibold text-violet-300">{game.badge}</span>
+            </>
+          ) : (
+            <>
+              <span
+                className={premium ? "font-semibold text-[#ff7ab0]" : "font-semibold text-emerald-400"}
+              >
+                {game.badge}
+              </span>
+              <span className="text-white/60"> · {consoleName}</span>
+            </>
+          )}
         </span>
       </span>
     </Link>

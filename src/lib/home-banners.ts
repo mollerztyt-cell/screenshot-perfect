@@ -34,7 +34,7 @@ export const heroSlides: HeroSlide[] = [
     titleLines: ["Grand Theft", "Auto VI"],
     subtitle: "Em breve no Vyron Launcher!",
     art: () => import("./home-banners/banner-gta-vi"),
-    position: "58% center",
+    position: "50% center",
     href: "/consoles",
   },
   {
@@ -68,7 +68,7 @@ export const heroSlides: HeroSlide[] = [
     titleLines: ["The Legend of Zelda:", "Ocarina of Time"],
     subtitle: "Disponível no catálogo",
     art: () => import("./home-banners/banner-zelda-ocarina"),
-    position: "32% center",
+    position: "38% center",
     href: "/consoles",
   },
   {
@@ -84,7 +84,7 @@ export const heroSlides: HeroSlide[] = [
     titleLines: ["Donkey Kong:", "Bananza"],
     subtitle: "Disponível na expansão Stars Pack",
     art: () => import("./home-banners/banner-donkey-kong-bananza"),
-    position: "82% center",
+    position: "50% center",
     href: "/consoles",
   },
   {
@@ -102,7 +102,7 @@ export const heroSlides: HeroSlide[] = [
     subtitle: "Já disponível — jogue no seu celular",
     cta: "Jogar no celular",
     art: () => import("./home-banners/banner-modo-mobile"),
-    position: "92% center",
+    position: "62% center",
     href: "/celular",
   },
 ];
