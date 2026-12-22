@@ -1,3 +1,4 @@
+import { COMFORT_PRICE } from "./comfort";
 import vyronGiftCardV2 from "./store-art/vyron-gift-card-v2";
 import vyronMobileV2 from "./store-art/vyron-mobile-v2";
 
@@ -31,7 +32,7 @@ export const storeProducts: Array<{
     description:
       "Ultra nos emuladores, multiplayer, perfis de controle e prioridade no suporte.",
     priceLabel: "Uma vez só · sem mensalidade",
-    price: "R$ 49,90",
+    price: COMFORT_PRICE,
     image: "/images/vyron-comfort.webp",
     priceClass: "text-primary",
     buttonClass: "bg-primary text-primary-foreground",
@@ -63,12 +64,23 @@ export const storeProducts: Array<{
 export const mobileComfortCombo = { title: "Combo Mobile + Comfort", price: "R$ 89,90" };
 
 export function priceToCents(price: string): number {
-  const digits = price.replace(/[^\d]/g, "");
-  return digits ? Number.parseInt(digits, 10) : 0;
+  // pt-BR: "." separa milhar e "," separa centavos ("R$ 1.299,90").
+  // Sem vírgula, "R$ 49" é 4900 centavos (não 49) e "R$ 49,9" é 4990.
+  const match = price.replace(/\s/g, "").match(/\d[\d.,]*/);
+  if (!match) return 0;
+  let normalized = match[0];
+  if (normalized.includes(",")) {
+    normalized = normalized.replace(/\./g, "").replace(",", ".");
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(normalized)) {
+    normalized = normalized.replace(/\./g, "");
+  }
+  const value = Number.parseFloat(normalized);
+  return Number.isFinite(value) ? Math.max(0, Math.round(value * 100)) : 0;
 }
 
 export function formatPriceCents(cents: number): string {
-  return (cents / 100)
+  const safe = Number.isFinite(cents) ? Math.max(0, Math.round(cents)) : 0;
+  return (safe / 100)
     .toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
     .replace(/\u00a0/g, " ");
 }
@@ -80,9 +92,14 @@ export function mobileComfortSeparatePrice(): string {
   return formatPriceCents(priceToCents(mobile) + priceToCents(comfort));
 }
 
-/** O combo só é oferecido pra quem ainda não tem nenhum dos dois. */
+/**
+ * O combo só é oferecido pra quem ainda não tem nenhum dos dois — e só
+ * enquanto ele for de fato mais barato que comprar separado (se os preços
+ * mudarem e o desconto sumir, o riscado não pode ficar menor que o combo).
+ */
 export function shouldOfferMobileComfortCombo(hasMobile: boolean, hasComfort: boolean): boolean {
-  return !hasMobile && !hasComfort;
+  if (hasMobile || hasComfort) return false;
+  return priceToCents(mobileComfortCombo.price) < priceToCents(mobileComfortSeparatePrice());
 }
 
 /** Pra onde o botão da tela Celular leva na Loja (null = já tem os dois). */

@@ -33,7 +33,10 @@ export const fallbackIdentity: ProfileIdentity = {
 };
 
 export function initialFromName(name: string): string {
-  const first = name.trim().charAt(0);
+  // Primeiro caractere de verdade (code point, com acento composto):
+  // charAt(0) quebrava emoji em meio surrogate e "é" decomposto
+  // perdia o acento na inicial do avatar.
+  const first = [...name.normalize("NFC").trim()][0];
   return first ? first.toUpperCase() : fallbackIdentity.initial;
 }
 
@@ -100,7 +103,9 @@ export function saveProfileConsole(consoleName: string): void {
     }
     window.localStorage.setItem(
       PROFILE_STORAGE_KEY,
-      JSON.stringify({ ...saved, console: consoleName }),
+      // Sem espaços nas pontas: " PS2 " não casava com logo/cor do
+      // console do coração nem com a opção do seletor no Perfil.
+      JSON.stringify({ ...saved, console: consoleName.trim() }),
     );
     notifyProfileChanged();
   } catch {

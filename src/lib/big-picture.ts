@@ -30,8 +30,15 @@ export type BpDirection = "up" | "down" | "left" | "right";
  * perpendicular. Devolve o índice atual quando não há vizinho.
  */
 export function spatialNext(rects: BpRect[], current: number, direction: BpDirection): number {
-  const from = rects[current];
-  if (!from) return current;
+  if (rects.length === 0) return 0;
+  // Índice velho (lista encolheu: botão desabilitou/sumiu) não pode
+  // travar a navegação fora da lista.
+  const clamped = Number.isFinite(current)
+    ? Math.min(Math.max(0, Math.trunc(current)), rects.length - 1)
+    : 0;
+  const from = rects[clamped];
+  if (!from) return clamped;
+  current = clamped;
   const cx = from.x + from.width / 2;
   const cy = from.y + from.height / 2;
   const vertical = direction === "up" || direction === "down";
@@ -123,7 +130,19 @@ export const BP_KEYBOARD_ROWS: string[][] = [
 ];
 
 export function normalizeSearch(text: string): string {
-  return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  return (
+    text
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      // Apóstrofo some ("Assassin's" = "assassins"); o resto da
+      // pontuação vira espaço ("Spider-Man" = "spider man",
+      // "Shrek 2: The Game" = "shrek 2 the game") e espaço repetido
+      // (tecla Espaço/Y apertada duas vezes) não quebra a busca.
+      .replace(/['’]/g, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim()
+  );
 }
 
 export type BpSearchGame = { title: string; cover: string; console: string };
@@ -140,20 +159,28 @@ export function filterSearchGames<T extends BpSearchGame>(
   consoleTitle?: string | null,
 ): T[] {
   const needle = normalizeSearch(query);
-  if (needle.length < 2) return [];
+  if (needle.length < 2 || limit <= 0) return [];
   const scope = consoleTitle ? normalizeSearch(consoleTitle) : null;
   const seen = new Set<string>();
-  const results: T[] = [];
+  const matches: { game: T; rank: number }[] = [];
   for (const game of games) {
     if (scope && normalizeSearch(game.console) !== scope) continue;
-    if (!normalizeSearch(game.title).includes(needle)) continue;
-    const key = `${normalizeSearch(game.title)}|${game.console}`;
+    const title = normalizeSearch(game.title);
+    const at = title.indexOf(needle);
+    if (at < 0) continue;
+    const key = `${title}|${normalizeSearch(game.console)}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    results.push(game);
-    if (results.length >= limit) break;
+    // Título exato e começo de título/palavra vêm antes de substring
+    // no meio: sem isso o limite cortava o jogo procurado (que está
+    // num console mais pro fim da lista) atrás de dezenas de
+    // títulos que só contêm o termo. Empate mantém a ordem de
+    // entrada (sort estável), ou seja, a ordem do catálogo.
+    const rank = title === needle ? 0 : at === 0 ? 1 : title[at - 1] === " " ? 2 : 3;
+    matches.push({ game, rank });
   }
-  return results;
+  matches.sort((a, b) => a.rank - b.rank);
+  return matches.slice(0, limit).map((match) => match.game);
 }
 
 export type BpPadAction =
@@ -282,7 +309,9 @@ export function bpPadState(pad: BpPadSnapshot): BpPadState {
   const actions = new Set<BpPadAction>();
   let direction: BpDirection | null = null;
   pad.buttons.forEach((button, index) => {
-    if (!button.pressed && button.value < 0.5) return;
+    // `!(value >= 0.5)` e não `value < 0.5`: valor NaN (controle
+    // genérico bugado) contava como apertado pra sempre.
+    if (!button.pressed && !(button.value >= 0.5)) return;
     const action = map[index];
     if (!action) return;
     if (action === "up" || action === "down" || action === "left" || action === "right") {
@@ -300,8 +329,11 @@ export function bpPadState(pad: BpPadSnapshot): BpPadState {
       axisDirection(axes[0] ?? 0, axes[1] ?? 0) ??
       axisDirection(axes[2] ?? 0, axes[playstation ? 5 : 3] ?? 0);
   }
-  if (!direction && pad.mapping !== "standard") {
+  if (!direction && pad.mapping !== "standard" && map === BP_PAD_BUTTONS) {
     // Direcional como eixo em controle genérico (eixos 6/7) ou hat (9).
+    // Só no controle desconhecido: PlayStation/Xbox já têm o
+    // direcional mapeado em botão, e neles eixo 6/7 pode ser gatilho
+    // descansando em -1 — isso virava "esquerda" fantasma sem parar.
     direction =
       axisDirection(pad.axes[6] ?? 0, pad.axes[7] ?? 0) ??
       (pad.axes.length >= 10 ? hatDirection(pad.axes[9] ?? 1.286) : null);
@@ -339,6 +371,7 @@ export function homeRowOffset(focusIndex: number, cardWidth: number, gap: number
 
 /** Analógico esquerdo vira direção quando passa do limiar. */
 export function axisDirection(x: number, y: number): BpDirection | null {
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
   const threshold = 0.45;
   if (Math.abs(x) < threshold && Math.abs(y) < threshold) return null;
   if (Math.abs(x) >= Math.abs(y)) return x > 0 ? "right" : "left";
@@ -352,7 +385,9 @@ export function axisDirection(x: number, y: number): BpDirection | null {
  */
 export function preloadWindowUrls(urls: string[], focusIndex: number, radius = 24): string[] {
   if (urls.length === 0) return [];
-  const focus = Math.min(Math.max(0, focusIndex), urls.length - 1);
+  const focus = Number.isFinite(focusIndex)
+    ? Math.min(Math.max(0, Math.trunc(focusIndex)), urls.length - 1)
+    : 0;
   const seen = new Set<string>();
   const ordered: string[] = [];
   const push = (index: number) => {

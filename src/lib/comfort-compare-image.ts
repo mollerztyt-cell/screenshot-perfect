@@ -24,6 +24,12 @@ function loadComfortCompareImages(): Promise<ComfortCompareImages | null> {
     import("./comfort-compare/aprimorado"),
   ])
     .then(([original, aprimorado]) => {
+      // Export vazio/quebrado viraria <img src=""> (ícone quebrado na tela):
+      // trata como falha de carga e deixa a próxima abertura tentar de novo.
+      if (!original.default || !aprimorado.default) {
+        pending = null;
+        return null;
+      }
       cache = { without: original.default, with: aprimorado.default };
       return cache;
     })

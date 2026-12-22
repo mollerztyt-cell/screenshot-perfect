@@ -42,11 +42,13 @@ function readJson(key: string): unknown {
   }
 }
 
-function writeJson(key: string, value: unknown): void {
+/** False se não gravou (storage bloqueado/cheio) — quem chama não pode fingir sucesso. */
+function writeJson(key: string, value: unknown): boolean {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    /* storage indisponível */
+    return false;
   }
 }
 
@@ -64,9 +66,7 @@ export function getSettings(): VyronSettings {
         ? partial.interfaceSounds
         : DEFAULT_SETTINGS.interfaceSounds,
     openLastTab:
-      typeof partial.openLastTab === "boolean"
-        ? partial.openLastTab
-        : DEFAULT_SETTINGS.openLastTab,
+      typeof partial.openLastTab === "boolean" ? partial.openLastTab : DEFAULT_SETTINGS.openLastTab,
     bigPictureIntro:
       typeof partial.bigPictureIntro === "boolean"
         ? partial.bigPictureIntro
@@ -76,7 +76,9 @@ export function getSettings(): VyronSettings {
 
 export function updateSettings(patch: Partial<VyronSettings>): VyronSettings {
   const next = { ...getSettings(), ...patch };
-  writeJson(SETTINGS_STORAGE_KEY, next);
+  // Se não gravou, não avisa: o hook releria o valor antigo e o toggle
+  // voltaria sozinho, sem fingir que a preferência mudou.
+  if (!writeJson(SETTINGS_STORAGE_KEY, next)) return getSettings();
   if (typeof window !== "undefined") window.dispatchEvent(new Event(SETTINGS_EVENT));
   return next;
 }
@@ -153,7 +155,11 @@ export function listGameRequests(): GameRequest[] {
       !!item &&
       typeof item === "object" &&
       typeof (item as GameRequest).game === "string" &&
-      typeof (item as GameRequest).console === "string",
+      (item as GameRequest).game.trim().length > 0 &&
+      typeof (item as GameRequest).console === "string" &&
+      (item as GameRequest).console.trim().length > 0 &&
+      typeof (item as GameRequest).requestedAt === "string" &&
+      (item as GameRequest).requestedAt.length > 0,
   );
 }
 
@@ -162,15 +168,21 @@ export function listGameRequests(): GameRequest[] {
  * com as contas — a tela de Suporte diz isso, sem fingir que já enviou.
  */
 export function saveGameRequest(game: string, consoleName: string): GameRequest | null {
-  const trimmed = game.trim();
+  const trimmed = game.trim().slice(0, 120);
   if (!trimmed) return null;
   const request: GameRequest = {
     game: trimmed,
-    console: consoleName.trim() || "Outro / não sei",
+    console: consoleName.trim().slice(0, 60) || "Outro / não sei",
     requestedAt: new Date().toISOString(),
   };
-  writeJson(GAME_REQUESTS_STORAGE_KEY, [request, ...listGameRequests()].slice(0, 50));
-  return request;
+  // Pedir o mesmo jogo pro mesmo console de novo só atualiza a hora e
+  // volta pro topo — sem duplicar na lista.
+  const same = (other: GameRequest) =>
+    other.game.trim().toLowerCase() === request.game.toLowerCase() &&
+    other.console.trim().toLowerCase() === request.console.toLowerCase();
+  const next = [request, ...listGameRequests().filter((other) => !same(other))].slice(0, 50);
+  // Null também quando não deu pra gravar: a tela não pode dizer "salvo".
+  return writeJson(GAME_REQUESTS_STORAGE_KEY, next) ? request : null;
 }
 
 /* ------------------------------------------------------------------ */
