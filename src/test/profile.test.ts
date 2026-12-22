@@ -6,6 +6,7 @@ import {
   initialFromName,
   notifyProfileChanged,
   parseProfileIdentity,
+  saveProfileConsole,
   PROFILE_STORAGE_KEY,
 } from "@/lib/profile";
 
@@ -52,6 +53,7 @@ describe("identidade do Perfil (vyron-profile)", () => {
       tag: "8466",
       initial: "G",
       avatar: "",
+      console: "",
     });
   });
 
@@ -74,6 +76,7 @@ describe("identidade do Perfil (vyron-profile)", () => {
       tag: "8466",
       initial: "J",
       avatar: "data:image/png;base64,abc",
+      console: "",
     });
   });
 
@@ -131,6 +134,30 @@ describe("identidade do Perfil (vyron-profile)", () => {
     }
     expect(notified).toBe(1);
     expect(getProfileIdentity()).toMatchObject({ name: "junior", initial: "J" });
+  });
+
+  it("console do coração vem de profile.console, mesmo sem nome/foto", () => {
+    expect(parseProfileIdentity(JSON.stringify({ console: "PS2" }))).toMatchObject({
+      name: "gbzin",
+      console: "PS2",
+    });
+    expect(parseProfileIdentity(JSON.stringify({ name: "Ana", console: 42 })).console).toBe("");
+  });
+
+  it("saveProfileConsole grava profile.console preservando o resto do Perfil", () => {
+    window.localStorage.setItem(
+      PROFILE_STORAGE_KEY,
+      JSON.stringify({ name: "junior", avatar: "data:x", bio: "oi" }),
+    );
+    saveProfileConsole("SUPER NINTENDO");
+    const saved = JSON.parse(window.localStorage.getItem(PROFILE_STORAGE_KEY) ?? "{}");
+    expect(saved).toMatchObject({
+      name: "junior",
+      avatar: "data:x",
+      bio: "oi",
+      console: "SUPER NINTENDO",
+    });
+    expect(getProfileIdentity()).toMatchObject({ name: "junior", console: "SUPER NINTENDO" });
   });
 
   it("snapshot é estável enquanto nada muda (sem loop de render)", () => {

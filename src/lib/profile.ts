@@ -20,6 +20,8 @@ export type ProfileIdentity = {
   initial: string;
   /** Foto do Perfil (data URL) ou "" quando não há. */
   avatar: string;
+  /** Primeiro console / console do coração (`profile.console`), ou "". */
+  console: string;
 };
 
 export const fallbackIdentity: ProfileIdentity = {
@@ -27,6 +29,7 @@ export const fallbackIdentity: ProfileIdentity = {
   tag: currentUser.tag,
   initial: currentUser.initial,
   avatar: "",
+  console: "",
 };
 
 export function initialFromName(name: string): string {
@@ -38,16 +41,18 @@ export function initialFromName(name: string): string {
 export function parseProfileIdentity(raw: string | null): ProfileIdentity {
   if (!raw) return fallbackIdentity;
   try {
-    const saved = JSON.parse(raw) as { name?: unknown; avatar?: unknown };
+    const saved = JSON.parse(raw) as { name?: unknown; avatar?: unknown; console?: unknown };
     const name = typeof saved.name === "string" ? saved.name.trim() : "";
     const avatar = typeof saved.avatar === "string" ? saved.avatar.trim() : "";
-    if (!name && !avatar) return fallbackIdentity;
+    const consoleName = typeof saved.console === "string" ? saved.console.trim() : "";
+    if (!name && !avatar && !consoleName) return fallbackIdentity;
     const resolvedName = name || fallbackIdentity.name;
     return {
       name: resolvedName,
       tag: fallbackIdentity.tag,
       initial: initialFromName(resolvedName),
       avatar,
+      console: consoleName,
     };
   } catch {
     return fallbackIdentity;
@@ -75,6 +80,32 @@ export function getProfileIdentity(): ProfileIdentity {
     cachedIdentity = parseProfileIdentity(raw);
   }
   return cachedIdentity;
+}
+
+/**
+ * Grava o console do coração no campo que já existe (`profile.console`),
+ * preservando nome, foto e o resto do Perfil salvo.
+ */
+export function saveProfileConsole(consoleName: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    let saved: Record<string, unknown> = {};
+    try {
+      const parsed: unknown = JSON.parse(readRawProfile() ?? "{}");
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        saved = parsed as Record<string, unknown>;
+      }
+    } catch {
+      saved = {};
+    }
+    window.localStorage.setItem(
+      PROFILE_STORAGE_KEY,
+      JSON.stringify({ ...saved, console: consoleName }),
+    );
+    notifyProfileChanged();
+  } catch {
+    // Storage indisponível: a escolha vale só nesta visita.
+  }
 }
 
 /** Chamar depois de gravar `vyron-profile` (o Perfil faz isso ao salvar). */

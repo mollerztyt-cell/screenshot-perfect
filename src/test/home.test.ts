@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { continueGame, onlineExampleAt, recentlyPlayedGames, relativePlayedLabel } from "@/lib/home";
+import { continueGame, onlineExampleAt, recentlyPlayedGames, relativePlayedLabel, saveMediaKind, sinceConsoleLabel } from "@/lib/home";
 import { heroSlides } from "@/lib/home-banners";
 import type { InstalledGame } from "@/lib/installed-games";
 
@@ -91,5 +91,21 @@ describe("continuar e recentes do Início", () => {
     expect(continueGame(games)?.id).toBe("ultimo");
     expect(continueGame([])).toBeNull();
     expect(continueGame([game("nunca")])).toBeNull();
+  });
+});
+
+describe("nostalgia do Início", () => {
+  test("selo do console do coração", () => {
+    expect(sinceConsoleLabel("PS2")).toBe("Desde o PS2");
+    expect(sinceConsoleLabel("SUPER NINTENDO")).toBe("Desde o SUPER NINTENDO");
+  });
+
+  test("mídia do save: disco nos de CD/DVD, cartucho nos de cartucho", () => {
+    for (const name of ["PlayStation 2", "PS5", "Xbox 360", "GAMECUBE", "Dreamcast", "Wii"]) {
+      expect(saveMediaKind(name)).toBe("disco");
+    }
+    for (const name of ["SUPER NINTENDO", "NES", "NINTENDO 64", "GAME BOY", "MEGA DRIVE", "ATARI 2600", "SWITCH"]) {
+      expect(saveMediaKind(name)).toBe("cartucho");
+    }
   });
 });

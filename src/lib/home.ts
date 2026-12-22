@@ -47,6 +47,28 @@ export function recentlyPlayedGames(games: InstalledGame[], limit = 8): Installe
     .slice(0, limit);
 }
 
+/** Selo de nostalgia ao lado do nome: "Desde o PS2". */
+export function sinceConsoleLabel(consoleName: string): string {
+  return `Desde o ${consoleName}`;
+}
+
+export type SaveMediaKind = "disco" | "cartucho";
+
+/**
+ * Mídia que desliza pra fora da capa no cartão do save: disco nos
+ * consoles de CD/DVD, cartucho nos de cartucho (Switch incluso, é cartão).
+ * Nome desconhecido cai em cartucho, o desenho mais genérico.
+ */
+export function saveMediaKind(consoleName: string): SaveMediaKind {
+  const name = consoleName
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+  const disc =
+    /playstation|^ps[1-5]$|^psp$|xbox|gamecube|wii|dreamcast|saturn|mega-?cd|sega cd|3do|cd-i|neo.?geo cd|pc engine cd|jaguar cd|cdtv|atomiswave|naomi|cps|finalburn|mame|light gun/;
+  return disc.test(name) ? "disco" : "cartucho";
+}
+
 /** O jogo do cartão "Continuar jogando": o último jogado, se houver. */
 export function continueGame(games: InstalledGame[]): InstalledGame | null {
   return recentlyPlayedGames(games, 1)[0] ?? null;
