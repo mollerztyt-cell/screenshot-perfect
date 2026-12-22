@@ -7,6 +7,7 @@ import {
   filterSearchGames,
   homeArtFor,
   homeRowOffset,
+  preloadWindowUrls,
   spatialNext,
   type BpRect,
 } from "@/lib/big-picture";
@@ -66,9 +67,10 @@ describe("Big Picture search", () => {
       "GameCube",
       "Nintendo DS",
     ]);
-    expect(
-      filterSearchGames(shrek, "shrek", 120, "PlayStation 2").map((g) => g.title),
-    ).toEqual(["Shrek 2: The Game", "Shrek SuperSlam"]);
+    expect(filterSearchGames(shrek, "shrek", 120, "PlayStation 2").map((g) => g.title)).toEqual([
+      "Shrek 2: The Game",
+      "Shrek SuperSlam",
+    ]);
     expect(filterSearchGames(shrek, "shrek", 120, null)).toHaveLength(4);
   });
 
@@ -117,5 +119,15 @@ describe("Big Picture Início", () => {
     expect(homeRowOffset(0, 176, 12)).toBe(0);
     expect(homeRowOffset(1, 176, 12)).toBe(-188);
     expect(homeRowOffset(3, 176, 12)).toBe(-564);
+  });
+});
+
+describe("Big Picture pré-carregamento", () => {
+  it("foco primeiro, vizinhos alternando, sem repetir", () => {
+    const urls = ["a", "b", "c", "d", "e", "c"];
+    expect(preloadWindowUrls(urls, 2, 2)).toEqual(["c", "d", "b", "e", "a"]);
+    expect(preloadWindowUrls(urls, 0, 2)).toEqual(["a", "b", "c"]);
+    expect(preloadWindowUrls(urls, 99, 1)).toEqual(["c", "e"]);
+    expect(preloadWindowUrls([], 0)).toEqual([]);
   });
 });

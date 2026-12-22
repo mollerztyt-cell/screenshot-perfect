@@ -958,3 +958,32 @@ a:active {
   border-color: rgb(198 160 255 / .7);
 }
 .pad-vibration-button:disabled { cursor: wait; opacity: .65; }
+
+/* Big Picture premium: placeholder das capas, título e detalhe suaves. */
+.bp-skeleton {
+  background: linear-gradient(160deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 2%) 55%, rgb(255 255 255 / 5%));
+}
+.bp-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 9%) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: bp-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes bp-shimmer {
+  to { transform: translateX(100%); }
+}
+@keyframes bp-title-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.bp-title-in { animation: bp-title-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes bp-detail-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.bp-detail-in { animation: bp-detail-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .bp-skeleton::after, .bp-title-in, .bp-detail-in { animation: none; }
+}

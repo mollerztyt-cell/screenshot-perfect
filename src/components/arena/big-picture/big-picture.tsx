@@ -7,12 +7,11 @@ import { Menu, Star } from "lucide-react";
 import Image from "@/components/arena/image";
 import { useGamepads } from "@/components/arena/controller/use-gamepads";
 import { consoleLogos } from "@/lib/console-logos";
-import { consoleLibraries, consoles, currentUser, type Game } from "@/lib/data";
-import {
-  loadInstalledGames,
-  saveInstalledGames,
-  type InstalledGame,
-} from "@/lib/installed-games";
+import { assetUrl } from "@/lib/assets";
+import { consoleLibraries, consoles, type Game } from "@/lib/data";
+import { IdentityAvatar } from "@/components/arena/identity-avatar";
+import { useProfileIdentity } from "@/lib/profile";
+import { loadInstalledGames, saveInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import {
   DOWNLOAD_COVER,
   DOWNLOAD_TOTAL_MB,
@@ -30,6 +29,7 @@ import {
   filterSearchGames,
   homeArtFor,
   homeRowOffset,
+  preloadWindowUrls,
   spatialNext,
   type BpDirection,
   type BpPadAction,
@@ -47,7 +47,39 @@ type BpGame = {
 };
 
 const CATALOG_FAVORITES_KEY = "vyron.bigPictureFavorites";
-const PAGE_SIZE = 120;
+const PAGE_SIZE = 48;
+
+// Pré-carregamento estilo console: capa/arte entra no cache do navegador
+// antes de aparecer na tela, então navegar não espera rede.
+const preloadedImages = new Set<string>();
+
+function preloadBpImage(src: string | undefined, priority = false) {
+  if (!src || typeof window === "undefined") return;
+  const url = assetUrl(src);
+  if (preloadedImages.has(url)) return;
+  preloadedImages.add(url);
+  const img = new window.Image();
+  img.decoding = "async";
+  if (priority) img.fetchPriority = "high";
+  img.onerror = () => preloadedImages.delete(url);
+  img.src = url;
+  void img.decode?.().catch(() => {});
+}
+
+function preloadBpImages(urls: string[], priorityCount = 0) {
+  urls.forEach((url, index) => preloadBpImage(url, index < priorityCount));
+}
+
+/** Pré-carrega sem disputar banda com o que está na tela. */
+function preloadBpImagesIdle(urls: string[]) {
+  if (typeof window === "undefined" || urls.length === 0) return;
+  const run = () => preloadBpImages(urls);
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(run, { timeout: 1500 });
+  } else {
+    window.setTimeout(run, 250);
+  }
+}
 
 function loadCatalogFavorites(): string[] {
   try {
@@ -79,6 +111,105 @@ function Prompt({ button, label }: { button: string; label: string }) {
   );
 }
 
+/** Imagem que entra com fade (sem piscar) sobre o fundo escuro. */
+function FadeImage({
+  src,
+  alt = "",
+  className,
+  priority = false,
+}: {
+  src: string;
+  alt?: string;
+  className?: string;
+  priority?: boolean;
+}) {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => setLoaded(false), [src]);
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      priority={priority}
+      onLoad={() => setLoaded(true)}
+      ref={(el) => {
+        if (el?.complete && el.naturalWidth > 0) setLoaded(true);
+      }}
+      className={cn(
+        "transition-opacity duration-500 ease-out",
+        loaded ? "opacity-100" : "opacity-0",
+        className,
+      )}
+    />
+  );
+}
+
+/**
+ * Fundo do Início/detalhe com crossfade: a arte nova entra por cima da
+ * anterior (que só sai depois que a nova carregou) — nada de tela preta
+ * piscando ao trocar de jogo, igual ao modelo de console.
+ */
+function Backdrop({ src }: { src?: string | undefined }) {
+  const [current, setCurrent] = useState<string | undefined>(src);
+  const [previous, setPrevious] = useState<string | undefined>(undefined);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (src === current) return;
+    setPrevious(current);
+    setCurrent(src);
+    setLoaded(false);
+    // current fora das deps de propósito: só reage à troca de arte pedida.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [src]);
+
+  useEffect(() => {
+    // Arte nova carregou (ou fundo desligado): a anterior sai de cena.
+    if (!previous || (current && !loaded)) return;
+    const timer = window.setTimeout(() => setPrevious(undefined), 800);
+    return () => window.clearTimeout(timer);
+  }, [loaded, previous, current]);
+
+  if (!current && !previous) return null;
+  const layer = (layerSrc: string, visible: boolean, onLoad?: () => void) => (
+    <div
+      key={layerSrc}
+      className={cn(
+        "absolute top-0 right-0 h-[68%] w-[78%] transition-opacity duration-700 ease-out",
+        visible ? "opacity-100" : "opacity-0",
+      )}
+      style={{
+        maskImage:
+          "linear-gradient(to right, transparent 0%, black 38%), linear-gradient(to top, transparent 0%, black 45%)",
+        maskComposite: "intersect",
+        WebkitMaskImage:
+          "linear-gradient(to right, transparent 0%, black 38%), linear-gradient(to top, transparent 0%, black 45%)",
+        WebkitMaskComposite: "source-in",
+      }}
+    >
+      <Image
+        src={layerSrc}
+        alt=""
+        priority
+        onLoad={onLoad}
+        ref={(el) => {
+          if (onLoad && el?.complete && el.naturalWidth > 0) onLoad();
+        }}
+        className={cn(
+          "size-full object-cover object-[center_top] transition-transform duration-1000 ease-out motion-safe:scale-[1.02]",
+          visible && "motion-safe:scale-100",
+        )}
+      />
+    </div>
+  );
+  return (
+    <div className="absolute inset-0" aria-hidden="true">
+      {previous && previous !== current && layer(previous, Boolean(current && !loaded))}
+      {current && layer(current, loaded, () => setLoaded(true))}
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/70 to-transparent" />
+    </div>
+  );
+}
+
 function CoverCard({
   game,
   subtitle,
@@ -90,6 +221,7 @@ function CoverCard({
   onHover,
   large = false,
   hideTitle = false,
+  eager = false,
 }: {
   game: BpGame;
   subtitle?: string | undefined;
@@ -105,7 +237,12 @@ function CoverCard({
   onHover?: (() => void) | undefined;
   large?: boolean;
   hideTitle?: boolean;
+  /** Perto do foco: carrega já (o resto espera a vez, sem travar a tela). */
+  eager?: boolean;
 }) {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => setLoaded(false), [game.cover]);
+  const cropScale = game.cropTop ? 1 / (1 - game.cropTop) : 1;
   return (
     <button
       type="button"
@@ -114,26 +251,42 @@ function CoverCard({
       data-fav-key={favKey}
       onClick={onSelect}
       onMouseEnter={onHover}
-      className="group w-full text-left outline-none"
+      className={cn("group w-full scroll-my-28 text-left outline-none", focused && "relative z-10")}
     >
       <span
         className={cn(
-          "relative block overflow-hidden rounded-xl bg-white/5 ring-white transition duration-150 group-focus:ring-2",
-          focused && "ring-2",
-          large ? "aspect-[3/4]" : "aspect-[3/4]",
+          "relative block aspect-[3/4] overflow-hidden bg-[#101014] ring-white transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus:ring-2",
+          large ? "rounded-2xl" : "rounded-xl",
+          focused ? "scale-[1.035] shadow-2xl shadow-black/70 ring-2" : "scale-100 shadow-none",
         )}
       >
+        {/* Placeholder elegante por baixo: a capa entra com fade por
+            cima dele, sem piscar nem pular o layout (proporção fixa). */}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "bp-skeleton absolute inset-0 transition-opacity duration-500",
+            loaded ? "opacity-0" : "opacity-100",
+          )}
+        />
         <Image
           src={game.cover}
           alt=""
-          className="absolute inset-0 size-full object-cover"
-          style={
-            game.cropTop
-              ? {
-                  transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)`,
-                }
-              : undefined
-          }
+          priority={eager}
+          onLoad={() => setLoaded(true)}
+          ref={(el) => {
+            if (el?.complete && el.naturalWidth > 0) setLoaded(true);
+          }}
+          className={cn(
+            "absolute inset-0 size-full object-cover transition-opacity duration-500 ease-out",
+            loaded ? "opacity-100" : "opacity-0",
+          )}
+          style={{
+            transform: `scale(${cropScale * (loaded ? 1 : 1.04)}) translateY(${
+              game.cropTop ? -game.cropTop * 50 : 0
+            }%)`,
+            transition: "opacity 500ms ease-out, transform 700ms cubic-bezier(0.22,1,0.36,1)",
+          }}
         />
         {favorite && (
           <span className="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-black/60">
@@ -143,8 +296,13 @@ function CoverCard({
       </span>
       {!hideTitle && (
         <>
-          <span className="mt-2 block truncate text-sm font-bold text-white">{game.title}</span>
-          {subtitle && <span className="block truncate text-xs text-white/50">{subtitle}</span>}
+          {/* Altura fixa: título/subtítulo nunca empurram a grade. */}
+          <span className="mt-2 block h-5 truncate text-sm leading-5 font-bold text-white">
+            {game.title}
+          </span>
+          <span className="block h-4 truncate text-xs leading-4 text-white/50">
+            {subtitle ?? "\u00a0"}
+          </span>
         </>
       )}
     </button>
@@ -152,6 +310,7 @@ function CoverCard({
 }
 
 export function BigPicture() {
+  const identity = useProfileIdentity();
   const navigate = useNavigate();
   const pads = useGamepads({});
   const download = useDownload();
@@ -192,9 +351,7 @@ export function BigPicture() {
     setInstalled(loadInstalledGames());
     setCatalogFavorites(loadCatalogFavorites());
     const update = () =>
-      setClock(
-        new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
-      );
+      setClock(new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
     update();
     const timer = window.setInterval(update, 15_000);
     // Tela cheia de verdade quando o navegador permite (clique no menu
@@ -276,8 +433,8 @@ export function BigPicture() {
 
   const favoriteFocused = useCallback(() => {
     const el = focusables()[focusIndex];
-    const favId = el?.dataset['favId'];
-    const favKey = el?.dataset['favKey'];
+    const favId = el?.dataset["favId"];
+    const favKey = el?.dataset["favKey"];
     if (favId) toggleInstalledFavorite(favId);
     else if (favKey) toggleCatalogFavorite(favKey);
   }, [focusables, focusIndex, toggleInstalledFavorite, toggleCatalogFavorite]);
@@ -314,18 +471,14 @@ export function BigPicture() {
       const loaded = await Promise.allSettled(
         entries.map(async ([name, def]) => {
           const games = await def.load();
-          return games.map(
-            (g): BpGame => ({
-              title: g.title,
-              cover: g.cover,
-              console: def.title,
-              badge: g.badge,
-              cropTop: g.cropTop,
-              installedId: installed.find(
-                (i) => i.title === g.title && i.console === def.title,
-              )?.id,
-            }),
-          );
+          return games.map((g): BpGame => ({
+            title: g.title,
+            cover: g.cover,
+            console: def.title,
+            badge: g.badge,
+            cropTop: g.cropTop,
+            installedId: installed.find((i) => i.title === g.title && i.console === def.title)?.id,
+          }));
         }),
       );
       const all = loaded.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
@@ -519,6 +672,108 @@ export function BigPicture() {
     ? installed.filter((g) => g.console === catalogTitle).length
     : 0;
 
+  const installedBpList = useMemo(() => installed.map(installedAsBp), [installed]);
+  const catalogGames = useMemo<BpGame[]>(
+    () =>
+      catalog && catalogTitle
+        ? catalog.map((g) => ({
+            title: g.title,
+            cover: g.cover,
+            console: catalogTitle,
+            badge: g.badge,
+            cropTop: g.cropTop,
+            installedId: installed.find((i) => i.title === g.title && i.console === catalogTitle)
+              ?.id,
+          }))
+        : [],
+    [catalog, catalogTitle, installed],
+  );
+  // Lista da tela atual: é dela que saem as capas pra pré-carregar.
+  const activeGames: BpGame[] = results
+    ? results
+    : selectedConsole
+      ? catalogGames
+      : section === "biblioteca" || section === "inicio"
+        ? installedBpList
+        : [];
+
+  // Instalados: capa + arte larga de todos (são poucos) já na entrada,
+  // pra fileira e fundo do Início nascerem prontos.
+  useEffect(() => {
+    installed.slice(0, 24).forEach((game, index) => {
+      preloadBpImage(game.cover, index < 4);
+      preloadBpImage(homeArtFor(game), index < 2);
+    });
+  }, [installed]);
+
+  // Foco e vizinhos sempre pré-carregados (capas da grade e, no Início,
+  // a arte larga dos próximos jogos).
+  useEffect(() => {
+    if (detail) {
+      preloadBpImage(detail.cover, true);
+      if (detailInstalled) preloadBpImage(homeArtFor(detailInstalled), true);
+      return;
+    }
+    if (menuOpen || searchOpen) return;
+    preloadBpImages(
+      preloadWindowUrls(
+        activeGames.map((g) => g.cover),
+        focusIndex,
+        24,
+      ),
+      9,
+    );
+    if (section === "inicio" && !selectedConsole && !results) {
+      installed
+        .slice(Math.max(0, focusIndex - 1), focusIndex + 4)
+        .forEach((game) => preloadBpImage(homeArtFor(game), true));
+    }
+    // activeGames é derivado das deps abaixo; incluí-lo recriaria o efeito
+    // a cada render sem mudar as URLs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    focusIndex,
+    section,
+    selectedConsole,
+    results,
+    catalogGames,
+    installed,
+    detail,
+    menuOpen,
+    searchOpen,
+  ]);
+
+  // Catálogo/resultados novos: aquece o começo da grade em segundo plano.
+  useEffect(() => {
+    if (catalogGames.length > 0) {
+      preloadBpImagesIdle(catalogGames.slice(0, 40).map((g) => g.cover));
+    }
+  }, [catalogGames]);
+  useEffect(() => {
+    if (results && results.length > 0) {
+      preloadBpImagesIdle(results.slice(0, 40).map((g) => g.cover));
+    }
+  }, [results]);
+
+  // Logos dos consoles e capa do download aquecidos antes de abrir a aba.
+  useEffect(() => {
+    if (section === "consoles") {
+      preloadBpImagesIdle(
+        consoles.map((c) => consoleLogos[c.name]?.src).filter((src): src is string => Boolean(src)),
+      );
+    }
+    if (section === "downloads") preloadBpImage(DOWNLOAD_COVER, true);
+  }, [section]);
+
+  // Grade sem fim: perto do fim do que está na tela, monta a próxima
+  // leva sozinha (capas já pré-carregadas), sem botão no meio do caminho.
+  useEffect(() => {
+    if (overlayOpen || (!results && !selectedConsole)) return;
+    if (focusIndex >= visibleCount - 16 && visibleCount < activeGames.length) {
+      setVisibleCount((count) => Math.min(count + PAGE_SIZE, activeGames.length));
+    }
+  }, [focusIndex, visibleCount, results, selectedConsole, overlayOpen, activeGames.length]);
+
   const gameGrid = (games: BpGame[], subtitleFor: (g: BpGame) => string | undefined) => (
     <>
       <div className="grid grid-cols-4 gap-5 lg:grid-cols-6 xl:grid-cols-8">
@@ -536,6 +791,7 @@ export function BigPicture() {
               favId={game.installedId}
               favKey={game.installedId ? undefined : favKey}
               focused={!overlayOpen && index === focusIndex}
+              eager={Math.abs(index - focusIndex) <= 16}
               onHover={hoverTo(index)}
               onSelect={() => setDetail(game)}
             />
@@ -558,41 +814,26 @@ export function BigPicture() {
 
   return (
     <div ref={rootRef} className="fixed inset-0 overflow-hidden bg-black text-white">
-      {/* Fundo do Início/detalhe: arte larga do jogo focado, ancorada à
-          direita e no topo, sumindo pro preto à esquerda e embaixo. */}
-      {bgGame && (
-        <div className="absolute inset-0" aria-hidden="true">
-          <div
-            className="absolute top-0 right-0 h-[68%] w-[78%]"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent 0%, black 38%), linear-gradient(to top, transparent 0%, black 45%)",
-              maskComposite: "intersect",
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, black 38%), linear-gradient(to top, transparent 0%, black 45%)",
-              WebkitMaskComposite: "source-in",
-            }}
-          >
-            <Image
-              key={bgGame.id}
-              src={homeArtFor(bgGame)}
-              alt=""
-              className="size-full object-cover object-[center_top]"
-            />
-          </div>
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/70 to-transparent" />
-        </div>
-      )}
+      {/* Fundo do Início/detalhe com crossfade entre artes. */}
+      <Backdrop src={bgGame ? homeArtFor(bgGame) : undefined} />
 
       <div className="relative flex h-full flex-col">
         {/* Topo */}
         <header className="flex items-center gap-6 px-10 pt-6">
           <div className="flex items-center gap-2.5">
-            <Image src="/images/vyron-logo-v.webp" alt="Vyron" width={34} height={34} className="rounded-full" />
+            <Image
+              src="/images/vyron-logo-v.webp"
+              alt="Vyron"
+              width={34}
+              height={34}
+              className="rounded-full"
+            />
             <span className="text-[11px] font-bold tracking-widest text-white/50">BETA</span>
           </div>
           <nav aria-label="Seções" className="mx-auto flex items-center gap-7">
-            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white/60">LB</span>
+            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white/60">
+              LB
+            </span>
             {BP_SECTIONS.map((item) => (
               <button
                 key={item}
@@ -610,7 +851,9 @@ export function BigPicture() {
                 {BP_SECTION_LABELS[item]}
               </button>
             ))}
-            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white/60">RB</span>
+            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white/60">
+              RB
+            </span>
           </nav>
           <div className="flex items-center gap-4">
             <button
@@ -620,7 +863,9 @@ export function BigPicture() {
               className="flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white"
             >
               Buscar
-              <span className="flex size-5 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-black">Y</span>
+              <span className="flex size-5 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-black">
+                Y
+              </span>
             </button>
             <span className="text-[15px] font-bold tabular-nums">{clock}</span>
             <button
@@ -628,9 +873,9 @@ export function BigPicture() {
               tabIndex={-1}
               onClick={() => handleAction("menu")}
               aria-label="Menu"
-              className="flex size-9 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold"
+              className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-[#2a3f8f] text-sm font-bold"
             >
-              {currentUser.initial}
+              <IdentityAvatar identity={identity} className="size-full" />
             </button>
           </div>
         </header>
@@ -649,8 +894,8 @@ export function BigPicture() {
             <>
               <h1 className="text-4xl font-extrabold tracking-tight">Resultados</h1>
               <p className="mt-1.5 text-sm text-white/50">
-                {results.length} {results.length === 1 ? "jogo encontrado" : "jogos encontrados"} para “{query.trim()}”
-                {resultsConsole ? ` no ${resultsConsole}` : ""}
+                {results.length} {results.length === 1 ? "jogo encontrado" : "jogos encontrados"}{" "}
+                para “{query.trim()}”{resultsConsole ? ` no ${resultsConsole}` : ""}
               </p>
               <div className="mt-7">
                 {results.length > 0 ? (
@@ -664,9 +909,10 @@ export function BigPicture() {
             <>
               <div className="flex h-16 items-center">
                 {consoleLogos[selectedConsole] ? (
-                  <Image
+                  <FadeImage
                     src={consoleLogos[selectedConsole].src}
                     alt={catalogTitle ?? selectedConsole}
+                    priority
                     className="max-h-16 max-w-56 object-contain"
                   />
                 ) : (
@@ -679,20 +925,26 @@ export function BigPicture() {
                   : `${(catalog?.length ?? 0).toLocaleString("pt-BR")} jogos · ${installedInConsole} no seu PC`}
               </p>
               <div className="mt-7">
-                {catalog &&
-                  gameGrid(
-                    catalog.map((g) => ({
-                      title: g.title,
-                      cover: g.cover,
-                      console: catalogTitle ?? selectedConsole,
-                      badge: g.badge,
-                      cropTop: g.cropTop,
-                      installedId: installed.find(
-                        (i) => i.title === g.title && i.console === catalogTitle,
-                      )?.id,
-                    })),
-                    (g) => (g.installedId ? "Instalado" : undefined),
-                  )}
+                {catalogLoading && !catalog ? (
+                  // Esqueleto na mesma grade: nada pula quando as capas chegam.
+                  <div
+                    className="grid grid-cols-4 gap-5 lg:grid-cols-6 xl:grid-cols-8"
+                    aria-hidden="true"
+                  >
+                    {Array.from({ length: 24 }).map((_, index) => (
+                      <div key={index}>
+                        <div className="bp-skeleton relative aspect-[3/4] overflow-hidden rounded-xl" />
+                        <div className="mt-2 h-5">
+                          <div className="h-3.5 w-3/4 rounded bg-white/10" />
+                        </div>
+                        <div className="h-4" />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  catalog &&
+                  gameGrid(catalogGames, (g) => (g.installedId ? "Instalado" : undefined))
+                )}
               </div>
             </>
           ) : section === "inicio" ? (
@@ -702,7 +954,7 @@ export function BigPicture() {
                 <>
                   <div className="mt-3 overflow-visible">
                     <div
-                      className="flex gap-3 transition-transform duration-300 ease-out"
+                      className="flex gap-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                       style={{
                         transform: `translateX(${homeRowOffset(Math.min(focusIndex, installed.length - 1), 176, 12)}px)`,
                       }}
@@ -716,6 +968,7 @@ export function BigPicture() {
                             favorite={game.favorite}
                             favId={game.id}
                             focused={!overlayOpen && index === focusIndex}
+                            eager
                             onSelect={() => setDetail(installedAsBp(game))}
                             large
                             hideTitle
@@ -725,7 +978,7 @@ export function BigPicture() {
                     </div>
                   </div>
                   {focusedInstalled && (
-                    <div className="mt-5">
+                    <div key={focusedInstalled.id} className="bp-title-in mt-5">
                       <p className="text-[22px] leading-tight font-extrabold">
                         {focusedInstalled.title}
                       </p>
@@ -759,7 +1012,8 @@ export function BigPicture() {
             <>
               <h1 className="text-4xl font-extrabold tracking-tight">Biblioteca</h1>
               <p className="mt-1.5 text-sm text-white/50">
-                {installed.length} {installed.length === 1 ? "jogo instalado" : "jogos instalados"} neste PC
+                {installed.length} {installed.length === 1 ? "jogo instalado" : "jogos instalados"}{" "}
+                neste PC
               </p>
               <div className="mt-7 grid grid-cols-4 gap-5 lg:grid-cols-6 xl:grid-cols-8">
                 {installed.map((game, index) => (
@@ -770,6 +1024,7 @@ export function BigPicture() {
                     favorite={game.favorite}
                     favId={game.id}
                     focused={!overlayOpen && index === focusIndex}
+                    eager
                     onHover={hoverTo(index)}
                     onSelect={() => setDetail(installedAsBp(game))}
                   />
@@ -794,16 +1049,19 @@ export function BigPicture() {
                       onMouseEnter={hoverTo(index)}
                       onClick={() => openConsole(console_.name)}
                       aria-label={consoleLibraries[console_.name]?.title ?? console_.name}
-                      className="group flex aspect-[4/3] items-center justify-center rounded-2xl p-5 outline-none transition focus:bg-white/[0.06] focus:ring-2 focus:ring-white"
+                      className="group flex aspect-[4/3] items-center justify-center rounded-2xl p-5 outline-none transition duration-300 focus:scale-[1.03] focus:bg-white/[0.06] focus:ring-2 focus:ring-white"
                     >
                       {consoleLogos[console_.name]?.src ? (
-                        <Image
+                        <FadeImage
                           src={consoleLogos[console_.name]?.src ?? ""}
                           alt=""
                           className="max-h-full max-w-full object-contain"
                         />
                       ) : (
-                        <span className="text-center text-lg font-extrabold" style={{ color: console_.color }}>
+                        <span
+                          className="text-center text-lg font-extrabold"
+                          style={{ color: console_.color }}
+                        >
                           {consoleLibraries[console_.name]?.title ?? console_.name}
                         </span>
                       )}
@@ -815,7 +1073,12 @@ export function BigPicture() {
             <div className="flex h-full flex-col items-center justify-center text-center">
               {download.active || download.completed ? (
                 <>
-                  <Image src={DOWNLOAD_COVER} alt="" className="w-36 rounded-xl" />
+                  <FadeImage
+                    src={DOWNLOAD_COVER}
+                    alt=""
+                    priority
+                    className="aspect-[3/4] w-36 rounded-xl object-cover"
+                  />
                   <h1 className="mt-6 text-3xl font-extrabold tracking-tight">
                     {download.completed ? "Download concluído" : "Baixando agora"}
                   </h1>
@@ -824,7 +1087,10 @@ export function BigPicture() {
                     {download.paused && !download.completed ? " · Pausado" : ""}
                   </p>
                   <div className="mt-5 h-1.5 w-96 max-w-full overflow-hidden rounded-full bg-white/15">
-                    <div className="h-full rounded-full bg-violet-400 transition-[width]" style={{ width: `${downloadPct}%` }} />
+                    <div
+                      className="h-full rounded-full bg-violet-400 transition-[width]"
+                      style={{ width: `${downloadPct}%` }}
+                    />
                   </div>
                   {!download.completed && (
                     <button
@@ -881,17 +1147,15 @@ export function BigPicture() {
               <>
                 <Prompt button="A" label="Selecionar" />
                 {!detail &&
-                  (section === "inicio" || section === "biblioteca" || selectedConsole || results) && (
-                    <Prompt button="X" label="Favoritar" />
-                  )}
+                  (section === "inicio" ||
+                    section === "biblioteca" ||
+                    selectedConsole ||
+                    results) && <Prompt button="X" label="Favoritar" />}
                 <Prompt button="Y" label="Buscar" />
                 {(detail || section !== "inicio" || selectedConsole || results) && (
                   <Prompt button="B" label="Voltar" />
                 )}
-                <Prompt
-                  button="≡"
-                  label="Menu"
-                />
+                <Prompt button="≡" label="Menu" />
               </>
             )}
           </div>
@@ -901,7 +1165,7 @@ export function BigPicture() {
       {/* Busca com teclado na tela */}
       {searchOpen && (
         <div data-bp-overlay="true" className="absolute inset-0 z-20 bg-black/70 backdrop-blur-sm">
-          <div className="absolute top-24 left-10 w-[560px] max-w-[calc(100vw-5rem)] rounded-2xl bg-[#141419] p-6">
+          <div className="rise-in absolute top-24 left-10 w-[560px] max-w-[calc(100vw-5rem)] rounded-2xl bg-[#141419] p-6">
             <h2 className="text-xl font-extrabold">
               {selectedConsole ? `Buscar no ${catalogTitle}` : "Buscar em todos os jogos"}
             </h2>
@@ -934,9 +1198,33 @@ export function BigPicture() {
                 </div>
               ))}
               <div className="grid grid-cols-10 gap-1.5">
-                <button type="button" data-bp onMouseEnter={hoverTo(40)} onClick={() => setQuery((q) => `${q} `)} className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black">Espaço</button>
-                <button type="button" data-bp onMouseEnter={hoverTo(41)} onClick={() => setQuery((q) => q.slice(0, -1))} className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black">Apagar</button>
-                <button type="button" data-bp onMouseEnter={hoverTo(42)} onClick={() => setQuery("")} className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black">Limpar</button>
+                <button
+                  type="button"
+                  data-bp
+                  onMouseEnter={hoverTo(40)}
+                  onClick={() => setQuery((q) => `${q} `)}
+                  className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black"
+                >
+                  Espaço
+                </button>
+                <button
+                  type="button"
+                  data-bp
+                  onMouseEnter={hoverTo(41)}
+                  onClick={() => setQuery((q) => q.slice(0, -1))}
+                  className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black"
+                >
+                  Apagar
+                </button>
+                <button
+                  type="button"
+                  data-bp
+                  onMouseEnter={hoverTo(42)}
+                  onClick={() => setQuery("")}
+                  className="col-span-2 flex h-12 items-center justify-center rounded-md bg-white/[0.08] text-sm font-bold outline-none focus:bg-white focus:text-black"
+                >
+                  Limpar
+                </button>
                 <button
                   type="button"
                   data-bp
@@ -964,15 +1252,21 @@ export function BigPicture() {
       {/* Detalhe do jogo */}
       {detail && (
         <div data-bp-overlay="true" className="absolute inset-0 z-20 flex items-center pt-24 pb-20">
-          <div className="mx-auto flex w-[min(1180px,calc(100vw-5rem))] items-center gap-16">
-            <Image
+          <div className="bp-detail-in mx-auto flex w-[min(1180px,calc(100vw-5rem))] items-center gap-16">
+            <FadeImage
               src={detail.cover}
               alt=""
-              className="aspect-[2/3] max-h-[54vh] w-[clamp(200px,16vw,320px)] shrink-0 rounded-[10px] object-cover shadow-2xl"
+              priority
+              className="aspect-[2/3] max-h-[54vh] w-[clamp(200px,16vw,320px)] shrink-0 rounded-[10px] bg-[#101014] object-cover shadow-2xl"
             />
             <div className="min-w-0">
               {detailLogo ? (
-                <Image src={detailLogo.src} alt={detail.console} className="h-9 object-contain" />
+                <FadeImage
+                  src={detailLogo.src}
+                  alt={detail.console}
+                  priority
+                  className="h-9 object-contain"
+                />
               ) : (
                 <p className="text-sm font-bold tracking-wide text-white/50 uppercase">
                   {detail.console}
@@ -1016,7 +1310,9 @@ export function BigPicture() {
                   type="button"
                   data-bp
                   data-fav-id={detail.installedId}
-                  data-fav-key={detail.installedId ? undefined : `${detail.console}|${detail.title}`}
+                  data-fav-key={
+                    detail.installedId ? undefined : `${detail.console}|${detail.title}`
+                  }
                   onMouseEnter={hoverTo(1)}
                   onClick={favoriteFocused}
                   className="h-[54px] rounded-md bg-[#26262b]/90 px-9 text-base font-bold outline-none focus:bg-white focus:text-black"
@@ -1032,22 +1328,26 @@ export function BigPicture() {
       {/* Menu lateral */}
       {menuOpen && (
         <div data-bp-overlay="true" className="absolute inset-0 z-20 bg-black/60 backdrop-blur-sm">
-          <aside className="absolute top-0 right-0 flex h-full w-[380px] max-w-[90vw] flex-col bg-[#121217] px-7 py-8">
+          <aside className="invite-slide-in absolute top-0 right-0 flex h-full w-[380px] max-w-[90vw] flex-col bg-[#121217] px-7 py-8">
             <div className="flex items-center gap-3.5">
-              <span className="flex size-12 items-center justify-center rounded-full bg-[#2a3f8f] text-base font-bold">
-                {currentUser.initial}
-              </span>
+              <IdentityAvatar
+                identity={identity}
+                className="size-12 bg-[#2a3f8f] text-base font-bold"
+              />
               <div>
                 <p className="text-[15px] font-bold">
-                  {currentUser.name}
-                  <span className="font-medium text-white/50">#{currentUser.tag}</span>
+                  {identity.name}
+                  <span className="font-medium text-white/50">#{identity.tag}</span>
                 </p>
                 <p className="text-[13px] text-white/50">
                   {clock} · {padConnected ? "Controle conectado" : "Sem controle"}
                 </p>
               </div>
             </div>
-            <nav className="mt-8 flex flex-col gap-1 border-t border-white/10 pt-5" aria-label="Menu do Big Picture">
+            <nav
+              className="mt-8 flex flex-col gap-1 border-t border-white/10 pt-5"
+              aria-label="Menu do Big Picture"
+            >
               {[
                 { label: "Continuar", action: () => setMenuOpen(false) },
                 {

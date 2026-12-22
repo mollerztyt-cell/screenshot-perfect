@@ -39,7 +39,8 @@ export function spatialNext(rects: BpRect[], current: number, direction: BpDirec
     const primary =
       direction === "left" ? -dx : direction === "right" ? dx : direction === "up" ? -dy : dy;
     if (primary <= 8) return;
-    const perpendicular = direction === "left" || direction === "right" ? Math.abs(dy) : Math.abs(dx);
+    const perpendicular =
+      direction === "left" || direction === "right" ? Math.abs(dy) : Math.abs(dx);
     const score = primary + perpendicular * 2;
     if (score < bestScore) {
       bestScore = score;
@@ -58,11 +59,7 @@ export const BP_KEYBOARD_ROWS: string[][] = [
 ];
 
 export function normalizeSearch(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .trim();
+  return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 }
 
 export type BpSearchGame = { title: string; cover: string; console: string };
@@ -157,4 +154,28 @@ export function axisDirection(x: number, y: number): BpDirection | null {
   if (Math.abs(x) < threshold && Math.abs(y) < threshold) return null;
   if (Math.abs(x) >= Math.abs(y)) return x > 0 ? "right" : "left";
   return y > 0 ? "down" : "up";
+}
+
+/**
+ * Ordem de pré-carregamento das capas: a focada primeiro, depois os
+ * vizinhos alternando direita/esquerda (pra onde o foco anda), sem
+ * repetir URL. É o que faz a grade parecer instantânea estilo console.
+ */
+export function preloadWindowUrls(urls: string[], focusIndex: number, radius = 24): string[] {
+  if (urls.length === 0) return [];
+  const focus = Math.min(Math.max(0, focusIndex), urls.length - 1);
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+  const push = (index: number) => {
+    const url = urls[index];
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    ordered.push(url);
+  };
+  push(focus);
+  for (let step = 1; step <= radius; step += 1) {
+    push(focus + step);
+    push(focus - step);
+  }
+  return ordered;
 }
