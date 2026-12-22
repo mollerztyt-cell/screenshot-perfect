@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Camera, Pencil, Plus, Trophy, Gamepad2, Users, Search, ArrowLeft } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { currentUser, newArrivals, consoles } from "@/lib/data";
+import { notifyProfileChanged, PROFILE_STORAGE_KEY } from "@/lib/profile";
 
 export const Route = createFileRoute("/perfil")({ component: ProfilePage });
 type Profile = { name: string; bio: string; country: string; avatar: string; cover: string; favorites: string[]; console: string; privacy?: Record<string, boolean> };
@@ -16,8 +17,8 @@ function ProfilePage() {
   const patchDraft = (patch: Partial<Profile>) => setDraft(p=>({...p,...patch}));
   const draftUpload = (file: File | undefined, key: "avatar" | "cover") => { if (!file || !file.type.startsWith("image/") || file.size > 2_000_000) return; const reader = new FileReader(); reader.onload = () => patchDraft({[key]:String(reader.result)}); reader.readAsDataURL(file); };
   const [choosing, setChoosing] = useState(false);
-  useEffect(() => { try { const saved = localStorage.getItem("vyron-profile"); if (saved) setProfile({ ...initial, ...JSON.parse(saved) }); } catch {} setReady(true); }, []);
-  useEffect(() => { if (ready) { try { localStorage.setItem("vyron-profile", JSON.stringify(profile)); } catch {} } }, [profile, ready]);
+  useEffect(() => { try { const saved = localStorage.getItem(PROFILE_STORAGE_KEY); if (saved) setProfile({ ...initial, ...JSON.parse(saved) }); } catch {} setReady(true); }, []);
+  useEffect(() => { if (ready) { try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile)); notifyProfileChanged(); } catch {} } }, [profile, ready]);
   const update = (patch: Partial<Profile>) => setProfile(p => ({ ...p, ...patch }));
   const upload = (file: File | undefined, key: "avatar" | "cover") => { if (!file || !file.type.startsWith("image/") || file.size > 2_000_000) return; const reader = new FileReader(); reader.onload = () => update({ [key]: String(reader.result) }); reader.readAsDataURL(file); };
   const panel = "rounded-2xl border border-white/10 bg-card/80 p-5";

@@ -17,6 +17,8 @@ import { currentUser, rooms } from "@/lib/data";
 import { exampleResidentEvil4, loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import { readVoiceConfig, RoomVoiceClient, type VoiceStatus } from "@/lib/voice-signaling";
 import { useComfort } from "@/lib/comfort";
+import { IdentityAvatar } from "@/components/arena/identity-avatar";
+import { useProfileIdentity } from "@/lib/profile";
 
 type LocalRoom = (typeof rooms)[number] & { name?: string };
 
@@ -42,6 +44,7 @@ type ActiveRoom = {
 };
 
 function MultiplayerPage() {
+  const identity = useProfileIdentity();
   const { comfort } = Route.useSearch();
   // Liberado com a compra (simulada por ora) ou ?comfort=1 pra testar.
   const hasComfort = comfort === 1 || useComfort();
@@ -83,7 +86,7 @@ function MultiplayerPage() {
     setCodeError(false);
     setActiveRoom({
       id: `codigo-${code}`,
-      name: `Sala de ${currentUser.name}`,
+      name: `Sala de ${identity.name}`,
       game: exampleResidentEvil4(),
       code,
       settings: { access: "code", players: 4, image: "4K", fps: 60, locked: false, fullscreen: false },
@@ -279,14 +282,12 @@ function MultiplayerPage() {
 
         <div className="flex flex-col items-center">
           <div className="relative">
-            <div className="flex size-[120px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]">
-              {currentUser.initial}
-            </div>
+            <IdentityAvatar identity={identity} className="size-[120px] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]" />
             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
           </div>
           <p className="mt-5 text-base font-bold">
-            {currentUser.name}
-            <span className="font-medium text-muted-foreground">#{currentUser.tag}</span>
+            {identity.name}
+            <span className="font-medium text-muted-foreground">#{identity.tag}</span>
           </p>
           <p className="mt-2 text-sm text-muted-foreground">Você</p>
         </div>
@@ -353,7 +354,7 @@ function MultiplayerPage() {
             setInvite(null);
             setActiveRoom({
               id: `convite-${invite}`,
-              name: `Sala de ${currentUser.name}`,
+              name: `Sala de ${identity.name}`,
               game: exampleResidentEvil4(),
               code: "PKKHPB",
               settings: { access: "code", players: 4, image: "4K", fps: 60, locked: false, fullscreen: false },
@@ -388,9 +389,7 @@ function MultiplayerPage() {
             <div className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_120%_at_50%_0%,_rgb(139_61_255/0.45)_0%,_rgb(60_20_120/0.25)_55%,_transparent_100%)] bg-[#150f24] px-6 py-8">
               <div className="flex items-center justify-center gap-4">
                 <div className="relative">
-                  <div className="flex size-[72px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-3xl font-black text-white ring-[3px] ring-p1 ring-offset-[3px] ring-offset-[#150f24] shadow-[0_0_28px_-4px_var(--color-p1)]">
-                    {currentUser.initial}
-                  </div>
+                  <IdentityAvatar identity={identity} className="size-[72px] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-3xl font-black text-white ring-[3px] ring-p1 ring-offset-[3px] ring-offset-[#150f24] shadow-[0_0_28px_-4px_var(--color-p1)]" />
                   <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">
                     P1
                   </span>
@@ -475,7 +474,8 @@ function CreateRoomModal({
   onClose: () => void;
   onCreate: (room: LocalRoom, active: ActiveRoom) => void;
 }) {
-  const defaultName = `Sala de ${currentUser.name}`;
+  const identity = useProfileIdentity();
+  const defaultName = `Sala de ${identity.name}`;
   const [name, setName] = useState("");
   const [query, setQuery] = useState("");
   const [games, setGames] = useState<InstalledGame[]>([]);
@@ -507,8 +507,8 @@ function CreateRoomModal({
       {
         id,
         name: roomName,
-        host: currentUser.name,
-        tag: currentUser.tag,
+        host: identity.name,
+        tag: identity.tag,
         game: selected.title,
         cover: selected.cover,
         players: 1,
@@ -873,6 +873,7 @@ function RoomScreen({
   onUpdate: (room: ActiveRoom) => void;
   onTutorial: () => void;
 }) {
+  const identity = useProfileIdentity();
   const [micOn, setMicOn] = useState(false);
   const [panel, setPanel] = useState<"mic" | "settings" | null>(null);
   const [swapOpen, setSwapOpen] = useState(false);
@@ -908,7 +909,7 @@ function RoomScreen({
       config,
       room: room.code,
       peerId: `${currentUser.name}#${currentUser.tag}-${Math.random().toString(36).slice(2, 8)}`,
-      name: `${currentUser.name}#${currentUser.tag}`,
+      name: `${identity.name}#${identity.tag}`,
       onStatus: (status, peerCount, detail) => {
         setVoiceStatus(status);
         setVoicePeers(peerCount);
@@ -1141,7 +1142,7 @@ function RoomScreen({
   const [draft, setDraft] = useState("");
   const settings = room.settings;
   const isGuest = room.role === "guest";
-  const host = room.host ?? { name: currentUser.name, tag: currentUser.tag };
+  const host = room.host ?? { name: identity.name, tag: identity.tag };
 
   const patch = (partial: Partial<RoomSettings>) =>
     onUpdate({ ...room, settings: { ...settings, ...partial } });
@@ -1253,8 +1254,8 @@ function RoomScreen({
               {speaking && (
                 <span className="absolute inset-0 animate-pulse rounded-full ring-4 ring-emerald-300/40" aria-hidden="true" />
               )}
-              <div className={`relative flex size-[116px] items-center justify-center rounded-full text-5xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background transition-shadow duration-150 ${speaking ? "ring-emerald-300 shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_0_52px_-2px_rgb(52_211_153/0.95)]" : room.role === "guest" ? "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]" : "ring-p1 shadow-[0_0_28px_-4px_var(--color-p1)]"} ${room.role === "guest" ? "bg-gradient-to-br from-violet-500 to-indigo-900" : "bg-gradient-to-br from-[#2b4a9a] to-[#141b3d]"}`}>
-                {room.role === "guest" ? "V" : currentUser.initial}
+              <div className={`relative flex size-[116px] items-center justify-center overflow-hidden rounded-full text-5xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background transition-shadow duration-150 ${speaking ? "ring-emerald-300 shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_0_52px_-2px_rgb(52_211_153/0.95)]" : room.role === "guest" ? "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]" : "ring-p1 shadow-[0_0_28px_-4px_var(--color-p1)]"} ${room.role === "guest" ? "bg-gradient-to-br from-violet-500 to-indigo-900" : "bg-gradient-to-br from-[#2b4a9a] to-[#141b3d]"}`}>
+                <IdentityAvatar identity={identity} className="size-full" />
               </div>
               <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold ${room.role === "guest" ? "bg-violet-400 text-black" : "bg-p1 text-background"}`}>{room.role === "guest" ? "P2" : "P1"}</span>
               <span className={`absolute bottom-1 right-0 z-10 flex size-8 items-center justify-center rounded-full ring-2 ring-background transition-all duration-150 ${speaking ? "scale-125 bg-emerald-300 text-black shadow-[0_0_22px_rgb(52_211_153/0.95)]" : micOn ? "bg-emerald-400 text-black" : "bg-[#1c1c22] text-white/70"}`}>
@@ -1266,8 +1267,8 @@ function RoomScreen({
             ) : (
               <>
                 <p className="mt-5 text-base font-bold text-white">
-                  {currentUser.name}
-                  <span className="font-medium text-white/45">#{currentUser.tag}</span>
+                  {identity.name}
+                  <span className="font-medium text-white/45">#{identity.tag}</span>
                 </p>
                 <p className="mt-1.5 text-sm font-semibold text-white/50">Você</p>
               </>
@@ -1478,11 +1479,11 @@ function RoomScreen({
           ) : (
             messages.map((message) => (
               <div key={message.id} className="flex items-start gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-xs font-black text-white">{currentUser.initial}</span>
+                <IdentityAvatar identity={identity} className="size-8 bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-xs font-black text-white" />
                 <div className="min-w-0">
                   <p className="text-[13px] font-extrabold text-white">
-                    {currentUser.name}
-                    <span className="font-medium text-white/40">#{currentUser.tag}</span>
+                    {identity.name}
+                    <span className="font-medium text-white/40">#{identity.tag}</span>
                   </p>
                   <p className="break-words text-sm font-medium leading-snug text-white/75">{message.text}</p>
                 </div>
@@ -1616,6 +1617,7 @@ function SwapGameModal({
 }
 
 function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
+  const identity = useProfileIdentity();
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
   const [invited, setInvited] = useState<string[]>([]);
@@ -1630,7 +1632,7 @@ function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
 
   // Amigos de exemplo: donos das salas abertas (sem o próprio usuário).
   const friends = rooms
-    .filter((r) => r.host !== currentUser.name)
+    .filter((r) => r.host !== identity.name && r.host !== currentUser.name)
     .map((r) => ({ name: r.host, tag: r.tag }))
     .filter((f, i, list) => list.findIndex((x) => x.name === f.name && x.tag === f.tag) === i);
 
@@ -1748,6 +1750,7 @@ function InviteModal({ code, onClose }: { code: string; onClose: () => void }) {
 const INVITE_TTL_MS = 30_000;
 
 function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline: () => void }) {
+  const identity = useProfileIdentity();
   const game = exampleResidentEvil4();
   const [remaining, setRemaining] = useState(INVITE_TTL_MS);
   const [paused, setPaused] = useState(false);
@@ -1796,7 +1799,7 @@ function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline:
   return (
     <div
       role="alertdialog"
-      aria-label={`Convite de ${currentUser.name} para ${"Sala de " + currentUser.name}`}
+      aria-label={`Convite de ${identity.name} para ${"Sala de " + identity.name}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className="invite-slide-in fixed right-6 bottom-6 z-[60] w-[min(380px,calc(100vw-3rem))] overflow-hidden rounded-[22px] border border-white/[0.12] bg-[#0e0e12]/95 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur"
@@ -1804,13 +1807,13 @@ function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline:
       <div className="p-5 pb-4">
         <div className="flex items-start gap-3.5">
           <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-lg font-black text-white ring-2 ring-p1">
-            {currentUser.initial}
+            <IdentityAvatar identity={identity} className="size-full" />
             <span className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0e0e12]" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-black uppercase tracking-[0.14em] text-violet-300">Convite pra sala</p>
             <p className="mt-1 text-[16px] font-extrabold leading-snug tracking-[-0.015em] text-white">
-              {currentUser.name} te convidou pra Sala de {currentUser.name}
+              {identity.name} te convidou pra Sala de {identity.name}
             </p>
           </div>
           <button
