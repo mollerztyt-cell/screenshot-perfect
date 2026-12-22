@@ -69,10 +69,17 @@ export type ConsoleShelf<T> = {
  * recentemente. "PlayStation 2" e "PS2" caem na mesma prateleira.
  * Dentro dela, os jogos ficam na ordem em que já estavam.
  */
-export function groupGamesByConsole<T extends { console: string; lastPlayedAt?: string }>(
-  games: T[],
-): ConsoleShelf<T>[] {
+export function groupGamesByConsole<
+  T extends { console: string; lastPlayedAt?: string; installedAt?: string },
+>(games: T[]): ConsoleShelf<T>[] {
   const shelves = new Map<string, ConsoleShelf<T>>();
+  // Recência comparada como data, não como texto: ISO com fuso
+  // ("...T10:00-03:00") ordena errado em comparação de string, e um
+  // jogo recém-instalado (sem lastPlayedAt) conta pela instalação.
+  const recency = (iso: string) => {
+    const time = Date.parse(iso);
+    return Number.isFinite(time) ? time : -Infinity;
+  };
   for (const game of games) {
     const label = shortConsoleName(game.console);
     const key = label.toLowerCase();
@@ -83,14 +90,19 @@ export function groupGamesByConsole<T extends { console: string; lastPlayedAt?: 
       lastPlayedAt: "",
     };
     shelf.games.push(game);
-    if ((game.lastPlayedAt ?? "") > shelf.lastPlayedAt) {
-      shelf.lastPlayedAt = game.lastPlayedAt ?? "";
+    const gameRecency = game.lastPlayedAt ?? game.installedAt ?? "";
+    if (recency(gameRecency) > recency(shelf.lastPlayedAt)) {
+      shelf.lastPlayedAt = gameRecency;
     }
     shelves.set(key, shelf);
   }
-  return [...shelves.values()].sort(
-    (a, b) => b.lastPlayedAt.localeCompare(a.lastPlayedAt) || a.label.localeCompare(b.label),
-  );
+  return [...shelves.values()].sort((a, b) => {
+    const byRecency = recency(b.lastPlayedAt) - recency(a.lastPlayedAt);
+    // Sem data nos dois lados a diferença é NaN: cai pro nome.
+    return byRecency !== 0 && !Number.isNaN(byRecency)
+      ? byRecency
+      : a.label.localeCompare(b.label);
+  });
 }
 
 /**

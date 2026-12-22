@@ -53,14 +53,22 @@ export function readVoiceConfig(env: EnvLike = import.meta.env as EnvLike): Voic
   if (rawIce) {
     try {
       const parsed: unknown = JSON.parse(rawIce);
-      if (Array.isArray(parsed) && parsed.every((s) => s && typeof s === "object" && "urls" in s)) {
+      const validUrls = (urls: unknown): boolean =>
+        (typeof urls === "string" && urls.trim().length > 0) ||
+        (Array.isArray(urls) && urls.length > 0 && urls.every((u) => typeof u === "string" && u.trim()));
+      if (
+        Array.isArray(parsed) &&
+        parsed.length > 0 &&
+        parsed.every((s) => s && typeof s === "object" && validUrls((s as { urls?: unknown }).urls))
+      ) {
         iceServers = parsed as RTCIceServer[];
       }
     } catch {
       // JSON inválido: mantém o STUN padrão em vez de quebrar a sala.
     }
   } else if (env.VITE_VYRON_STUN_URLS?.trim()) {
-    iceServers = [{ urls: env.VITE_VYRON_STUN_URLS.split(",").map((u) => u.trim()).filter(Boolean) }];
+    const urls = env.VITE_VYRON_STUN_URLS.split(",").map((u) => u.trim()).filter(Boolean);
+    if (urls.length > 0) iceServers = [{ urls }];
   }
 
   return { signalingUrl, token: env.VITE_VYRON_SIGNALING_TOKEN?.trim() || null, iceServers };
@@ -87,11 +95,21 @@ export function parseServerMessage(raw: unknown): ServerMessage | null {
   }
   if (!parsed || typeof parsed !== "object") return null;
   const msg = parsed as Record<string, unknown>;
+  const validPeer = (peer: unknown): boolean =>
+    !!peer &&
+    typeof peer === "object" &&
+    typeof (peer as { peerId?: unknown }).peerId === "string" &&
+    typeof (peer as { name?: unknown }).name === "string";
   switch (msg.type) {
     case "joined":
-      return Array.isArray(msg.peers) ? (msg as ServerMessage) : null;
+      return typeof msg.room === "string" &&
+        typeof msg.selfId === "string" &&
+        Array.isArray(msg.peers) &&
+        msg.peers.every(validPeer)
+        ? (msg as ServerMessage)
+        : null;
     case "peer-joined":
-      return msg.peer && typeof msg.peer === "object" ? (msg as ServerMessage) : null;
+      return validPeer(msg.peer) ? (msg as ServerMessage) : null;
     case "peer-left":
       return typeof msg.peerId === "string" ? (msg as ServerMessage) : null;
     case "signal": {
@@ -100,11 +118,21 @@ export function parseServerMessage(raw: unknown): ServerMessage | null {
       if ((data.kind === "offer" || data.kind === "answer") && typeof data.sdp === "string") {
         return msg as ServerMessage;
       }
-      if (data.kind === "ice") return msg as ServerMessage;
+      if (
+        data.kind === "ice" &&
+        (data.candidate === null ||
+          (!!data.candidate &&
+            typeof data.candidate === "object" &&
+            typeof (data.candidate as { candidate?: unknown }).candidate === "string"))
+      ) {
+        return msg as ServerMessage;
+      }
       return null;
     }
     case "error":
-      return typeof msg.message === "string" ? (msg as ServerMessage) : null;
+      return typeof msg.code === "string" && typeof msg.message === "string"
+        ? (msg as ServerMessage)
+        : null;
     default:
       return null;
   }
@@ -165,6 +193,7 @@ export class RoomVoiceClient {
   private localStream: MediaStream | null = null;
   private closed = false;
   private reconnects = 0;
+  private joinedAt: number | null = null;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   status: VoiceStatus = "closed";
 
@@ -185,7 +214,15 @@ export class RoomVoiceClient {
     this.setStatus("connecting");
     const create =
       this.options.createWebSocket ?? ((url: string) => new WebSocket(url) as unknown as WebSocketLike);
-    const socket = create(this.options.config.signalingUrl);
+    let socket: WebSocketLike;
+    try {
+      socket = create(this.options.config.signalingUrl);
+    } catch {
+      // Construtor lançou (URL recusada pelo navegador etc.): erro na tela,
+      // não exceção subindo pro efeito da sala e derrubando a página.
+      this.setStatus("error", "Não consegui conectar no servidor de voz.");
+      return;
+    }
     this.socket = socket;
     socket.onopen = () => {
       this.send({
@@ -197,16 +234,28 @@ export class RoomVoiceClient {
       });
     };
     socket.onmessage = (event) => {
+      if (this.closed) return;
       const msg = parseServerMessage(event.data);
-      if (msg) void this.handleMessage(msg);
+      if (msg) {
+        void this.handleMessage(msg).catch(() => {
+          if (!this.closed) this.setStatus("error", "Não consegui conectar no servidor de voz.");
+        });
+      }
     };
     socket.onerror = () => {
       // O onclose vem logo depois e cuida da reconexão/status.
     };
     socket.onclose = () => {
       if (this.socket === socket) this.socket = null;
+      socket.onmessage = null;
+      socket.onopen = null;
       this.dropAllPeers();
       if (this.closed) return;
+      // Só zera a contagem se a conexão ficou estável um tempo: servidor
+      // que aceita, entra e cai em seguida não pode reconectar pra sempre
+      // (o reset no "joined" sozinho permitia esse loop infinito).
+      if (this.joinedAt !== null && Date.now() - this.joinedAt > 30_000) this.reconnects = 0;
+      this.joinedAt = null;
       const max = this.options.maxReconnects ?? 5;
       if (this.reconnects < max) {
         const delay = Math.min(1000 * 2 ** this.reconnects, 15_000);
@@ -233,8 +282,15 @@ export class RoomVoiceClient {
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
     this.reconnectTimer = null;
     this.dropAllPeers();
-    this.socket?.close();
-    this.socket = null;
+    if (this.socket) {
+      // Sem handlers, mensagem atrasada não recria par depois de fechar.
+      this.socket.onmessage = null;
+      this.socket.onopen = null;
+      this.socket.onclose = null;
+      this.socket.onerror = null;
+      this.socket.close();
+      this.socket = null;
+    }
     this.setStatus("closed");
   }
 
@@ -254,9 +310,10 @@ export class RoomVoiceClient {
   }
 
   private async handleMessage(msg: ServerMessage): Promise<void> {
+    if (this.closed) return;
     switch (msg.type) {
       case "joined": {
-        this.reconnects = 0;
+        this.joinedAt = Date.now();
         this.setStatus("connected");
         // Quem entra oferece pra quem já estava na sala.
         for (const peer of msg.peers) {
@@ -275,8 +332,9 @@ export class RoomVoiceClient {
         }
         break;
       case "peer-left":
-        this.dropPeer(msg.peerId);
-        this.setStatus(this.status === "error" ? "error" : "connected");
+        this.dropPeer(msg.peerId, false);
+        // Não ressuscita "connected" se já estava reconectando/com erro.
+        if (this.status === "connected") this.setStatus("connected");
         break;
       case "signal":
         await this.handleSignal(msg.from, msg.data);
@@ -320,7 +378,7 @@ export class RoomVoiceClient {
     try {
       const offer = await entry.pc.createOffer();
       await entry.pc.setLocalDescription(offer);
-      if (entry.pc.localDescription?.sdp) {
+      if (this.peers.get(peerId) === entry && entry.pc.localDescription?.sdp) {
         this.signal(peerId, { kind: "offer", sdp: entry.pc.localDescription.sdp });
       }
     } catch {
@@ -329,14 +387,16 @@ export class RoomVoiceClient {
   }
 
   private async handleSignal(from: string, data: SignalData): Promise<void> {
+    const isNew = !this.peers.has(from);
     const entry = this.ensurePeer(from);
+    if (isNew && this.status === "connected") this.setStatus("connected");
     try {
       if (data.kind === "offer") {
         await entry.pc.setRemoteDescription({ type: "offer", sdp: data.sdp });
         await this.flushIce(entry);
         const answer = await entry.pc.createAnswer();
         await entry.pc.setLocalDescription(answer);
-        if (entry.pc.localDescription?.sdp) {
+        if (this.peers.get(from) === entry && entry.pc.localDescription?.sdp) {
           this.signal(from, { kind: "answer", sdp: entry.pc.localDescription.sdp });
         }
       } else if (data.kind === "answer") {
@@ -361,7 +421,7 @@ export class RoomVoiceClient {
     }
   }
 
-  private dropPeer(peerId: string): void {
+  private dropPeer(peerId: string, notify = true): void {
     const entry = this.peers.get(peerId);
     if (!entry) return;
     this.peers.delete(peerId);
@@ -370,9 +430,12 @@ export class RoomVoiceClient {
     entry.pc.onconnectionstatechange = null;
     entry.pc.close();
     this.options.onRemoteStream?.(peerId, null);
+    // Par que cai sozinho (connectionstate failed/closed) também atualiza
+    // a contagem na tela, sem esperar o próximo evento de status.
+    if (notify && !this.closed && this.status === "connected") this.setStatus("connected");
   }
 
   private dropAllPeers(): void {
-    for (const peerId of [...this.peers.keys()]) this.dropPeer(peerId);
+    for (const peerId of [...this.peers.keys()]) this.dropPeer(peerId, false);
   }
 }

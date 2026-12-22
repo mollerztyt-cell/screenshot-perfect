@@ -121,7 +121,8 @@ export const CONSOLE_ERAS = [
 export type ConsoleEraId = (typeof CONSOLE_ERAS)[number]["id"];
 
 export type ConsoleEra = {
-  id: ConsoleEraId;
+  /** "outros" só aparece se um console ficar fora da divisão por época. */
+  id: ConsoleEraId | "outros";
   label: string;
   shortcut: string;
   items: ConsoleLogo[];
@@ -136,17 +137,45 @@ export function eraVisibleItems<T>(items: T[], expanded: boolean): T[] {
   return items.slice(0, ERA_COLLAPSED_VISIBLE);
 }
 
-function normalize(value: string): string {
+/**
+ * Texto pronto pra busca: sem acento nem caixa, pontuação vira espaço
+ * ("NEO·GEO CD" → "neo geo cd", "Spider-Man" → "spider man") e o
+ * sobrescrito vira número ("ODYSSEY²" → "odyssey2").
+ */
+export function normalizeSearchText(value: string): string {
   return value
+    .replace(/²/g, "2")
+    .replace(/³/g, "3")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .toLowerCase();
+    .replace(/\s+/g, " ");
+}
+
+const normalize = normalizeSearchText;
+
+/**
+ * A busca casa com o texto, sem acento/caixa/pontuação e também sem
+ * os espaços: "switch2", "gameboy" e "spiderman" acham "SWITCH 2",
+ * "GAME BOY" e "Spider-Man".
+ */
+export function searchTextMatches(text: string, query: string): boolean {
+  const needle = normalize(query);
+  // Busca só de pontuação ("-") não casa com tudo: não casa com nada.
+  if (!needle) return query.trim() === "";
+  const haystack = normalize(text);
+  return (
+    haystack.includes(needle) ||
+    haystack.replace(/ /g, "").includes(needle.replace(/ /g, ""))
+  );
 }
 
 /** O console do coração casa pelo nome salvo no Perfil, sem caixa alta. */
 export function isHeartConsole(consoleName: string, heartConsole: string): boolean {
-  return heartConsole.trim() !== "" && normalize(consoleName) === normalize(heartConsole);
+  const compact = (value: string) => normalize(value).replace(/ /g, "");
+  return heartConsole.trim() !== "" && compact(consoleName) === compact(heartConsole);
 }
 
 /**
@@ -159,28 +188,39 @@ export function consoleMatchesSearch(
   fullName: string | undefined,
   query: string,
 ): boolean {
-  const needle = normalize(query);
-  if (!needle) return true;
   return (
-    normalize(consoleName).includes(needle) ||
-    (fullName !== undefined && normalize(fullName).includes(needle))
+    searchTextMatches(consoleName, query) ||
+    (fullName !== undefined && searchTextMatches(fullName, query))
   );
 }
 
 /**
  * Agrupa os consoles nas seções por época, na ordem definida acima.
- * Console fora da divisão (não deveria existir) fica de fora; seção
- * vazia some.
+ * Console fora da divisão (não deveria existir) não some da tela:
+ * cai numa seção "Outros consoles" no fim. Seção vazia some.
  */
 export function groupConsolesByEra(items: ConsoleLogo[]): ConsoleEra[] {
   const byName = new Map(items.map((c) => [c.name, c]));
-  return CONSOLE_ERAS.map((era) => ({
+  const grouped = new Set<string>();
+  const eras: ConsoleEra[] = CONSOLE_ERAS.map((era) => ({
     id: era.id,
     label: era.label,
     shortcut: era.shortcut,
     items: era.names.flatMap((name) => {
       const item = byName.get(name);
-      return item ? [item] : [];
+      if (!item) return [];
+      grouped.add(name);
+      return [item];
     }),
   })).filter((era) => era.items.length > 0);
+  const ungrouped = [...byName.values()].filter((c) => !grouped.has(c.name));
+  if (ungrouped.length > 0) {
+    eras.push({
+      id: "outros",
+      label: "Outros consoles",
+      shortcut: "Outros",
+      items: ungrouped,
+    });
+  }
+  return eras;
 }

@@ -72,7 +72,11 @@ function emit() {
 }
 
 function tick() {
-  if (!state.active || state.paused) return;
+  if (!state.active) {
+    stopTimer();
+    return;
+  }
+  if (state.paused) return;
   const last = state.history[state.history.length - 1] ?? 44;
   // Passeio aleatório com retorno à média: variação fina a cada segundo.
   const next = Math.max(
@@ -92,6 +96,11 @@ function tick() {
   emit();
 }
 
+function stopTimer() {
+  if (timer !== null && typeof window !== "undefined") window.clearInterval(timer);
+  timer = null;
+}
+
 function subscribe(fn: () => void) {
   listeners.add(fn);
   if (timer === null && typeof window !== "undefined") {
@@ -99,6 +108,8 @@ function subscribe(fn: () => void) {
   }
   return () => {
     listeners.delete(fn);
+    // Sem ninguém ouvindo, o relógio para (e volta no próximo subscribe).
+    if (listeners.size === 0) stopTimer();
   };
 }
 
@@ -136,11 +147,15 @@ export function useDownloadActive(): boolean {
 }
 
 export function toggleDownloadPaused() {
+  // Concluído/cancelado não pausa: o estado ficava "pausado" sem download.
+  if (!state.active) return;
   state = { ...state, paused: !state.paused };
   emit();
 }
 
 export function cancelDownload() {
+  if (!state.active) return;
   state = { ...state, active: false, paused: false };
   emit();
+  stopTimer();
 }

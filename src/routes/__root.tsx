@@ -23,7 +23,7 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold">404</h1>
         <h2 className="mt-4 text-xl font-semibold">Página não encontrada</h2>
@@ -32,7 +32,7 @@ function NotFoundComponent() {
         </p>
         <Link
           to="/"
-          className="mt-6 inline-flex rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
+          className="mt-6 inline-flex rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Voltar ao início
         </Link>
@@ -42,14 +42,15 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
   const router = useRouter();
   useEffect(() => {
+    // No render, o console.error disparava de novo a cada re-render.
+    console.error(error);
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold">Esta página não carregou</h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -61,7 +62,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             router.invalidate();
             reset();
           }}
-          className="mt-6 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
+          className="mt-6 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Tentar novamente
         </button>
@@ -136,7 +137,10 @@ function GlobalControllerNotice() {
       ), { position: "bottom-right", duration: 3500, id: "vyron-pad-" + pad.index });
     },
   });
-  return <style>{`@keyframes vyron-pad-slide-in { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } } .vyron-pad-slide { animation: vyron-pad-slide-in 420ms cubic-bezier(.2,.8,.2,1) both; } @media (prefers-reduced-motion: reduce) { .vyron-pad-slide { animation: none; } }`}</style>;
+  // Animação do toast mora em styles.css (.vyron-pad-slide): o hook
+  // re-renderiza a cada mudança de botão/eixo, e o <style> inline era
+  // recriado junto mesmo sem nada visual mudar aqui.
+  return null;
 }
 
 function RootComponent() {
@@ -167,16 +171,26 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      {!bigPicture && (
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-primary-foreground focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+        >
+          Pular para o conteúdo
+        </a>
+      )}
       <Starfield />
       {pathname !== "/controle" && !bigPicture && <GlobalControllerNotice />}
       <div className="relative z-10 flex h-dvh overflow-hidden">
         {!standaloneComfort && !bigPicture && <AppSidebar />}
         <main
+          id="conteudo"
+          tabIndex={-1}
           data-scroll-restoration-id="vyron-main"
           className={
             bigPicture
-              ? "relative min-w-0 flex-1 overflow-hidden"
-              : "relative min-w-0 flex-1 overflow-y-auto overscroll-y-contain"
+              ? "relative min-w-0 flex-1 overflow-hidden focus:outline-none"
+              : "relative min-w-0 flex-1 overflow-y-auto overscroll-y-contain focus:outline-none"
           }
         >
           <div key={pathname} className="page-in min-h-full">

@@ -114,7 +114,7 @@ function IndiquePage() {
           </div>
           <ToastButton
             message="Candidatura de criador em breve"
-            description="O programa de criadores abre junto com as contas Vyron. Seu código de amigo já vale."
+            description="O programa de criadores abre junto com as contas Vyron — seu código definitivo vem com a conta."
             className="flex items-center gap-2 rounded-xl bg-violet-600 px-7 py-3.5 font-bold text-destructive-foreground shadow-lg shadow-violet-600/30 transition hover:brightness-110"
           >
             Quero ser criador
