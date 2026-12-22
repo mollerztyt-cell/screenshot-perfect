@@ -680,8 +680,6 @@ export type GraphicsLevel = "baixo" | "medio" | "alto" | "ultra";
  * inspecionados no Arena em 2026-12-21. Azahar corresponde ao Citra do Arena.
  * Itens fora da tabela mantêm o valor-base de `settings` (que é o Baixo);
  * itens fixos (sem dropdown no Personalizado) nunca mudam de nível.
- * Eden/Ryujinx/Sudachi: anisotrópico e filtro de escala só foram confirmados
- * no Alto, então Médio mantém o valor-base e Ultra repete o Alto.
  */
 export const graphicsPresetValues: Record<
   string,
@@ -859,10 +857,15 @@ export const graphicsPresetValues: Record<
     baixo: {
       Resolução: "1× · 720p",
       "Anti-aliasing": "Desligado",
-      "Filtro anisotrópico": "Padrão",
+      "Filtro anisotrópico": "4×",
       "Filtro de escala": "Bilinear",
     },
-    medio: { Resolução: "1,25× · 900p", "Anti-aliasing": "FXAA" },
+    medio: {
+      Resolução: "1,25× · 900p",
+      "Anti-aliasing": "FXAA",
+      "Filtro anisotrópico": "8×",
+      "Filtro de escala": "Nítido",
+    },
     alto: {
       Resolução: "1,5× · 1080p",
       "Anti-aliasing": "SMAA",
@@ -880,10 +883,15 @@ export const graphicsPresetValues: Record<
     baixo: {
       Resolução: "1× · 720p",
       "Anti-aliasing": "Desligado",
-      "Filtro anisotrópico": "Automático",
+      "Filtro anisotrópico": "4×",
       "Filtro de escala": "Bilinear",
     },
-    medio: { Resolução: "1× · 720p", "Anti-aliasing": "SMAA baixo" },
+    medio: {
+      Resolução: "1× · 720p",
+      "Anti-aliasing": "SMAA baixo",
+      "Filtro anisotrópico": "16×",
+      "Filtro de escala": "Área",
+    },
     alto: {
       Resolução: "2× · 1440p",
       "Anti-aliasing": "SMAA baixo",
@@ -901,9 +909,13 @@ export const graphicsPresetValues: Record<
     baixo: {
       Resolução: "1× · 720p",
       "Anti-aliasing": "Desligado",
-      "Filtro anisotrópico": "Padrão",
+      "Filtro anisotrópico": "4×",
     },
-    medio: { Resolução: "1,5× · 1080p" },
+    medio: {
+      Resolução: "1,5× · 1080p",
+      "Anti-aliasing": "FXAA",
+      "Filtro anisotrópico": "8×",
+    },
     alto: {
       Resolução: "1,5× · 1080p",
       "Anti-aliasing": "SMAA",

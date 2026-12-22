@@ -220,6 +220,13 @@ describe("opções do Personalizado de Gráficos (inspecionadas no Arena)", () =
       "1,5× · 1080p",
       "2× · 1440p",
     ]);
+    // Anisotrópico/escala do Eden, Ryujinx e Sudachi inspecionados nível a nível.
+    expect(seq("eden", "Filtro anisotrópico")).toEqual(["4×", "8×", "16×", "16×"]);
+    expect(seq("eden", "Filtro de escala")).toEqual(["Bilinear", "Nítido", "Nítido", "Nítido"]);
+    expect(seq("ryujinx", "Filtro anisotrópico")).toEqual(["4×", "16×", "16×", "16×"]);
+    expect(seq("ryujinx", "Filtro de escala")).toEqual(["Bilinear", "Área", "Área", "Área"]);
+    expect(seq("sudachi", "Anti-aliasing")).toEqual(["Desligado", "FXAA", "SMAA", "SMAA"]);
+    expect(seq("sudachi", "Filtro anisotrópico")).toEqual(["4×", "8×", "16×", "16×"]);
     expect(seq("xemu", "Resolução interna")).toEqual([
       "1× · 480p",
       "2× · 960p",
