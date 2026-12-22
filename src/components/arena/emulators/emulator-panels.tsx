@@ -415,25 +415,29 @@ export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
           many ? "grid grid-cols-3 gap-x-4 gap-y-2" : "flex flex-wrap gap-x-10 gap-y-4",
         )}
       >
-        {visible.map((c) => (
-          <li
-            key={c.id}
-            className={cn("flex items-center", many ? "h-20 justify-center" : "h-20 px-4")}
-          >
-            {hasAsset(`/images/emulators/console-${c.id}.png`) ? (
-              <Image
-                src={`/images/emulators/console-${c.id}.png`}
-                alt={c.name}
-                title={c.name}
-                width={c.width}
-                height={c.height}
-                className="h-auto max-h-full w-auto max-w-full mix-blend-lighten"
-              />
-            ) : (
-              <span className="text-center text-sm font-semibold tracking-tight">{c.name}</span>
-            )}
-          </li>
-        ))}
+        {visible.map((c) => {
+          const manifestPath = `/images/emulators/console-${c.id}.png`;
+          const logoSrc = hasAsset(manifestPath) ? manifestPath : c.src;
+          return (
+            <li
+              key={c.id}
+              className={cn("flex items-center", many ? "h-20 justify-center" : "h-20 px-4")}
+            >
+              {logoSrc ? (
+                <Image
+                  src={logoSrc}
+                  alt={c.name}
+                  title={c.name}
+                  width={c.width}
+                  height={c.height}
+                  className="h-auto max-h-full w-auto max-w-full object-contain mix-blend-lighten"
+                />
+              ) : (
+                <span className="text-center text-sm font-semibold tracking-tight">{c.name}</span>
+              )}
+            </li>
+          );
+        })}
       </ul>
       {emulator.consoles.length > 12 ? (
         <button

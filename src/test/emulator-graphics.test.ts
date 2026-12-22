@@ -319,6 +319,35 @@ describe("opções do Personalizado de Gráficos (inspecionadas no Arena)", () =
     expect(validatedEmulatorChoice(byId("pcsx2"), "TV de tubo")).toBe("");
   });
 
+  it("RetroArch abre 69 consoles, todos com logo (nenhum só com nome)", () => {
+    const retroarch = byId("retroarch");
+    expect(retroarch.totalConsoles).toBe(69);
+    expect(retroarch.consoles).toHaveLength(69);
+    expect(new Set(retroarch.consoles.map((c) => c.id)).size).toBe(69);
+    expect(new Set(retroarch.consoles.map((c) => c.name)).size).toBe(69);
+    // Os 12 primeiros usam o logo do manifest; o restante, o logo local.
+    for (const c of retroarch.consoles.slice(12)) {
+      expect(c.src, c.name).toMatch(/^\/images\/console-logos\/.+\.(png|svg)$/);
+    }
+    expect(retroarch.consoles.slice(12, 27).map((c) => c.name)).toEqual([
+      "Mega-CD",
+      "32X",
+      "SG-1000",
+      "MAME",
+      "FinalBurn Neo",
+      "CPS I",
+      "CPS II",
+      "CPS III",
+      "Neo Geo",
+      "Neo Geo CD",
+      "NeoGeo Pocket",
+      "NeoGeo Pocket Color",
+      "Atomiswave",
+      "Light Gun",
+      "Atari 2600",
+    ]);
+  });
+
   it("emuladores fora da tabela mantêm Ligado/Desligado e o resto fixo", () => {
     const mesen = byId("mesen");
     expect(customGraphicsOptions(mesen, setting(mesen, "Pixel inteiro"))).toEqual([
