@@ -17,7 +17,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Pokémon HeartGold, SoulSilver", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_DS/master/Named_Boxarts/Pokemon%20-%20HeartGold%20SoulSilver%20%28USA%29.png", false],
 ["Pokémon Diamond, Pearl", "https://img.qoo-img.com/note/2HMoLUKwQnCJ1PgCVbI27l3wRzshZgSa.jpg", false],
 ["Pokémon Black, White", "https://chitoroshop.com/cdn/shop/files/jeuxvideos_24_76f22d57-dbd4-474e-ae6c-624a0e22924c.png?v=1772445425&width=1946", false],
-["Pokémon Platinum", "https://images.launchbox-app.com/0107b995-ebce-4048-bc1b-5ce8660e7783.jpg", false],
+["Pokémon Platinum", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_DS/master/Named_Boxarts/Pokemon%20-%20Platinum%20Version%20%28USA%29.png", false],
 ["Pokémon Black 2, White 2", "https://cdn.shopify.com/s/files/1/0871/9754/8836/files/2025-06-23_143724.png?v=1750657165", false],
 ["Pokémon Mystery Dungeon: Blue Rescue Team", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_DS/master/Named_Boxarts/Pokemon%20Mystery%20Dungeon%20-%20Blue%20Rescue%20Team%20%28USA%29%20%28Demo%29%20%28Kiosk%29.png", false],
 ["Pokémon Mystery Dungeon: Explorers of Sky", "https://images.igdb.com/igdb/image/upload/t_1080p_2x/co7ovf.webp", false],

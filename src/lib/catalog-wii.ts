@@ -1,7 +1,7 @@
 // Catálogo Wii importado de RAWG (997 jogos).
 import { mkCatalog } from "./catalog-shared";
 const rows: [string, string, boolean?, number?][] = [
-["Super Mario Galaxy", "https://images.igdb.com/igdb/image/upload/t_cover_big/ar1gl2.jpg", false],
+["Super Mario Galaxy", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/Super%20Mario%20Galaxy%20%28USA%29.png", false],
 ["Super Mario Galaxy 2", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/Super%20Mario%20Galaxy%202%20%28USA%29%20%28En%2CFr%2CEs%29.png", false],
 ["New Super Mario Bros. Wii", "https://images.igdb.com/igdb/image/upload/t_cover_big/co21tj.jpg", false],
 ["Super Mario All-Stars", "https://images.igdb.com/igdb/image/upload/t_cover_big/co62ap.jpg", false],
@@ -43,7 +43,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["New Play Control! Pikmin", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/New%20Play%20Control%21%20Pikmin%20%28USA%29%20%28En%2CFr%2CEs%29.png", false],
 ["Wario Land: Shake It!", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/Wario%20Land_%20Shake%20It%21%20%28USA%29.png", false],
 ["Wario's Woods", "https://images.launchbox-app.com/933b420a-c736-4584-b0f8-a304ec1326f8.jpg", false],
-["Super Smash Bros. Brawl", "https://images.igdb.com/igdb/image/upload/t_cover_big/ar46xe.jpg", false],
+["Super Smash Bros. Brawl", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/Super%20Smash%20Bros.%20Brawl%20%28USA%29.png", false],
 ["Wii Sports", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/Wii%20Sports%20%28USA%29%20%28Rev%201%29.png", false],
 ["Wii Sports Resort", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/Wii%20Sports%20Resort%20%28USA%29%20%28En%2CFr%2CEs%29%20%28Rev%201%29.png", false],
 ["Wii Fit", "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/Wii%20Fit%20%28USA%29%20%28En%2CFr%2CEs%29%20%28Rev%201%29.png", false],
