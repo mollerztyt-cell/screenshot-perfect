@@ -2,7 +2,13 @@ export type SettingTone = "plain" | "accent" | "on" | "off";
 
 export type EmulatorSetting = { label: string; value: string; tone?: SettingTone };
 
-export type EmulatorChoice = { label: string; description: string; options: string[] };
+export type EmulatorChoice = {
+  label: string;
+  description: string;
+  options: string[];
+  /** Descrição exibida à esquerda para cada opção; sem entrada, usa `description`. */
+  descriptions?: Record<string, string>;
+};
 
 export type ConsoleLogo = { id: string; name: string; width: number; height: number };
 
@@ -197,6 +203,12 @@ export const emulators: Emulator[] = [
       label: "Filtro de TV",
       description: "Linhas e brilho de TV dos anos 90. O mais bonito.",
       options: ["TV de tubo", "Tubo curvo", "Linhas leves", "Sem filtro"],
+      descriptions: {
+        "TV de tubo": "Linhas e brilho de TV dos anos 90. O mais bonito.",
+        "Tubo curvo": "Tela curva com linhas suaves. Pesa pouco.",
+        "Linhas leves": "Só as linhas de varredura. Pra PC mais simples.",
+        "Sem filtro": "A imagem limpa, pixel por pixel.",
+      },
     },
     hasAdjustments: false,
   },
@@ -998,6 +1010,17 @@ export function customGraphicsFromLevel(
       validatedCustomValue(emulator, s, graphicsPresetValue(emulator, level, s), level),
     ]),
   );
+}
+
+/**
+ * Escolha extra do painel Gráficos (Filtro de TV do RetroArch, Renderizador
+ * do Ryujinx), independente do nível Baixo–Personalizado: valor salvo fora
+ * das opções cai pra primeira opção, que é o padrão (TV de tubo / Vulkan).
+ */
+export function validatedEmulatorChoice(emulator: Emulator, stored: unknown): string {
+  const options = emulator.choice?.options ?? [];
+  if (typeof stored === "string" && options.includes(stored)) return stored;
+  return options[0] ?? "";
 }
 
 export const INSTALLED_EMULATORS_STORAGE_KEY = "vyron.installedEmulators";

@@ -11,6 +11,7 @@ import {
   graphicsPresetValue,
   sanitizeCustomGraphics,
   validatedCustomValue,
+  validatedEmulatorChoice,
   type Emulator,
   type EmulatorSetting,
 } from "@/lib/emulators";
@@ -120,18 +121,24 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   const [preset, setPreset] = useState(graphicsPresets[0]?.id ?? "baixo");
   const [custom, setCustom] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
-  const [choice, setChoice] = useState(0);
+  // Escolha extra (Filtro de TV / Renderizador): padrão é a primeira opção.
+  const [choice, setChoice] = useState(() => validatedEmulatorChoice(emulator, undefined));
   const activePreset = graphicsPresets.find((p) => p.id === preset) ?? graphicsPresets[0]!;
   const isCustom = preset === "personalizado";
 
   // Recupera o nível salvo deste emulador (só no cliente, pra não divergir do SSR).
   useEffect(() => {
+    setChoice(validatedEmulatorChoice(emulator, undefined));
     try {
       const raw = window.localStorage.getItem(storageKey);
       if (!raw) return;
       const parsed: unknown = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return;
-      const stored = parsed as { preset?: unknown; custom?: unknown };
+      const stored = parsed as { preset?: unknown; custom?: unknown; choice?: unknown };
+      if (emulator.choice && stored.choice !== undefined) {
+        setChoice(validatedEmulatorChoice(emulator, stored.choice));
+        setSaved(true);
+      }
       if (
         typeof stored.preset === "string" &&
         graphicsPresets.some((p) => p.id === stored.preset)
@@ -156,12 +163,16 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   if (!emulator.settings) return null;
   const settings = emulator.settings;
 
-  const persist = (nextPreset: string, nextCustom: Record<string, string>) => {
+  const persist = (
+    nextPreset: string,
+    nextCustom: Record<string, string>,
+    nextChoice: string = choice,
+  ) => {
     setSaved(true);
     try {
       window.localStorage.setItem(
         storageKey,
-        JSON.stringify({ preset: nextPreset, custom: nextCustom }),
+        JSON.stringify({ preset: nextPreset, custom: nextCustom, choice: nextChoice }),
       );
     } catch {
       /* storage indisponível */
@@ -185,6 +196,13 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
     const nextCustom = { ...custom, [label]: value };
     setCustom(nextCustom);
     persist(preset, nextCustom);
+  };
+
+  // Filtro de TV / Renderizador não muda com o nível: só a própria escolha salva.
+  const changeChoice = (next: string) => {
+    if (next === choice) return;
+    setChoice(next);
+    persist(preset, custom, next);
   };
 
   return (
@@ -250,18 +268,18 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
       </dl>
       {emulator.choice ? (
         <div className="flex flex-col gap-3 border-t border-border pt-4 2xl:flex-row 2xl:items-center 2xl:justify-between 2xl:gap-6">
-          <div className="min-w-0">
+          <div className="min-w-0 2xl:w-44 2xl:shrink-0">
             <p className="text-sm font-semibold tracking-tight">{emulator.choice.label}</p>
             <p className="mt-1 text-[13px] leading-relaxed text-pretty text-muted-foreground">
-              {emulator.choice.description}
+              {emulator.choice.descriptions?.[choice] ?? emulator.choice.description}
             </p>
           </div>
           <Segmented
             label={emulator.choice.label}
-            options={emulator.choice.options.map((o, i) => ({ id: String(i), label: o }))}
-            value={String(choice)}
-            onChange={(id) => setChoice(Number(id))}
-            className="w-full 2xl:w-auto 2xl:shrink-0"
+            options={emulator.choice.options.map((o) => ({ id: o, label: o }))}
+            value={choice}
+            onChange={changeChoice}
+            className="w-full 2xl:min-w-0 2xl:flex-1"
           />
         </div>
       ) : null}

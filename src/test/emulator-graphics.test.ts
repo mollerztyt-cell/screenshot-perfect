@@ -8,6 +8,7 @@ import {
   graphicsPresetValues,
   sanitizeCustomGraphics,
   validatedCustomValue,
+  validatedEmulatorChoice,
   type Emulator,
 } from "@/lib/emulators";
 
@@ -282,6 +283,33 @@ describe("opções do Personalizado de Gráficos (inspecionadas no Arena)", () =
         "Patches de widescreen": "Desligado",
       }),
     ).toEqual({ "Filtro anisotrópico": "16×", "Patches de widescreen": "Desligado" });
+  });
+
+  it("Filtro de TV do RetroArch: opções, descrições e padrão TV de tubo", () => {
+    const retroarch = byId("retroarch");
+    expect(retroarch.choice?.label).toBe("Filtro de TV");
+    expect(retroarch.choice?.options).toEqual([
+      "TV de tubo",
+      "Tubo curvo",
+      "Linhas leves",
+      "Sem filtro",
+    ]);
+    expect(retroarch.choice?.descriptions).toEqual({
+      "TV de tubo": "Linhas e brilho de TV dos anos 90. O mais bonito.",
+      "Tubo curvo": "Tela curva com linhas suaves. Pesa pouco.",
+      "Linhas leves": "Só as linhas de varredura. Pra PC mais simples.",
+      "Sem filtro": "A imagem limpa, pixel por pixel.",
+    });
+    // Padrão sem nada salvo e valor salvo inválido caem em TV de tubo;
+    // escolha salva válida é respeitada (independente do nível de Gráficos).
+    expect(validatedEmulatorChoice(retroarch, undefined)).toBe("TV de tubo");
+    expect(validatedEmulatorChoice(retroarch, "Sem filtro")).toBe("Sem filtro");
+    expect(validatedEmulatorChoice(retroarch, "CRT")).toBe("TV de tubo");
+    expect(validatedEmulatorChoice(retroarch, 2)).toBe("TV de tubo");
+    // Renderizador do Ryujinx segue o mesmo padrão; sem choice, vazio.
+    expect(validatedEmulatorChoice(byId("ryujinx"), "OpenGL")).toBe("OpenGL");
+    expect(validatedEmulatorChoice(byId("ryujinx"), undefined)).toBe("Vulkan");
+    expect(validatedEmulatorChoice(byId("pcsx2"), "TV de tubo")).toBe("");
   });
 
   it("emuladores fora da tabela mantêm Ligado/Desligado e o resto fixo", () => {
