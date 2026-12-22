@@ -134,22 +134,25 @@ export function HeroCarousel() {
 
       <div
         key={slide.title}
-        className="rise-in absolute inset-y-0 left-0 z-10 flex w-full max-w-[36rem] flex-col justify-center gap-3 px-[clamp(28px,3.5vw,56px)] pt-8 pb-24 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]"
+        className="rise-in absolute inset-y-0 left-0 z-10 flex w-full max-w-[48rem] flex-col justify-center gap-3 pr-6 pl-[clamp(28px,3.5vw,56px)] pt-8 pb-24 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]"
       >
-        {/* Título no tamanho do modelo (teto de 48px, não 72px) e com a
-            quebra fixada por banner: bloco estreito à esquerda, sem
-            cobrir o assunto da arte. */}
+        {/* Dimensionado pra tela cheia (1920×1080, hero de ~1685px com a
+            sidebar): bloco de 48rem sem padding direito desperdiçado
+            deixa ~688px úteis, e a linha mais longa ("The Legend of
+            Zelda:") cabe inteira nos 56px do título — com o bloco antigo
+            de 36rem ela quebrava de novo dentro da linha fixada.
+            nowrap trava a quebra controlada em no máximo 2 linhas. */}
         <h1
           aria-label={slide.title}
-          className="text-[clamp(28px,min(2.6vw,4.8vh),48px)] leading-[1.04] font-bold tracking-[-0.03em]"
+          className="text-[clamp(26px,min(2.9vw,5.2vh),56px)] leading-[1.04] font-bold tracking-[-0.03em]"
         >
           {slide.titleLines.map((line) => (
-            <span key={line} aria-hidden="true" className="block">
+            <span key={line} aria-hidden="true" className="block whitespace-nowrap">
               {line}
             </span>
           ))}
         </h1>
-        <p className="line-clamp-2 max-w-md text-base font-semibold text-pretty">{slide.subtitle}</p>
+        <p className="line-clamp-2 max-w-lg text-base font-semibold text-pretty">{slide.subtitle}</p>
         {slide.cta ? (
           <Link
             to={slide.href}
