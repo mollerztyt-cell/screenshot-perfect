@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/conexoes")({
@@ -7,10 +7,20 @@ export const Route = createFileRoute("/conexoes")({
   // ?plataforma=steam|epic|xbox|ea|battle|ubisoft já abre naquela tela.
   validateSearch: (
     search: Record<string, unknown>,
-  ): { comfort?: 1; plataforma?: string } => ({
-    ...(search.comfort === 1 || search.comfort === "1" ? { comfort: 1 as const } : {}),
-    ...(typeof search.plataforma === "string" ? { plataforma: search.plataforma } : {}),
-  }),
+  ): { comfort?: 1; plataforma?: string } => {
+    // Só ids reais: sem o hasOwn, "constructor"/"__proto__"/"toString"
+    // passavam pelo lookup em `platforms` e abriam uma tela quebrada.
+    const plataforma =
+      typeof search["plataforma"] === "string"
+        ? search["plataforma"].trim().toLowerCase()
+        : undefined;
+    return {
+      ...(search["comfort"] === 1 || search["comfort"] === "1"
+        ? { comfort: 1 as const }
+        : {}),
+      ...(plataforma && Object.hasOwn(platforms, plataforma) ? { plataforma } : {}),
+    };
+  },
   head: () =>
     pageHead("Conexões", "Conecte Steam, Epic Games, Xbox e outras lojas à sua biblioteca Vyron."),
 });
@@ -64,16 +74,48 @@ function segment(x: number, y: number) {
 
 function ConexoesPage() {
   const { comfort, plataforma } = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
   // Liberado com a compra (simulada por ora) ou ?comfort=1 pra testar.
-  const hasComfort = comfort === 1 || useComfort();
-  const [selected, setSelected] = useState<string | null>(
-    plataforma && platforms[plataforma] ? plataforma : null,
-  );
+  // Hook sempre chamado: com `comfort === 1 || useComfort()` ele era
+  // pulado, e tirar o ?comfort=1 sem remontar quebrava a ordem dos hooks.
+  const comfortOwned = useComfort();
+  const hasComfort = comfort === 1 || comfortOwned;
+  const [selected, setSelected] = useState<string | null>(plataforma ?? null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const orbitRef = useRef<SVGSVGElement>(null);
   const active = nodes.find((node) => node.id === (hovered ?? focused));
   const targetColor = useRef<number[]>([...CORE_COLOR]);
+  const selectedPlatform =
+    selected && Object.hasOwn(platforms, selected) ? platforms[selected] : undefined;
+  const showPlatform = hasComfort && selectedPlatform !== undefined;
+
+  // A URL manda: voltar/avançar do navegador ou um link com outra
+  // ?plataforma= troca a tela aberta (antes só o valor inicial contava).
+  useEffect(() => {
+    setSelected(plataforma ?? null);
+  }, [plataforma]);
+
+  const openPlatform = (id: string) => {
+    if (!Object.hasOwn(platforms, id)) return;
+    // O nó desmonta ao abrir a plataforma e o mouseleave/blur pode não
+    // disparar; sem limpar, ele voltava destacado sem o mouse em cima.
+    setHovered(null);
+    setFocused(null);
+    setSelected(id);
+    // Grava na URL pra refresh/voltar do navegador baterem com a tela.
+    void navigate({ search: (prev) => ({ ...prev, plataforma: id }) });
+  };
+
+  const closePlatform = () => {
+    setHovered(null);
+    setFocused(null);
+    setSelected(null);
+    void navigate({
+      search: (prev) => (prev.comfort ? { comfort: prev.comfort } : {}),
+      replace: true,
+    });
+  };
 
   useEffect(() => {
     targetColor.current = active ? active.glow.split(" ").map(Number) : [...CORE_COLOR];
@@ -139,12 +181,13 @@ function ConexoesPage() {
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, []);
-  const selectedPlatform = selected ? platforms[selected] : undefined;
-  if (hasComfort && selectedPlatform) {
+    // showPlatform nas deps: abrir uma plataforma desmonta o SVG e voltar
+    // remonta outro; sem rodar de novo, a órbita voltava congelada.
+  }, [showPlatform]);
+  if (showPlatform) {
     // Sem padding: o brilho da tela da plataforma vai de ponta a ponta,
     // igual à referência (com padding ele virava um retângulo recortado).
-    return <PlatformScreen platform={selectedPlatform} onBack={() => setSelected(null)} />;
+    return <PlatformScreen platform={selectedPlatform} onBack={closePlatform} />;
   }
 
   return (
@@ -190,7 +233,7 @@ function ConexoesPage() {
               <g
                 key={i}
                 data-orbit-particle={i}
-                transform={`translate(${CX + 455 * Math.cos(i * Math.PI * 2 / 3)} ${CY + 302 * Math.sin(i * Math.PI * 2 / 3)})`}
+                transform={`translate(${CX + 455 * Math.cos(i * Math.PI)} ${CY + 302 * Math.sin(i * Math.PI)})`}
               >
                 <circle data-orbit-trail r={2.5} fill="#c7a0ff" opacity={0.35} />
                 <circle data-orbit-trail r={1.9} fill="#b98cff" opacity={0.23} />
@@ -271,7 +314,7 @@ function ConexoesPage() {
                   node={n}
                   active={active?.id === n.id}
                   hasComfort={hasComfort}
-                  onOpen={setSelected}
+                  onOpen={openPlatform}
                   onHover={(value) => setHovered((current) => value ? n.id : current === n.id ? null : current)}
                   onFocusChange={(value) => setFocused((current) => value ? n.id : current === n.id ? null : current)}
                 />

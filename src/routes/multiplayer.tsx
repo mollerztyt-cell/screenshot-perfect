@@ -20,6 +20,7 @@ import { useComfort } from "@/lib/comfort";
 import { ComfortBadge, IdentityAvatar } from "@/components/arena/identity-avatar";
 import { useProfileIdentity } from "@/lib/profile";
 import { useFriendsState, type FriendProfile } from "@/lib/friends";
+import { useModalFocus } from "@/lib/use-modal-focus";
 
 type LocalRoom = (typeof rooms)[number] & { name?: string };
 
@@ -44,11 +45,36 @@ type ActiveRoom = {
   host?: { name: string; tag: string };
 };
 
+/** Copia de verdade: clipboard moderno, com fallback; false se nada funcionou. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
 function MultiplayerPage() {
   const identity = useProfileIdentity();
   const { comfort } = Route.useSearch();
   // Liberado com a compra (simulada por ora) ou ?comfort=1 pra testar.
-  const hasComfort = comfort === 1 || useComfort();
+  // Hook sempre chamado (sem curto-circuito) pra ordem dos hooks não mudar
+  // quando o ?comfort entra/sai da URL.
+  const comfortOwned = useComfort();
+  const hasComfort = comfort === 1 || comfortOwned;
   const [comfortOpen, setComfortOpen] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
   const [roomList, setRoomList] = useState<LocalRoom[]>(rooms);
@@ -64,7 +90,13 @@ function MultiplayerPage() {
   };
 
   // Entrar numa sala da lista: você vira convidado (P2), o dono continua P1.
+  // Sala privada aparece na lista, mas só entra com o código (como diz o
+  // ajuste "Quem entra"): clicar nela leva o foco pro campo do código.
   const joinListedRoom = (room: LocalRoom) => {
+    if (room.private) {
+      document.getElementById("room-code")?.focus();
+      return;
+    }
     setActiveRoom({
       id: room.id,
       name: room.name ?? `Sala de ${room.host}`,
@@ -80,7 +112,8 @@ function MultiplayerPage() {
   // do mesmo jeito que o "Simular convite". Código curto só avisa.
   const joinByCode = () => {
     const code = joinCode.trim().toUpperCase();
-    if (code.length !== 6) {
+    // Código da sala são 6 letras (o gerador não usa dígitos).
+    if (!/^[A-Z]{6}$/.test(code)) {
       setCodeError(true);
       return;
     }
@@ -112,14 +145,6 @@ function MultiplayerPage() {
     }
   };
 
-  useEffect(() => {
-    if (!tutorialOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setTutorialOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [tutorialOpen]);
   const [refreshing, setRefreshing] = useState(false);
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -281,7 +306,7 @@ function MultiplayerPage() {
               id="room-code"
               value={joinCode}
               onChange={(e) => {
-                setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6));
+                setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 6));
                 setCodeError(false);
               }}
               placeholder="Código"
@@ -518,20 +543,20 @@ function CreateRoomModal({
   const [image, setImage] = useState("4K");
   const [fps, setFps] = useState(60);
 
+  const dialogRef = useModalFocus({ onClose });
+
   useEffect(() => {
     setGames(loadInstalledGames());
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, []);
 
   const visible = games.filter((g) => g.title.toLowerCase().includes(query.trim().toLowerCase()));
   const selected = games.find((g) => g.id === selectedId) ?? null;
+  const createdRef = useRef(false);
 
   const create = () => {
-    if (!selected) return;
+    // Clique duplo não pode criar duas salas na lista.
+    if (!selected || createdRef.current) return;
+    createdRef.current = true;
     const id = `sala-${currentUser.name}-${Date.now()}`;
     const roomName = name.trim() || defaultName;
     const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -560,7 +585,9 @@ function CreateRoomModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 outline-none"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -766,9 +793,12 @@ function TutorialModal({
   onClose: () => void;
   onRetry: () => void;
 }) {
+  const dialogRef = useModalFocus({ onClose });
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm outline-none"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -931,8 +961,42 @@ function RoomScreen({
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("unconfigured");
   const [voicePeers, setVoicePeers] = useState(0);
   const [voiceDetail, setVoiceDetail] = useState<string | null>(null);
+  // Saída de som escolhida, já resolvida pro deviceId real ("" = padrão).
+  // null = ainda não resolvida/sem suporte a setSinkId neste navegador.
+  const outputSinkIdRef = useRef<string | null>(null);
+
+  const applySink = (audio: HTMLAudioElement) => {
+    const sinkId = outputSinkIdRef.current;
+    if (sinkId === null) return;
+    const withSink = audio as HTMLAudioElement & { setSinkId?: (id: string) => Promise<void> };
+    if (withSink.setSinkId) void withSink.setSinkId(sinkId).catch(() => {});
+  };
+
+  // "Ouvir em" de verdade: casa o nome escolhido com o label do
+  // enumerateDevices e aplica setSinkId nos áudios remotos da sala.
+  const changeOutputDevice = async (name: string) => {
+    setOutputDevice(name);
+    if (name === OUTPUT_OPTIONS[0].name) {
+      outputSinkIdRef.current = "";
+    } else if (navigator.mediaDevices?.enumerateDevices) {
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const wanted = name.toLowerCase();
+        const match = devices.find(
+          (d) => d.kind === "audiooutput" && d.label.toLowerCase().includes(wanted),
+        );
+        // Sem label (permissão ainda não dada) mantém a saída atual; ao
+        // ligar o mic, changeOutputDevice é reaplicado com os labels abertos.
+        if (match) outputSinkIdRef.current = match.deviceId;
+      } catch {
+        // Mantém a saída atual.
+      }
+    }
+    for (const audio of remoteAudioRef.current.values()) applySink(audio);
+  };
 
   useEffect(() => {
+    const remoteAudios = remoteAudioRef.current;
     const config = readVoiceConfig();
     if (!config.signalingUrl) {
       setVoiceStatus("unconfigured");
@@ -949,20 +1013,21 @@ function RoomScreen({
         setVoiceDetail(detail ?? null);
       },
       onRemoteStream: (peerId, stream) => {
-        const existing = remoteAudioRef.current.get(peerId);
+        const existing = remoteAudios.get(peerId);
         if (!stream) {
           existing?.pause();
           existing?.remove();
-          remoteAudioRef.current.delete(peerId);
+          remoteAudios.delete(peerId);
           return;
         }
         const audio = existing ?? document.createElement("audio");
         audio.autoplay = true;
         audio.srcObject = stream;
+        applySink(audio);
         if (!existing) {
           audio.style.display = "none";
           document.body.appendChild(audio);
-          remoteAudioRef.current.set(peerId, audio);
+          remoteAudios.set(peerId, audio);
         }
         void audio.play().catch(() => {});
       },
@@ -973,13 +1038,15 @@ function RoomScreen({
     return () => {
       client.close();
       if (voiceRef.current === client) voiceRef.current = null;
-      for (const audio of remoteAudioRef.current.values()) {
+      for (const audio of remoteAudios.values()) {
         audio.pause();
         audio.remove();
       }
-      remoteAudioRef.current.clear();
+      remoteAudios.clear();
     };
-  }, [room.code]);
+    // identity entra nas deps: trocar nome/tag com a sala aberta reconecta
+    // a voz já com o nome novo, em vez de anunciar o antigo.
+  }, [room.code, identity.name, identity.tag]);
   const micAudioCtxRef = useRef<AudioContext | null>(null);
   const micSourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
   const micRafRef = useRef<number | null>(null);
@@ -1101,43 +1168,59 @@ function RoomScreen({
         }
       });
 
-      const AudioCtx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (AudioCtx) {
-        const ctx = new AudioCtx();
-        await ctx.resume().catch(() => {});
-        const source = ctx.createMediaStreamSource(stream);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 1024;
-        analyser.smoothingTimeConstant = 0.55;
-        source.connect(analyser);
-        micAudioCtxRef.current = ctx;
-        micSourceRef.current = source;
-        const samples = new Float32Array(analyser.fftSize);
-        let lastAboveAt = 0;
-        let lastLevelShown = 0;
-        const tick = () => {
-          if (generation !== micGenerationRef.current) return;
-          analyser.getFloatTimeDomainData(samples);
-          let sum = 0;
-          for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
-          const rms = Math.sqrt(sum / samples.length);
-          const now = performance.now();
-          if (rms > 0.02) lastAboveAt = now;
-          const isSpeaking = rms > 0.012 && now - lastAboveAt < 280;
-          if (isSpeaking !== speakingRef.current) {
-            speakingRef.current = isSpeaking;
-            setSpeaking(isSpeaking);
+      // Medidor de nível é acessório: se o AudioContext falhar, o mic
+      // continua ligado (sem medidor) em vez de cair no catch com a
+      // captura viva e a tela dizendo que está desligado.
+      try {
+        const AudioCtx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          await ctx.resume().catch(() => {});
+          // Desligou/trocou o mic enquanto o contexto abria: não religa
+          // por cima (setMicOn abaixo) nem vaza o AudioContext.
+          if (generation !== micGenerationRef.current) {
+            void ctx.close().catch(() => {});
+            return;
           }
-          const shown = Math.min(1, rms * 6);
-          if (Math.abs(shown - lastLevelShown) > 0.04) {
-            lastLevelShown = shown;
-            setMicLevel(shown);
-          }
+          const source = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 1024;
+          analyser.smoothingTimeConstant = 0.55;
+          source.connect(analyser);
+          micAudioCtxRef.current = ctx;
+          micSourceRef.current = source;
+          const samples = new Float32Array(analyser.fftSize);
+          let lastAboveAt = 0;
+          let lastLevelShown = 0;
+          const tick = () => {
+            if (generation !== micGenerationRef.current) return;
+            analyser.getFloatTimeDomainData(samples);
+            let sum = 0;
+            for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
+            const rms = Math.sqrt(sum / samples.length);
+            const now = performance.now();
+            if (rms > 0.02) lastAboveAt = now;
+            const isSpeaking = rms > 0.012 && now - lastAboveAt < 280;
+            if (isSpeaking !== speakingRef.current) {
+              speakingRef.current = isSpeaking;
+              setSpeaking(isSpeaking);
+            }
+            const shown = Math.min(1, rms * 6);
+            if (Math.abs(shown - lastLevelShown) > 0.04) {
+              lastLevelShown = shown;
+              setMicLevel(shown);
+            }
+            micRafRef.current = requestAnimationFrame(tick);
+          };
           micRafRef.current = requestAnimationFrame(tick);
-        };
-        micRafRef.current = requestAnimationFrame(tick);
+        }
+      } catch {
+        // Sem medidor de nível; a captura segue valendo.
       }
+      if (generation !== micGenerationRef.current) return;
       setMicOn(true);
+      // Permissão dada destrava os labels: reaplica a saída escolhida.
+      if (outputDevice !== OUTPUT_OPTIONS[0].name) void changeOutputDevice(outputDevice);
     } catch (error) {
       if (generation !== micGenerationRef.current) return;
       const name = error instanceof DOMException ? error.name : "";
@@ -1172,10 +1255,23 @@ function RoomScreen({
     if (micOn || micStarting) void startMic(name);
   };
   const [messages, setMessages] = useState<{ id: number; text: string; system?: boolean }[]>([]);
+  // IDs por contador: Date.now() colide em mensagens no mesmo milissegundo
+  // (chave duplicada no React) — ex.: sistema + usuário juntos.
+  const messageIdRef = useRef(0);
+  const nextMessageId = () => ++messageIdRef.current;
+  const chatScrollRef = useRef<HTMLDivElement | null>(null);
+  // Mensagem nova rola o chat até o fim (senão ela nasce fora da vista).
+  useEffect(() => {
+    const box = chatScrollRef.current;
+    if (box) box.scrollTop = box.scrollHeight;
+  }, [messages]);
   // Simulação (sem servidor ainda): ao convidar, o amigo fica "Chamando…"
   // no lugar vazio e entra sozinho depois de 3 segundos, com som e aviso
   // no chat. Quando houver contas/servidor, trocar por convite de verdade.
   const [invitedGuests, setInvitedGuests] = useState<{ profile: FriendProfile; status: "calling" | "joined" }[]>([]);
+  // Espelho síncrono dos convidados: clique duplo no mesmo render não
+  // agenda dois timers (nem dois "entrou" no chat) pro mesmo amigo.
+  const invitedIdsRef = useRef(new Set<string>());
   const inviteTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => inviteTimersRef.current.forEach(clearTimeout), []);
 
@@ -1202,15 +1298,18 @@ function RoomScreen({
 
   const inviteFriend = (profile: FriendProfile) => {
     setInviteOpen(false);
-    setInvitedGuests((list) =>
-      list.some((g) => g.profile.id === profile.id) ? list : [...list, { profile, status: "calling" as const }],
-    );
+    if (invitedIdsRef.current.has(profile.id)) return;
+    // Lotação: dono+você (ou só você) + convidados não passa do ajuste.
+    const occupied = (room.role === "guest" ? 2 : 1) + invitedIdsRef.current.size;
+    if (occupied >= room.settings.players) return;
+    invitedIdsRef.current.add(profile.id);
+    setInvitedGuests((list) => [...list, { profile, status: "calling" as const }]);
     const timer = setTimeout(() => {
       setInvitedGuests((list) =>
         list.map((g) => (g.profile.id === profile.id ? { ...g, status: "joined" as const } : g)),
       );
       playJoinSound();
-      setMessages((list) => [...list, { id: Date.now(), text: `${profile.name} entrou`, system: true }]);
+      setMessages((list) => [...list, { id: nextMessageId(), text: `${profile.name} entrou`, system: true }]);
     }, 3000);
     inviteTimersRef.current.push(timer);
   };
@@ -1219,22 +1318,39 @@ function RoomScreen({
   const isGuest = room.role === "guest";
   const host = room.host ?? { name: identity.name, tag: identity.tag };
 
-  const patch = (partial: Partial<RoomSettings>) =>
-    onUpdate({ ...room, settings: { ...settings, ...partial } });
-
-  const copyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(room.code);
-    } catch {
-      // Clipboard unavailable: still show feedback.
+  const patch = (partial: Partial<RoomSettings>) => {
+    // Não reduz a lotação pra baixo de quem já está na sala (senão os
+    // lugares passam do máximo e aparece P5 numa sala de 2).
+    if (partial.players !== undefined) {
+      const occupied = (isGuest ? 2 : 1) + invitedGuests.length;
+      partial = { ...partial, players: Math.max(partial.players, occupied) };
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+    onUpdate({ ...room, settings: { ...settings, ...partial } });
   };
 
-  const testSound = () => {
+  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    },
+    [],
+  );
+
+  const copyCode = async () => {
+    // Só mostra "Copiado" se copiou mesmo.
+    if (!(await copyText(room.code))) return;
+    setCopied(true);
+    if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    copiedTimerRef.current = setTimeout(() => setCopied(false), 1600);
+  };
+
+  const testSound = async () => {
     try {
       const ctx = new AudioContext();
+      // Toca na saída escolhida em "Ouvir em", quando o navegador deixa.
+      const sinkId = outputSinkIdRef.current;
+      const withSink = ctx as AudioContext & { setSinkId?: (id: string) => Promise<void> };
+      if (sinkId !== null && withSink.setSinkId) await withSink.setSinkId(sinkId).catch(() => {});
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.frequency.value = 660;
@@ -1252,7 +1368,7 @@ function RoomScreen({
   const sendMessage = () => {
     const text = draft.trim();
     if (!text) return;
-    setMessages((list) => [...list, { id: Date.now(), text }]);
+    setMessages((list) => [...list, { id: nextMessageId(), text }]);
     setDraft("");
   };
 
@@ -1531,7 +1647,7 @@ function RoomScreen({
                 {voiceStatus === "error" && (voiceDetail ?? "Não consegui conectar no servidor de voz.")}
                 {voiceStatus === "closed" && "Voz da sala desligada."}
               </p>
-              <DeviceSelect label="Ouvir em" icon={<Speaker className="size-5" aria-hidden="true" />} options={OUTPUT_OPTIONS} value={outputDevice} onChange={setOutputDevice} />
+              <DeviceSelect label="Ouvir em" icon={<Speaker className="size-5" aria-hidden="true" />} options={OUTPUT_OPTIONS} value={outputDevice} onChange={(name) => void changeOutputDevice(name)} />
               <button type="button" onClick={testSound} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-white/[0.07] text-sm font-extrabold text-white/75 transition hover:bg-white/[0.12] hover:text-white active:scale-[0.99]">
                 <Volume2 className="size-4" aria-hidden="true" /> Tocar um som de teste
               </button>
@@ -1593,7 +1709,7 @@ function RoomScreen({
 
       <aside className="relative z-10 m-4 ml-0 hidden w-[350px] shrink-0 flex-col rounded-[22px] border border-white/[0.07] bg-black/55 backdrop-blur lg:flex">
         <h2 className="px-5 pt-5 text-lg font-black text-white">Chat</h2>
-        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-5 py-4">
+        <div ref={chatScrollRef} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-5 py-4">
           {messages.length === 0 ? (
             <p className="m-auto text-sm font-semibold text-white/40">Diga oi pra sala.</p>
           ) : (
@@ -1678,19 +1794,24 @@ function SwapGameModal({
   const [query, setQuery] = useState("");
   const [games, setGames] = useState<InstalledGame[]>([]);
 
+  const dialogRef = useModalFocus({ onClose });
+
   useEffect(() => {
     setGames(loadInstalledGames());
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, []);
 
   const visible = games.filter((g) => g.title.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true" aria-label="Trocar o jogo">
+    <div
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm outline-none"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Trocar o jogo"
+    >
       <div
         className="rise-in relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[980px] flex-col overflow-y-auto rounded-[24px] border border-white/[0.12] bg-[#0e0e12] p-6 shadow-[0_50px_140px_-24px_rgb(0_0_0/0.95)] sm:p-7"
         onClick={(e) => e.stopPropagation()}
@@ -1764,13 +1885,8 @@ function InviteModal({
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  // autoFocus da busca continua: o hook não rouba foco de dentro.
+  const dialogRef = useModalFocus({ onClose });
 
   // Amigos de verdade (estado de Amigos), on-line primeiro.
   const term = query.trim().toLowerCase();
@@ -1778,19 +1894,26 @@ function InviteModal({
     .sort((a, b) => Number(b.online) - Number(a.online) || a.name.localeCompare(b.name))
     .filter((f) => !term || `${f.name}#${f.tag}`.toLowerCase().includes(term));
 
+  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    },
+    [],
+  );
+
   const copyRoomCode = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      // Clipboard unavailable: still show feedback.
-    }
+    if (!(await copyText(code))) return;
     setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+    if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    copiedTimerRef.current = setTimeout(() => setCopied(false), 1600);
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm outline-none"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -1953,8 +2076,16 @@ function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline:
     <div
       role="alertdialog"
       aria-label="Convite de Nozes para Sala de Nozes"
-      onMouseEnter={() => setPaused(true)}
+      // Pausa só com mouse de verdade: no toque, o mouseenter dispara sem
+      // mouseleave depois e o convite nunca expiraria.
+      onMouseEnter={() => {
+        if (window.matchMedia("(hover: hover)").matches) setPaused(true);
+      }}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+      }}
       className="invite-slide-in fixed right-6 bottom-6 z-[60] w-[min(380px,calc(100vw-3rem))] overflow-hidden rounded-[22px] border border-white/[0.12] bg-[#0e0e12]/95 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur"
     >
       <div className="p-5 pb-4">

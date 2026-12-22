@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Camera,
@@ -16,13 +16,17 @@ import { toast } from "sonner";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ConsolePickerDialog } from "@/components/arena/home/first-console";
 import { ComfortBadge } from "@/components/arena/identity-avatar";
-import { filterSearchGames } from "@/lib/big-picture";
+import { filterSearchGames, normalizeSearch } from "@/lib/big-picture";
 import { consoleLibraries, consoles, currentUser, newArrivals } from "@/lib/data";
 import { consoleLogos } from "@/lib/console-logos";
 import { useFriendsState } from "@/lib/friends";
 import { recentlyPlayedGames, relativePlayedLabel, shortConsoleName, sinceConsoleLabel } from "@/lib/home";
-import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
-import { notifyProfileChanged, PROFILE_STORAGE_KEY } from "@/lib/profile";
+import {
+  INSTALLED_GAMES_STORAGE_KEY,
+  loadInstalledGames,
+  type InstalledGame,
+} from "@/lib/installed-games";
+import { initialFromName, notifyProfileChanged, PROFILE_STORAGE_KEY } from "@/lib/profile";
 import {
   favoriteKey,
   formatPlayMinutes,
@@ -74,6 +78,11 @@ async function readImageReduced(file: File, maxDimension: number): Promise<strin
       img.onerror = () => reject(new Error("imagem inválida"));
       img.src = url;
     });
+    // SVG sem tamanho intrínseco carrega com 0×0: sem esta trava
+    // virava um avatar/capa transparente de 1×1 salvo no perfil.
+    if (!image.naturalWidth || !image.naturalHeight) {
+      throw new Error("imagem sem dimensões");
+    }
     const { width, height } = scaledImageSize(image.naturalWidth, image.naturalHeight, maxDimension);
     const canvas = document.createElement("canvas");
     canvas.width = width;
@@ -81,7 +90,15 @@ async function readImageReduced(file: File, maxDimension: number): Promise<strin
     const context = canvas.getContext("2d");
     if (!context) throw new Error("canvas indisponível");
     context.drawImage(image, 0, 0, width, height);
-    return canvas.toDataURL("image/webp", 0.85);
+    const dataUrl = canvas.toDataURL("image/webp", 0.85);
+    if (!dataUrl.startsWith("data:image/")) throw new Error("imagem inválida");
+    // Navegador sem encode WebP devolve PNG sem avisar: uma capa
+    // fotográfica em PNG estoura a cota do localStorage e a troca
+    // se perdia no reload. JPEG grande é bem menor que PNG.
+    if (!dataUrl.startsWith("data:image/webp") && dataUrl.length > 1_500_000) {
+      return canvas.toDataURL("image/jpeg", 0.85);
+    }
+    return dataUrl;
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -102,8 +119,52 @@ function loadAllGames(): Promise<SearchableGame[]> {
         (g): SearchableGame => ({ id: g.id, title: g.title, cover: g.cover, console: def.title }),
       );
     }),
-  ).then((loaded) => loaded.flatMap((r) => (r.status === "fulfilled" ? r.value : [])));
+  ).then((loaded) => {
+    // Catálogo que falhou (chunk/rede) não fica fora pra sempre:
+    // entrega o parcial agora e a próxima abertura do seletor tenta
+    // de novo, em vez de a busca jurar "nenhum jogo" a sessão toda.
+    if (loaded.some((r) => r.status === "rejected")) allGamesCache = null;
+    return loaded.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
+  });
   return allGamesCache;
+}
+
+/**
+ * Capa de favorito com rede de segurança: URL quebrada (hotlink
+ * morto) cai no mesmo bloco com o título de quando não há capa,
+ * em vez do ícone de imagem quebrada do navegador.
+ */
+function FavoriteCover({
+  game,
+  alt,
+  titleClassName,
+}: {
+  game: FavoriteGame;
+  alt: string;
+  titleClassName: string;
+}) {
+  const [failedCover, setFailedCover] = useState("");
+  if (!game.cover || game.cover === failedCover) {
+    return (
+      <span
+        className={cn(
+          "flex aspect-[2/3] w-full items-center justify-center p-2 text-center font-bold",
+          titleClassName,
+        )}
+      >
+        {game.title}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={game.cover}
+      alt={alt}
+      loading="lazy"
+      onError={() => setFailedCover(game.cover)}
+      className="aspect-[2/3] w-full object-cover"
+    />
+  );
 }
 
 /**
@@ -123,7 +184,9 @@ function FavoritePicker({
   const deferredQuery = useDeferredValue(query);
   const [catalog, setCatalog] = useState<SearchableGame[] | null>(null);
   const [loading, setLoading] = useState(false);
-  const searching = deferredQuery.trim().length >= 2;
+  // Busca vale pelo texto normalizado: "!!" ou "é" não são busca
+  // (o filtro devolveria zero e a tela jurava "nenhum jogo").
+  const searching = normalizeSearch(deferredQuery).length >= 2;
 
   useEffect(() => {
     if (!searching || catalog) return;
@@ -144,16 +207,27 @@ function FavoritePicker({
     };
   }, [searching, catalog]);
 
-  const mine: SearchableGame[] = useMemo(
-    () =>
-      installed.map((g) => ({ id: g.id, title: g.title, cover: g.cover, console: g.console })),
-    [installed],
-  );
-  const results = useMemo(() => {
+  const mine: SearchableGame[] = useMemo(() => {
+    // Mesmo jogo+console duas vezes em Meus jogos (ids diferentes)
+    // virava chave repetida na grade e favorito duplicado.
+    const seen = new Set<string>();
+    return installed.flatMap((g) => {
+      const game = { id: g.id, title: g.title, cover: g.cover, console: g.console };
+      const key = favoriteKey(game);
+      if (seen.has(key)) return [];
+      seen.add(key);
+      return [game];
+    });
+  }, [installed]);
+  // Um a mais que o teto da grade pra saber se há mais resultados:
+  // sem isso "24 jogos encontrados" mentia quando eram 200.
+  const found = useMemo(() => {
     if (!searching) return mine;
     // Meus jogos primeiro: o filtro descarta repetidos título+console.
-    return filterSearchGames([...mine, ...(catalog ?? [])], deferredQuery, 24);
+    return filterSearchGames([...mine, ...(catalog ?? [])], deferredQuery, 25);
   }, [searching, mine, catalog, deferredQuery]);
+  const results = found.slice(0, 24);
+  const hasMore = found.length > results.length;
 
   const toggle = (game: FavoriteGame) => {
     const key = favoriteKey(game);
@@ -192,13 +266,17 @@ function FavoritePicker({
         {searching
           ? loading && !catalog
             ? "Procurando nos catálogos…"
-            : `${results.length} ${results.length === 1 ? "jogo encontrado" : "jogos encontrados"}`
+            : hasMore
+              ? `Mostrando ${results.length} — refine a busca pra ver os outros.`
+              : `${results.length} ${results.length === 1 ? "jogo encontrado" : "jogos encontrados"}`
           : "Seus jogos de Meus jogos — ou busque qualquer jogo dos catálogos."}
       </p>
       {results.length === 0 ? (
         <p className="py-6 text-center text-sm text-muted-foreground">
           {searching
-            ? "Nenhum jogo com esse nome."
+            ? loading && !catalog
+              ? "Procurando nos catálogos…"
+              : "Nenhum jogo com esse nome."
             : "Nenhum jogo em Meus jogos ainda. Busque pelo nome pra escolher um favorito."}
         </p>
       ) : (
@@ -217,13 +295,7 @@ function FavoritePicker({
                   selected ? "border-violet-400 ring-2 ring-violet-500" : "border-white/10 hover:border-white/30",
                 )}
               >
-                {game.cover ? (
-                  <img src={game.cover} alt="" loading="lazy" className="aspect-[2/3] w-full object-cover" />
-                ) : (
-                  <span className="flex aspect-[2/3] w-full items-center justify-center bg-white/[0.04] p-2 text-center text-xs font-bold">
-                    {game.title}
-                  </span>
-                )}
+                <FavoriteCover game={game} alt="" titleClassName="bg-white/[0.04] text-xs" />
                 {selected ? (
                   <span className="absolute right-1.5 top-1.5 flex size-6 items-center justify-center rounded-full bg-violet-500 text-white">
                     <Check className="size-4" aria-hidden="true" />
@@ -244,6 +316,52 @@ function FavoritePicker({
   );
 }
 
+/**
+ * Console do coração na lista oficial, aceitando apelido de outra
+ * fonte/versão ("PlayStation 2", "Nintendo Switch", "Super
+ * Nintendo"): sem isso a logo e a cor sumiam e sobrava texto roxo.
+ * O nome curto é único entre os consoles da lista.
+ */
+function findHeartConsole(name: string) {
+  if (!name) return undefined;
+  const short = shortConsoleName(name).toLowerCase();
+  return consoles.find((c) => shortConsoleName(c.name).toLowerCase() === short);
+}
+
+/**
+ * Perfil salvo, limpo campo a campo: versão antiga/corrompida com
+ * tipo errado (nome número, console objeto, nome só espaços) não
+ * pode derrubar a tela nem mostrar nome vazio enquanto o resto do
+ * app mostra o usuário padrão.
+ */
+function parseSavedProfile(raw: string | null): Profile {
+  if (!raw) return initial;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return initial;
+    const saved = parsed as Partial<Profile> & { favorites?: unknown };
+    const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+    const privacy =
+      saved.privacy && typeof saved.privacy === "object" && !Array.isArray(saved.privacy)
+        ? Object.fromEntries(
+            Object.entries(saved.privacy).filter(([, v]) => typeof v === "boolean"),
+          )
+        : undefined;
+    return {
+      name: text(saved.name) || initial.name,
+      bio: text(saved.bio),
+      country: text(saved.country),
+      avatar: text(saved.avatar),
+      cover: text(saved.cover),
+      favorites: normalizeFavorites(saved.favorites, newArrivals),
+      console: text(saved.console),
+      ...(privacy ? { privacy } : {}),
+    };
+  } catch {
+    return initial;
+  }
+}
+
 function ProfilePage() {
   const [profile, setProfile] = useState<Profile>(initial);
   const [ready, setReady] = useState(false);
@@ -252,33 +370,57 @@ function ProfilePage() {
   const [choosing, setChoosing] = useState(false);
   const [consolePickerOpen, setConsolePickerOpen] = useState(false);
   const [installed, setInstalled] = useState<InstalledGame[]>([]);
+  const [pendingImages, setPendingImages] = useState(0);
+  const [failedAvatar, setFailedAvatar] = useState("");
+  const imageSeq = useRef({ avatar: 0, cover: 0 });
+  const saveWarned = useRef(false);
+  const editingRef = useRef(false);
+  useEffect(() => {
+    editingRef.current = editing;
+  }, [editing]);
   const friendsState = useFriendsState();
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(PROFILE_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as Partial<Profile> & { favorites?: unknown };
-        setProfile({
-          ...initial,
-          ...parsed,
-          favorites: normalizeFavorites(parsed.favorites, newArrivals),
-        });
-      }
+      setProfile(parseSavedProfile(localStorage.getItem(PROFILE_STORAGE_KEY)));
     } catch {
-      // Perfil salvo ilegível: começa do padrão.
+      // Storage ilegível: começa do padrão.
     }
     setInstalled(loadInstalledGames());
     setReady(true);
+  }, []);
+
+  // Outra aba mexeu (perfil ou Meus jogos): números, favoritos e
+  // console do coração acompanham, em vez de esta aba sobrescrever
+  // a mudança nova com o estado velho no próximo clique. Editando,
+  // o rascunho manda e nada é puxado por baixo dele.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === INSTALLED_GAMES_STORAGE_KEY) {
+        setInstalled(loadInstalledGames());
+      } else if (event.key === PROFILE_STORAGE_KEY && !editingRef.current) {
+        setProfile(parseSavedProfile(event.newValue));
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   useEffect(() => {
     if (!ready) return;
     try {
       localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+      saveWarned.current = false;
       notifyProfileChanged();
     } catch {
-      // Storage cheio/indisponível: o perfil vale nesta visita.
+      // Storage cheio/indisponível: avisa uma vez em vez de a foto/
+      // capa/favorito sumirem no reload sem explicação.
+      if (!saveWarned.current) {
+        saveWarned.current = true;
+        toast.error(
+          "Não consegui salvar o perfil neste dispositivo (armazenamento cheio). A mudança vale só nesta visita.",
+        );
+      }
     }
   }, [profile, ready]);
 
@@ -299,11 +441,19 @@ function ProfilePage() {
       toast.error("Esse arquivo não é uma imagem. Escolha uma foto ou capa.");
       return;
     }
+    // Duas escolhas seguidas: a última vence. Sem o selo, a imagem
+    // grande (lenta) da primeira escolha sobrescrevia a segunda.
+    const seq = ++imageSeq.current[key];
+    setPendingImages((n) => n + 1);
     try {
       const dataUrl = await readImageReduced(file, key === "avatar" ? 512 : 1600);
-      apply({ [key]: dataUrl });
+      if (imageSeq.current[key] === seq) apply({ [key]: dataUrl });
     } catch {
-      toast.error("Não consegui ler essa imagem. Tente outra.");
+      if (imageSeq.current[key] === seq) {
+        toast.error("Não consegui ler essa imagem. Tente outra.");
+      }
+    } finally {
+      setPendingImages((n) => Math.max(0, n - 1));
     }
   };
 
@@ -318,12 +468,25 @@ function ProfilePage() {
       ),
     [friendsState.friends],
   );
-  const heartConsole = consoles.find((c) => c.name === profile.console);
-  const heartLogo = profile.console ? consoleLogos[profile.console] : undefined;
+  const heartConsole = findHeartConsole(profile.console);
+  const heartLogo = heartConsole
+    ? consoleLogos[heartConsole.name]
+    : profile.console
+      ? consoleLogos[profile.console]
+      : undefined;
   // Sem capa: fundo suave na cor do console do coração (roxo sem console).
   const coverFallback = {
     backgroundImage: `radial-gradient(720px 300px at 18% 0%, color-mix(in srgb, ${heartConsole?.color ?? "#8b5cf6"} 38%, transparent), transparent 70%), linear-gradient(135deg, color-mix(in srgb, ${heartConsole?.color ?? "#8b5cf6"} 22%, #0c0b10), #0c0b10)`,
   };
+  // Capa por cima do fundo suave: URL com espaço/parêntese vai
+  // entre aspas (sem quebrar o CSS) e, se a imagem falhar, o fundo
+  // aparece em vez de um bloco vazio.
+  const coverStyle = (cover: string) =>
+    cover
+      ? {
+          backgroundImage: `url("${cover.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"), ${coverFallback.backgroundImage}`,
+        }
+      : coverFallback;
 
   const panel = "rounded-2xl border border-white/10 bg-card/80 p-5";
 
@@ -344,11 +507,7 @@ function ProfilePage() {
       <header className="relative overflow-hidden rounded-3xl border border-white/10 bg-card">
         <div
           className="group relative h-52 bg-cover bg-center"
-          style={
-            profile.cover
-              ? { backgroundImage: `url(${profile.cover})` }
-              : coverFallback
-          }
+          style={coverStyle(profile.cover)}
         >
           <label className="absolute right-5 top-5 flex cursor-pointer items-center gap-2 rounded-xl bg-black/60 px-4 py-3 text-sm opacity-0 transition-opacity duration-200 hover:opacity-100 focus-within:opacity-100 focus-within:outline-2 focus-within:outline-primary group-hover:opacity-100">
             <Camera className="size-4" /> {profile.cover ? "Trocar capa" : "Adicionar capa"}
@@ -366,10 +525,15 @@ function ProfilePage() {
         <div className="relative flex flex-wrap items-end gap-5 px-6 pb-6">
           <div className="relative -mt-16 shrink-0">
             <label className="relative flex size-32 cursor-pointer items-center justify-center overflow-hidden rounded-full border-4 border-violet-500 bg-gradient-to-br from-blue-800 to-violet-950 text-5xl font-black focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
-              {profile.avatar ? (
-                <img src={profile.avatar} alt="Avatar" className="size-full object-cover" />
+              {profile.avatar && profile.avatar !== failedAvatar ? (
+                <img
+                  src={profile.avatar}
+                  alt="Avatar"
+                  onError={() => setFailedAvatar(profile.avatar)}
+                  className="size-full object-cover"
+                />
               ) : (
-                profile.name.slice(0, 1).toUpperCase()
+                initialFromName(profile.name)
               )}
               <span className="absolute bottom-1 right-2 rounded-full bg-violet-600 p-2">
                 <Camera className="size-4" />
@@ -453,15 +617,20 @@ function ProfilePage() {
           <div className="min-h-0 flex-1 overflow-y-auto">
             <div
               className="h-48 bg-cover bg-center"
-              style={draft.cover ? { backgroundImage: `url(${draft.cover})` } : coverFallback}
+              style={coverStyle(draft.cover)}
             />
             <div className="relative -mt-8 flex items-center gap-3 px-6">
               <div className="relative shrink-0">
                 <div className="flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-violet-400 bg-blue-950 text-2xl font-bold">
-                  {draft.avatar ? (
-                    <img src={draft.avatar} alt="Avatar" className="size-full object-cover" />
+                  {draft.avatar && draft.avatar !== failedAvatar ? (
+                    <img
+                      src={draft.avatar}
+                      alt="Avatar"
+                      onError={() => setFailedAvatar(draft.avatar)}
+                      className="size-full object-cover"
+                    />
                   ) : (
-                    draft.name.slice(0, 1).toUpperCase()
+                    initialFromName(draft.name)
                   )}
                 </div>
                 <ComfortBadge size="md" className="bottom-0 right-0" />
@@ -542,7 +711,7 @@ function ProfilePage() {
                         className="pointer-events-none absolute left-3 size-2.5 rounded-full"
                         style={{
                           backgroundColor:
-                            consoles.find((c) => c.name === draft.console)?.color ?? "#8b5cf6",
+                            findHeartConsole(draft.console)?.color ?? "#8b5cf6",
                         }}
                       />
                     ) : null}
@@ -644,10 +813,21 @@ function ProfilePage() {
             </button>
             <button
               onClick={() => {
-                setProfile(draft);
+                // Sem espaços nas pontas: nome colado com espaço
+                // deixava a inicial do avatar em branco e divergia
+                // da identidade (que apara) no resto do app.
+                setProfile({
+                  ...draft,
+                  name: draft.name.trim(),
+                  bio: draft.bio.trim(),
+                  country: draft.country.trim(),
+                  console: draft.console.trim(),
+                });
                 setEditing(false);
               }}
-              disabled={!draft.name.trim()}
+              // Foto/capa ainda carregando: salvar agora descartava
+              // a imagem escolhida sem avisar.
+              disabled={!draft.name.trim() || pendingImages > 0}
               className="rounded-xl bg-violet-500 px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
             >
               Salvar perfil
@@ -691,18 +871,11 @@ function ProfilePage() {
             {profile.favorites.map((game) => (
               <figure key={favoriteKey(game)} className="group min-w-0">
                 <div className="relative overflow-hidden rounded-xl border border-white/10">
-                  {game.cover ? (
-                    <img
-                      src={game.cover}
-                      alt={game.title}
-                      loading="lazy"
-                      className="aspect-[2/3] w-full object-cover"
-                    />
-                  ) : (
-                    <span className="flex aspect-[2/3] w-full items-center justify-center bg-card/60 p-3 text-center text-sm font-bold">
-                      {game.title}
-                    </span>
-                  )}
+                  <FavoriteCover
+                    game={game}
+                    alt={game.title}
+                    titleClassName="bg-card/60 p-3 text-sm"
+                  />
                   <button
                     type="button"
                     aria-label={`Tirar ${game.title} dos favoritos`}

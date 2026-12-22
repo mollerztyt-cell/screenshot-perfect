@@ -63,7 +63,7 @@ function Avatar({
       )}
       aria-hidden="true"
     >
-      {profile.name.charAt(0).toUpperCase()}
+      {[...profile.name][0]?.toUpperCase()}
       <span
         className={cn(
           "absolute right-0 bottom-0 size-[30%] min-h-2.5 min-w-2.5 rounded-full ring-2 ring-[#0b0b10]",
@@ -75,7 +75,7 @@ function Avatar({
 }
 
 function statusText(profile: FriendProfile): string {
-  return profile.online ? (profile.activity ?? "On-line agora") : "Off-line";
+  return profile.online ? profile.activity || "On-line agora" : "Off-line";
 }
 
 function NameTag({ profile, className }: { profile: FriendProfile; className?: string }) {
@@ -87,32 +87,70 @@ function NameTag({ profile, className }: { profile: FriendProfile; className?: s
   );
 }
 
+// Timers da simulação fora do componente: sair da tela (ou remontar) não
+// pode matar o aceite e deixar o pedido preso em "Aguardando resposta"
+// pra sempre. Um timer por perfil — reenviar reinicia a contagem em vez
+// de o timer velho aceitar o pedido novo antes da hora.
+const simulatedAcceptTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+function scheduleSimulatedAccept(profile: FriendProfile) {
+  const previous = simulatedAcceptTimers.get(profile.id);
+  if (previous) clearTimeout(previous);
+  const timer = setTimeout(() => {
+    simulatedAcceptTimers.delete(profile.id);
+    let accepted = false;
+    updateFriends((s) => {
+      const next = acceptOutgoingRequest(s, profile.id);
+      accepted = next !== s;
+      // Não rouba a conversa aberta: quem está conversando (talvez
+      // digitando) continua onde estava; o toast avisa do aceite.
+      return accepted && s.selectedId && s.selectedId !== profile.id
+        ? { ...next, selectedId: s.selectedId }
+        : next;
+    });
+    if (accepted) toast(`${profile.name} aceitou seu pedido de amizade`);
+  }, 3000);
+  simulatedAcceptTimers.set(profile.id, timer);
+}
+
 function AmigosPage() {
   const state = useFriendsState();
   const [query, setQuery] = useState("");
-  const [draft, setDraft] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  // Rascunho por amigo: trocar de conversa não apaga o que estava digitado.
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [confirmUnfriend, setConfirmUnfriend] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const simulatedAcceptTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
-
-  useEffect(
-    () => () => {
-      simulatedAcceptTimers.current.forEach(clearTimeout);
-    },
-    [],
-  );
+  const messagesScrollRef = useRef<HTMLDivElement>(null);
 
   const selected = state.friends.find((f) => f.id === state.selectedId) ?? null;
   const onlineCount = state.friends.filter((f) => f.online).length;
   const messages = selected ? (state.messages[selected.id] ?? []) : [];
+  const draft = selected ? (drafts[selected.id] ?? "") : "";
+  const setDraft = (text: string) => {
+    if (!selected) return;
+    setDrafts((d) => ({ ...d, [selected.id]: text }));
+  };
+
+  // Pedido pra perfil de exemplo on-line que já estava pendente ao abrir
+  // a tela (reload dentro dos 3s, por exemplo) retoma a simulação em vez
+  // de ficar aguardando resposta pra sempre. Só agenda quem ainda não
+  // tem timer, pra não reiniciar a contagem de quem acabou de enviar.
+  useEffect(() => {
+    for (const profile of state.outgoing) {
+      if (profile.online && !simulatedAcceptTimers.has(profile.id)) {
+        scheduleSimulatedAccept(profile);
+      }
+    }
+  }, [state.outgoing]);
 
   useEffect(() => {
     setConfirmUnfriend(false);
-    setDraft("");
   }, [state.selectedId]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ block: "end" });
+    // Rola só a lista de mensagens, sem arrastar a página junto.
+    const el = messagesScrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [messages.length, state.selectedId]);
 
   const results = useMemo(() => {
@@ -131,28 +169,30 @@ function AmigosPage() {
   };
 
   const send = (profile: FriendProfile) => {
-    updateFriends((s) => sendRequest(s, profile));
+    let sent = false;
+    updateFriends((s) => {
+      const next = sendRequest(s, profile);
+      sent = next !== s;
+      return next;
+    });
+    // Clique duplo / pedido que já existia: sem toast nem timer duplicado.
+    if (!sent) return;
     toast(`Pedido enviado para ${profile.name}#${profile.tag}`);
     // Simulação: perfil de exemplo on-line (Nozes, Gacs) aceita sozinho
     // depois de 3 segundos, pra dar pra testar convite e conversa sem
     // contas de verdade. Se cancelar o pedido antes, nada acontece.
-    if (profile.online) {
-      const timer = setTimeout(() => {
-        let accepted = false;
-        updateFriends((s) => {
-          const next = acceptOutgoingRequest(s, profile.id);
-          accepted = next !== s;
-          return next;
-        });
-        if (accepted) toast(`${profile.name} aceitou seu pedido de amizade`);
-      }, 3000);
-      simulatedAcceptTimers.current.push(timer);
-    }
+    if (profile.online) scheduleSimulatedAccept(profile);
   };
 
   const accept = (profile: FriendProfile) => {
-    updateFriends((s) => acceptRequest(s, profile.id));
-    toast(`Você e ${profile.name} agora são amigos`);
+    let accepted = false;
+    updateFriends((s) => {
+      const next = acceptRequest(s, profile.id);
+      accepted = next !== s;
+      return next;
+    });
+    if (accepted) toast(`Você e ${profile.name} agora são amigos`);
+    setSearchOpen(false);
   };
 
   const sendMessage = () => {
@@ -172,7 +212,12 @@ function AmigosPage() {
               : `${state.friends.length} ${state.friends.length === 1 ? "amigo" : "amigos"} · ${onlineCount} on-line`}
           </p>
         </div>
-        <div className="relative mt-1 w-full max-w-[340px]">
+        <div
+          className="relative mt-1 w-full max-w-[340px]"
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false);
+          }}
+        >
           <label htmlFor="profile-search" className="sr-only">
             Procurar perfil
           </label>
@@ -183,11 +228,18 @@ function AmigosPage() {
           <input
             id="profile-search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSearchOpen(true);
+            }}
+            onFocus={() => setSearchOpen(true)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setSearchOpen(false);
+            }}
             placeholder="Procurar perfil"
             className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] pr-3 pl-10 text-sm font-semibold placeholder:text-muted-foreground focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/25 focus:outline-none"
           />
-          {query.trim() ? (
+          {searchOpen && query.trim() ? (
             <section
               aria-label="Resultados da busca"
               className="absolute top-full right-0 left-0 z-20 mt-2 overflow-hidden rounded-2xl border border-white/10 bg-[#121218] shadow-2xl shadow-black/60"
@@ -215,6 +267,7 @@ function AmigosPage() {
                             onClick={() => {
                               updateFriends((s) => ({ ...s, selectedId: profile.id }));
                               setQuery("");
+                              setSearchOpen(false);
                             }}
                             className="shrink-0 rounded-lg bg-white/10 px-3 py-2 text-xs font-bold hover:bg-white/15"
                           >
@@ -229,10 +282,12 @@ function AmigosPage() {
                             Aceitar pedido
                           </button>
                         ) : relation === "outgoing" ? (
+                          // Só status: cancelar é no X da lista "Pedidos
+                          // enviados", não num clique escondido aqui.
                           <button
                             type="button"
-                            onClick={() => updateFriends((s) => cancelRequest(s, profile.id))}
-                            className="flex shrink-0 items-center gap-1 rounded-lg bg-white/10 px-3 py-2 text-xs font-bold text-muted-foreground hover:bg-white/15"
+                            disabled
+                            className="flex shrink-0 cursor-default items-center gap-1 rounded-lg bg-white/10 px-3 py-2 text-xs font-bold text-muted-foreground"
                           >
                             <Check className="size-3.5" aria-hidden="true" />
                             Pedido enviado
@@ -324,9 +379,11 @@ function AmigosPage() {
                       <button
                         type="button"
                         aria-current={active ? "true" : undefined}
-                        onClick={() =>
-                          updateFriends((s) => ({ ...s, selectedId: profile.id }))
-                        }
+                        onClick={() => {
+                          if (profile.id !== state.selectedId) {
+                            updateFriends((s) => ({ ...s, selectedId: profile.id }));
+                          }
+                        }}
                         className={cn(
                           "flex w-full items-center gap-3 rounded-2xl p-3 text-left transition",
                           active
@@ -425,6 +482,11 @@ function AmigosPage() {
                       type="button"
                       onClick={() => {
                         updateFriends((s) => unfriend(s, selected.id));
+                        setDrafts((d) => {
+                          const next = { ...d };
+                          delete next[selected.id];
+                          return next;
+                        });
                         toast(`Amizade com ${selected.name} desfeita`);
                       }}
                       className="rounded-lg bg-red-500/90 px-3 py-2 text-xs font-bold text-white hover:bg-red-500"
@@ -450,7 +512,7 @@ function AmigosPage() {
                 )}
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6">
+              <div ref={messagesScrollRef} className="min-h-0 flex-1 overflow-y-auto px-5 py-6">
                 {messages.length === 0 ? (
                   <div className="flex h-full flex-col items-center justify-center text-center">
                     <Avatar profile={selected} className="size-16 text-2xl" />
@@ -487,7 +549,6 @@ function AmigosPage() {
                         </span>
                       </li>
                     ))}
-                    <div ref={messagesEndRef} />
                   </ul>
                 )}
               </div>
@@ -502,7 +563,8 @@ function AmigosPage() {
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") sendMessage();
+                      // Enter confirmando composição (IME) não envia.
+                      if (e.key === "Enter" && !e.nativeEvent.isComposing) sendMessage();
                     }}
                     placeholder={`Mensagem pra ${selected.name}`}
                     className="h-11 min-w-0 flex-1 bg-transparent px-3 text-sm font-medium placeholder:text-muted-foreground focus:outline-none"

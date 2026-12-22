@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Bell,
@@ -60,6 +61,7 @@ function ToggleRow({
   checked: boolean;
   onChange: (next: boolean) => void;
 }) {
+  const descriptionId = useId();
   return (
     <div
       className={cn(
@@ -73,13 +75,16 @@ function ToggleRow({
       />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-bold">{title}</span>
-        <span className="block text-xs text-muted-foreground">{description}</span>
+        <span id={descriptionId} className="block text-xs text-muted-foreground">
+          {description}
+        </span>
       </span>
       <button
         type="button"
         role="switch"
         aria-checked={checked}
         aria-label={title}
+        aria-describedby={descriptionId}
         onClick={() => onChange(!checked)}
         className={cn(
           "relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300",
@@ -174,7 +179,11 @@ function ConfiguracoesPage() {
         <section className={panel} aria-label="Conta">
           <SectionTitle icon={UserCircle}>Conta</SectionTitle>
           <div className="flex items-center gap-3">
-            <IdentityAvatar identity={identity} comfortBadge="sm" className="size-11 bg-[#2a3f8f] text-base font-bold" />
+            <IdentityAvatar
+              identity={identity}
+              comfortBadge="sm"
+              className="size-11 bg-[#2a3f8f] text-base font-bold"
+            />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-bold">
                 {identity.name}

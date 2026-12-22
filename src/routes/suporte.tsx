@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   Check,
   ChevronDown,
@@ -112,35 +112,58 @@ function SuportePage() {
   const [justSaved, setJustSaved] = useState(false);
   const [diagnostics, setDiagnostics] = useState("");
   const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     setRequests(listGameRequests());
     setDiagnostics(buildDiagnosticsText(collectDiagnosticsEnv(comfort)));
   }, [comfort]);
 
+  useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
+
   function submitRequest(event: FormEvent) {
     event.preventDefault();
     const saved = saveGameRequest(gameName, consoleName);
-    if (!saved) return;
+    if (!saved) {
+      // Botão já bloqueia nome vazio; aqui é storage que não gravou.
+      if (gameName.trim()) {
+        toast.error("Não deu pra salvar o pedido neste navegador");
+      }
+      return;
+    }
     setRequests(listGameRequests());
     setGameName("");
     setJustSaved(true);
   }
 
   async function copyDiagnostics() {
+    // Relê na hora de copiar: online/tela podem ter mudado com a página aberta.
+    const fresh = buildDiagnosticsText(collectDiagnosticsEnv(comfort));
+    setDiagnostics(fresh);
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(diagnostics);
+      await navigator.clipboard.writeText(fresh);
+      ok = true;
     } catch {
       const area = document.createElement("textarea");
-      area.value = diagnostics;
+      area.value = fresh;
       document.body.appendChild(area);
       area.select();
-      document.execCommand("copy");
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
       area.remove();
+    }
+    if (!ok) {
+      toast.error("Não deu pra copiar — selecione o texto e copie manualmente");
+      return;
     }
     setCopied(true);
     toast.success("Diagnóstico copiado");
-    window.setTimeout(() => setCopied(false), 2000);
+    window.clearTimeout(copiedTimer.current);
+    copiedTimer.current = window.setTimeout(() => setCopied(false), 2000);
   }
 
   return (
@@ -238,7 +261,10 @@ function SuportePage() {
               <div className="flex gap-2">
                 <select
                   value={consoleName}
-                  onChange={(event) => setConsoleName(event.target.value)}
+                  onChange={(event) => {
+                    setConsoleName(event.target.value);
+                    setJustSaved(false);
+                  }}
                   aria-label="Console do jogo"
                   className="min-w-0 flex-1 rounded-xl border border-white/15 bg-black/30 px-3 py-2.5 text-sm outline-none focus:border-violet-400"
                 >

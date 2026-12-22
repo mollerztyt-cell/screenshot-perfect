@@ -66,11 +66,17 @@ function MobileArtwork({ src }: { src: string }) {
 const ownedKey = (id: string) => `vyron.owned.${id}`;
 const OWNED_EVENT = "vyron:owned-changed";
 
-function useOwned(id: string): [boolean, () => void] {
+function useOwned(id: string): [boolean, (combo?: boolean) => boolean] {
   const comfort = useComfort();
   const [owned, setOwned] = useState(false);
   useEffect(() => {
     const sync = () => {
+      // Licença Adicional é "cada uma" (presente): nunca vira "já é seu",
+      // senão a segunda licença fica impossível de comprar.
+      if (id === "licenca") {
+        setOwned(false);
+        return;
+      }
       if (id === "comfort") {
         setOwned(comfort);
         return;
@@ -89,20 +95,43 @@ function useOwned(id: string): [boolean, () => void] {
       window.removeEventListener("storage", sync);
     };
   }, [id, comfort]);
-  const buy = (combo = false) => {
+  const buy = (combo = false): boolean => {
     // Compra simulada (sem pagamento real): pagamento/conta vêm com o Supabase.
-    if (id === "comfort" || combo) grantComfort();
+    // Combo só existe na compra do Mobile; fora dela, ignora a flag.
+    const isCombo = combo && id === "mobile";
+    // Snapshot pra desfazer escrita parcial: se gravar o Mobile e falhar no
+    // Comfort, o combo some da oferta e a pessoa perde o desconto.
+    const keys = isCombo ? [ownedKey("mobile"), ownedKey("comfort")] : [ownedKey(id)];
+    const previous = new Map<string, string | null>();
     try {
-      window.localStorage.setItem(ownedKey(id), "1");
-      if (combo) {
-        window.localStorage.setItem(ownedKey("comfort"), "1");
-        window.localStorage.setItem(ownedKey("mobile"), "1");
+      for (const key of keys) previous.set(key, window.localStorage.getItem(key));
+      if (id === "licenca") {
+        // Conta quantas licenças já foram compradas ("1" antigo = uma).
+        const count = Number.parseInt(previous.get(ownedKey(id)) ?? "", 10);
+        window.localStorage.setItem(
+          ownedKey(id),
+          String((Number.isFinite(count) && count > 0 ? count : 0) + 1),
+        );
+      } else {
+        for (const key of keys) window.localStorage.setItem(key, "1");
+      }
+      if ((id === "comfort" || isCombo) && !grantComfort()) {
+        throw new Error("comfort não gravou");
       }
     } catch {
-      /* storage indisponível */
+      for (const [key, value] of previous) {
+        try {
+          if (value === null) window.localStorage.removeItem(key);
+          else window.localStorage.setItem(key, value);
+        } catch {
+          /* storage indisponível */
+        }
+      }
+      return false;
     }
-    setOwned(true);
+    if (id !== "licenca") setOwned(true);
     window.dispatchEvent(new Event(OWNED_EVENT));
+    return true;
   };
   return [owned, buy];
 }
@@ -117,7 +146,7 @@ function BuyDialog({
 }: {
   product: (typeof products)[number];
   owned: boolean;
-  onBuy: (combo?: boolean) => void;
+  onBuy: (combo?: boolean) => boolean;
   trigger: ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -125,6 +154,11 @@ function BuyDialog({
   const [internalOpen, setInternalOpen] = useState(false);
   const [choice, setChoice] = useState<"combo" | "mobile">("combo");
   const open = controlledOpen ?? internalOpen;
+  // Abertura pela URL (?produto=mobile) não passa pelo onOpenChange: sem
+  // isto, reabrir o diálogo mantém a escolha anterior em vez do combo.
+  useEffect(() => {
+    if (open) setChoice("combo");
+  }, [open]);
   const setOpen = (next: boolean) => {
     if (next) setChoice("combo");
     if (controlledOpen === undefined) setInternalOpen(next);
@@ -223,7 +257,13 @@ function BuyDialog({
             type="button"
             onClick={() => {
               const combo = showCombo && choice === "combo";
-              onBuy(combo);
+              if (!onBuy(combo)) {
+                toast.error("Não deu pra registrar a compra simulada", {
+                  description:
+                    "O navegador bloqueou o armazenamento local. Libere o armazenamento deste site e tente de novo.",
+                });
+                return;
+              }
               setOpen(false);
               toast.success(combo ? "Combo ativado" : `${product.title} ativado`, {
                 description: "Compra simulada registrada neste navegador.",
@@ -309,7 +349,7 @@ function LojaPage() {
         {products.map((p, i) => (
           <article
             key={p.id}
-            style={{ animationDelay: `${i * 70}ms`, "--shop-accent": accents[i] } as CSSProperties}
+            style={{ animationDelay: `${i * 70}ms`, "--shop-accent": accents[i % accents.length]! } as CSSProperties}
             className="rise-in group relative isolate flex min-h-[250px] w-full sm:min-h-[300px] lg:min-h-[clamp(240px,calc(50dvh-64px),38vw)] overflow-hidden rounded-3xl border border-white/10 bg-black transition-[border-color,box-shadow] duration-300 hover:border-[var(--shop-accent)] focus-within:border-[var(--shop-accent)] hover:shadow-[0_0_24px_color-mix(in_srgb,var(--shop-accent)_18%,transparent)] motion-reduce:animate-none"
           >
             {p.id === "licenca" ? (
@@ -346,7 +386,7 @@ function LojaPage() {
               </div>
               <div>
                 <p className="text-xs text-white/85">{p.priceLabel}</p>
-                <p className="text-[clamp(1.25rem,1.65vw,1.75rem)] font-extrabold tracking-tight whitespace-nowrap tabular-nums" style={{ color: accents[i] }}>{p.price}</p>
+                <p className="text-[clamp(1.25rem,1.65vw,1.75rem)] font-extrabold tracking-tight whitespace-nowrap tabular-nums" style={{ color: accents[i % accents.length]! }}>{p.price}</p>
               </div>
             </div>
             {p.id === "comfort" ? (
@@ -358,7 +398,7 @@ function LojaPage() {
               >
                 <span
                   aria-hidden="true"
-                  style={{ backgroundColor: accents[i], color: "#111019" }}
+                  style={{ backgroundColor: accents[i % accents.length]!, color: "#111019" }}
                   className="absolute right-4 bottom-4 flex size-10 items-center justify-center rounded-full transition-[box-shadow,filter] duration-300 group-hover:shadow-[0_0_20px_var(--shop-accent)] group-hover:brightness-110"
                 >
                   <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none" />
@@ -367,7 +407,7 @@ function LojaPage() {
             ) : (
               <ProductBuyButton
                 product={p}
-                accent={accents[i]!}
+                accent={accents[i % accents.length]!}
                 open={p.id === "mobile" && produto === "mobile" ? true : undefined}
                 onOpenChange={
                   p.id === "mobile" && produto === "mobile"

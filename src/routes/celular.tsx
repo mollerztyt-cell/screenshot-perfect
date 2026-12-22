@@ -12,6 +12,7 @@ import {
   mobileComfortCombo,
   mobileComfortSeparatePrice,
   priceToCents,
+  shouldOfferMobileComfortCombo,
   storeProducts,
 } from "@/lib/store-products";
 
@@ -33,9 +34,13 @@ function useOwnedMobile(): boolean {
       }
     };
     read();
+    // "storage" não dispara na própria aba: a compra simulada na Loja
+    // avisa por este evento (mesmo nome usado em loja.tsx).
+    window.addEventListener("vyron:owned-changed", read);
     window.addEventListener("storage", read);
     window.addEventListener("focus", read);
     return () => {
+      window.removeEventListener("vyron:owned-changed", read);
       window.removeEventListener("storage", read);
       window.removeEventListener("focus", read);
     };
@@ -198,7 +203,8 @@ function CelularPage() {
                   <DialogContent className="w-[calc(100%-2rem)] max-w-sm rounded-3xl border-white/10 bg-[#0c0c0e] p-6">
                     <DialogTitle className="text-center text-xl font-bold">Conectar meu celular</DialogTitle>
                     <DialogDescription className="text-center text-sm text-muted-foreground">
-                      Abra o Vyron Mobile no Android e aponte a câmera
+                      Abra o Vyron Mobile no Android e aponte a câmera. QR e código de
+                      exemplo: o pareamento de verdade entra com o app.
                     </DialogDescription>
                     <div className="flex flex-col items-center gap-4 pt-2">
                       <ExampleQrCode />
@@ -245,11 +251,18 @@ function CelularPage() {
                           )}
                         </strong>
                       </>
-                    ) : (
+                    ) : shouldOfferMobileComfortCombo(hasMobile, hasComfort) ? (
                       <>
                         Precisa dos dois. No combo:{" "}
                         <span className="line-through">{mobileComfortSeparatePrice()}</span>{" "}
                         <strong className="font-bold text-white">{mobileComfortCombo.price}</strong>
+                      </>
+                    ) : (
+                      <>
+                        Precisa dos dois:{" "}
+                        <strong className="font-bold text-white">
+                          {mobileComfortSeparatePrice()}
+                        </strong>
                       </>
                     )}
                   </p>
