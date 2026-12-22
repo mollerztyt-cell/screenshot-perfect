@@ -1,27 +1,23 @@
 import { describe, expect, test } from "bun:test";
 import {
+  boxesPerShelf,
   chunkShelfRows,
-  consoleBandColor,
+  consoleColor,
+  fullConsoleName,
+  GAME_BOX_GAP,
+  GAME_BOX_WIDTH,
   groupGamesByConsole,
-  parseMyGamesView,
-  shelfBoardWidth,
-  spineBandTextColor,
-  spinesPerShelf,
 } from "@/lib/my-games-shelf";
 
-describe("estante de Meus jogos", () => {
-  test("estante é o padrão de quem não escolheu; escolha salva manda", () => {
-    expect(parseMyGamesView("estante")).toBe("estante");
-    expect(parseMyGamesView("capas")).toBe("capas");
-    expect(parseMyGamesView(null)).toBe("estante");
-    expect(parseMyGamesView("qualquer")).toBe("estante");
-  });
-
-  test("lombadas por prateleira pela largura", () => {
-    expect(spinesPerShelf(0)).toBe(1);
-    expect(spinesPerShelf(56)).toBe(1);
-    expect(spinesPerShelf(56 * 4 + 10 * 3)).toBe(4);
-    expect(spinesPerShelf(1600)).toBe(24);
+describe("prateleiras de Meus jogos", () => {
+  test("caixas por prateleira pela largura (228px + 46px de respiro)", () => {
+    expect(boxesPerShelf(0)).toBe(1);
+    expect(boxesPerShelf(GAME_BOX_WIDTH)).toBe(1);
+    // 1366x768 com a barra lateral: 2 jogos + baixando + adicionar.
+    expect(boxesPerShelf(1067)).toBe(4);
+    // 1920x1080 com a barra lateral.
+    expect(boxesPerShelf(1621)).toBe(6);
+    expect(boxesPerShelf(4 * GAME_BOX_WIDTH + 3 * GAME_BOX_GAP + 16)).toBe(4);
   });
 
   test("prateleiras mantêm a ordem e não perdem jogo", () => {
@@ -30,14 +26,6 @@ describe("estante de Meus jogos", () => {
     expect(chunkShelfRows(games, 99)).toEqual([games]);
     expect(chunkShelfRows([], 4)).toEqual([]);
     expect(chunkShelfRows(games, 0)).toEqual([["a"], ["b"], ["c"], ["d"], ["e"]]);
-  });
-
-  test("tábua tem a largura dos jogos dela, mínimo de 320px", () => {
-    expect(shelfBoardWidth(0)).toBe(320);
-    expect(shelfBoardWidth(1)).toBe(320);
-    expect(shelfBoardWidth(2)).toBe(320);
-    expect(shelfBoardWidth(5)).toBe(5 * 56 + 4 * 10 + 16);
-    expect(shelfBoardWidth(10)).toBe(10 * 56 + 9 * 10 + 16);
   });
 
   test("uma prateleira por console, primeiro o jogado mais recentemente", () => {
@@ -55,13 +43,19 @@ describe("estante de Meus jogos", () => {
     expect(groupGamesByConsole([])).toEqual([]);
   });
 
-  test("faixa da lombada: cor do console e texto legível", () => {
-    expect(consoleBandColor("PS2")).toBe("#2f6fe0");
-    expect(consoleBandColor("Switch")).toBe("#e60012");
-    expect(consoleBandColor("Console Inventado")).toBe("#8b5cf6");
-    expect(spineBandTextColor("#ffffff")).toBe("#111111");
-    expect(spineBandTextColor("#f5c518")).toBe("#111111");
-    expect(spineBandTextColor("#2f6fe0")).toBe("#ffffff");
-    expect(spineBandTextColor("não é cor")).toBe("#ffffff");
+  test("título da prateleira usa o nome completo do console", () => {
+    expect(fullConsoleName("PS2")).toBe("PlayStation 2");
+    expect(fullConsoleName("PlayStation 2")).toBe("PlayStation 2");
+    expect(fullConsoleName("Nintendo Switch")).toBe("Nintendo Switch");
+    expect(fullConsoleName("SWITCH 2")).toBe("Nintendo Switch 2");
+    expect(fullConsoleName("MEGA DRIVE")).toBe("Mega Drive");
+    const shelves = groupGamesByConsole([{ id: "gow", console: "PS2" }]);
+    expect(shelves[0].name).toBe("PlayStation 2");
+  });
+
+  test("cor do console pra bolinha e pra lombada fina", () => {
+    expect(consoleColor("PS2")).toBe("#2f6fe0");
+    expect(consoleColor("Switch")).toBe("#e60012");
+    expect(consoleColor("Console Inventado")).toBe("#8b5cf6");
   });
 });

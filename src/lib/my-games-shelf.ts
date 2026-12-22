@@ -1,28 +1,19 @@
-import { shortConsoleName } from "@/lib/home";
+import { displayConsoleName, shortConsoleName } from "@/lib/home";
 
-/** Estante de "Meus jogos" (nostalgia, item 4): lógica pura da prateleira. */
+/** Prateleiras de "Meus jogos": lógica pura das caixas em pé. */
 
-export type MyGamesView = "capas" | "estante";
+/** Caixa do jogo na prateleira, em px (capa de frente, como na imagem). */
+export const GAME_BOX_WIDTH = 228;
+export const GAME_BOX_HEIGHT = 326;
+/** Respiro entre caixas e recuo lateral dentro da prateleira. */
+export const GAME_BOX_GAP = 46;
+export const SHELF_INSET = 8;
 
-export const MY_GAMES_VIEW_STORAGE_KEY = "vyron.my-games-view";
-
-/** Estante é o padrão de quem ainda não escolheu; a escolha salva manda. */
-export function parseMyGamesView(raw: string | null): MyGamesView {
-  return raw === "capas" ? "capas" : "estante";
-}
-
-/** Largura da lombada e respiro entre caixas, em px. */
-export const SPINE_WIDTH = 56;
-export const SPINE_GAP = 10;
-/** Respiro lateral dentro da tábua (px-2 dos dois lados). */
-export const SHELF_PADDING = 16;
-/** Prateleira nunca fica mais estreita que isto, mesmo com 1 jogo. */
-export const SHELF_MIN_WIDTH = 320;
-
-/** Quantas lombadas cabem numa prateleira com esta largura útil. */
-export function spinesPerShelf(containerWidth: number): number {
+/** Quantas caixas cabem numa prateleira com esta largura útil. */
+export function boxesPerShelf(containerWidth: number): number {
   if (!Number.isFinite(containerWidth) || containerWidth <= 0) return 1;
-  return Math.max(1, Math.floor((containerWidth + SPINE_GAP) / (SPINE_WIDTH + SPINE_GAP)));
+  const usable = containerWidth - SHELF_INSET * 2;
+  return Math.max(1, Math.floor((usable + GAME_BOX_GAP) / (GAME_BOX_WIDTH + GAME_BOX_GAP)));
 }
 
 /** Quebra a lista em prateleiras, na ordem em que os jogos já estão. */
@@ -33,22 +24,41 @@ export function chunkShelfRows<T>(items: T[], perShelf: number): T[][] {
   return rows;
 }
 
-/**
- * Largura da tábua: só o espaço dos jogos dela (lombadas + respiros),
- * com mínimo de 320px. Assim várias prateleiras cabem lado a lado.
- */
-export function shelfBoardWidth(count: number): number {
-  const n = Math.max(0, Math.floor(count) || 0);
-  if (n === 0) return SHELF_MIN_WIDTH;
-  return Math.max(
-    SHELF_MIN_WIDTH,
-    n * SPINE_WIDTH + (n - 1) * SPINE_GAP + SHELF_PADDING,
-  );
+const FULL_CONSOLE_NAMES: Record<string, string> = {
+  ps1: "PlayStation",
+  playstation: "PlayStation",
+  ps2: "PlayStation 2",
+  ps3: "PlayStation 3",
+  ps4: "PlayStation 4",
+  ps5: "PlayStation 5",
+  psp: "PlayStation Portable",
+  switch: "Nintendo Switch",
+  "switch 2": "Nintendo Switch 2",
+  "3ds": "Nintendo 3DS",
+  ds: "Nintendo DS",
+  nes: "Nintendo Entertainment System",
+  "super nintendo": "Super Nintendo",
+  "nintendo 64": "Nintendo 64",
+  gamecube: "Nintendo GameCube",
+  wii: "Nintendo Wii",
+  "wii u": "Nintendo Wii U",
+  "game boy": "Game Boy",
+  "game boy color": "Game Boy Color",
+  "game boy advance": "Game Boy Advance",
+  "xbox series": "Xbox Series X|S",
+};
+
+/** Nome completo do console pro título da prateleira ("PlayStation 2"). */
+export function fullConsoleName(consoleName: string): string {
+  const short = shortConsoleName(consoleName);
+  return FULL_CONSOLE_NAMES[short.trim().toLowerCase()] ?? displayConsoleName(consoleName);
 }
 
 export type ConsoleShelf<T> = {
-  /** Nome curto do console ("PS2"), o mesmo da faixa da lombada. */
+  /** Nome curto do console ("PS2"), chave da prateleira e da cor. */
   label: string;
+  /** Nome completo ("PlayStation 2"), o título da prateleira. */
+  name: string;
   games: T[];
   /** Última vez que algum jogo deste console foi jogado (ISO). */
   lastPlayedAt: string;
@@ -66,7 +76,12 @@ export function groupGamesByConsole<T extends { console: string; lastPlayedAt?: 
   for (const game of games) {
     const label = shortConsoleName(game.console);
     const key = label.toLowerCase();
-    const shelf = shelves.get(key) ?? { label, games: [], lastPlayedAt: "" };
+    const shelf = shelves.get(key) ?? {
+      label,
+      name: fullConsoleName(game.console),
+      games: [],
+      lastPlayedAt: "",
+    };
     shelf.games.push(game);
     if ((game.lastPlayedAt ?? "") > shelf.lastPlayedAt) {
       shelf.lastPlayedAt = game.lastPlayedAt ?? "";
@@ -74,17 +89,17 @@ export function groupGamesByConsole<T extends { console: string; lastPlayedAt?: 
     shelves.set(key, shelf);
   }
   return [...shelves.values()].sort(
-    (a, b) =>
-      b.lastPlayedAt.localeCompare(a.lastPlayedAt) || a.label.localeCompare(b.label),
+    (a, b) => b.lastPlayedAt.localeCompare(a.lastPlayedAt) || a.label.localeCompare(b.label),
   );
 }
 
 /**
- * Cor da faixa da lombada por console (nome curto, minúsculo), as
- * mesmas cores da grade de Consoles. Fica aqui, e não importando
- * data.ts, pra esta tela não carregar os catálogos junto.
+ * Cor do console (nome curto, minúsculo), as mesmas da grade de
+ * Consoles: bolinha do título e degradê da lombada fina da caixa.
+ * Fica aqui, e não importando data.ts, pra esta tela não carregar
+ * os catálogos junto.
  */
-const CONSOLE_BAND_COLORS: Record<string, string> = {
+const CONSOLE_COLORS: Record<string, string> = {
   "switch 2": "#e60012",
   switch: "#e60012",
   ps5: "#ffffff",
@@ -119,19 +134,6 @@ const CONSOLE_BAND_COLORS: Record<string, string> = {
   mame: "#2f6fe0",
 };
 
-export function consoleBandColor(label: string): string {
-  return CONSOLE_BAND_COLORS[label.trim().toLowerCase()] ?? "#8b5cf6";
-}
-
-/** Texto legível sobre a faixa colorida da lombada (preto nas claras). */
-export function spineBandTextColor(hex: string): "#111111" | "#ffffff" {
-  const match = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
-  if (!match) return "#ffffff";
-  const value = parseInt(match[1], 16);
-  const r = (value >> 16) & 0xff;
-  const g = (value >> 8) & 0xff;
-  const b = value & 0xff;
-  // Luminância percebida (Rec. 601).
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.62 ? "#111111" : "#ffffff";
+export function consoleColor(label: string): string {
+  return CONSOLE_COLORS[label.trim().toLowerCase()] ?? "#8b5cf6";
 }
