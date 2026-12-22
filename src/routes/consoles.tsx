@@ -22,9 +22,9 @@ function ConsolesPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   useConsoleWheel(pageRef);
 
+  // Título, margens e altura ficam no ConsoleGrid: a vitrine usa a tela toda.
   return (
-    <div ref={pageRef} className="px-6 pt-8 pb-16 lg:px-12 xl:px-20 2xl:px-28">
-      <h1 className="mb-6 text-4xl font-black tracking-tight">Consoles</h1>
+    <div ref={pageRef}>
       <ConsoleGrid
         initialConsole={initialConsole}
         initialGameId={initialGameId}
