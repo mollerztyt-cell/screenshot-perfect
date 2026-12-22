@@ -1072,6 +1072,7 @@ export function BigPicture() {
   // Teclado
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      unlockBigPictureAudio();
       // Modificador sozinho (Shift/Ctrl/Alt/CapsLock) não é comando:
       // não pula a intro nem faz nada na tela.
       if (["Shift", "Control", "Alt", "Meta", "CapsLock"].includes(event.key)) return;
@@ -1382,7 +1383,7 @@ export function BigPicture() {
   const wantedSceneryRef = useRef(wantedScenery);
   wantedSceneryRef.current = wantedScenery;
   useEffect(() => {
-    const timer = window.setTimeout(() => setScenery(wantedSceneryRef.current), 140);
+    const timer = window.setTimeout(() => setScenery(wantedSceneryRef.current), 40);
     return () => window.clearTimeout(timer);
   }, [wantedScenery.key]);
   const homeFocusIsGame = section === "inicio" && homeFocus?.kind === "game";
@@ -1516,6 +1517,7 @@ export function BigPicture() {
       tabIndex={-1}
       onPointerMove={trackPointer}
       onPointerDown={(event) => {
+        unlockBigPictureAudio();
         trackPointer(event);
         rootRef.current?.focus({ preventScroll: true });
       }}

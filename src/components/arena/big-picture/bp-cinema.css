@@ -18,7 +18,7 @@
 .bpc-layer {
   background: #050308;
   opacity: 0;
-  transition: opacity 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: opacity 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: opacity;
 }
 .bpc-layer-on {
@@ -50,7 +50,7 @@
   animation: bpc-drift 38s ease-in-out infinite alternate;
 }
 .bpc-layer-blur {
-  filter: blur(64px) saturate(1.5) brightness(0.72);
+  filter: blur(42px) saturate(1.35) brightness(0.85);
   transform: scale(1.35);
 }
 .bpc-layer-logo {
