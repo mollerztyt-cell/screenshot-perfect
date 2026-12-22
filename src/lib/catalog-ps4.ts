@@ -1,7 +1,7 @@
 // Catálogo PlayStation 4 importado de RAWG (1192 jogos).
 import { mkCatalog } from "./catalog-shared";
 const rows: [string, string, boolean?, number?][] = [
-["God of War (2018)", "https://eaglecheats.cc/assets/card-covers/14ef1c4179f94dac7f67275d-303a3cda6791.webp", false],
+["God of War (2018)", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tmu.webp", false],
 ["God of War III Remastered", "https://www.easytechnology.gr/images/GOW3NEW.jpg", false, 0.17],
 ["God of War: Ragnarök", "https://images.milledcdn.com/2024-09-11/DLFpK8Pg62UOPhFq/f7f9YbMSF49V.jpeg", false],
 ["Gran Turismo Sport", "https://m.media-amazon.com/images/I/81bEQz2xi6L.jpg", false, 0.22],

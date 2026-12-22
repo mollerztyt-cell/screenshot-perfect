@@ -91,7 +91,7 @@ const rows: [string, string, boolean?, number?][] = [
 ["Monster Hunter Wilds", "https://cdn2.steamgriddb.com/grid/6f3171a0d40d400b4543cdd06ca0de3c.jpg", false],
 ["Monster Hunter Rise: Sunbreak", "https://images.igdb.com/igdb/image/upload/t_1080p_2x/co4kky.webp", false],
 ["Monster Hunter Stories 3: Twisted Reflection", "https://images.igdb.com/igdb/image/upload/t_1080p/cobvwv.jpg", false],
-["Elden Ring", "https://images.launchbox-app.com/0b496030-bc31-4f22-b31f-f45847cf9a08.png", false],
+["Elden Ring", "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4jni.webp", false],
 ["Elden Ring: Shadow of the Erdtree", "https://gam3s.gg/cdn-cgi/image/width=1920,quality=75,format=auto,fit=scale-down,metadata=none,onerror=redirect/https://assets.games.gg/elden_ring_shadow_of_the_erdtree_cover_213f324e5e.png", false],
 ["Elden Ring Nightreign", "https://firebasestorage.googleapis.com/v0/b/keycense.appspot.com/o/products%2F67dacd782bd620a84d8e63d7.jpg?alt=media&token=094934c9-05d4-468c-80ea-43b57791b996", false],
 ["Cyberpunk 2077", "https://m.media-amazon.com/images/M/MV5BZWYyNDRkNzAtOTI0Ny00NDQwLWE5M2YtMWFiZDdmMDc4MmQ0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg", false],
