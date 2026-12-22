@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { platforms } from "@/components/arena/connections/platform-screen";
+import { Route } from "@/routes/conexoes";
+
+const validateSearch = Route.options.validateSearch as unknown as (
+  search: Record<string, unknown>,
+) => { comfort?: 1; plataforma?: string };
 
 describe("plataformas de Conexões", () => {
   it("tem as 6 plataformas com cor, app e link oficial de download", () => {
@@ -26,6 +31,21 @@ describe("plataformas de Conexões", () => {
     expect(platforms.xbox?.state).toBe("empty");
     expect(platforms.battle?.state).toBe("install");
     expect(platforms.ubisoft?.state).toBe("install");
+  });
+
+  it("?plataforma= só aceita id real (nada de chave do protótipo)", () => {
+    expect(validateSearch({ plataforma: "steam" })).toEqual({ plataforma: "steam" });
+    expect(validateSearch({ plataforma: " Steam " })).toEqual({ plataforma: "steam" });
+    expect(validateSearch({ plataforma: "constructor" })).toEqual({});
+    expect(validateSearch({ plataforma: "__proto__" })).toEqual({});
+    expect(validateSearch({ plataforma: "toString" })).toEqual({});
+    expect(validateSearch({ plataforma: "orkut" })).toEqual({});
+    expect(validateSearch({ plataforma: 123 })).toEqual({});
+    expect(validateSearch({ comfort: 1, plataforma: "epic" })).toEqual({
+      comfort: 1,
+      plataforma: "epic",
+    });
+    expect(validateSearch({ comfort: true })).toEqual({});
   });
 
   it("estado conectar tem título, botão, nota e login oficial", () => {

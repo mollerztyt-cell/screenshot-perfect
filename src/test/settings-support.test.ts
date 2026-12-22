@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildDiagnosticsText,
   DEFAULT_SETTINGS,
@@ -83,6 +83,47 @@ describe("Suporte (pedir um jogo)", () => {
     saveGameRequest("Primeiro", "PS2");
     saveGameRequest("Segundo", "PS5");
     expect(listGameRequests().map((r) => r.game)).toEqual(["Segundo", "Primeiro"]);
+  });
+
+  it("pedir o mesmo jogo/console de novo não duplica", () => {
+    saveGameRequest("Chrono Trigger", "SUPER NINTENDO");
+    saveGameRequest("Outro Jogo", "PS2");
+    saveGameRequest("chrono trigger", "super nintendo");
+    const requests = listGameRequests();
+    expect(requests).toHaveLength(2);
+    expect(requests[0]?.game).toBe("chrono trigger");
+    // Mesmo jogo em outro console é outro pedido.
+    saveGameRequest("Chrono Trigger", "PS1");
+    expect(listGameRequests()).toHaveLength(3);
+  });
+
+  it("registro salvo inválido é ignorado, não quebra a lista", () => {
+    window.localStorage.setItem(
+      GAME_REQUESTS_STORAGE_KEY,
+      JSON.stringify([
+        { game: "Sem hora", console: "PS2" },
+        { game: "  ", console: "PS2", requestedAt: "2026-12-22T00:00:00.000Z" },
+        { game: "Válido", console: "PS2", requestedAt: "2026-12-22T00:00:00.000Z" },
+        "lixo",
+        null,
+      ]),
+    );
+    expect(listGameRequests().map((r) => r.game)).toEqual(["Válido"]);
+  });
+
+  it("storage que não grava não finge sucesso", () => {
+    const spy = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("cheio");
+    });
+    try {
+      expect(saveGameRequest("Jogo X", "PS2")).toBeNull();
+      // updateSettings devolve o que está valendo, não o que tentou gravar.
+      expect(updateSettings({ notifications: false }).notifications).toBe(true);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(listGameRequests()).toHaveLength(0);
+    expect(getSettings().notifications).toBe(true);
   });
 });
 

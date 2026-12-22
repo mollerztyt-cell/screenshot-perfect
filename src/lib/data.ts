@@ -1,7 +1,4 @@
-import { switch2ExtraCovers } from "./switch2-extra-covers";
-import { switch2Covers } from "./switch2-covers";
-import { switchCovers } from "./switch-covers";
-import { switchCatalog } from "./catalog-switch";
+import { featuredCovers } from "./featured-covers";
 
 export const currentUser = {
   name: "gbzin",
@@ -19,74 +16,13 @@ export type Game = {
   showTitle?: boolean; cropTop?: number; weight?: "leve" | "medio" | "pesado"; sizeGb?: number; spec?: { cpu: string; gpu: string; ram: string };
 };
 
-// Catálogo visual do Nintendo Switch 2 (sem download nesta versão).
-export const switch2Games: Game[] = [
-  { id: "aot3", title: "Attack on Titan 3", cover: switch2Covers["attack-on-titan-3"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
-  { id: "dk-bananza", title: "Donkey Kong Bananza", cover: switch2Covers["donkey-kong-bananza"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
-  { id: "shrek-2-remastered", title: "Shrek 2 Remastered", cover: switch2Covers["shrek-2-remastered"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
-  { id: "ff-resonance", title: "FINAL FANTASY RESONANCE", cover: switch2Covers["final-fantasy-resonance"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
-  { id: "mario-kart-world", title: "Mario Kart World", cover: switch2Covers["mario-kart-world"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
-  { id: "mario-tennis-fever", title: "Mario Tennis Fever", cover: switch2Covers["mario-tennis-fever"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
-  { id: "pokemon-legends-z-a", title: "Pokémon Legends Z-A", cover: switch2Covers["pokemon-legends-z-a"], platform: "Nintendo Switch 2", badge: "Grátis" },
-  { id: "pokemon-pokopia", title: "Pokémon Pokopia", cover: switch2Covers["pokemon-pokopia"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
-  { id: "star-fox", title: "Star Fox", cover: switch2Covers["star-fox"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
-  { id: "zelda-ocarina", title: "The Legend of Zelda: Ocarina of Time", cover: switch2Covers["zelda-ocarina-of-time"], platform: "Nintendo Switch 2", badge: "Stars Pack" },
-  { id: "metroid-prime-4-beyond", title: "Metroid Prime 4: Beyond", cover: switch2ExtraCovers["metroid-prime-4-beyond"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 46.8, spec: {"cpu": "Intel Core i7-13700F (16 núcleos)", "gpu": "AMD Radeon RX 7700 XT (12 GB)", "ram": "32 GB DDR5"} },
-  { id: "kirby-air-riders", title: "Kirby Air Riders", cover: switch2ExtraCovers["kirby-air-riders"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 23.6, spec: {"cpu": "Intel Core i5-13600K (14 núcleos)", "gpu": "NVIDIA GeForce RTX 4060 Ti (8 GB)", "ram": "32 GB DDR5"} },
-  { id: "hyrule-warriors-age-of-imprisonment", title: "Hyrule Warriors: Age of Imprisonment", cover: switch2ExtraCovers["hyrule-warriors-age-of-imprisonment"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 10.4, spec: {"cpu": "AMD Ryzen 7 7800X3D (8 núcleos)", "gpu": "AMD Radeon RX 7800 XT (16 GB)", "ram": "16 GB DDR5"} },
-  { id: "super-mario-party-jamboree-switch-2", title: "Super Mario Party Jamboree — Switch 2 Edition", cover: switch2ExtraCovers["super-mario-party-jamboree-switch-2"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 12.0, spec: {"cpu": "Intel Core i7-12700 (12 núcleos)", "gpu": "AMD Radeon RX 7800 XT (16 GB)", "ram": "32 GB DDR4"} },
-  { id: "the-legend-of-zelda-breath-of-the-wild-switch-2", title: "The Legend of Zelda: Breath of the Wild — Switch 2 Edition", cover: switch2ExtraCovers["the-legend-of-zelda-breath-of-the-wild-switch-2"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 17.2, spec: {"cpu": "AMD Ryzen 9 7900 (12 núcleos)", "gpu": "NVIDIA GeForce RTX 4060 Ti (8 GB)", "ram": "32 GB DDR5"} },
-  { id: "the-legend-of-zelda-tears-of-the-kingdom-switch-2", title: "The Legend of Zelda: Tears of the Kingdom — Switch 2 Edition", cover: switch2ExtraCovers["the-legend-of-zelda-tears-of-the-kingdom-switch-2"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 46.4, spec: {"cpu": "Intel Core i7-13700F (16 núcleos)", "gpu": "NVIDIA GeForce RTX 3080 (10 GB)", "ram": "32 GB DDR4"} },
-  { id: "animal-crossing-new-horizons-switch-2", title: "Animal Crossing: New Horizons — Switch 2 Edition", cover: switch2ExtraCovers["animal-crossing-new-horizons-switch-2"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 34.8, spec: {"cpu": "AMD Ryzen 9 7900 (12 núcleos)", "gpu": "NVIDIA GeForce RTX 3080 (10 GB)", "ram": "32 GB DDR5"} },
-  { id: "super-mario-bros-wonder-switch-2", title: "Super Mario Bros. Wonder — Switch 2 Edition", cover: switch2ExtraCovers["super-mario-bros-wonder-switch-2"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 35.6, spec: {"cpu": "AMD Ryzen 7 7700 (8 núcleos)", "gpu": "NVIDIA GeForce RTX 4060 Ti (8 GB)", "ram": "32 GB DDR5"} },
-  { id: "fire-emblem-fortunes-weave", title: "Fire Emblem: Fortune's Weave", cover: switch2ExtraCovers["fire-emblem-fortunes-weave"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 15.2, spec: {"cpu": "Intel Core i5-13600K (14 núcleos)", "gpu": "NVIDIA GeForce RTX 4070 (12 GB)", "ram": "32 GB DDR5"} },
-  { id: "splatoon-raiders", title: "Splatoon Raiders", cover: switch2ExtraCovers["splatoon-raiders"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 21.6, spec: {"cpu": "Intel Core i7-12700 (12 núcleos)", "gpu": "NVIDIA GeForce RTX 4060 Ti (8 GB)", "ram": "32 GB DDR5"} },
-  { id: "bravely-default-flying-fairy-hd-remaster", title: "Bravely Default: Flying Fairy HD Remaster", cover: switch2ExtraCovers["bravely-default-flying-fairy-hd-remaster"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 43.2, spec: {"cpu": "Intel Core i7-12700 (12 núcleos)", "gpu": "NVIDIA GeForce RTX 3080 (10 GB)", "ram": "32 GB DDR5"} },
-  { id: "xenoblade-chronicles-x-definitive-edition-switch-2", title: "Xenoblade Chronicles X — Switch 2 Edition", cover: switch2ExtraCovers["xenoblade-chronicles-x-definitive-edition-switch-2"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 44.8, spec: {"cpu": "Intel Core i7-13700F (16 núcleos)", "gpu": "AMD Radeon RX 6800 XT (16 GB)", "ram": "32 GB DDR5"} },
-  { id: "kirby-and-the-forgotten-land-switch-2", title: "Kirby and the Forgotten Land — Switch 2 Edition", cover: switch2ExtraCovers["kirby-and-the-forgotten-land-switch-2"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 14.0, spec: {"cpu": "Intel Core i7-13700F (16 núcleos)", "gpu": "AMD Radeon RX 6800 XT (16 GB)", "ram": "32 GB DDR5"} },
-  { id: "drag-x-drive", title: "Drag x Drive", cover: switch2ExtraCovers["drag-x-drive"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 29.2, spec: {"cpu": "AMD Ryzen 7 7800X3D (8 núcleos)", "gpu": "NVIDIA GeForce RTX 4070 (12 GB)", "ram": "32 GB DDR5"} },
-  { id: "welcome-tour-nintendo-switch-2", title: "Nintendo Switch 2 Welcome Tour", cover: switch2ExtraCovers["welcome-tour-nintendo-switch-2"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 25.2, spec: {"cpu": "AMD Ryzen 7 7700 (8 núcleos)", "gpu": "AMD Radeon RX 6800 XT (16 GB)", "ram": "16 GB DDR5"} },
-  { id: "fast-fusion", title: "Fast Fusion", cover: switch2ExtraCovers["fast-fusion"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 26.4, spec: {"cpu": "AMD Ryzen 7 7800X3D (8 núcleos)", "gpu": "AMD Radeon RX 6800 XT (16 GB)", "ram": "16 GB DDR5"} },
-  { id: "daemon-x-machina-titanic-scion", title: "Daemon X Machina: Titanic Scion", cover: switch2ExtraCovers["daemon-x-machina-titanic-scion"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 40.4, spec: {"cpu": "Intel Core i5-13600K (14 núcleos)", "gpu": "AMD Radeon RX 6800 XT (16 GB)", "ram": "32 GB DDR4"} },
-  { id: "rune-factory-guardians-of-azuma", title: "Rune Factory: Guardians of Azuma", cover: switch2ExtraCovers["rune-factory-guardians-of-azuma"], platform: "Nintendo Switch 2", badge: "Stars Pack", weight: "pesado", sizeGb: 29.6, spec: {"cpu": "AMD Ryzen 9 7900 (12 núcleos)", "gpu": "NVIDIA GeForce RTX 4060 Ti (8 GB)", "ram": "16 GB DDR5"} },
-];
-
-// Catálogo visual do Nintendo Switch (primeira leva, sem download nesta versão).
-const switchCurated: Game[] = [
-  { id: "super-smash-bros-ultimate", title: "Super Smash Bros Ultimate", cover: switchCovers["super-smash-bros-ultimate"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-party-jamboree", title: "Super Mario Party Jamboree", cover: switchCovers["super-mario-party-jamboree"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-galaxy", title: "Super Mario Galaxy", cover: switchCovers["super-mario-galaxy"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-galaxy-2", title: "Super Mario Galaxy 2", cover: switchCovers["super-mario-galaxy-2"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "mario-rabbids-sparks-of-hope", title: "Mario + Rabbids Sparks of Hope", cover: switchCovers["mario-rabbids-sparks-of-hope"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-bros-wonder", title: "Super Mario Bros Wonder", cover: switchCovers["super-mario-bros-wonder"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "new-super-mario-bros-u-deluxe", title: "New Super Mario Bros U Deluxe", cover: switchCovers["new-super-mario-bros-u-deluxe"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-odyssey", title: "Super Mario Odyssey", cover: switchCovers["super-mario-odyssey"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "mario-golf-super-rush", title: "Mario Golf Super Rush", cover: switchCovers["mario-golf-super-rush"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "mario-party-superstars", title: "Mario Party Superstars", cover: switchCovers["mario-party-superstars"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-maker-2", title: "Super Mario Maker 2", cover: switchCovers["super-mario-maker-2"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-party", title: "Super Mario Party", cover: switchCovers["super-mario-party"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "mario-tennis-aces", title: "Mario Tennis Aces", cover: switchCovers["mario-tennis-aces"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "mario-vs-donkey-kong", title: "Mario vs. Donkey Kong", cover: switchCovers["mario-vs-donkey-kong"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "mario-rabbids-kingdom-battle", title: "Mario + Rabbids Kingdom Battle", cover: switchCovers["mario-rabbids-kingdom-battle"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-3d-all-stars", title: "Super Mario 3D All-Stars", cover: switchCovers["super-mario-3d-all-stars"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-3d-world-bowser-s-fury", title: "Super Mario 3D World + Bowser's Fury", cover: switchCovers["super-mario-3d-world-bowser-s-fury"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "paper-mario-the-thousand-year-door", title: "Paper Mario: The Thousand-Year Door", cover: switchCovers["paper-mario-the-thousand-year-door"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "paper-mario-the-origami-king", title: "Paper Mario: The Origami King", cover: switchCovers["paper-mario-the-origami-king"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "super-mario-rpg", title: "Super Mario RPG", cover: switchCovers["super-mario-rpg"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "mario-and-luigi-brothership", title: "Mario & Luigi: Brothership", cover: switchCovers["mario-and-luigi-brothership"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "hyrule-warriors-definitive-edition", title: "Hyrule Warriors: Definitive Edition", cover: switchCovers["hyrule-warriors-definitive-edition"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "hyrule-warriors-age-of-calamity", title: "Hyrule Warriors: Age of Calamity", cover: switchCovers["hyrule-warriors-age-of-calamity"], platform: "Nintendo Switch", badge: "Stars Pack" },
-  { id: "the-legend-of-zelda-echoes-of-wisdom", title: "The Legend of Zelda: Echoes of Wisdom", cover: switchCovers["the-legend-of-zelda-echoes-of-wisdom"], platform: "Nintendo Switch", badge: "Stars Pack" },
-];
-
-export const switchGames: Game[] = [...switchCurated, ...switchCatalog];
 
 // Bibliotecas já montadas, por nome do console na grade.
 // Catálogos grandes são carregados sob demanda (chunk separado por console).
 export type ConsoleLibraryDef = { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> };
 export const consoleLibraries: Record<string, ConsoleLibraryDef> = {
-  "SWITCH 2": { title: "Nintendo Switch 2", notice: true, load: async () => switch2Games },
-  SWITCH: { title: "Nintendo Switch", rawg: true, load: async () => switchGames },
+  "SWITCH 2": { title: "Nintendo Switch 2", notice: true, load: () => import("./catalog-switch-2").then((m) => m.switch2Games) },
+  SWITCH: { title: "Nintendo Switch", rawg: true, load: () => import("./catalog-switch-library").then((m) => m.switchGames) },
   "PS5": { title: "PlayStation 5", rawg: true, load: () => import("./catalog-ps5").then((m) => m.catalog) },
   "XBOX SERIES": { title: "Xbox Series", rawg: true, load: () => import("./catalog-xbox-series").then((m) => m.catalog) },
   "PS4": { title: "PlayStation 4", rawg: true, load: () => import("./catalog-ps4").then((m) => m.catalog) },
@@ -175,14 +111,14 @@ export const newArrivals: Game[] = [
   {
     id: "ff-resonance",
     title: "FINAL FANTASY RESONANCE",
-    cover: switch2Covers["final-fantasy-resonance"],
+    cover: featuredCovers["final-fantasy-resonance"]!,
     platform: "Nintendo Switch 2",
     badge: "Stars Pack",
   },
   {
     id: "aot3",
     title: "Attack on Titan 3",
-    cover: switch2Covers["attack-on-titan-3"],
+    cover: featuredCovers["attack-on-titan-3"]!,
     platform: "Nintendo Switch 2",
     badge: "Grátis",
   },
@@ -349,7 +285,7 @@ export const rooms: Room[] = [
     host: "Nozes",
     tag: "4666",
     game: "Super Mario Party Jamboree",
-    cover: switchCovers["super-mario-party-jamboree"],
+    cover: featuredCovers["super-mario-party-jamboree"]!,
     players: 2,
     max: 2,
     private: true,
@@ -370,7 +306,7 @@ export const rooms: Room[] = [
     host: "Rafa",
     tag: "2048",
     game: "Super Smash Bros. Ultimate",
-    cover: switchCovers["super-smash-bros-ultimate"],
+    cover: featuredCovers["super-smash-bros-ultimate"]!,
     players: 2,
     max: 4,
     private: false,
