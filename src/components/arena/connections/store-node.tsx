@@ -16,11 +16,16 @@ export type StoreNodeData = {
 export function StoreNode({
   node,
   active,
+  hasComfort,
+  onOpen,
   onHover,
   onFocusChange,
 }: {
   node: StoreNodeData;
   active: boolean;
+  /** Com Comfort, clicar abre a tela da plataforma; sem, abre o upsell. */
+  hasComfort: boolean;
+  onOpen: (id: string) => void;
   onHover: (hovered: boolean) => void;
   onFocusChange: (focused: boolean) => void;
 }) {
@@ -53,7 +58,7 @@ export function StoreNode({
 
   return (
     <>
-    <button type="button" onClick={() => dialog.current?.showModal()}
+    <button type="button" onClick={() => (hasComfort ? onOpen(node.id) : dialog.current?.showModal())}
       aria-label={`Conectar ${node.name}`}
       onMouseEnter={() => onHover(true)}
       onMouseLeave={() => onHover(false)}

@@ -3,11 +3,15 @@ import { useEffect, useRef, useState } from "react";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/conexoes")({
   component: ConexoesPage,
+  // ?comfort=1 força o Comfort pra testar as telas das plataformas.
+  validateSearch: (search: Record<string, unknown>): { comfort?: 1 } =>
+    search.comfort === 1 || search.comfort === "1" ? { comfort: 1 } : {},
   head: () =>
     pageHead("Conexões", "Conecte Steam, Epic Games, Xbox e outras lojas à sua biblioteca Vyron."),
 });
 
 import { StoreNode, type StoreNodeData } from "@/components/arena/connections/store-node";
+import { PlatformScreen, platforms } from "@/components/arena/connections/platform-screen";
 
 const W = 1160;
 const H = 860;
@@ -53,6 +57,11 @@ function segment(x: number, y: number) {
 }
 
 function ConexoesPage() {
+  const { comfort } = Route.useSearch();
+  const hasComfort =
+    comfort === 1 ||
+    (typeof window !== "undefined" && window.localStorage.getItem("vyron.comfortOwned") === "1");
+  const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const orbitRef = useRef<SVGSVGElement>(null);
@@ -124,6 +133,15 @@ function ConexoesPage() {
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, []);
+  const selectedPlatform = selected ? platforms[selected] : undefined;
+  if (hasComfort && selectedPlatform) {
+    return (
+      <div className="flex min-h-full flex-col px-6 pt-6 pb-6 lg:px-7">
+        <PlatformScreen platform={selectedPlatform} onBack={() => setSelected(null)} />
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-full flex-col px-6 pt-6 pb-6 lg:px-7">
       <h1 className="text-3xl font-bold tracking-tight">Conexões</h1>
@@ -247,6 +265,8 @@ function ConexoesPage() {
                 <StoreNode
                   node={n}
                   active={active?.id === n.id}
+                  hasComfort={hasComfort}
+                  onOpen={setSelected}
                   onHover={(value) => setHovered((current) => value ? n.id : current === n.id ? null : current)}
                   onFocusChange={(value) => setFocused((current) => value ? n.id : current === n.id ? null : current)}
                 />
