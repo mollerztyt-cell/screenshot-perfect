@@ -3,6 +3,8 @@ export type InstalledGame = {
   title: string;
   console: string;
   cover: string;
+  /** Arte larga (background_image) pro fundo do Big Picture. */
+  wideArt?: string;
   favorite?: boolean;
   /** ISO date of last play session, if any. */
   lastPlayedAt?: string;
@@ -98,6 +100,7 @@ function sanitizeInstalledGame(value: unknown): InstalledGame | null {
     title: g.title.trim(),
     console: g.console.trim(),
     cover: g.cover.trim(),
+    ...(typeof g.wideArt === "string" && g.wideArt.trim() ? { wideArt: g.wideArt.trim() } : {}),
     ...(typeof g.favorite === "boolean" ? { favorite: g.favorite } : {}),
     ...(iso(g.lastPlayedAt) ? { lastPlayedAt: iso(g.lastPlayedAt) } : {}),
     ...(typeof g.playMinutes === "number" &&

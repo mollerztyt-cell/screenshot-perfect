@@ -145,7 +145,7 @@ export function normalizeSearch(text: string): string {
   );
 }
 
-export type BpSearchGame = { title: string; cover: string; console: string };
+export type BpSearchGame = { title: string; cover: string; console: string; wideArt?: string | undefined };
 
 /**
  * Filtra jogos pelo nome (sem acento/caixa), sem repetir título+console.
@@ -349,10 +349,36 @@ export const BP_HOME_ART: Record<string, string> = {
   "resident-evil-4-ps2":
     "https://the-last-escape.biohazardfrance.net/soluces/img_bio4/og_image/image_bio4.jpg",
   "example-the-warriors-ps2": "https://assets.fanart.tv/fanart/the-warriors-5e6a4c984eaea.jpg",
+  // background_image do RAWG (arte larga original, sem resize).
+  "god-of-war-ii-ps2": "https://media.rawg.io/media/games/615/615e9fc0a325e0d87b84dad029b8b7b9.jpg",
 };
 
-export function homeArtFor(game: { id?: string; cover: string }): string {
-  return (game.id ? BP_HOME_ART[game.id] : undefined) ?? game.cover;
+/** Arte larga por título normalizado: vale no catálogo e no instalado. */
+const BP_WIDE_ART_BY_TITLE: Record<string, string> = {
+  "god of war ii": BP_HOME_ART["god-of-war-ii-ps2"]!,
+};
+
+export type BpArtGame = {
+  id?: string | undefined;
+  title?: string | undefined;
+  cover: string;
+  /** Arte larga (background_image) vinda do catálogo/instalado. */
+  wideArt?: string | undefined;
+};
+
+/**
+ * Arte larga de alta resolução quando existe (catálogo/RAWG); capa
+ * vertical só como último recurso, nunca esticada no cenário.
+ */
+export function wideArtFor(game: BpArtGame): string | undefined {
+  if (game.wideArt) return game.wideArt;
+  if (game.id && BP_HOME_ART[game.id]) return BP_HOME_ART[game.id];
+  if (game.title) return BP_WIDE_ART_BY_TITLE[normalizeSearch(game.title)];
+  return undefined;
+}
+
+export function homeArtFor(game: BpArtGame): string {
+  return wideArtFor(game) ?? game.cover;
 }
 
 /** Minutos jogados dos exemplos do Início, como no modelo de console. */

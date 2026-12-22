@@ -8,6 +8,7 @@ import {
   cycleSection,
   filterSearchGames,
   homeArtFor,
+  wideArtFor,
   homeRowOffset,
   isParkedPointer,
   preloadWindowUrls,
@@ -280,6 +281,11 @@ describe("Big Picture Início", () => {
     expect(homeArtFor({ id: "example-the-warriors-ps2", cover: "capa.jpg" })).toContain(
       "the-warriors-5e6a4c984eaea",
     );
+    expect(homeArtFor({ title: "God of War II", cover: "capa.jpg" })).toContain("media.rawg.io");
+    expect(wideArtFor({ title: "Qualquer", cover: "capa.jpg", wideArt: "larga.jpg" })).toBe(
+      "larga.jpg",
+    );
+    expect(wideArtFor({ title: "Qualquer", cover: "capa.jpg" })).toBeUndefined();
     expect(homeArtFor({ id: "outro", cover: "capa.jpg" })).toBe("capa.jpg");
     expect(homeArtFor({ cover: "capa.jpg" })).toBe("capa.jpg");
   });

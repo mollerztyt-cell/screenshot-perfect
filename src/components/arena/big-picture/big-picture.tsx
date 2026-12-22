@@ -54,7 +54,7 @@ import {
   cycleSection,
   filterSearchGames,
   homeArtFor,
-  BP_HOME_ART,
+  wideArtFor,
   isParkedPointer,
   normalizeSearch,
   preloadWindowUrls,
@@ -84,6 +84,7 @@ type BpGame = {
   badge?: string | undefined;
   installedId?: string | undefined;
   cropTop?: number | undefined;
+  wideArt?: string | undefined;
 };
 
 const CATALOG_FAVORITES_KEY = "vyron.bigPictureFavorites";
@@ -855,6 +856,7 @@ export function BigPicture() {
             console: def.title,
             badge: g.badge,
             cropTop: g.cropTop,
+            wideArt: g.wideArt,
             installedId: installed.find((i) => i.title === g.title && i.console === def.title)?.id,
           }));
         }),
@@ -1306,6 +1308,7 @@ export function BigPicture() {
     cover: game.cover,
     console: game.console,
     installedId: game.id,
+    wideArt: game.wideArt,
   });
 
   const catalogTitle = selectedConsole
@@ -1325,6 +1328,7 @@ export function BigPicture() {
             console: catalogTitle,
             badge: g.badge,
             cropTop: g.cropTop,
+            wideArt: g.wideArt,
             installedId: installed.find((i) => i.title === g.title && i.console === catalogTitle)
               ?.id,
           }))
@@ -1341,19 +1345,25 @@ export function BigPicture() {
         : [];
 
   // Cenário da tela inteira: acompanha o jogo (ou console) em foco.
-  const gameScenery = (game: { id?: string; title: string; console: string; cover: string }) => ({
+  const gameScenery = (game: {
+    id?: string;
+    title: string;
+    console: string;
+    cover: string;
+    wideArt?: string | undefined;
+  }) => ({
     key: `game-${game.console}-${game.title}`,
-    wide: game.id ? BP_HOME_ART[game.id] : undefined,
+    wide: wideArtFor(game),
     cover: game.cover,
   });
   const homeFocus = homeItems[mainFocusIndex];
   const idleGame = idleSlide === null ? undefined : installed[idleSlide % installed.length];
   const wantedScenery = ((): BpScenery => {
     if (idleGame) return gameScenery(idleGame);
-    if (detail) return gameScenery(detailInstalled ?? detail);
+    if (detail) return gameScenery(detailInstalled ?? { ...detail, id: detail.installedId });
     if (results || selectedConsole) {
       const game = activeGames[Math.min(mainFocusIndex, activeGames.length - 1)];
-      if (game) return gameScenery({ title: game.title, console: game.console, cover: game.cover });
+      if (game) return gameScenery({ id: game.installedId, title: game.title, console: game.console, cover: game.cover, wideArt: game.wideArt });
       return {
         key: `console-${selectedConsole ?? "busca"}`,
         tint: consoleTint(selectedConsole ?? undefined),
@@ -1368,9 +1378,9 @@ export function BigPicture() {
       const name = names[mainFocusIndex];
       return { key: `luz-${name ?? ""}`, tint: consoleTint(name) };
     }
-    if (section === "downloads") return { key: "download", cover: DOWNLOAD_COVER };
+    if (section === "downloads") return { key: "download", wide: wideArtFor({ title: DOWNLOAD_GAME_NAME, cover: DOWNLOAD_COVER }), cover: DOWNLOAD_COVER };
     if (homeFocus?.kind === "game") return gameScenery(homeFocus.game);
-    if (homeFocus?.kind === "download") return { key: "download", cover: homeFocus.cover };
+    if (homeFocus?.kind === "download") return { key: "download", wide: wideArtFor({ title: homeFocus.title, cover: homeFocus.cover }), cover: homeFocus.cover };
     if (homeFocus?.kind === "library") return { key: "colecao" };
     const name = homeConsoles[mainFocusIndex - homeItems.length];
     return {
