@@ -332,6 +332,155 @@ function bpTick() {
   }
 }
 
+/**
+ * Intro do Big Picture: controle desenhado por nós (SVG original, sem
+ * asset de terceiros) entrando em cena — sobe com leve giro, os botões
+ * acendem em sequência, o arco gira atrás e a marca Vyron assenta embaixo.
+ */
+function IntroController() {
+  const faceButtons = [
+    { label: "Y", cx: 468, cy: 138, fill: "#f5c542", delay: "0.95s" },
+    { label: "X", cx: 424, cy: 182, fill: "#4da3ff", delay: "1.08s" },
+    { label: "B", cx: 512, cy: 182, fill: "#ff5a5a", delay: "1.21s" },
+    { label: "A", cx: 468, cy: 226, fill: "#4ade80", delay: "1.34s" },
+  ];
+  return (
+    <span className="bp-intro-stage" aria-hidden="true">
+      <svg viewBox="0 0 640 420" className="bp-intro-svg" role="presentation">
+        <defs>
+          <linearGradient id="bp-intro-body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#2b2b38" />
+            <stop offset="55%" stopColor="#17171f" />
+            <stop offset="100%" stopColor="#0c0c12" />
+          </linearGradient>
+          <linearGradient id="bp-intro-rim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#c4b5fd" />
+            <stop offset="50%" stopColor="#7c3aed" />
+            <stop offset="100%" stopColor="#312e81" />
+          </linearGradient>
+          <radialGradient id="bp-intro-stick" cx="0.38" cy="0.34" r="0.85">
+            <stop offset="0%" stopColor="#3d3d4d" />
+            <stop offset="100%" stopColor="#101018" />
+          </radialGradient>
+        </defs>
+
+        {/* Arco girando atrás do controle */}
+        <g className="bp-intro-arc">
+          <circle
+            cx="320"
+            cy="205"
+            r="196"
+            fill="none"
+            stroke="rgb(167 139 250 / 16%)"
+            strokeWidth="3"
+          />
+          <circle
+            cx="320"
+            cy="205"
+            r="196"
+            fill="none"
+            stroke="url(#bp-intro-rim)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeDasharray="300 932"
+          />
+          <circle cx="320" cy="9" r="6" fill="#c4b5fd" />
+        </g>
+
+        {/* Sombra no chão */}
+        <ellipse className="bp-intro-shadow" cx="320" cy="382" rx="190" ry="18" fill="black" />
+
+        <g className="bp-intro-controller">
+          {/* Gatilhos */}
+          <rect x="150" y="66" width="96" height="42" rx="18" fill="#1d1d28" stroke="rgb(196 181 253 / 35%)" />
+          <rect x="394" y="66" width="96" height="42" rx="18" fill="#1d1d28" stroke="rgb(196 181 253 / 35%)" />
+
+          {/* Corpo */}
+          <path
+            d="M188 92
+               C140 92 108 128 92 196
+               C80 248 66 322 92 344
+               C114 362 152 338 186 300
+               C204 280 224 268 252 268
+               L388 268
+               C416 268 436 280 454 300
+               C488 338 526 362 548 344
+               C574 322 560 248 548 196
+               C532 128 500 92 452 92
+               Z"
+            fill="url(#bp-intro-body)"
+            stroke="url(#bp-intro-rim)"
+            strokeWidth="3"
+          />
+          {/* Brilho superior */}
+          <path
+            d="M188 104 C250 92 390 92 452 104 C400 116 240 116 188 104 Z"
+            fill="rgb(255 255 255 / 10%)"
+          />
+
+          {/* Direcional */}
+          <g fill="#262633" stroke="rgb(255 255 255 / 18%)" strokeWidth="2">
+            <path d="M144 130 h34 v34 h34 v34 h-34 v34 h-34 v-34 h-34 v-34 h34 Z" />
+          </g>
+          <circle cx="161" cy="181" r="7" fill="#17171f" />
+
+          {/* Analógicos */}
+          {[
+            { cx: 258, cy: 238 },
+            { cx: 382, cy: 238 },
+          ].map((stick) => (
+            <g key={stick.cx}>
+              <circle cx={stick.cx} cy={stick.cy} r="42" fill="#0a0a10" stroke="rgb(167 139 250 / 45%)" strokeWidth="2" />
+              <circle cx={stick.cx} cy={stick.cy} r="30" fill="url(#bp-intro-stick)" stroke="rgb(255 255 255 / 22%)" strokeWidth="2" />
+              <circle cx={stick.cx - 9} cy={stick.cy - 10} r="8" fill="rgb(255 255 255 / 14%)" />
+            </g>
+          ))}
+
+          {/* Botões de ação: acendem em sequência */}
+          {faceButtons.map((button) => (
+            <g key={button.label} className="bp-intro-btn" style={{ animationDelay: button.delay }}>
+              <circle cx={button.cx} cy={button.cy} r="25" fill="#1c1c28" stroke={button.fill} strokeWidth="2.5" />
+              <text
+                x={button.cx}
+                y={button.cy + 7}
+                textAnchor="middle"
+                fontSize="20"
+                fontWeight="800"
+                fill={button.fill}
+              >
+                {button.label}
+              </text>
+            </g>
+          ))}
+
+          {/* Centro: barra de luz + botão da marca */}
+          <rect className="bp-intro-lightbar" x="282" y="128" width="76" height="10" rx="5" fill="#a78bfa" />
+          <circle cx="320" cy="182" r="24" fill="#14141d" stroke="rgb(196 181 253 / 65%)" strokeWidth="2.5" />
+          <path d="M306 168 L320 198 L334 168 L325 168 L320 182 L315 168 Z" fill="#c4b5fd" />
+          <circle cx="272" cy="182" r="7" fill="#262633" stroke="rgb(255 255 255 / 25%)" />
+          <circle cx="368" cy="182" r="7" fill="#262633" stroke="rgb(255 255 255 / 25%)" />
+        </g>
+      </svg>
+
+      <span className="bp-intro-wordmark">
+        <Image
+          src="/images/vyron-logo-v.webp"
+          alt=""
+          width={44}
+          height={44}
+          className="rounded-full"
+        />
+        <span className="text-left leading-none">
+          <span className="block text-[34px] font-black tracking-[0.22em] text-white">VYRON</span>
+          <span className="mt-1.5 block text-[12px] font-bold tracking-[0.42em] text-violet-300">
+            BIG PICTURE
+          </span>
+        </span>
+      </span>
+    </span>
+  );
+}
+
 export function BigPicture() {
   const identity = useProfileIdentity();
   const navigate = useNavigate();
@@ -390,8 +539,8 @@ export function BigPicture() {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const leave = window.setTimeout(() => setIntro("leaving"), reduced ? 150 : 1500);
-    const done = window.setTimeout(() => setIntro("done"), reduced ? 300 : 2050);
+    const leave = window.setTimeout(() => setIntro("leaving"), reduced ? 150 : 1650);
+    const done = window.setTimeout(() => setIntro("done"), reduced ? 300 : 2150);
     // Som de entrada suave (dois tons); se o navegador bloquear, silêncio.
     try {
       const ctx = new AudioContext();
@@ -400,15 +549,15 @@ export function BigPicture() {
       gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.35);
       gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
       gain.connect(ctx.destination);
-      [329.63, 493.88].forEach((freq, i) => {
+      [329.63, 493.88, 659.25].forEach((freq, i) => {
         const osc = ctx.createOscillator();
         osc.type = "sine";
         osc.frequency.value = freq;
         osc.connect(gain);
-        osc.start(ctx.currentTime + i * 0.18);
-        osc.stop(ctx.currentTime + 1.15);
+        osc.start(ctx.currentTime + 0.25 + i * 0.22);
+        osc.stop(ctx.currentTime + 1.5);
       });
-      window.setTimeout(() => void ctx.close().catch(() => {}), 1400);
+      window.setTimeout(() => void ctx.close().catch(() => {}), 1700);
     } catch {
       // sem áudio: a intro segue visual
     }
@@ -916,16 +1065,7 @@ export function BigPicture() {
             intro === "leaving" && "bp-intro-leaving",
           )}
         >
-          <span className="bp-intro-logo relative grid place-items-center">
-            <span className="bp-intro-ring" aria-hidden="true" />
-            <Image
-              src="/images/vyron-logo-v.webp"
-              alt="Vyron"
-              width={132}
-              height={132}
-              className="rounded-full"
-            />
-          </span>
+          <IntroController />
         </button>
       )}
 

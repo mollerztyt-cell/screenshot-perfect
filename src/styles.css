@@ -988,30 +988,81 @@ a:active {
   .bp-skeleton::after, .bp-title-in, .bp-detail-in { animation: none; }
 }
 
-/* Intro do Big Picture: logo no centro, arco girando, revela a tela. */
+/* Intro do Big Picture: controle desenhado entrando em cena, arco girando
+   atrás, botões acendendo em sequência e marca Vyron assentando embaixo.
+   Arte própria em SVG — nenhum asset de terceiros. */
 .bp-intro {
-  background: radial-gradient(120% 90% at 50% 38%, #141a2e 0%, #0a0d18 45%, #05060a 100%);
-  transition: opacity 520ms ease;
+  background:
+    radial-gradient(90% 70% at 50% 42%, rgb(124 58 237 / 20%) 0%, transparent 55%),
+    radial-gradient(120% 90% at 50% 38%, #16122b 0%, #0a0817 48%, #040309 100%);
+  transition: opacity 500ms ease;
 }
 .bp-intro-leaving { opacity: 0; pointer-events: none; }
-.bp-intro-logo { animation: bp-intro-logo 1500ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes bp-intro-logo {
-  0% { opacity: 0; transform: scale(0.82); }
-  35% { opacity: 1; transform: scale(1); }
-  85% { opacity: 1; transform: scale(1.03); }
-  100% { opacity: 1; transform: scale(1.05); }
+.bp-intro-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(680px, 88vw);
 }
-.bp-intro-ring {
-  position: absolute;
-  inset: -22px;
-  border-radius: 9999px;
-  border: 3px solid rgb(255 255 255 / 14%);
-  border-top-color: rgb(167 139 250);
-  border-right-color: rgb(167 139 250 / 55%);
-  animation: bp-intro-spin 900ms linear infinite;
-  filter: drop-shadow(0 0 14px rgb(139 92 246 / 45%));
+.bp-intro-svg { width: 100%; height: auto; overflow: visible; }
+.bp-intro-controller {
+  transform-origin: 320px 220px;
+  filter: drop-shadow(0 34px 44px rgb(0 0 0 / 65%)) drop-shadow(0 0 26px rgb(124 58 237 / 28%));
+  animation: bp-intro-enter 1650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes bp-intro-spin { to { transform: rotate(360deg); } }
+@keyframes bp-intro-enter {
+  0% { opacity: 0; transform: translateY(120px) scale(0.78) rotate(-4deg); }
+  45% { opacity: 1; transform: translateY(-14px) scale(1.02) rotate(1.2deg); }
+  68% { transform: translateY(4px) scale(0.995) rotate(-0.4deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+.bp-intro-arc {
+  transform-origin: 320px 205px;
+  animation: bp-intro-spin 1600ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  filter: drop-shadow(0 0 12px rgb(139 92 246 / 50%));
+}
+@keyframes bp-intro-spin {
+  from { opacity: 0; transform: rotate(-160deg) scale(0.92); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: rotate(200deg) scale(1); }
+}
+.bp-intro-shadow {
+  transform-origin: 320px 382px;
+  animation: bp-intro-shadow 1650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes bp-intro-shadow {
+  0% { opacity: 0; transform: scaleX(0.55); }
+  45% { opacity: 0.35; transform: scaleX(0.92); }
+  100% { opacity: 0.55; transform: scaleX(1); }
+}
+.bp-intro-btn {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bp-intro-btn 420ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes bp-intro-btn {
+  0% { transform: scale(1); filter: brightness(0.55); }
+  55% { transform: scale(1.22); filter: brightness(1.9) drop-shadow(0 0 10px currentColor); }
+  100% { transform: scale(1); filter: brightness(1.15); }
+}
+.bp-intro-lightbar { animation: bp-intro-lightbar 900ms ease-in-out 0.8s both; }
+@keyframes bp-intro-lightbar {
+  0% { opacity: 0.15; }
+  55% { opacity: 1; filter: drop-shadow(0 0 12px rgb(167 139 250 / 95%)); }
+  100% { opacity: 0.9; filter: drop-shadow(0 0 7px rgb(167 139 250 / 70%)); }
+}
+.bp-intro-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: -6px;
+  animation: bp-intro-wordmark 700ms cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+}
+@keyframes bp-intro-wordmark {
+  from { opacity: 0; transform: translateY(16px); letter-spacing: 0.3em; }
+  to { opacity: 1; transform: translateY(0); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .bp-intro-logo, .bp-intro-ring { animation: none; }
+  .bp-intro-controller, .bp-intro-arc, .bp-intro-shadow,
+  .bp-intro-btn, .bp-intro-lightbar, .bp-intro-wordmark { animation: none; }
 }
