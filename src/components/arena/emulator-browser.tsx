@@ -23,7 +23,9 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
   );
 
   useEffect(() => {
-    const ids = demo ? demoInstalledEmulatorIds() : loadInstalledEmulatorIds();
+    // Sem duplicar: id repetido no storage inflava a contagem de instalados
+    // (a grade já deduplicava pelo Set, o número no topo não).
+    const ids = [...new Set(demo ? demoInstalledEmulatorIds() : loadInstalledEmulatorIds())];
     setInstalledIds(ids);
     if (ids.length > 0) setSelectedId(ids[0]!);
   }, [demo]);
@@ -31,12 +33,20 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
   const installed = useMemo(() => new Set(installedIds), [installedIds]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    // Sem acento dos dois lados ("pokemon" acha Pokémon mini) e pelo id
+    // também ("ps2", "3ds", "switch2" acham o console certo).
+    const fold = (s: string) =>
+      s
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    const q = fold(query.trim());
     if (!q) return emulators;
     return emulators.filter(
       (e) =>
-        e.name.toLowerCase().includes(q) ||
-        e.consoles.some((c) => c.name.toLowerCase().includes(q)),
+        fold(e.name).includes(q) ||
+        fold(e.id).includes(q) ||
+        e.consoles.some((c) => fold(c.name).includes(q) || fold(c.id).includes(q)),
     );
   }, [query]);
 

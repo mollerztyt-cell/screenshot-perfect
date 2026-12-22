@@ -14,7 +14,8 @@ import {
   eraVisibleItems,
   groupConsolesByEra,
   isHeartConsole,
-  type ConsoleEraId,
+  searchTextMatches,
+  type ConsoleEra,
 } from "@/lib/console-timeline";
 import { useProfileIdentity } from "@/lib/profile";
 import { cn } from "@/lib/utils";
@@ -69,7 +70,7 @@ const ConsoleTile = memo(function ConsoleTile({
   eager: boolean;
   /** Console escolhido no perfil: só um coração pequeno no canto. */
   heart?: boolean;
-  onOpen: (name: string) => void;
+  onOpen: (name: string, opener: HTMLElement) => void;
 }) {
   const [hovered, setHovered] = useState(false);
   const [keyboardFocused, setKeyboardFocused] = useState(false);
@@ -86,7 +87,7 @@ const ConsoleTile = memo(function ConsoleTile({
         type="button"
         id={c.name === "SWITCH 2" ? "switch-2-tile" : undefined}
         aria-label={heart ? `${c.name}, seu console do coração` : c.name}
-        onClick={() => onOpen(c.name)}
+        onClick={(event) => onOpen(c.name, event.currentTarget)}
         className={cn(
           "console-tile-button group relative flex h-full w-full items-center justify-center rounded-3xl px-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary",
         )}
@@ -147,7 +148,7 @@ const ConsoleTiles = memo(function ConsoleTiles({
   items: ConsoleLogo[];
   heartConsole: string;
   eagerFirst?: boolean;
-  onOpen: (name: string) => void;
+  onOpen: (name: string, opener: HTMLElement) => void;
 }) {
   return (
     <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3 xl:grid-cols-6">
@@ -169,27 +170,45 @@ type SearchGame = Game & { console: string; consoleName: string };
 /**
  * Catálogos de todos os consoles, carregados só na primeira busca de
  * jogo e guardados em memória: digitar nunca espera o carregamento,
- * e voltar à tela não carrega tudo de novo.
+ * e voltar à tela não carrega tudo de novo. Se algum catálogo falhar
+ * (ex.: chunk antigo depois de um deploy), a busca mostra o que veio
+ * mas tenta de novo na próxima busca — nada fica faltando pra sempre.
  */
-let allGamesCache: Promise<SearchGame[]> | null = null;
-function loadAllGames(): Promise<SearchGame[]> {
+type AllGamesResult = { games: SearchGame[]; failed: number };
+let allGamesCache: Promise<AllGamesResult> | null = null;
+let allGamesComplete: SearchGame[] | null = null;
+function loadAllGames(): Promise<AllGamesResult> {
   allGamesCache ??= Promise.allSettled(
     Object.entries(consoleLibraries).map(async ([name, def]) => {
       const games = await def.load();
       return games.map((g): SearchGame => ({ ...g, console: def.title, consoleName: name }));
     }),
-  ).then((loaded) => loaded.flatMap((r) => (r.status === "fulfilled" ? r.value : [])));
+  ).then((loaded) => {
+    const games = loaded.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
+    const failed = loaded.filter((r) => r.status === "rejected").length;
+    if (failed === 0) allGamesComplete = games;
+    else allGamesCache = null;
+    return { games, failed };
+  });
   return allGamesCache;
 }
 
 export function ConsoleGrid() {
   const [query, setQuery] = useState("");
   const [library, setLibrary] = useState<{ name: string; gameId?: string } | null>(null);
-  const [expandedEras, setExpandedEras] = useState<ReadonlySet<ConsoleEraId>>(new Set());
-  const [activeEra, setActiveEra] = useState<ConsoleEraId | null>("de-2010-pra-ca");
-  const [allGames, setAllGames] = useState<SearchGame[] | null>(null);
+  const [expandedEras, setExpandedEras] = useState<ReadonlySet<ConsoleEra["id"]>>(new Set());
+  const [activeEra, setActiveEra] = useState<ConsoleEra["id"] | null>("de-2010-pra-ca");
+  const [allGames, setAllGames] = useState<SearchGame[] | null>(() => allGamesComplete);
+  const [gamesIncomplete, setGamesIncomplete] = useState(false);
   const [gamesLoading, setGamesLoading] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  // Quem abriu a biblioteca (tile do console ou jogo da busca): o foco
+  // volta pra ele ao fechar, não pra um tile fixo.
+  const openerRef = useRef<HTMLElement | null>(null);
+  // Busca que já tentou carregar os catálogos e falhou: só tenta de
+  // novo quando a busca muda, pra não entrar em loop de recarregar.
+  const gamesAttemptRef = useRef<string | null>(null);
   const savedScrollRef = useRef<number | null>(null);
   const identity = useProfileIdentity();
   const deferredQuery = useDeferredValue(query);
@@ -205,33 +224,47 @@ export function ConsoleGrid() {
       ),
     [orderedConsoles, deferredQuery],
   );
+  // Um a mais que o exibido, só pra saber se o total passa de 24.
   const matchedGames = useMemo(
-    () => (allGames && searchingGames ? filterSearchGames(allGames, deferredQuery, 24) : []),
+    () => (allGames && searchingGames ? filterSearchGames(allGames, deferredQuery, 25) : []),
     [allGames, deferredQuery, searchingGames],
   );
+  const shownGames = matchedGames.slice(0, 24);
 
-  const openConsole = useCallback((name: string) => {
+  const openConsole = useCallback((name: string, opener: HTMLElement) => {
     if (!consoleLibraries[name]) {
       toast(name, { description: "Biblioteca desse console ainda em montagem.", id: name });
       return;
     }
+    openerRef.current = opener;
     setLibrary({ name });
   }, []);
-  const openGame = useCallback((game: SearchGame) => {
+  const openGame = useCallback((game: SearchGame, opener: HTMLElement) => {
+    openerRef.current = opener;
     setLibrary({ name: game.consoleName, gameId: game.id });
   }, []);
 
-  // Primeira busca com 2+ letras carrega os catálogos (sem travar a digitação).
+  // Primeira busca com 2+ letras carrega os catálogos (sem travar a
+  // digitação). Se algum catálogo falhar, a próxima busca tenta de novo.
   useEffect(() => {
-    if (!searchingGames || allGames) return;
+    if (!searchingGames) {
+      gamesAttemptRef.current = null;
+      return;
+    }
+    if (allGames && !gamesIncomplete) return;
+    if (gamesAttemptRef.current === deferredQuery) return;
+    gamesAttemptRef.current = deferredQuery;
     let alive = true;
     setGamesLoading(true);
     loadAllGames()
-      .then((games) => {
-        if (alive) setAllGames(games);
+      .then(({ games, failed }) => {
+        if (!alive) return;
+        if (games.length > 0) setAllGames(games);
+        setGamesIncomplete(failed > 0);
+        if (failed === 0) gamesAttemptRef.current = null;
       })
       .catch(() => {
-        if (alive) setAllGames([]);
+        if (alive) setGamesIncomplete(true);
       })
       .finally(() => {
         if (alive) setGamesLoading(false);
@@ -239,7 +272,7 @@ export function ConsoleGrid() {
     return () => {
       alive = false;
     };
-  }, [searchingGames, allGames]);
+  }, [searchingGames, allGames, gamesIncomplete, deferredQuery]);
 
   // Limpar a busca volta pra onde a tela estava.
   const wasSearchingRef = useRef(false);
@@ -266,7 +299,7 @@ export function ConsoleGrid() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveEra(entry.target.id.replace("console-era-", "") as ConsoleEraId);
+            setActiveEra(entry.target.id.replace("console-era-", "") as ConsoleEra["id"]);
           }
         }
       },
@@ -276,7 +309,7 @@ export function ConsoleGrid() {
     return () => observer.disconnect();
   }, [eras, searching, expandedEras]);
 
-  const jumpToEra = useCallback((id: ConsoleEraId) => {
+  const jumpToEra = useCallback((id: ConsoleEra["id"]) => {
     const heading = document.getElementById(`console-era-${id}`);
     if (!heading) return;
     setActiveEra(id);
@@ -286,7 +319,7 @@ export function ConsoleGrid() {
     heading.focus({ preventScroll: true });
   }, []);
 
-  const toggleEra = useCallback((id: ConsoleEraId) => {
+  const toggleEra = useCallback((id: ConsoleEra["id"]) => {
     setExpandedEras((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
@@ -294,6 +327,8 @@ export function ConsoleGrid() {
       return next;
     });
   }, []);
+
+  const libraryDef = library ? consoleLibraries[library.name] : undefined;
 
   return (
     <div ref={rootRef}>
@@ -308,7 +343,11 @@ export function ConsoleGrid() {
           />
           <input
             id="console-search"
+            ref={searchInputRef}
             value={query}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && query) setQuery("");
+            }}
             onChange={(e) => {
               // Guarda onde a tela estava antes de a busca encolher a página.
               if (!searching && e.target.value.trim().length > 0) {
@@ -324,7 +363,11 @@ export function ConsoleGrid() {
             <button
               type="button"
               aria-label="Limpar busca"
-              onClick={() => setQuery("")}
+              onClick={() => {
+                setQuery("");
+                // O botão some ao limpar: sem isso o foco cai no body.
+                searchInputRef.current?.focus();
+              }}
               className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none"
             >
               <X className="size-4" aria-hidden="true" />
@@ -381,28 +424,44 @@ export function ConsoleGrid() {
           </section>
           )}
 
+          {query.trim().length === 1 && (
+            <section aria-labelledby="console-search-games" className="mb-10">
+              <div className="mb-4 flex items-baseline gap-3">
+                <h2 id="console-search-games" className="text-xl font-black tracking-tight">
+                  Jogos
+                </h2>
+                <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
+              </div>
+              <p className="py-8 text-muted-foreground">
+                Digite pelo menos 2 letras pra buscar nos jogos.
+              </p>
+            </section>
+          )}
+
           {searchingGames && (
             <section aria-labelledby="console-search-games" className="mb-10">
               <div className="mb-4 flex items-baseline gap-3">
                 <h2 id="console-search-games" className="text-xl font-black tracking-tight">
                   Jogos
                 </h2>
-                {!gamesLoading && (
+                {(!gamesLoading || allGames) && (
                   <span className="text-sm text-muted-foreground">
-                    {matchedGames.length} {matchedGames.length === 1 ? "jogo" : "jogos"}
+                    {shownGames.length}
+                    {matchedGames.length > shownGames.length ? "+" : ""}{" "}
+                    {shownGames.length === 1 ? "jogo" : "jogos"}
                   </span>
                 )}
                 <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
               </div>
               {gamesLoading && !allGames ? (
                 <p className="py-8 text-muted-foreground">Procurando nos catálogos…</p>
-              ) : matchedGames.length > 0 ? (
+              ) : shownGames.length > 0 ? (
                 <ul className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8">
-                  {matchedGames.map((game) => (
+                  {shownGames.map((game) => (
                     <li key={`${game.consoleName}-${game.id}`} className="min-w-0">
                       <button
                         type="button"
-                        onClick={() => openGame(game)}
+                        onClick={(event) => openGame(game, event.currentTarget)}
                         aria-label={`${game.title}, ${game.console}`}
                         className="group block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                       >
@@ -436,7 +495,11 @@ export function ConsoleGrid() {
                   ))}
                 </ul>
               ) : (
-                <p className="py-8 text-muted-foreground">Nenhum jogo encontrado.</p>
+                <p className="py-8 text-muted-foreground">
+                  {gamesIncomplete && !allGames
+                    ? "Não foi possível carregar os catálogos. Mude a busca pra tentar de novo."
+                    : "Nenhum jogo encontrado."}
+                </p>
               )}
             </section>
           )}
@@ -496,11 +559,12 @@ export function ConsoleGrid() {
           })}
         </div>
       )}
-      {library && consoleLibraries[library.name] && (
+      {library && libraryDef && (
         <ConsoleLibrary
           key={`${library.name}-${library.gameId ?? ""}`}
-          def={consoleLibraries[library.name]}
+          def={libraryDef}
           initialGameId={library.gameId}
+          openerRef={openerRef}
           onClose={() => setLibrary(null)}
         />
       )}
@@ -509,39 +573,74 @@ export function ConsoleGrid() {
 }
 
 const SWITCH_NOTICE_KEY = "vyron.switch2.compatibility.dismissed.v2";
-function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> }; initialGameId?: string; onClose: () => void }) {
+function noticeDismissed(): boolean {
+  try { return localStorage.getItem(SWITCH_NOTICE_KEY) === "1"; } catch { return false; }
+}
+function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> }; initialGameId?: string; openerRef: { current: HTMLElement | null }; onClose: () => void }) {
   const { title, notice } = def;
   const [libraryGames, setLibraryGames] = useState<Game[]>([]);
-  useEffect(() => { let alive = true; def.load().then((g) => { if (alive) setLibraryGames(g); }).catch(() => {}); return () => { alive = false; }; }, [def]);
+  const [libraryLoaded, setLibraryLoaded] = useState(false);
+  const [libraryError, setLibraryError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    setLibraryError(false);
+    def.load()
+      .then((g) => { if (alive) { setLibraryGames(g); setLibraryLoaded(true); } })
+      .catch(() => { if (alive) setLibraryError(true); });
+    return () => { alive = false; };
+  }, [def, loadAttempt]);
   const [noticeOpen, setNoticeOpen] = useState(false);
   useEffect(() => {
-    let skipNotice = false;
-    try { skipNotice = localStorage.getItem(SWITCH_NOTICE_KEY) === "1"; } catch { /* storage unavailable */ }
-    if (notice && !initialGameId) setNoticeOpen(!skipNotice);
+    if (notice && !initialGameId) setNoticeOpen(!noticeDismissed());
   }, [notice, initialGameId]);
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(384);
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => { setVisibleCount(384); }, [search, title]);
-  function loadMoreIfNearEnd(event: { currentTarget: HTMLDivElement }) {
-    const el = event.currentTarget;
-    if (el.scrollHeight - el.scrollTop - el.clientHeight < 2400) {
-      setVisibleCount((n) => n + 384);
-    }
-  }
+  // Capa clicada: o foco volta pra ela ao fechar o detalhe.
+  const detailReturnRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    setVisibleCount(384);
+    // Buscou rolado lá embaixo: os resultados começam do topo.
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [search, title]);
   const [columns, setColumns] = useState(8);
   const [hideNotice, setHideNotice] = useState(false);
   const [selectedGame, setSelectedGame] = useState<string | null>(initialGameId ?? null);
-  const games = libraryGames.filter((game) => game.title.toLowerCase().includes(search.trim().toLowerCase()));
+  // Mesma busca da tela de consoles: sem acento, caixa ou pontuação
+  // ("pokemon" e "spiderman" acham "Pokémon" e "Spider-Man").
+  const games = useMemo(
+    () => libraryGames.filter((game) => searchTextMatches(game.title, search)),
+    [libraryGames, search],
+  );
+  function loadMoreIfNearEnd(event: { currentTarget: HTMLDivElement }) {
+    const el = event.currentTarget;
+    if (visibleCount >= games.length) return;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight < 2400) {
+      setVisibleCount((n) => Math.min(n + 384, games.length));
+    }
+  }
+  // Jogo vindo da busca que não está mais no catálogo: não deixa a
+  // seleção presa num detalhe que nunca abre (e o aviso do Switch 2,
+  // pulado por causa dele, aparece como numa abertura normal).
+  useEffect(() => {
+    if (!libraryLoaded || !initialGameId) return;
+    if (libraryGames.some((game) => game.id === initialGameId)) return;
+    setSelectedGame(null);
+    if (notice) setNoticeOpen(!noticeDismissed());
+  }, [libraryLoaded, libraryGames, initialGameId, notice]);
   const currentGame = libraryGames.find((game) => game.id === selectedGame);
   const threads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency : undefined;
   const ram = typeof navigator !== "undefined" ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory : undefined;
 
-  function acknowledge() {
+  function persistHideNotice(hide: boolean) {
     try {
-      if (hideNotice) localStorage.setItem(SWITCH_NOTICE_KEY, "1");
+      if (hide) localStorage.setItem(SWITCH_NOTICE_KEY, "1");
       else localStorage.removeItem(SWITCH_NOTICE_KEY);
     } catch { /* storage unavailable */ }
+  }
+  function acknowledge() {
+    persistHideNotice(hideNotice);
     setNoticeOpen(false);
   }
 
@@ -565,7 +664,11 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
     medio: { label: "Exige PC médio", color: "text-amber-400", bar: "bg-amber-400", bars: 3, cpu: "Intel Core i5 / Ryzen 5 — 6 núcleos, de 2017 pra cá", gpu: "Placa dedicada com Vulkan e 4 GB de memória (GTX 1050 Ti / RX 560 ou melhor)", ram: "16 GB" },
     pesado: { label: "Exige PC forte", color: "text-red-400", bar: "bg-red-400", bars: 4, cpu: "Intel Core i5/i7 de 8 núcleos ou Ryzen 5/7 — de 2017 pra cá", gpu: "Placa dedicada com Vulkan e 4 GB de memória (GTX 1650 / RX 5500 ou melhor)", ram: "16 GB" },
   }[weight];
-  if (currentGame?.spec) { gameSpec.cpu = currentGame.spec.cpu; gameSpec.gpu = currentGame.spec.gpu; gameSpec.ram = currentGame.spec.ram; }
+  // Spec parcial nos catálogos (muito jogo sem gpu/ram): campo que
+  // falta fica com a estimativa do nível, nunca vazio na tela.
+  if (currentGame?.spec?.cpu) gameSpec.cpu = currentGame.spec.cpu;
+  if (currentGame?.spec?.gpu) gameSpec.gpu = currentGame.spec.gpu;
+  if (currentGame?.spec?.ram) gameSpec.ram = currentGame.spec.ram;
   const emulator = /switch 2|playstation 5|xbox series|playstation 4|xbox one/i.test(title) ? "emulador experimental"
     : /switch/i.test(title) ? "Ryujinx"
     : /playstation 3/i.test(title) ? "RPCS3"
@@ -588,18 +691,26 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
     : /mega drive|mega-cd|32x|master system|game gear|sg-1000|pico/i.test(title) ? "Genesis Plus GX"
     : /mame|cps|light gun/i.test(title) ? "MAME"
     : /finalburn/i.test(title) ? "FBNeo"
-    : /neo geo pocket/i.test(title) ? "Beetle NeoPop"
+    : /neogeo pocket|neo geo pocket/i.test(title) ? "Beetle NeoPop"
     : /neo geo/i.test(title) ? "FBNeo"
     : /pc engine|supergrafx/i.test(title) ? "Beetle PCE"
     : /wonderswan/i.test(title) ? "Beetle WonderSwan"
-    : /atari|lynx|jaguar/i.test(title) ? "Stella / Handy / BigPEmu"
+    : /atari 2600/i.test(title) ? "Stella"
+    : /atari 5200/i.test(title) ? "Atari800"
+    : /atari 7800/i.test(title) ? "A7800"
+    : /lynx/i.test(title) ? "Handy"
+    : /jaguar/i.test(title) ? "BigPEmu"
     : /amiga|cdtv/i.test(title) ? "FS-UAE"
     : /virtual boy/i.test(title) ? "Beetle VB"
     : /pokémon mini/i.test(title) ? "PokeMini"
     : /3do/i.test(title) ? "Opera"
     : /cd-i/i.test(title) ? "CDiEmu"
     : "emulador do console";
-  const sizeGb = currentGame?.sizeGb ?? (weight === "pesado" ? 6.8 : weight === "medio" ? 4.5 : 1.2);
+  // Catálogo tem muito sizeGb negativo/zerado: só vale tamanho
+  // positivo, senão cai na estimativa do nível (nunca "-22,9 GB").
+  const sizeGb = currentGame?.sizeGb && currentGame.sizeGb > 0
+    ? currentGame.sizeGb
+    : weight === "pesado" ? 6.8 : weight === "medio" ? 4.5 : 1.2;
   const fmtGb = (n: number) => n < 0.1 ? Math.max(1, Math.round(n * 1024)) + " MB" : n.toFixed(1).replace(".", ",") + " GB";
 
   return (
@@ -608,7 +719,19 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
         <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#0a0a10]/70" />
         <Dialog.Content
           aria-describedby={undefined}
-          onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("switch-2-tile")?.focus(); }}
+          onEscapeKeyDown={(event) => {
+            // Esc com busca digitada limpa a busca; o próximo fecha.
+            if (search && document.activeElement?.id === "console-library-search") {
+              event.preventDefault();
+              setSearch("");
+            }
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            const opener = openerRef.current;
+            if (opener?.isConnected) opener.focus({ preventScroll: true });
+            else document.getElementById("console-search")?.focus({ preventScroll: true });
+          }}
           className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-[#0c0c0e]/90 text-white outline-none"
         >
           {(/nintendo|switch|game ?boy|wii|gamecube|super nintendo|^nes$|3ds|disk system|virtual boy|satellaview|sufami|64dd|pokémon mini|game & watch/i.test(title) || def.rawg) && libraryGames[0] ? (
@@ -622,7 +745,7 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
               </Dialog.Close>
               <div className="mr-auto flex flex-wrap items-center gap-x-3 gap-y-2">
                 <Dialog.Title className="text-2xl font-bold tracking-tight drop-shadow">{title}</Dialog.Title>
-                <span className="text-xs font-medium text-white/60">{libraryGames.length} jogos</span>
+                <span className="text-xs font-medium text-white/60">{libraryLoaded ? `${libraryGames.length} jogos` : libraryError ? "Não carregou" : "Carregando…"}</span>
                 <span className="flex items-center gap-2 rounded-lg bg-black/55 py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold ring-1 ring-white/10 backdrop-blur">
                   <span className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-fuchsia-500 to-pink-600"><Sparkles className="size-3.5" /></span>
                   Stars Pack
@@ -633,7 +756,7 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
               </div>
               <label className="relative min-w-44 grow sm:max-w-[300px]">
                 <Search className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-white/50" />
-                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" style={{ textAlign: "left" }} className="h-10 w-full rounded-lg border border-white/10 bg-black/55 pl-10 pr-3 text-left text-sm backdrop-blur placeholder:text-white/50 [&::placeholder]:text-left focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <input id="console-library-search" value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Buscar jogo" placeholder="Buscar jogo" style={{ textAlign: "left" }} className="h-10 w-full rounded-lg border border-white/10 bg-black/55 pl-10 pr-3 text-left text-sm backdrop-blur placeholder:text-white/50 [&::placeholder]:text-left focus:outline-none focus:ring-2 focus:ring-violet-500" />
               </label>
               <div className="flex h-10 items-center rounded-lg border border-white/10 bg-black/55 text-sm backdrop-blur" aria-label="Tamanho das capas">
                 <button type="button" aria-label="Menos colunas" disabled={columns <= 4} onClick={() => setColumns((n) => n - 1)} className="grid h-full w-7 place-items-center rounded-l-lg hover:bg-white/10 disabled:opacity-30"><Minus className="size-4" /></button>
@@ -646,7 +769,7 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
             {games.length ? (
               <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 12}px) / ${columns}))), 1fr))` }}>
                 {games.slice(0, visibleCount).map((game) => (
-                  <button type="button" key={game.id} onClick={() => setSelectedGame(game.id)} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-fuchsia-500/70 shadow-[0_14px_32px_-12px_rgba(236,72,153,.6)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
+                  <button type="button" key={game.id} onClick={(event) => { detailReturnRef.current = event.currentTarget; setSelectedGame(game.id); }} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-fuchsia-500/70 shadow-[0_14px_32px_-12px_rgba(236,72,153,.6)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden">
                       <Image src={game.cover} alt="" fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={game.cropTop ? { transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)` } : undefined} className="object-cover transition-[filter] duration-300 group-hover:brightness-110" />
                       {game.showTitle && (
@@ -661,8 +784,14 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
                   </button>
                 ))}
               </div>
+            ) : libraryError ? (
+              <div className="flex min-h-52 flex-col items-center justify-center gap-3 text-white/50">
+                <Gamepad2 className="size-8" />
+                <p>Não foi possível carregar esta biblioteca.</p>
+                <button type="button" onClick={() => setLoadAttempt((n) => n + 1)} className="rounded-xl border border-white/15 bg-black/55 px-4 py-2 text-sm font-semibold text-white/85 backdrop-blur hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-violet-400">Tentar de novo</button>
+              </div>
             ) : (
-              <div className="flex min-h-52 flex-col items-center justify-center gap-3 text-white/50"><Gamepad2 className="size-8" /><p>{libraryGames.length === 0 && !search ? "Carregando biblioteca…" : "Nenhum jogo encontrado."}</p></div>
+              <div className="flex min-h-52 flex-col items-center justify-center gap-3 text-white/50"><Gamepad2 className="size-8" /><p>{!libraryLoaded ? "Carregando biblioteca…" : search ? "Nenhum jogo encontrado." : "Nenhum jogo nesta biblioteca ainda."}</p></div>
             )}
             {visibleCount >= games.length && games.length > 0 && def.rawg && <p className="pt-6 text-center text-[11px] text-white/35">Dados do catálogo: <a href="https://rawg.io" target="_blank" rel="noreferrer" className="underline hover:text-white/60">RAWG</a></p>}
             
@@ -705,7 +834,7 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-black/20 px-6 py-4 sm:px-7">
               <div className="flex items-center gap-3">
-                <button type="button" role="switch" aria-checked={hideNotice} aria-label="Não mostrar de novo" onClick={() => setHideNotice((v) => !v)} className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${hideNotice ? "bg-gradient-to-r from-fuchsia-500 to-pink-500" : "bg-white/15 hover:bg-white/25"}`}>
+                <button type="button" role="switch" aria-checked={hideNotice} aria-label="Não mostrar de novo" onClick={() => { const next = !hideNotice; setHideNotice(next); persistHideNotice(next); }} className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${hideNotice ? "bg-gradient-to-r from-fuchsia-500 to-pink-500" : "bg-white/15 hover:bg-white/25"}`}>
                   <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all duration-200 ${hideNotice ? "left-[22px]" : "left-0.5"}`} />
                 </button>
                 <div className="leading-tight">
@@ -722,13 +851,25 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
       <Dialog.Root open={Boolean(currentGame)} onOpenChange={(open) => { if (!open) setSelectedGame(null); }}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[81] grid max-h-[calc(100dvh-32px)] w-[min(1180px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[24px] border border-white/10 bg-[#09080e] text-white shadow-2xl outline-none sm:grid-cols-[27%_1fr] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+          <Dialog.Content
+            onCloseAutoFocus={(event) => {
+              const cover = detailReturnRef.current;
+              if (cover?.isConnected) {
+                event.preventDefault();
+                cover.focus({ preventScroll: true });
+              }
+            }}
+            className="fixed left-1/2 top-1/2 z-[81] grid max-h-[calc(100dvh-32px)] w-[min(1180px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[24px] border border-white/10 bg-[#09080e] text-white shadow-2xl outline-none sm:grid-cols-[27%_1fr] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+          >
             {currentGame && <>
               <aside className="relative isolate flex min-h-52 items-center justify-center overflow-hidden p-8 sm:min-h-[580px]">
                 <Image priority src={(currentGame as typeof currentGame & { background?: string }).background || currentGame.cover} alt="" className={cn("absolute inset-0 -z-20 size-full object-cover opacity-80", !(currentGame as typeof currentGame & { background?: string }).background && "scale-105 blur-[2px]")} onError={(event) => { const image = event.currentTarget; image.style.opacity = "0"; }} />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-r from-transparent via-[#09080e]/15 to-[#09080e]"/>
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#09080e] via-transparent to-black/10"/>
-                <Image priority src={currentGame.cover} alt={currentGame.title} className="aspect-[2/3] w-full max-w-[200px] rounded-2xl object-cover shadow-2xl ring-1 ring-white/15"/>
+                {/* Mesmo corte da grade: capa com faixa de logo não volta no detalhe. */}
+                <span className="relative block aspect-[2/3] w-full max-w-[200px] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
+                  <Image priority src={currentGame.cover} alt={currentGame.title} fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={currentGame.cropTop ? { transform: `scale(${1 / (1 - currentGame.cropTop)}) translateY(${-currentGame.cropTop * 50}%)` } : undefined} className="object-cover"/>
+                </span>
               </aside>
               <div className="flex min-w-0 flex-col p-6 sm:p-9">
                 <Dialog.Close aria-label="Fechar detalhes" className="absolute right-5 top-5 grid size-9 place-items-center rounded-lg text-white/55 hover:bg-white/10 hover:text-white"><X className="size-4" /></Dialog.Close>
@@ -750,7 +891,7 @@ function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string;
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <h3 className={`text-xl font-bold ${gameSpec.color}`}>{gameSpec.label}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-white/60">{title} roda pelo <strong className="font-semibold text-white/85">{emulator}</strong>. Hardware estimado pra esse console:</p>
+                        <p className="mt-2 text-sm leading-relaxed text-white/60">{title} roda pelo <strong className="font-semibold text-white/85">{emulator}</strong>. Hardware estimado pra rodar:</p>
                       </div>
                       <span aria-hidden="true" className="flex items-end gap-1 pt-1">{[0,1,2,3].map((i) => <span key={i} className={`w-1.5 rounded-sm ${i < gameSpec.bars ? gameSpec.bar : "bg-white/15"}`} style={{ height: 8 + i * 5 }} />)}</span>
                     </div>

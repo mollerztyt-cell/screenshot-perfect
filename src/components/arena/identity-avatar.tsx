@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Gem } from "lucide-react";
 import { useComfort } from "@/lib/comfort";
 import type { ProfileIdentity } from "@/lib/profile";
@@ -76,6 +77,10 @@ export function IdentityAvatar({
   badgePosition?: ComfortBadgePosition;
   badgeClassName?: string;
 }) {
+  // Foto salva quebrada (data URL corrompida, link morto) caía no
+  // ícone de imagem quebrada; agora volta pra inicial. Guarda a URL
+  // que falhou pra uma foto nova tentar de novo.
+  const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
   const avatar = (
     <span
       className={cn(
@@ -83,8 +88,14 @@ export function IdentityAvatar({
         className,
       )}
     >
-      {identity.avatar ? (
-        <img src={identity.avatar} alt="" className="size-full object-cover" />
+      {identity.avatar && identity.avatar !== failedAvatar ? (
+        <img
+          src={identity.avatar}
+          alt=""
+          draggable={false}
+          onError={() => setFailedAvatar(identity.avatar)}
+          className="size-full object-cover"
+        />
       ) : (
         identity.initial
       )}

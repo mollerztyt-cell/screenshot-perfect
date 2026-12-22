@@ -45,6 +45,7 @@ export type UnlockDeps = {
 
 function primeMediaElement() {
   try {
+    primer?.pause();
     primer = new Audio(SILENT_WAV);
     primer.volume = 0.01;
     void primer
@@ -99,5 +100,6 @@ export function bigPictureAudioUnlocked(now: number = Date.now(), maxAgeMs = 20_
 export function resetBigPictureAudioForTests() {
   sharedContext = null;
   unlockedAt = 0;
+  primer?.pause();
   primer = null;
 }

@@ -25,10 +25,18 @@ export function peekBigPictureIntro(): BigPictureIntroAssets | null {
 
 export function loadBigPictureIntro(): Promise<BigPictureIntroAssets> {
   if (assets) return Promise.resolve(assets);
-  loading ??= import("./big-picture-intro-video").then((mod) => {
-    assets = { video: mod.bigPictureIntroVideo, poster: mod.bigPictureIntroPoster };
-    return assets;
-  });
+  loading ??= import("./big-picture-intro-video")
+    .then((mod) => {
+      assets = { video: mod.bigPictureIntroVideo, poster: mod.bigPictureIntroPoster };
+      return assets;
+    })
+    .catch((error: unknown) => {
+      // Falha transitória (rede/deploy trocou o chunk) não pode
+      // ficar cacheada: sem limpar, toda entrada seguinte reusava a
+      // mesma promise rejeitada e a intro nunca mais tocava.
+      loading = null;
+      throw error;
+    });
   return loading;
 }
 
@@ -48,6 +56,10 @@ export function preloadBigPictureIntro(): boolean {
       el.muted = true;
       el.playsInline = true;
       el.preload = "auto";
+      // Aquecimento que falhou pode tentar de novo no próximo hover.
+      el.onerror = () => {
+        warmed = false;
+      };
       el.src = video;
       el.load();
     })

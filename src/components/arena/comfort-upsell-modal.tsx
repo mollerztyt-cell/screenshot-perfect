@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
 import { useComfortCompareImages } from "@/lib/comfort-compare-image";
+import { COMFORT_PRICE } from "@/lib/comfort";
 
 export const COMFORT_CHECKLIST = [
   "Médio/Alto/Ultra/Personalizado em cada emulador",
@@ -49,13 +50,51 @@ export function ComfortUpsellModal({
   header: ReactNode;
   onClose: () => void;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  // onClose costuma vir inline do pai (muda a cada render): guarda em ref
+  // pra o efeito de foco/scroll rodar uma vez só, na abertura.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
+    const dialog = dialogRef.current;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog?.focus();
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab" || !dialog) return;
+      // aria-modal sem prender o Tab deixa o foco vazar pra página atrás.
+      const focusable = dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      if (previouslyFocused?.isConnected) previouslyFocused.focus();
+    };
+  }, []);
 
   return (
     <div
@@ -63,11 +102,13 @@ export function ComfortUpsellModal({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
-        className="relative w-full max-w-[560px] overflow-hidden rounded-3xl border border-white/10 bg-[#100f16] shadow-2xl"
+        className="relative w-full max-w-[560px] overflow-hidden rounded-3xl border border-white/10 bg-[#100f16] shadow-2xl outline-none"
       >
         <button
           type="button"
@@ -95,7 +136,7 @@ export function ComfortUpsellModal({
           </ul>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
             <p className="leading-tight">
-              <span className="block text-xl font-extrabold text-white">R$ 49,90</span>
+              <span className="block text-xl font-extrabold text-white">{COMFORT_PRICE}</span>
               <span className="block text-xs text-muted-foreground">
                 uma vez só, fica na licença
               </span>

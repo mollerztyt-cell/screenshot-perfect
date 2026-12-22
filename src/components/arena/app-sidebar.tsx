@@ -134,14 +134,14 @@ function NavLink({
   item,
   active,
   seen,
+  friendRequests = 0,
 }: {
   item: NavItem;
   active: boolean;
   seen: boolean;
+  friendRequests?: number;
 }) {
   const Icon = item.icon;
-  const friends = useFriendsState();
-  const friendRequests = item.href === "/amigos" ? friends.incoming.length : 0;
   const { pressed, flashPress } = usePressed();
   const showBadge = item.badge === "BETA" || (item.badge === "NOVO" && !seen);
   const showDot = item.dot && !seen;
@@ -153,7 +153,7 @@ function NavLink({
       data-pressed={pressed ? "true" : undefined}
       onClick={flashPress}
       className={cn(
-        "relative flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:py-1",
+        "sidebar-press relative flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:py-1",
         active
           ? "bg-primary/15 font-semibold text-white"
           : "font-medium text-white/70 hover:bg-white/[0.04] hover:text-white",
@@ -177,15 +177,26 @@ function NavLink({
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
       {showBadge && item.badge && <Tag>{item.badge}</Tag>}
       {friendRequests > 0 && (
-        <span
-          aria-label={`${friendRequests} ${friendRequests === 1 ? "pedido de amizade" : "pedidos de amizade"}`}
-          className="grid min-h-5 min-w-5 shrink-0 place-items-center rounded-full bg-red-500 px-1 text-[11px] leading-none font-black text-white"
-        >
-          {friendRequests}
+        <span className="grid min-h-5 min-w-5 shrink-0 place-items-center rounded-full bg-red-500 px-1 text-[11px] leading-none font-black text-white">
+          {/* aria-label em span sem role é ignorado pelo leitor de tela. */}
+          <span aria-hidden="true">{friendRequests}</span>
+          <span className="sr-only">
+            {friendRequests} {friendRequests === 1 ? "pedido de amizade" : "pedidos de amizade"}
+          </span>
         </span>
       )}
     </Link>
   );
+}
+
+/**
+ * Só o item Amigos assina o estado de amigos: antes cada NavLink
+ * chamava useFriendsState e a barra inteira re-renderizava a cada
+ * mudança de pedidos/mensagens.
+ */
+function FriendsNavLink({ item, active, seen }: { item: NavItem; active: boolean; seen: boolean }) {
+  const friends = useFriendsState();
+  return <NavLink item={item} active={active} seen={seen} friendRequests={friends.incoming.length} />;
 }
 
 function DownloadFooter({ active }: { active: boolean }) {
@@ -220,14 +231,15 @@ function DownloadFooter({ active }: { active: boolean }) {
       data-pressed={pressed ? "true" : undefined}
       onClick={flashPress}
       className={cn(
-        "flex items-center gap-2.5 rounded-xl border border-white/10 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:p-1.5",
+        "sidebar-press flex items-center gap-2.5 rounded-xl border border-white/10 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:p-1.5",
         active ? "bg-primary/15" : "bg-white/[0.04] hover:bg-white/[0.07]",
       )}
     >
       <img
         src={DOWNLOAD_COVER}
         alt=""
-        className="h-11 w-8 shrink-0 rounded object-cover [@media(max-height:819px)]:h-9 [@media(max-height:819px)]:w-7"
+        draggable={false}
+        className="h-11 w-8 shrink-0 rounded bg-white/10 object-cover [@media(max-height:819px)]:h-9 [@media(max-height:819px)]:w-7"
       />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold text-white">
@@ -273,7 +285,7 @@ function BigPictureButton({ active }: { active: boolean }) {
         flashPress();
       }}
       className={cn(
-        "flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-2.5 py-2.5 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:py-1.5",
+        "sidebar-press flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-2.5 py-2.5 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:py-1.5",
         active
           ? "bg-primary/15 font-semibold text-white"
           : "bg-white/[0.04] font-medium text-white/80 hover:bg-white/[0.07] hover:text-white",
@@ -314,6 +326,14 @@ function VyronLogo() {
   };
   const animated = !reducedMotion && play > 0;
 
+  // A repetição troca o ?n= e remonta o <img>: sem pré-carregar a
+  // próxima URL, a logo some até o SVG baixar de novo no hover/foco.
+  useEffect(() => {
+    if (!animated) return;
+    const next = new Image();
+    next.src = `/images/vyron-logo-animada.svg?n=${play + 1}`;
+  }, [animated, play]);
+
   return (
     <Link
       to="/"
@@ -328,9 +348,19 @@ function VyronLogo() {
         alt=""
         width={44}
         height={44}
+        draggable={false}
         className="size-11 shrink-0"
       />
-      <img src="/images/vyron-nome.svg" alt="" className="h-[19px] w-auto shrink-0" />
+      {/* width/height na proporção do viewBox: sem eles o nome entrava
+          com largura 0 e empurrava o layout ao carregar. */}
+      <img
+        src="/images/vyron-nome.svg"
+        alt=""
+        width={1454}
+        height={237}
+        draggable={false}
+        className="h-[19px] w-auto shrink-0"
+      />
     </Link>
   );
 }
@@ -346,24 +376,30 @@ export function AppSidebar() {
   // até ler, as etiquetas ficam escondidas em vez de piscarem.
   const [seen, setSeen] = useState<Partial<Record<RoutePath, boolean>> | null>(null);
   useEffect(() => {
-    const next: Partial<Record<RoutePath, boolean>> = {};
-    for (const [href, key] of Object.entries(SEEN_KEYS) as [RoutePath, string][]) {
-      try {
-        if (pathname === href || pathname.startsWith(`${href}/`)) {
-          window.localStorage.setItem(key, "1");
-          next[href] = true;
-        } else {
-          next[href] = window.localStorage.getItem(key) === "1";
+    const read = () => {
+      const next: Partial<Record<RoutePath, boolean>> = {};
+      for (const [href, key] of Object.entries(SEEN_KEYS) as [RoutePath, string][]) {
+        try {
+          if (pathname === href || pathname.startsWith(`${href}/`)) {
+            window.localStorage.setItem(key, "1");
+            next[href] = true;
+          } else {
+            next[href] = window.localStorage.getItem(key) === "1";
+          }
+        } catch {
+          next[href] = pathname === href;
         }
-      } catch {
-        next[href] = pathname === href;
       }
-    }
-    setSeen(next);
+      setSeen(next);
+    };
+    read();
+    // Visitar a página em outra aba também apaga a etiqueta aqui.
+    window.addEventListener("storage", read);
+    return () => window.removeEventListener("storage", read);
   }, [pathname]);
 
   return (
-    <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop-blur md:flex [@media(max-height:819px)]:pb-3">
+    <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop-blur md:flex [@media(max-height:819px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       <div className="flex shrink-0 pt-3 pb-4 [@media(max-height:819px)]:pt-1 [@media(max-height:819px)]:pb-1">
         <VyronLogo />
       </div>
@@ -377,14 +413,23 @@ export function AppSidebar() {
             <p className="px-3 pb-1 text-xs font-medium text-muted-foreground [@media(max-height:819px)]:pb-0">
               {group.title}
             </p>
-            {group.items.map((item) => (
-              <NavLink
-                key={item.href}
-                item={item}
-                active={isActive(item.href)}
-                seen={seen?.[item.href] ?? true}
-              />
-            ))}
+            {group.items.map((item) =>
+              item.href === "/amigos" ? (
+                <FriendsNavLink
+                  key={item.href}
+                  item={item}
+                  active={isActive(item.href)}
+                  seen={seen?.[item.href] ?? true}
+                />
+              ) : (
+                <NavLink
+                  key={item.href}
+                  item={item}
+                  active={isActive(item.href)}
+                  seen={seen?.[item.href] ?? true}
+                />
+              ),
+            )}
           </div>
         ))}
       </nav>
@@ -393,7 +438,7 @@ export function AppSidebar() {
         <DownloadFooter active={isActive("/downloads")} />
         <BigPictureButton active={isActive("/big-picture")} />
 
-      <Popover open={accountOpen} onOpenChange={setAccountOpen}><PopoverTrigger asChild><button type="button" className="flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50 [@media(max-height:819px)]:p-1.5"
+      <Popover open={accountOpen} onOpenChange={setAccountOpen}><PopoverTrigger asChild><button type="button" className="flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:p-1.5"
       >
         <IdentityAvatar identity={identity} comfortBadge="sm" className="size-9 bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30" />
         <span className="min-w-0 flex-1 truncate text-sm font-bold">
@@ -405,11 +450,11 @@ export function AppSidebar() {
       </button></PopoverTrigger>
       <PopoverContent side="top" align="start" className="w-56 rounded-xl border border-white/10 bg-[#100d19] p-2">
         <div className="flex items-center gap-3 border-b border-white/10 p-3"><IdentityAvatar identity={identity} comfortBadge="sm" className="size-10 bg-blue-900 font-bold" /><div className="min-w-0"><p className="truncate font-bold">{identity.name}</p><p className="text-xs text-muted-foreground">#{identity.tag}</p></div></div>
-        <Link to="/perfil" onClick={() => setAccountOpen(false)} aria-current={pathname === "/perfil" ? "page" : undefined} className="mt-2 flex items-center gap-3 rounded-lg bg-violet-900/50 p-3 text-sm font-bold"><UserCircle className="size-4"/> Meu perfil</Link>
-        <Link to="/configuracoes" onClick={() => setAccountOpen(false)} aria-current={isActive("/configuracoes") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm", isActive("/configuracoes") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Settings className="size-4"/> Configurações</Link>
-        <Link to="/indique" onClick={() => setAccountOpen(false)} aria-current={isActive("/indique") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm", isActive("/indique") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Gift className="size-4"/> Indique e ganhe</Link>
-        <Link to="/suporte" onClick={() => setAccountOpen(false)} aria-current={isActive("/suporte") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm", isActive("/suporte") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Headphones className="size-4"/> Suporte</Link>
-        <button onClick={()=>toast("Nenhuma sessão autenticada")} className="flex w-full items-center gap-3 border-t border-white/10 p-3 text-sm text-red-300"><LogOut className="size-4"/> Sair</button>
+        <Link to="/perfil" onClick={() => setAccountOpen(false)} aria-current={pathname === "/perfil" ? "page" : undefined} className="mt-2 flex items-center gap-3 rounded-lg bg-violet-900/50 p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><UserCircle className="size-4"/> Meu perfil</Link>
+        <Link to="/configuracoes" onClick={() => setAccountOpen(false)} aria-current={isActive("/configuracoes") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", isActive("/configuracoes") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Settings className="size-4"/> Configurações</Link>
+        <Link to="/indique" onClick={() => setAccountOpen(false)} aria-current={isActive("/indique") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", isActive("/indique") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Gift className="size-4"/> Indique e ganhe</Link>
+        <Link to="/suporte" onClick={() => setAccountOpen(false)} aria-current={isActive("/suporte") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", isActive("/suporte") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Headphones className="size-4"/> Suporte</Link>
+        <button type="button" onClick={()=>{setAccountOpen(false);toast("Nenhuma sessão autenticada")}} className="flex w-full items-center gap-3 border-t border-white/10 p-3 text-sm text-red-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><LogOut className="size-4"/> Sair</button>
       </PopoverContent></Popover>
       </div>
     </aside>

@@ -41,6 +41,10 @@ export function GamepadTester() {
   const [lost, setLost] = useState<{ pad: PadState; key: number } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const lostTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const celebratingRef = useRef<typeof celebrating>(null);
+  const lostRef = useRef<typeof lost>(null);
+  celebratingRef.current = celebrating;
+  lostRef.current = lost;
 
   const closeLost = () => {
     clearTimeout(lostTimer.current);
@@ -50,17 +54,26 @@ export function GamepadTester() {
   const pads = useGamepads({
     onConnect: (pad) => {
       clearTimeout(timer.current);
-      setLost((current) => (current?.pad.index === pad.index ? null : current));
+      // Só limpa o aviso/timer se ele era deste controle; o de outro
+      // controle continua até o fim do tempo dele.
+      if (lostRef.current?.pad.index === pad.index) {
+        clearTimeout(lostTimer.current);
+        setLost(null);
+      }
       setCelebrating({ pad, key: Date.now() });
       void rumble(pad.index);
       playConnectSound();
       timer.current = setTimeout(() => setCelebrating(null), OVERLAY_MS);
     },
     onDisconnect: (pad) => {
-      clearTimeout(timer.current);
+      // Desconectar um controle não derruba a celebração do outro.
+      if (celebratingRef.current?.pad.index === pad.index) {
+        clearTimeout(timer.current);
+        setCelebrating(null);
+      }
       clearTimeout(lostTimer.current);
-      setCelebrating(null);
       setLost({ pad, key: Date.now() });
+      setSelectedIndex((current) => (current === pad.index ? null : current));
       setVibrationTest((current) => current?.key === `${pad.index}:${pad.id}` ? null : current);
       lostTimer.current = setTimeout(() => setLost(null), NOTICE_MS);
     },
