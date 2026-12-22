@@ -307,24 +307,10 @@ function BigPictureButton({ active }: { active: boolean }) {
 function VyronLogo() {
   // Até ler a preferência no cliente, mostra a estática: quem pediu menos
   // movimento nunca vê a animação começar.
-  const [reducedMotion, setReducedMotion] = useState(true);
-  const [play, setPlay] = useState(0);
+  const [play, setPlay] = useState(1);
 
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => {
-      setReducedMotion(media.matches);
-      if (!media.matches) setPlay((n) => (n === 0 ? 1 : n));
-    };
-    apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, []);
-
-  const replay = () => {
-    if (!reducedMotion) setPlay((n) => n + 1);
-  };
-  const animated = !reducedMotion && play > 0;
+  const replay = () => setPlay((n) => n + 1);
+  const animated = play > 0;
 
   // A repetição troca o ?n= e remonta o <img>: sem pré-carregar a
   // próxima URL, a logo some até o SVG baixar de novo no hover/foco.
