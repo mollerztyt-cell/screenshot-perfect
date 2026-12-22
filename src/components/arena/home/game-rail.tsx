@@ -464,6 +464,7 @@ function RailCard({
       >
         <CoverCase title={game.title} console={game.platform} />
         <Image
+          cover
           src={game.cover}
           alt=""
           fill
