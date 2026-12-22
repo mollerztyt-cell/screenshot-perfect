@@ -1261,13 +1261,7 @@ export function BigPicture() {
         {/* Topo */}
         <header className="flex items-center gap-6 px-10 pt-6">
           <div className="flex items-center gap-2.5">
-            <Image
-              src="/images/vyron-logo-v.webp"
-              alt="Vyron"
-              width={34}
-              height={34}
-              className="rounded-full"
-            />
+            <Image src="/images/vyron-logo.svg" alt="Vyron" width={34} height={34} />
             <span className="text-[11px] font-bold tracking-widest text-white/50">BETA</span>
           </div>
           <nav aria-label="Seções" className="mx-auto flex items-center gap-7">

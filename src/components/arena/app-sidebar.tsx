@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "sonner";
-import Image from "@/components/arena/image";
 import { IdentityAvatar } from "@/components/arena/identity-avatar";
 import { useProfileIdentity } from "@/lib/profile";
 import {
@@ -289,6 +288,53 @@ function BigPictureButton({ active }: { active: boolean }) {
   );
 }
 
+// Logo do Vyron: a versão animada toca uma vez ao abrir o app (a barra
+// lateral não remonta ao trocar de aba) e de novo no hover/foco, sempre
+// via <img> com key nova e ?n= pra reiniciar o SVG do começo. Com
+// prefers-reduced-motion fica sempre a versão estática.
+function VyronLogo() {
+  // Até ler a preferência no cliente, mostra a estática: quem pediu menos
+  // movimento nunca vê a animação começar.
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [play, setPlay] = useState(0);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => {
+      setReducedMotion(media.matches);
+      if (!media.matches) setPlay((n) => (n === 0 ? 1 : n));
+    };
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, []);
+
+  const replay = () => {
+    if (!reducedMotion) setPlay((n) => n + 1);
+  };
+  const animated = !reducedMotion && play > 0;
+
+  return (
+    <Link
+      to="/"
+      aria-label="Vyron, ir para o início"
+      onMouseEnter={replay}
+      onFocus={replay}
+      className="flex items-center gap-[10px] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+    >
+      <img
+        key={animated ? play : "estatica"}
+        src={animated ? `/images/vyron-logo-animada.svg?n=${play}` : "/images/vyron-logo.svg"}
+        alt=""
+        width={44}
+        height={44}
+        className="size-11 shrink-0"
+      />
+      <img src="/images/vyron-nome.svg" alt="" className="h-[19px] w-auto shrink-0" />
+    </Link>
+  );
+}
+
 export function AppSidebar() {
   const identity = useProfileIdentity();
   const [accountOpen, setAccountOpen] = useState(false);
@@ -318,21 +364,8 @@ export function AppSidebar() {
 
   return (
     <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop-blur md:flex [@media(max-height:819px)]:pb-3">
-      <div className="flex shrink-0 justify-center pt-3 pb-4 [@media(max-height:819px)]:pt-1 [@media(max-height:819px)]:pb-1">
-        <Link to="/" aria-label="Vyron, ir para o início" className="relative">
-          <span
-            className="absolute inset-2 rounded-full bg-primary/30 blur-2xl"
-            aria-hidden="true"
-          />
-          <Image
-            src="/images/vyron-logo-v.webp"
-            alt=""
-            width={84}
-            height={84}
-            className="relative size-[84px] rounded-full [@media(max-height:819px)]:size-12"
-            priority
-          />
-        </Link>
+      <div className="flex shrink-0 pt-3 pb-4 [@media(max-height:819px)]:pt-1 [@media(max-height:819px)]:pb-1">
+        <VyronLogo />
       </div>
 
       <nav
