@@ -35,7 +35,9 @@ type RoutePath =
   | "/emuladores"
   | "/controle"
   | "/loja"
-  | "/indique";
+  | "/indique"
+  | "/configuracoes"
+  | "/suporte";
 
 type NavItem = {
   href: RoutePath;
@@ -145,6 +147,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
 }
 
 export function AppSidebar() {
+  const [accountOpen, setAccountOpen] = useState(false);
   const pathname = useLocation({ select: (location) => location.pathname });
   const isActive = (href: RoutePath) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -192,7 +195,7 @@ export function AppSidebar() {
         </div>
       </nav>
 
-      <Popover><PopoverTrigger asChild><button type="button" className="mt-3 flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50"
+      <Popover open={accountOpen} onOpenChange={setAccountOpen}><PopoverTrigger asChild><button type="button" className="mt-3 flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50"
       >
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30">
           {currentUser.initial}
@@ -206,9 +209,9 @@ export function AppSidebar() {
       </button></PopoverTrigger>
       <PopoverContent side="top" align="start" className="w-56 rounded-xl border border-white/10 bg-[#100d19] p-2">
         <div className="flex items-center gap-3 border-b border-white/10 p-3"><span className="flex size-10 items-center justify-center rounded-full bg-blue-900 font-bold">{currentUser.initial}</span><div><p className="font-bold">{currentUser.name}</p><p className="text-xs text-muted-foreground">#{currentUser.tag}</p></div></div>
-        <Link to="/perfil" className="mt-2 flex items-center gap-3 rounded-lg bg-violet-900/50 p-3 text-sm font-bold"><UserCircle className="size-4"/> Meu perfil</Link>
-        <button onClick={()=>toast("Configurações em breve")} className="flex w-full items-center gap-3 rounded-lg p-3 text-sm hover:bg-white/10"><Settings className="size-4"/> Configurações</button>
-        <button onClick={()=>toast("Suporte ainda não conectado")} className="flex w-full items-center gap-3 rounded-lg p-3 text-sm hover:bg-white/10"><Headphones className="size-4"/> Suporte</button>
+        <Link to="/perfil" onClick={() => setAccountOpen(false)} aria-current={pathname === "/perfil" ? "page" : undefined} className="mt-2 flex items-center gap-3 rounded-lg bg-violet-900/50 p-3 text-sm font-bold"><UserCircle className="size-4"/> Meu perfil</Link>
+        <Link to="/configuracoes" onClick={() => setAccountOpen(false)} aria-current={isActive("/configuracoes") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm", isActive("/configuracoes") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Settings className="size-4"/> Configurações</Link>
+        <Link to="/suporte" onClick={() => setAccountOpen(false)} aria-current={isActive("/suporte") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm", isActive("/suporte") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Headphones className="size-4"/> Suporte</Link>
         <button onClick={()=>toast("Nenhuma sessão autenticada")} className="flex w-full items-center gap-3 border-t border-white/10 p-3 text-sm text-red-300"><LogOut className="size-4"/> Sair</button>
       </PopoverContent></Popover>
     </aside>

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AmigosRouteImport } from './routes/amigos'
 import { Route as CelularRouteImport } from './routes/celular'
 import { Route as ConexoesRouteImport } from './routes/conexoes'
+import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as ConsolesRouteImport } from './routes/consoles'
 import { Route as ControleRouteImport } from './routes/controle'
 import { Route as DownloadsRouteImport } from './routes/downloads'
@@ -22,6 +23,7 @@ import { Route as LojaRouteImport } from './routes/loja'
 import { Route as MeusJogosRouteImport } from './routes/meus-jogos'
 import { Route as MultiplayerRouteImport } from './routes/multiplayer'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as SuporteRouteImport } from './routes/suporte'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,6 +43,11 @@ const CelularRoute = CelularRouteImport.update({
 const ConexoesRoute = ConexoesRouteImport.update({
   id: '/conexoes',
   path: '/conexoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConsolesRoute = ConsolesRouteImport.update({
@@ -88,12 +95,18 @@ const PerfilRoute = PerfilRouteImport.update({
   path: '/perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuporteRoute = SuporteRouteImport.update({
+  id: '/suporte',
+  path: '/suporte',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/amigos': typeof AmigosRoute
   '/celular': typeof CelularRoute
   '/conexoes': typeof ConexoesRoute
+  '/configuracoes': typeof ConfiguracoesRoute
   '/consoles': typeof ConsolesRoute
   '/controle': typeof ControleRoute
   '/downloads': typeof DownloadsRoute
@@ -103,12 +116,14 @@ export interface FileRoutesByFullPath {
   '/meus-jogos': typeof MeusJogosRoute
   '/multiplayer': typeof MultiplayerRoute
   '/perfil': typeof PerfilRoute
+  '/suporte': typeof SuporteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/amigos': typeof AmigosRoute
   '/celular': typeof CelularRoute
   '/conexoes': typeof ConexoesRoute
+  '/configuracoes': typeof ConfiguracoesRoute
   '/consoles': typeof ConsolesRoute
   '/controle': typeof ControleRoute
   '/downloads': typeof DownloadsRoute
@@ -118,6 +133,7 @@ export interface FileRoutesByTo {
   '/meus-jogos': typeof MeusJogosRoute
   '/multiplayer': typeof MultiplayerRoute
   '/perfil': typeof PerfilRoute
+  '/suporte': typeof SuporteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +141,7 @@ export interface FileRoutesById {
   '/amigos': typeof AmigosRoute
   '/celular': typeof CelularRoute
   '/conexoes': typeof ConexoesRoute
+  '/configuracoes': typeof ConfiguracoesRoute
   '/consoles': typeof ConsolesRoute
   '/controle': typeof ControleRoute
   '/downloads': typeof DownloadsRoute
@@ -134,6 +151,7 @@ export interface FileRoutesById {
   '/meus-jogos': typeof MeusJogosRoute
   '/multiplayer': typeof MultiplayerRoute
   '/perfil': typeof PerfilRoute
+  '/suporte': typeof SuporteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -142,6 +160,7 @@ export interface FileRouteTypes {
     | '/amigos'
     | '/celular'
     | '/conexoes'
+    | '/configuracoes'
     | '/consoles'
     | '/controle'
     | '/downloads'
@@ -151,12 +170,14 @@ export interface FileRouteTypes {
     | '/meus-jogos'
     | '/multiplayer'
     | '/perfil'
+    | '/suporte'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/amigos'
     | '/celular'
     | '/conexoes'
+    | '/configuracoes'
     | '/consoles'
     | '/controle'
     | '/downloads'
@@ -166,12 +187,14 @@ export interface FileRouteTypes {
     | '/meus-jogos'
     | '/multiplayer'
     | '/perfil'
+    | '/suporte'
   id:
     | '__root__'
     | '/'
     | '/amigos'
     | '/celular'
     | '/conexoes'
+    | '/configuracoes'
     | '/consoles'
     | '/controle'
     | '/downloads'
@@ -181,6 +204,7 @@ export interface FileRouteTypes {
     | '/meus-jogos'
     | '/multiplayer'
     | '/perfil'
+    | '/suporte'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -188,6 +212,7 @@ export interface RootRouteChildren {
   AmigosRoute: typeof AmigosRoute
   CelularRoute: typeof CelularRoute
   ConexoesRoute: typeof ConexoesRoute
+  ConfiguracoesRoute: typeof ConfiguracoesRoute
   ConsolesRoute: typeof ConsolesRoute
   ControleRoute: typeof ControleRoute
   DownloadsRoute: typeof DownloadsRoute
@@ -197,6 +222,7 @@ export interface RootRouteChildren {
   MeusJogosRoute: typeof MeusJogosRoute
   MultiplayerRoute: typeof MultiplayerRoute
   PerfilRoute: typeof PerfilRoute
+  SuporteRoute: typeof SuporteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -227,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/conexoes'
       fullPath: '/conexoes'
       preLoaderRoute: typeof ConexoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracoes': {
+      id: '/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof ConfiguracoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/consoles': {
@@ -292,6 +325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/suporte': {
+      id: '/suporte'
+      path: '/suporte'
+      fullPath: '/suporte'
+      preLoaderRoute: typeof SuporteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -300,6 +340,7 @@ const rootRouteChildren: RootRouteChildren = {
   AmigosRoute: AmigosRoute,
   CelularRoute: CelularRoute,
   ConexoesRoute: ConexoesRoute,
+  ConfiguracoesRoute: ConfiguracoesRoute,
   ConsolesRoute: ConsolesRoute,
   ControleRoute: ControleRoute,
   DownloadsRoute: DownloadsRoute,
@@ -309,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   MeusJogosRoute: MeusJogosRoute,
   MultiplayerRoute: MultiplayerRoute,
   PerfilRoute: PerfilRoute,
+  SuporteRoute: SuporteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

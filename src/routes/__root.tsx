@@ -18,6 +18,7 @@ import { Gamepad2, Check } from "lucide-react";
 import { padKindLabel, useGamepads, rumble } from "@/components/arena/controller/use-gamepads";
 import { playConnectSound } from "@/components/arena/controller/connect-sound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { getLastTab, getSettings, recordLastTab } from "@/lib/settings";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -120,7 +121,9 @@ function GlobalControllerNotice() {
   useGamepads({
     onConnect: (pad) => {
       void rumble(pad.index);
-      playConnectSound();
+      const settings = getSettings();
+      if (settings.interfaceSounds) playConnectSound();
+      if (!settings.notifications) return;
       toast.custom(() => (
         <div role="status" className="vyron-pad-slide flex w-[min(340px,calc(100vw-32px))] items-center gap-3 rounded-2xl border border-violet-400/30 bg-[#14101f] p-4 text-white shadow-2xl">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300"><Gamepad2 className="size-7" /></span>
@@ -138,7 +141,27 @@ function GlobalControllerNotice() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
   const pathname = useLocation({ select: (location) => location.pathname });
+
+  // Preferência "abrir na última aba" (Configurações): grava a aba atual e,
+  // uma vez por sessão, volta pra ela ao abrir na tela inicial.
+  useEffect(() => {
+    recordLastTab(pathname);
+  }, [pathname]);
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem("vyron.lastTabRestored")) return;
+      window.sessionStorage.setItem("vyron.lastTabRestored", "1");
+    } catch {
+      return;
+    }
+    if (pathname !== "/" || !getSettings().openLastTab) return;
+    const lastTab = getLastTab();
+    if (lastTab) void router.navigate({ to: lastTab, replace: true });
+    // Só na abertura da sessão; pathname/router aqui são os iniciais.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const standaloneComfort = useLocation({ select: (location) => location.pathname === "/loja" && (location.search as Record<string, unknown>).produto === "comfort" });
 
   return (
