@@ -24,12 +24,11 @@ export function coverSources(src: string): string[] {
   const igdb = src.match(
     /^https?:\/\/images\.igdb\.com\/igdb\/image\/upload\/[^/]+\/(co\w+)\.\w+$/,
   );
-  if (igdb)
-    return [`https://images.igdb.com/igdb/image/upload/t_cover_big_2x/${igdb[1]}.webp`, src];
-  return [
-    `https://wsrv.nl/?url=${encodeURIComponent(src)}&w=${COVER_WIDTH}&we&output=webp&q=82`,
-    src,
-  ];
+  const small = igdb
+    ? `https://images.igdb.com/igdb/image/upload/t_cover_big_2x/${igdb[1]}.webp`
+    : `https://wsrv.nl/?url=${encodeURIComponent(src)}&w=${COVER_WIDTH}&we&output=webp&q=82`;
+  // Repetido não conta: o navegador não tenta de novo o mesmo endereço.
+  return small === src ? [src] : [small, src];
 }
 
 export default function Image({

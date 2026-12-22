@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ChevronDown, Cpu, Download, Gamepad2, HardDrive, Heart, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, Cpu, Download, Gamepad2, GalleryHorizontalEnd, HardDrive, Heart, Info, LayoutGrid, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
@@ -24,6 +24,7 @@ import {
   CoverCase,
   consoleSinceLabel,
 } from "@/components/arena/moments/moments";
+import { ConsoleShowroom } from "@/components/arena/consoles/console-showroom";
 import { cn } from "@/lib/utils";
 
 const styleClass: Record<NonNullable<ConsoleLogo["style"]> | "default", string> = {
@@ -201,6 +202,19 @@ function loadAllGames(): Promise<AllGamesResult> {
   return allGamesCache;
 }
 
+/** Vitrine (padrão) ou a parede com todas as logos: fica a última usada. */
+type ConsoleView = "vitrine" | "todos";
+const VIEW_KEY = "vyron-consoles-view";
+function readView(): ConsoleView {
+  try {
+    return localStorage.getItem(VIEW_KEY) === "todos" ? "todos" : "vitrine";
+  } catch {
+    return "vitrine";
+  }
+}
+/** Voltou pra aba: a vitrine abre no console em que a pessoa estava. */
+let lastShowroomConsole: string | null = null;
+
 export function ConsoleGrid({
   initialConsole,
   initialGameId,
@@ -238,6 +252,39 @@ export function ConsoleGrid({
 
   const eras = useMemo(() => groupConsolesByEra(consoles), []);
   const orderedConsoles = useMemo(() => eras.flatMap((era) => era.items), [eras]);
+
+  // null até ler o navegador: o servidor não sabe a escolha da pessoa.
+  const [view, setView] = useState<ConsoleView | null>(null);
+  const [picked, setPicked] = useState<string | null>(initialConsole ?? lastShowroomConsole);
+  useEffect(() => setView(readView()), []);
+  const changeView = useCallback((next: ConsoleView) => {
+    setView(next);
+    try {
+      localStorage.setItem(VIEW_KEY, next);
+    } catch {
+      /* sem armazenamento: vale só pra esta visita */
+    }
+  }, []);
+  // Primeira visita: abre no console do coração.
+  const focusIndex = Math.max(
+    0,
+    orderedConsoles.findIndex((c) =>
+      picked ? c.name === picked : isHeartConsole(c.name, identity.console),
+    ),
+  );
+  const focusConsole = useCallback(
+    (index: number) => {
+      const name = orderedConsoles[index]?.name ?? null;
+      lastShowroomConsole = name;
+      setPicked(name);
+    },
+    [orderedConsoles],
+  );
+  const showroom = view === "vitrine" && !searching;
+  const focusName = orderedConsoles[focusIndex]?.name;
+  const currentEra = showroom
+    ? eras.find((era) => era.items.some((c) => c.name === focusName))?.id
+    : null;
   const matchedConsoles = useMemo(
     () =>
       orderedConsoles.filter((c) =>
@@ -263,6 +310,11 @@ export function ConsoleGrid({
   const openGame = useCallback((game: SearchGame, opener: HTMLElement) => {
     openerRef.current = opener;
     setLibrary({ name: game.consoleName, gameId: game.id });
+  }, []);
+
+  const openClassic = useCallback((name: string, gameId: string, opener: HTMLElement) => {
+    openerRef.current = opener;
+    setLibrary({ name, gameId });
   }, []);
 
   // Primeira busca com 2+ letras carrega os catálogos (sem travar a
@@ -311,7 +363,7 @@ export function ConsoleGrid({
 
   // Botão da época visível fica marcado.
   useEffect(() => {
-    if (searching) return;
+    if (searching || view !== "todos") return;
     const headings = eras
       .map((era) => document.getElementById(`console-era-${era.id}`))
       .filter((el): el is HTMLElement => el !== null);
@@ -328,9 +380,14 @@ export function ConsoleGrid({
     );
     headings.forEach((heading) => observer.observe(heading));
     return () => observer.disconnect();
-  }, [eras, searching, expandedEras]);
+  }, [eras, searching, expandedEras, view]);
 
   const jumpToEra = useCallback((id: ConsoleEra["id"]) => {
+    if (showroom) {
+      const first = eras.find((era) => era.id === id)?.items[0];
+      if (first) focusConsole(orderedConsoles.indexOf(first));
+      return;
+    }
     const heading = document.getElementById(`console-era-${id}`);
     if (!heading) return;
     setActiveEra(id);
@@ -338,7 +395,7 @@ export function ConsoleGrid({
     heading.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     // Foco vai junto: teclado e controle continuam de onde a tela parou.
     heading.focus({ preventScroll: true });
-  }, []);
+  }, [showroom, eras, orderedConsoles, focusConsole]);
 
   const toggleEra = useCallback((id: ConsoleEra["id"]) => {
     setExpandedEras((prev) => {
@@ -352,9 +409,15 @@ export function ConsoleGrid({
   const libraryDef = library ? consoleLibraries[library.name] : undefined;
 
   return (
-    <div ref={rootRef}>
-      <div className="sticky top-0 z-20 -mx-6 -mt-6 mb-5 flex flex-wrap items-center gap-3 bg-background/85 px-6 pt-6 pb-3 backdrop-blur-xl lg:-mx-12 lg:px-12 xl:-mx-20 xl:px-20 2xl:-mx-28 2xl:px-28">
-        <div className="relative w-full max-w-sm">
+    <div ref={rootRef} className={cn("relative", showroom && "h-dvh min-h-[560px]")}>
+      <div
+        className={cn(
+          "top-0 z-20 flex flex-wrap items-center gap-3 px-[clamp(1.5rem,4.4vw,5rem)] pt-6 pb-3",
+          showroom ? "relative" : "sticky mb-5 bg-background/85 backdrop-blur-xl",
+        )}
+      >
+        <h1 className="mr-3 text-3xl font-black tracking-tight">Consoles</h1>
+        <div className="relative min-w-44 max-w-64 flex-1">
           <label htmlFor="console-search" className="sr-only">
             Buscar console ou jogo
           </label>
@@ -396,17 +459,20 @@ export function ConsoleGrid({
           )}
         </div>
         {!searching && (
-          <nav aria-label="Ir para a época" className="flex flex-wrap items-center gap-1.5">
+          <nav
+            aria-label="Ir para a época"
+            className={cn("flex flex-wrap items-center gap-1.5", showroom && "max-[1279px]:hidden")}
+          >
             {eras.map((era) => (
               <button
                 key={era.id}
                 type="button"
                 onClick={() => jumpToEra(era.id)}
                 aria-label={`Ir para ${era.label}`}
-                aria-current={activeEra === era.id ? "true" : undefined}
+                aria-current={(currentEra ?? activeEra) === era.id ? "true" : undefined}
                 className={cn(
                   "h-9 rounded-xl border px-3 text-[13px] font-semibold transition-[color,border-color,background-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none",
-                  activeEra === era.id
+                  (currentEra ?? activeEra) === era.id
                     ? "border-primary/60 bg-primary/15 text-foreground"
                     : "border-border bg-card/95 text-muted-foreground hover:border-primary/60 hover:text-foreground",
                 )}
@@ -416,10 +482,38 @@ export function ConsoleGrid({
             ))}
           </nav>
         )}
+        {!searching && view && (
+          <div role="group" aria-label="Jeito de ver" className="ml-auto flex items-center gap-1 rounded-xl border border-border bg-card/70 p-1">
+            {(
+              [
+                ["vitrine", "Vitrine", GalleryHorizontalEnd],
+                ["todos", "Todas as logos", LayoutGrid],
+              ] as const
+            ).map(([id, label, Icon]) => (
+              <button
+                key={id}
+                type="button"
+                aria-label={label}
+                title={label}
+                aria-pressed={view === id}
+                onClick={() => changeView(id)}
+                className={cn(
+                  "grid size-8 place-items-center rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary",
+                  view === id ? "bg-white/15 text-foreground" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <Icon className="size-4" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {searching ? (
-        <div aria-busy={query !== deferredQuery || gamesLoading}>
+        <div
+          aria-busy={query !== deferredQuery || gamesLoading}
+          className="px-[clamp(1.5rem,4.4vw,5rem)] pb-16"
+        >
           {(matchedConsoles.length > 0 || matchedGames.length === 0) && (
           <section aria-labelledby="console-search-consoles" className="mb-10">
             <div className="mb-2 flex items-baseline gap-3">
@@ -527,8 +621,18 @@ export function ConsoleGrid({
             </section>
           )}
         </div>
-      ) : (
-        <div>
+      ) : showroom ? (
+        <ConsoleShowroom
+          eras={eras}
+          index={focusIndex}
+          heartConsole={identity.console}
+          paused={library !== null}
+          onIndexChange={focusConsole}
+          onOpen={openConsole}
+          onOpenGame={openClassic}
+        />
+      ) : view === null ? null : (
+        <div className="px-[clamp(1.5rem,4.4vw,5rem)] pb-16">
           {eras.map((era, eraIndex) => {
             const expanded = expandedEras.has(era.id);
             const visible = eraVisibleItems(era.items, expanded);
