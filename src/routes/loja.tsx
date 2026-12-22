@@ -16,63 +16,10 @@ import { grantComfort, useComfort } from "@/lib/comfort";
 import { useComfortCompareImages } from "@/lib/comfort-compare-image";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { storeProducts as products } from "@/lib/store-products";
 
 const accents = ["#f5c518", "#a36aff", "#69dba4", "#faf9ff"];
 
-const products: Array<{
-  id: string;
-  title: string;
-  badge?: string;
-  description: string;
-  priceLabel: string;
-  price: string;
-  image: string;
-  priceClass: string;
-  buttonClass: string;
-}> = [
-  {
-    id: "expansoes",
-    title: "Expansões",
-    description: "Stars Pack e Expand: 22.309 jogos a mais na sua biblioteca.",
-    priceLabel: "Uma vez só · sem mensalidade",
-    price: "R$ 129,90",
-    image: "/images/vyron-expansions.webp",
-    priceClass: "text-[#f5c518]",
-    buttonClass: "bg-[#f5c518] text-background",
-  },
-  {
-    id: "comfort",
-    title: "Comfort",
-    badge: "Recomendado",
-    description:
-      "Ultra nos emuladores, multiplayer, perfis de controle e prioridade no suporte.",
-    priceLabel: "Uma vez só · sem mensalidade",
-    price: "R$ 49,90",
-    image: "/images/vyron-comfort.webp",
-    priceClass: "text-primary",
-    buttonClass: "bg-primary text-primary-foreground",
-  },
-  {
-    id: "mobile",
-    title: "Mobile",
-    description: "Seus jogos do PC no Android, por transmissão do seu PC.",
-    priceLabel: "Uma vez só · sem mensalidade",
-    price: "R$ 49,90",
-    image: "/images/vyron-mobile.webp",
-    priceClass: "text-foreground",
-    buttonClass: "bg-foreground text-background",
-  },
-  {
-    id: "licenca",
-    title: "Licença Adicional",
-    description: "Uma licença do Vyron para presentear um amigo ou alguém da família.",
-    priceLabel: "Cada uma",
-    price: "R$ 69,90",
-    image: "/images/vyron-gift-card.webp",
-    priceClass: "text-foreground",
-    buttonClass: "bg-foreground text-background",
-  },
-];
 
 // Positions use the 758 × 468 coordinate system of the phone artwork.
 const floatingCovers = [

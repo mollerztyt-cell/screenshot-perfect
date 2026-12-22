@@ -1,10 +1,92 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { MouseEvent } from "react";
-import { ArrowRight, Play, CloudOff, Gamepad2, LockKeyhole, MonitorPlay, Save, Smartphone, Wifi, Zap } from "lucide-react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { ArrowRight, Check, Play, CloudOff, Gamepad2, Save, Smartphone, Wifi, Zap } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
 import { MOBILE_HERO_IMAGE } from "@/lib/mobile-hero-image";
+import { useComfort } from "@/lib/comfort";
+import { storeProducts } from "@/lib/store-products";
+
+// Sem vídeo ainda: o botão Tutorial fica escondido. Quando o vídeo existir,
+// basta apontar o caminho aqui que o botão e a janela voltam sozinhos.
+const TUTORIAL_VIDEO_SRC: string | null = null;
+
+const mobilePrice = storeProducts.find((product) => product.id === "mobile")!.price;
+const comfortPrice = storeProducts.find((product) => product.id === "comfort")!.price;
+
+function useOwnedMobile(): boolean {
+  const [owned, setOwned] = useState(false);
+  useEffect(() => {
+    const read = () => {
+      try {
+        setOwned(window.localStorage.getItem("vyron.owned.mobile") === "1");
+      } catch {
+        setOwned(false);
+      }
+    };
+    read();
+    window.addEventListener("storage", read);
+    window.addEventListener("focus", read);
+    return () => {
+      window.removeEventListener("storage", read);
+      window.removeEventListener("focus", read);
+    };
+  }, []);
+  return owned;
+}
+
+// Simulação: QR e código são de exemplo, só pra mostrar como vai ser.
+// O pareamento de verdade (QR/código gerados pelo app Windows) entra na
+// fase do app; aqui nada conecta com celular nenhum.
+function ExampleQrCode() {
+  const size = 25;
+  const modules: boolean[] = [];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const finder =
+        (x < 7 && y < 7) || (x >= size - 7 && y < 7) || (x < 7 && y >= size - 7);
+      if (finder) {
+        const fx = x < 7 ? x : x - (size - 7);
+        const fy = y < 7 ? y : y - (size - 7);
+        modules.push(
+          fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4),
+        );
+      } else {
+        modules.push(((x * 31 + y * 17 + x * y * 7) % 11) < 5);
+      }
+    }
+  }
+  return (
+    <svg
+      viewBox={`-2 -2 ${size + 4} ${size + 4}`}
+      role="img"
+      aria-label="QR code de exemplo"
+      className="size-48 rounded-xl bg-white p-0"
+      shapeRendering="crispEdges"
+    >
+      <rect x="-2" y="-2" width={size + 4} height={size + 4} fill="#fff" />
+      {modules.map((on, i) =>
+        on ? (
+          <rect key={i} x={i % size} y={Math.floor(i / size)} width="1" height="1" fill="#111" />
+        ) : null,
+      )}
+    </svg>
+  );
+}
+
+function RequirementItem({ name, price, owned }: { name: string; price: string; owned: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+      {owned && <Check className="size-4 shrink-0 text-emerald-400" strokeWidth={3} aria-hidden="true" />}
+      <span>
+        <strong className="font-semibold text-foreground">{name}</strong>
+        {" · "}
+        {owned ? "Você já tem" : price}
+      </span>
+    </span>
+  );
+}
 
 export const Route = createFileRoute("/celular")({
   component: CelularPage,
@@ -43,8 +125,12 @@ function handleHeroParallax(event: MouseEvent<HTMLDivElement>) {
 }
 
 function CelularPage() {
+  const hasComfort = useComfort();
+  const hasMobile = useOwnedMobile();
+  const hasBoth = hasComfort && hasMobile;
   return (
     <section className="vyron-mobile-sale relative isolate overflow-hidden px-5 pt-5 pb-9 sm:px-8 sm:pt-6 lg:px-12 lg:pb-11">
+      {TUTORIAL_VIDEO_SRC && (
       <div className="vyron-mobile-sale-toolbar relative z-20 mb-2 flex items-center">
         <Dialog>
           <DialogTrigger asChild>
@@ -56,24 +142,21 @@ function CelularPage() {
                 <Play className="ml-0.5 size-3.5 fill-current" strokeWidth={0} aria-hidden="true" />
               </span>
               <span>Tutorial</span>
-              <span className="text-xs font-medium text-muted-foreground">em breve</span>
             </button>
           </DialogTrigger>
           <DialogContent className="w-[calc(100%-2rem)] max-w-[1040px] gap-4 rounded-3xl border-white/10 bg-[#0c0c0e] p-4 sm:p-6">
             <DialogTitle className="pr-8 text-xl font-bold">Como jogar no celular</DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">O vídeo tutorial do Vyron ainda está sendo produzido.</DialogDescription>
-            <div className="flex aspect-video max-h-[75dvh] w-full flex-col items-center justify-center gap-3 rounded-xl bg-white/5 p-6 text-center">
-              <Smartphone className="size-10 text-primary" aria-hidden="true" />
-              <p className="text-base font-bold">Tutorial em breve</p>
-              <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                Enquanto o vídeo não fica pronto: baixe o Vyron Mobile no Android, conecte pela
-                mesma rede do PC (prefira Wi-Fi de 5 GHz) e jogue com a tela ou um controle
-                Bluetooth.
-              </p>
-            </div>
+            <DialogDescription className="text-xs text-muted-foreground">Veja como conectar seu celular ao Vyron.</DialogDescription>
+            <video
+              src={TUTORIAL_VIDEO_SRC}
+              controls
+              playsInline
+              className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black"
+            />
           </DialogContent>
         </Dialog>
       </div>
+      )}
       <div className="vyron-mobile-sale-content">
         <div className="vyron-mobile-sale-hero relative isolate" onMouseMove={handleHeroParallax}>
           <div className="vyron-mobile-sale-copy relative z-10 flex flex-col items-start">
@@ -91,30 +174,59 @@ function CelularPage() {
               Jogue seus jogos de PC no Android, de qualquer lugar da casa, com os mesmos saves.
             </p>
 
-            <div className="mt-7 flex w-full max-w-[17rem] flex-col items-start gap-2.5">
-              <Link
-                to="/loja"
-                aria-describedby="mobile-comfort-requirement"
-                className="vyron-mobile-sale-cta group inline-flex w-full items-center justify-between gap-3 rounded-full py-2.5 pr-3 pl-6 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <span>Quero jogar no celular</span>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/12">
-                  <ArrowRight
-                    className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-              <p className="inline-flex w-max max-w-none items-center gap-1.5 px-1 text-xs leading-relaxed whitespace-nowrap text-muted-foreground">
-                <MonitorPlay className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-                <span><strong className="font-semibold text-foreground">1080p · 60fps</strong> na sua rede, sem baixar os jogos no celular</span>
-              </p>
+            <div className="mt-7 flex w-full flex-col items-start gap-3">
+              {hasBoth ? (
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <button
+                      type="button"
+                      aria-describedby="mobile-requirements"
+                      className="vyron-mobile-sale-cta group inline-flex w-full max-w-[17rem] items-center justify-between gap-3 rounded-full py-2.5 pr-3 pl-6 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      <span>Conectar meu celular</span>
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/12">
+                        <Smartphone className="size-4" aria-hidden="true" />
+                      </span>
+                    </button>
+                  </DialogTrigger>
+                  <DialogContent className="w-[calc(100%-2rem)] max-w-sm rounded-3xl border-white/10 bg-[#0c0c0e] p-6">
+                    <DialogTitle className="text-center text-xl font-bold">Conectar meu celular</DialogTitle>
+                    <DialogDescription className="text-center text-sm text-muted-foreground">
+                      Abra o Vyron Mobile no Android e aponte a câmera
+                    </DialogDescription>
+                    <div className="flex flex-col items-center gap-4 pt-2">
+                      <ExampleQrCode />
+                      <p className="text-sm text-muted-foreground">
+                        ou digite o código{" "}
+                        <strong className="font-mono text-lg font-bold tracking-[0.2em] text-foreground">
+                          482913
+                        </strong>
+                      </p>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              ) : (
+                <Link
+                  to="/loja"
+                  aria-describedby="mobile-requirements"
+                  className="vyron-mobile-sale-cta group inline-flex w-full max-w-[17rem] items-center justify-between gap-3 rounded-full py-2.5 pr-3 pl-6 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <span>Quero jogar no celular</span>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/12">
+                    <ArrowRight
+                      className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              )}
               <p
-                id="mobile-comfort-requirement"
-                className="inline-flex max-w-full items-center gap-1.5 px-1 text-xs leading-relaxed text-muted-foreground"
+                id="mobile-requirements"
+                className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm leading-relaxed text-muted-foreground sm:flex-nowrap"
               >
-                <LockKeyhole className="size-3 shrink-0 opacity-70" aria-hidden="true" />
-                <span>Precisa do <strong className="font-semibold text-foreground">Vyron Mobile</strong> e do <strong className="font-semibold text-foreground">Vyron Comfort</strong></span>
+                <span className="whitespace-nowrap">Você precisa dos dois:</span>
+                <RequirementItem name="Vyron Mobile" price={mobilePrice} owned={hasMobile} />
+                <RequirementItem name="Vyron Comfort" price={comfortPrice} owned={hasComfort} />
               </p>
             </div>
           </div>
@@ -149,7 +261,7 @@ function CelularPage() {
             <div className="vyron-mobile-sale-art-fade" />
             <div className="vyron-mobile-sale-parallax vyron-mobile-sale-chips">
               <span className="vyron-mobile-sale-chip vyron-mobile-sale-chip-fps">
-                <Zap aria-hidden="true" /> 60fps
+                <Zap aria-hidden="true" /> 1080p · 60fps
               </span>
               <span className="vyron-mobile-sale-chip vyron-mobile-sale-chip-download">
                 <CloudOff aria-hidden="true" /> sem baixar jogos
