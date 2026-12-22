@@ -154,7 +154,7 @@ function NavLink({
       data-pressed={pressed ? "true" : undefined}
       onClick={flashPress}
       className={cn(
-        "relative flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        "relative flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:py-1",
         active
           ? "bg-primary/15 font-semibold text-white"
           : "font-medium text-white/70 hover:bg-white/[0.04] hover:text-white",
@@ -221,14 +221,14 @@ function DownloadFooter({ active }: { active: boolean }) {
       data-pressed={pressed ? "true" : undefined}
       onClick={flashPress}
       className={cn(
-        "flex items-center gap-2.5 rounded-xl border border-white/10 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        "flex items-center gap-2.5 rounded-xl border border-white/10 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:p-1.5",
         active ? "bg-primary/15" : "bg-white/[0.04] hover:bg-white/[0.07]",
       )}
     >
       <img
         src={DOWNLOAD_COVER}
         alt=""
-        className="h-11 w-8 shrink-0 rounded object-cover"
+        className="h-11 w-8 shrink-0 rounded object-cover [@media(max-height:819px)]:h-9 [@media(max-height:819px)]:w-7"
       />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold text-white">
@@ -274,7 +274,7 @@ function BigPictureButton({ active }: { active: boolean }) {
         flashPress();
       }}
       className={cn(
-        "flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-2.5 py-2.5 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        "flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-2.5 py-2.5 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [@media(max-height:819px)]:py-1.5",
         active
           ? "bg-primary/15 font-semibold text-white"
           : "bg-white/[0.04] font-medium text-white/80 hover:bg-white/[0.07] hover:text-white",
@@ -317,8 +317,8 @@ export function AppSidebar() {
   }, [pathname]);
 
   return (
-    <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop-blur md:flex">
-      <div className="flex shrink-0 justify-center pt-3 pb-4">
+    <aside className="relative z-10 hidden w-[235px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop-blur md:flex [@media(max-height:819px)]:pb-3">
+      <div className="flex shrink-0 justify-center pt-3 pb-4 [@media(max-height:819px)]:pt-1 [@media(max-height:819px)]:pb-1">
         <Link to="/" aria-label="Vyron, ir para o início" className="relative">
           <span
             className="absolute inset-2 rounded-full bg-primary/30 blur-2xl"
@@ -329,7 +329,7 @@ export function AppSidebar() {
             alt=""
             width={84}
             height={84}
-            className="relative rounded-full"
+            className="relative size-[84px] rounded-full [@media(max-height:819px)]:size-12"
             priority
           />
         </Link>
@@ -337,11 +337,11 @@ export function AppSidebar() {
 
       <nav
         aria-label="Navegação principal"
-        className="no-scrollbar -mx-2 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-2"
+        className="no-scrollbar -mx-2 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-2 [@media(max-height:819px)]:gap-2 [@media(max-height:819px)]:py-1"
       >
         {navGroups.map((group) => (
           <div key={group.title} className="flex flex-col gap-0.5">
-            <p className="px-3 pb-1 text-xs font-medium text-muted-foreground">
+            <p className="px-3 pb-1 text-xs font-medium text-muted-foreground [@media(max-height:819px)]:pb-0">
               {group.title}
             </p>
             {group.items.map((item) => (
@@ -356,11 +356,11 @@ export function AppSidebar() {
         ))}
       </nav>
 
-      <div className="flex shrink-0 flex-col gap-2 pt-3">
+      <div className="flex shrink-0 flex-col gap-2 pt-3 [@media(max-height:819px)]:gap-1.5 [@media(max-height:819px)]:pt-2">
         <DownloadFooter active={isActive("/downloads")} />
         <BigPictureButton active={isActive("/big-picture")} />
 
-      <Popover open={accountOpen} onOpenChange={setAccountOpen}><PopoverTrigger asChild><button type="button" className="flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50"
+      <Popover open={accountOpen} onOpenChange={setAccountOpen}><PopoverTrigger asChild><button type="button" className="flex items-center gap-3 shrink-0 rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-left hover:bg-secondary/50 [@media(max-height:819px)]:p-1.5"
       >
         <IdentityAvatar identity={identity} comfortBadge="sm" className="size-9 bg-[#2a3f8f] text-sm font-bold ring-2 ring-primary/30" />
         <span className="min-w-0 flex-1 truncate text-sm font-bold">

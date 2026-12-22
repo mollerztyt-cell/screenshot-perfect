@@ -297,7 +297,7 @@ export function ConsoleGrid() {
 
   return (
     <div ref={rootRef}>
-      <div className="sticky top-6 z-20 mb-8 flex flex-wrap items-center gap-3">
+      <div className="sticky top-0 z-20 -mx-6 -mt-6 mb-5 flex flex-wrap items-center gap-3 bg-background/85 px-6 pt-6 pb-3 backdrop-blur-xl lg:-mx-12 lg:px-12 xl:-mx-20 xl:px-20 2xl:-mx-28 2xl:px-28">
         <div className="relative w-full max-w-sm">
           <label htmlFor="console-search" className="sr-only">
             Buscar console ou jogo
@@ -356,6 +356,7 @@ export function ConsoleGrid() {
 
       {searching ? (
         <div aria-busy={query !== deferredQuery || gamesLoading}>
+          {(matchedConsoles.length > 0 || matchedGames.length === 0) && (
           <section aria-labelledby="console-search-consoles" className="mb-10">
             <div className="mb-2 flex items-baseline gap-3">
               <h2 id="console-search-consoles" className="text-xl font-black tracking-tight">
@@ -378,6 +379,7 @@ export function ConsoleGrid() {
               <p className="py-8 text-muted-foreground">Nenhum console encontrado.</p>
             )}
           </section>
+          )}
 
           {searchingGames && (
             <section aria-labelledby="console-search-games" className="mb-10">

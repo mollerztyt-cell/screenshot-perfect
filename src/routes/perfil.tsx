@@ -35,8 +35,13 @@ import {
   type FavoriteGame,
 } from "@/lib/profile-page";
 import { cn } from "@/lib/utils";
+import { pageHead } from "@/lib/metadata";
 
-export const Route = createFileRoute("/perfil")({ component: ProfilePage });
+export const Route = createFileRoute("/perfil")({
+  component: ProfilePage,
+  head: () =>
+    pageHead("Perfil", "Seu perfil no Vyron: jogos, favoritos e o console do coração."),
+});
 
 type Profile = {
   name: string;
@@ -430,7 +435,7 @@ function ProfilePage() {
             ["Tempo de jogo", formatPlayMinutes(stats.totalMinutes)],
             ["Jogos", String(stats.games)],
             ["Consoles diferentes", String(stats.consoles)],
-            ["Favoritos", String(stats.favorites)],
+            ["Favoritos", String(profile.favorites.length)],
           ].map(([label, value]) => (
             <div key={label}>
               <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -670,22 +675,20 @@ function ProfilePage() {
             />
           </div>
         ) : null}
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
-          {Array.from({ length: MAX_FAVORITES }, (_, i) => {
-            const game = profile.favorites[i];
-            if (!game) {
-              return (
-                <button
-                  key={i}
-                  onClick={() => setChoosing(true)}
-                  aria-label="Escolher jogo favorito"
-                  className="flex aspect-[2/3] items-center justify-center rounded-xl border border-dashed border-white/20 bg-card/30 transition hover:border-violet-400 focus-visible:outline-2 focus-visible:outline-primary"
-                >
-                  <Plus className="size-6 text-muted-foreground" />
-                </button>
-              );
-            }
-            return (
+        {profile.favorites.length === 0 && !choosing ? (
+          <div className={cn(panel, "flex flex-wrap items-center justify-between gap-4 py-4")}>
+            <p className="text-sm text-muted-foreground">Nenhum favorito ainda.</p>
+            <button
+              type="button"
+              onClick={() => setChoosing(true)}
+              className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              Escolher favoritos
+            </button>
+          </div>
+        ) : profile.favorites.length > 0 ? (
+          <div className="grid grid-cols-3 gap-4 sm:grid-cols-6 xl:grid-cols-8">
+            {profile.favorites.map((game) => (
               <figure key={favoriteKey(game)} className="group min-w-0">
                 <div className="relative overflow-hidden rounded-xl border border-white/10">
                   {game.cover ? (
@@ -724,9 +727,19 @@ function ProfilePage() {
                   ) : null}
                 </figcaption>
               </figure>
-            );
-          })}
-        </div>
+            ))}
+            {profile.favorites.length < MAX_FAVORITES ? (
+              <button
+                type="button"
+                onClick={() => setChoosing(true)}
+                aria-label="Escolher jogo favorito"
+                className="flex aspect-[2/3] items-center justify-center self-start rounded-xl border border-dashed border-white/20 bg-card/30 transition hover:border-violet-400 focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <Plus className="size-6 text-muted-foreground" />
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_300px]">

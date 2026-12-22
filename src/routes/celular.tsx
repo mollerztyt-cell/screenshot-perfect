@@ -114,7 +114,7 @@ function CelularPage() {
                 className="inline-flex max-w-full items-center gap-1.5 px-1 text-xs leading-relaxed text-muted-foreground"
               >
                 <LockKeyhole className="size-3 shrink-0 opacity-70" aria-hidden="true" />
-                <span>Requer <strong className="font-semibold text-foreground">Vyron Comfort</strong></span>
+                <span>Precisa do <strong className="font-semibold text-foreground">Vyron Mobile</strong> e do <strong className="font-semibold text-foreground">Vyron Comfort</strong></span>
               </p>
             </div>
           </div>

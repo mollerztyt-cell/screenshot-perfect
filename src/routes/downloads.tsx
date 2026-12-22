@@ -126,7 +126,7 @@ function DownloadsPage() {
                       </span>
                     </p>
                     <p className="mt-0.5 text-xs text-zinc-400">
-                      {fmtSize(downloaded)} de {fmtSize(DOWNLOAD_TOTAL_MB)} · {fmt(pct, 0)}%
+                      {fmtSize(downloaded)} de {fmtSize(DOWNLOAD_TOTAL_MB)} · {Math.floor(pct)}%
                     </p>
                   </div>
                 </div>

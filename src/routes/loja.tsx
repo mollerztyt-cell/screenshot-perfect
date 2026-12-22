@@ -150,6 +150,7 @@ function BuyDialog({
   trigger: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const hasComfort = useComfort();
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
@@ -158,6 +159,11 @@ function BuyDialog({
         <DialogDescription>
           {product.price} · {product.priceLabel.toLowerCase()}.
         </DialogDescription>
+        {product.id === "mobile" && (
+          <p className="rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-semibold text-violet-200">
+            {hasComfort ? "Você já tem o Comfort" : "Precisa também do Vyron Comfort"}
+          </p>
+        )}
         <p className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-muted-foreground">
           {owned
             ? "Este item já está ativo neste navegador."
@@ -210,6 +216,7 @@ function ProductBuyButton({ product, accent }: { product: (typeof products)[numb
 
 function LojaPage() {
   const { produto } = Route.useSearch();
+  const hasComfort = useComfort();
 
   useEffect(() => {
     if (produto === "comfort") {
@@ -254,6 +261,11 @@ function LojaPage() {
                 ) : null}
                 <h2 className="text-[clamp(1.25rem,1.65vw,1.75rem)] font-extrabold tracking-tight text-balance">{p.id === "licenca" ? <span className="block max-w-min text-[clamp(1.3rem,2.3vw,3rem)] leading-none">{p.title}</span> : p.title}</h2>
                 <p className="mt-2 max-w-[220px] text-[13px] leading-snug text-white [text-shadow:0_1px_4px_black]">{p.description}</p>
+                {p.id === "mobile" && (
+                  <p className="mt-2 max-w-[220px] text-[13px] leading-snug font-bold text-violet-300 [text-shadow:0_1px_4px_black]">
+                    {hasComfort ? "Você já tem o Comfort" : "Precisa também do Vyron Comfort"}
+                  </p>
+                )}
               </div>
               <div>
                 <p className="text-xs text-white/85">{p.priceLabel}</p>

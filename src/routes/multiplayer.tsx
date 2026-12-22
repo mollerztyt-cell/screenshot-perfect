@@ -175,7 +175,7 @@ function MultiplayerPage() {
   }
 
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden">
+    <div className="relative flex min-h-dvh flex-col overflow-hidden xl:flex-row">
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_35%,_color-mix(in_oklch,var(--color-primary)_38%,transparent)_0%,_color-mix(in_oklch,var(--color-primary)_14%,transparent)_45%,_transparent_80%)]"
         aria-hidden="true"
@@ -189,7 +189,7 @@ function MultiplayerPage() {
         aria-hidden="true"
       />
 
-      <aside className="relative z-20 flex w-full max-w-[540px] flex-col gap-10 px-8 pt-6 lg:absolute lg:top-0 lg:left-0">
+      <aside className="relative z-20 order-2 flex w-full max-w-[400px] shrink-0 flex-col gap-10 px-8 pt-6 pb-10 xl:order-1 xl:pb-6">
         <button
           type="button"
           onClick={openTutorial}
@@ -279,10 +279,10 @@ function MultiplayerPage() {
         </div>
       </aside>
 
-      <section className="relative z-10 flex flex-1 flex-col items-center justify-center gap-14 px-6 py-16">
+      <section className="relative z-10 order-1 flex min-w-0 flex-1 flex-col items-center justify-center gap-14 px-6 py-16 xl:order-2">
         <h1 className="text-4xl font-bold tracking-tight">Multiplayer</h1>
 
-        <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-10">
+        <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-8 2xl:gap-10">
           <div className="flex w-[120px] flex-col items-center">
             <div className="relative">
               <IdentityAvatar identity={identity} comfortBadge="md" badgeClassName="right-2 bottom-2" className="size-[104px] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]" />
@@ -1282,7 +1282,8 @@ function RoomScreen({
         Tutorial <span className="text-xs font-medium text-muted-foreground">1 min</span>
       </button>
 
-      <main className="relative z-10 flex min-w-0 flex-1 flex-col items-center px-6 pt-14 pb-5">
+      <main className="relative z-10 flex min-w-0 flex-1 flex-col items-center px-6 pt-20 pb-5">
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center">
         <div className="flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <h1 className="min-w-0 truncate text-3xl font-black tracking-[-0.03em] text-white">{room.name}</h1>
           <div className="flex shrink-0 items-center gap-1.5 rounded-2xl border border-white/[0.07] bg-black/55 p-1.5 backdrop-blur" aria-label="Código da sala">
@@ -1380,10 +1381,10 @@ function RoomScreen({
             return (
               <div key={guest.profile.id} className="flex w-[130px] flex-col items-center">
                 <div className="relative">
-                  <div className={`flex size-[96px] items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-900 text-4xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background ${guest.status === "calling" ? "animate-pulse opacity-70 ring-white/30" : "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]"}`}>
+                  <div className={`flex size-[96px] items-center justify-center rounded-full text-4xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background ${playerNumber === 3 ? "bg-gradient-to-br from-emerald-500 to-teal-900" : playerNumber === 4 ? "bg-gradient-to-br from-amber-500 to-orange-900" : "bg-gradient-to-br from-violet-500 to-indigo-900"} ${guest.status === "calling" ? "animate-pulse opacity-70 ring-white/30" : playerNumber === 3 ? "ring-emerald-400 shadow-[0_0_28px_-4px_rgb(52_211_153)]" : playerNumber === 4 ? "ring-amber-400 shadow-[0_0_28px_-4px_rgb(251_191_36)]" : "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]"}`}>
                     {guest.profile.name.charAt(0).toUpperCase()}
                   </div>
-                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-violet-400 px-2 py-0.5 text-[10px] font-bold text-black">P{playerNumber}</span>
+                  <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold text-black ${playerNumber === 3 ? "bg-emerald-400" : playerNumber === 4 ? "bg-amber-400" : "bg-violet-400"}`}>P{playerNumber}</span>
                 </div>
                 <p className="mt-4 max-w-full truncate text-base font-bold text-white">
                   {guest.profile.name}
@@ -1394,20 +1395,34 @@ function RoomScreen({
             );
           })}
 
-          {Array.from({ length: Math.max(0, settings.players - (room.role === "guest" ? 2 : 1) - invitedGuests.length) }).map((_, i) => (
-            <button key={i} type="button" onClick={() => setInviteOpen(true)} className="group flex w-[130px] flex-col items-center" aria-label="Convidar amigo">
-              <span className="flex size-[96px] items-center justify-center rounded-full border-2 border-white/15 text-white/40 transition group-hover:border-violet-400/50 group-hover:text-violet-300">
-                <Plus className="size-6" aria-hidden="true" />
-              </span>
-              <span className="mt-4 text-sm font-semibold text-white/50 transition group-hover:text-white/80">Convidar</span>
-            </button>
-          ))}
+          {Array.from({ length: Math.max(0, settings.players - (room.role === "guest" ? 2 : 1) - invitedGuests.length) }).map((_, i) => {
+            const playerNumber = (room.role === "guest" ? 2 : 1) + invitedGuests.length + i + 1;
+            const slot =
+              playerNumber === 3
+                ? { ring: "border-emerald-400/50 text-emerald-300 group-hover:border-emerald-300", badge: "bg-emerald-400" }
+                : playerNumber === 4
+                  ? { ring: "border-amber-400/50 text-amber-300 group-hover:border-amber-300", badge: "bg-amber-400" }
+                  : { ring: "border-violet-400/50 text-violet-300 group-hover:border-violet-300", badge: "bg-violet-400" };
+            return (
+              <button key={i} type="button" onClick={() => setInviteOpen(true)} className="group flex w-[130px] flex-col items-center" aria-label={`Convidar amigo para o lugar P${playerNumber}`}>
+                <span className="relative">
+                  <span className={`flex size-[96px] items-center justify-center rounded-full border-2 bg-black/35 backdrop-blur transition group-hover:bg-black/55 ${slot.ring}`}>
+                    <Plus className="size-6" aria-hidden="true" />
+                  </span>
+                  <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold text-background ${slot.badge}`}>P{playerNumber}</span>
+                </span>
+                <span className="mt-5 text-sm font-semibold text-white/50 transition group-hover:text-white/80">Convidar</span>
+              </button>
+            );
+          })}
         </div>
 
         <p className="mt-5 flex items-center gap-2.5 text-[15px] font-semibold text-white/55">
           <span className={`size-2 rounded-full ${started ? "bg-emerald-400" : "bg-white/40"}`} aria-hidden="true" />
           {started ? "Jogo aberto — boa partida!" : "Abra um jogo pra começar"}
         </p>
+
+        </div>
 
         {micError && (
           <p role="alert" className="absolute bottom-32 left-1/2 z-30 w-[min(560px,92%)] -translate-x-1/2 rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-center text-sm font-bold leading-snug text-red-200">

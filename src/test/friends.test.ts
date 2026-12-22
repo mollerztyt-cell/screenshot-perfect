@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   EXAMPLE_PROFILES,
+  acceptOutgoingRequest,
   acceptRequest,
   appendMessage,
   cancelRequest,
@@ -47,6 +48,16 @@ describe("amigos (estado local)", () => {
 
     const withFriend = acceptRequest(defaultFriendsState(), spellsinger.id);
     expect(sendRequest(withFriend, spellsinger).outgoing).toEqual([]);
+  });
+
+  it("simulação: perfil de exemplo aceita o pedido enviado", () => {
+    const sent = sendRequest(defaultFriendsState(), nozes);
+    const accepted = acceptOutgoingRequest(sent, nozes.id);
+    expect(accepted.outgoing).toEqual([]);
+    expect(accepted.friends).toEqual([nozes]);
+    expect(accepted.selectedId).toBe(nozes.id);
+    // Cancelou antes dos 3s: o aceite simulado não ressuscita o pedido.
+    expect(acceptOutgoingRequest(cancelRequest(sent, nozes.id), nozes.id).friends).toEqual([]);
   });
 
   it("mensagem só pra amigo, com texto limpo; desfazer apaga a conversa", () => {

@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 import {
   EXAMPLE_PROFILES,
+  acceptOutgoingRequest,
   acceptRequest,
   appendMessage,
   cancelRequest,
@@ -92,6 +93,14 @@ function AmigosPage() {
   const [draft, setDraft] = useState("");
   const [confirmUnfriend, setConfirmUnfriend] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const simulatedAcceptTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(
+    () => () => {
+      simulatedAcceptTimers.current.forEach(clearTimeout);
+    },
+    [],
+  );
 
   const selected = state.friends.find((f) => f.id === state.selectedId) ?? null;
   const onlineCount = state.friends.filter((f) => f.online).length;
@@ -119,6 +128,26 @@ function AmigosPage() {
     if (state.incoming.some((p) => p.id === profile.id)) return "incoming" as const;
     if (state.outgoing.some((p) => p.id === profile.id)) return "outgoing" as const;
     return "none" as const;
+  };
+
+  const send = (profile: FriendProfile) => {
+    updateFriends((s) => sendRequest(s, profile));
+    toast(`Pedido enviado para ${profile.name}#${profile.tag}`);
+    // Simulação: perfil de exemplo on-line (Nozes, Gacs) aceita sozinho
+    // depois de 3 segundos, pra dar pra testar convite e conversa sem
+    // contas de verdade. Se cancelar o pedido antes, nada acontece.
+    if (profile.online) {
+      const timer = setTimeout(() => {
+        let accepted = false;
+        updateFriends((s) => {
+          const next = acceptOutgoingRequest(s, profile.id);
+          accepted = next !== s;
+          return next;
+        });
+        if (accepted) toast(`${profile.name} aceitou seu pedido de amizade`);
+      }, 3000);
+      simulatedAcceptTimers.current.push(timer);
+    }
   };
 
   const accept = (profile: FriendProfile) => {
@@ -211,10 +240,7 @@ function AmigosPage() {
                         ) : (
                           <button
                             type="button"
-                            onClick={() => {
-                              updateFriends((s) => sendRequest(s, profile));
-                              toast(`Pedido enviado para ${profile.name}#${profile.tag}`);
-                            }}
+                            onClick={() => send(profile)}
                             className="flex shrink-0 items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-2 text-xs font-bold text-white hover:bg-violet-500"
                           >
                             <UserPlus className="size-3.5" aria-hidden="true" />
