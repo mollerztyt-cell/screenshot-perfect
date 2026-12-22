@@ -87,7 +87,9 @@ describe("Big Picture gamepad", () => {
 describe("Big Picture Início", () => {
   it("arte larga por jogo instalado, capa como reserva", () => {
     expect(homeArtFor({ id: "resident-evil-4-ps2", cover: "capa.jpg" })).toContain("image_bio4");
-    expect(homeArtFor({ id: "example-the-warriors-ps2", cover: "capa.jpg" })).toContain("tmdb");
+    expect(homeArtFor({ id: "example-the-warriors-ps2", cover: "capa.jpg" })).toContain(
+      "the-warriors-5e6a4c984eaea",
+    );
     expect(homeArtFor({ id: "outro", cover: "capa.jpg" })).toBe("capa.jpg");
     expect(homeArtFor({ cover: "capa.jpg" })).toBe("capa.jpg");
   });

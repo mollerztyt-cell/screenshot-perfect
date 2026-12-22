@@ -123,7 +123,7 @@ export const BP_PAD_BUTTONS: Record<number, BpPadAction> = {
 export const BP_HOME_ART: Record<string, string> = {
   "resident-evil-4-ps2":
     "https://the-last-escape.biohazardfrance.net/soluces/img_bio4/og_image/image_bio4.jpg",
-  "example-the-warriors-ps2": "https://image.tmdb.org/t/p/w1280/aS9retBbhh5FKF1wIXgIoP4R8X2.jpg",
+  "example-the-warriors-ps2": "https://assets.fanart.tv/fanart/the-warriors-5e6a4c984eaea.jpg",
 };
 
 export function homeArtFor(game: { id?: string; cover: string }): string {
