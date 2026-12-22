@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronUp, Copy, Pause, Play } from "lucide-react";
+import { ArrowRight, ChevronUp, Copy } from "lucide-react";
 import Image from "@/components/arena/image";
 import { Link } from "@tanstack/react-router";
 import { heroSlides } from "@/lib/home-banners";
@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [pixStatus, setPixStatus] = useState("");
   const [pixOpen, setPixOpen] = useState(true);
   const copyPix = async () => {
@@ -21,19 +20,16 @@ export function HeroCarousel() {
 
   const [cycle, setCycle] = useState(0);
   const SLIDE_MS = 6000;
-  // Como no modelo: o banner gira sozinho e passar o mouse por cima não
-  // pausa (o hero ocupa a tela toda, então pausar no hover = nunca trocar).
-  // Só o botão de pausa para a rotação.
-  const running = !paused;
-
+  // O banner gira sem parar: sem botão de pausa e passar o mouse por
+  // cima não pausa (o hero ocupa a tela toda, então pausar no hover =
+  // nunca trocar).
   useEffect(() => {
-    if (!running) return;
     const id = window.setTimeout(() => {
       setIndex((i) => (i + 1) % heroSlides.length);
       setCycle((c) => c + 1);
     }, SLIDE_MS);
     return () => window.clearTimeout(id);
-  }, [running, index, cycle]);
+  }, [index, cycle]);
 
   // Artes embutidas sob demanda: só o banner atual, o anterior e o
   // próximo entram na memória, e o próximo já chega decodificado
@@ -184,27 +180,12 @@ export function HeroCarousel() {
                   key={cycle}
                   aria-hidden="true"
                   className="hero-dot-progress absolute inset-0 origin-left rounded-full bg-primary"
-                  style={{
-                    animationDuration: `${SLIDE_MS}ms`,
-                    animationPlayState: running ? "running" : "paused",
-                  }}
+                  style={{ animationDuration: `${SLIDE_MS}ms` }}
                 />
               ) : null}
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => setPaused((value) => !value)}
-          aria-label={paused ? "Retomar destaques" : "Pausar destaques"}
-          className="flex size-8 items-center justify-center rounded-full bg-background/60 text-muted-foreground backdrop-blur transition hover:text-foreground"
-        >
-          {paused ? (
-            <Play className="size-3.5" aria-hidden="true" />
-          ) : (
-            <Pause className="size-3.5" aria-hidden="true" />
-          )}
-        </button>
       </div>
     </section>
   );

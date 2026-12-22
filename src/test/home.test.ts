@@ -25,8 +25,16 @@ describe("banners do Início", () => {
       "Modo Mobile",
     ]);
     expect(new Set(heroSlides.map((s) => s.art)).size).toBe(9);
-    // Só FC 27 e Onimusha têm botão no modelo; o resto é vitrine.
-    expect(heroSlides.filter((s) => s.cta).map((s) => s.cta)).toEqual(["Jogar agora", "Conferir"]);
+    // FC 27 e Onimusha têm botão no modelo; o Modo Mobile ganhou o
+    // dele porque o mobile já existe (nada de "Em breve").
+    expect(heroSlides.filter((s) => s.cta).map((s) => s.cta)).toEqual([
+      "Jogar agora",
+      "Conferir",
+      "Jogar no celular",
+    ]);
+    const mobile = heroSlides.at(-1)!;
+    expect(mobile.subtitle).toContain("Já disponível");
+    expect(mobile.href).toBe("/celular");
     for (const slide of heroSlides) {
       expect(slide.subtitle.length).toBeGreaterThan(0);
       // Quebra do título fixada (máx. 2 linhas) e remontando o título:

@@ -25,7 +25,8 @@ export type HeroSlide = {
  * Os 9 banners do Início, na ordem e com os textos do modelo.
  * As artes são as que o usuário mandou (2560px, comprimidas e
  * embutidas em src/lib/home-banners/); o Modo Mobile teve o texto
- * trocado pra Vyron ("Seu Vyron no bolso" + logo no celular).
+ * trocado pra Vyron ("Seu Vyron no bolso" + logo no celular) e a
+ * pílula "Em breve" virou "Já disponível" — o mobile já existe.
  */
 export const heroSlides: HeroSlide[] = [
   {
@@ -98,7 +99,8 @@ export const heroSlides: HeroSlide[] = [
   {
     title: "Modo Mobile",
     titleLines: ["Modo Mobile"],
-    subtitle: "Em Breve",
+    subtitle: "Já disponível — jogue no seu celular",
+    cta: "Jogar no celular",
     art: () => import("./home-banners/banner-modo-mobile"),
     position: "62% center",
     href: "/celular",
