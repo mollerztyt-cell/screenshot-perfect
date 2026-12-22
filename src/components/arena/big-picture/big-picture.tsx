@@ -34,7 +34,7 @@ import {
   type BpPadAction,
   type BpSection,
 } from "@/lib/big-picture";
-import { bigPictureIntroVideo } from "@/lib/big-picture-intro-video";
+import { bigPictureIntroPoster, bigPictureIntroVideo } from "@/lib/big-picture-intro-video";
 import { cn } from "@/lib/utils";
 
 type BpGame = {
@@ -392,27 +392,69 @@ export function BigPicture() {
   const introRef = useRef(intro);
   introRef.current = intro;
   const introDoneTimer = useRef<number | undefined>(undefined);
+  const introVideoRef = useRef<HTMLVideoElement | null>(null);
+  const introMountedAt = useRef(0);
+  const introPlayBlocked = useRef(false);
+  const introErrorRetries = useRef(0);
+  const introSafetyTimer = useRef<number | undefined>(undefined);
 
   // Termina a intro revelando a tela com fade (fim do vídeo ou pulo).
-  const finishIntro = useCallback(() => {
+  // Pulo por clique/tecla/controle nos primeiros 700ms é ignorado: é o
+  // gesto que abriu o Big Picture vazando pra intro, não vontade de pular.
+  const finishIntro = useCallback((force = false) => {
     if (introRef.current !== "playing") return;
+    if (!force && performance.now() - introMountedAt.current < 700) return;
+    window.clearTimeout(introSafetyTimer.current);
     setIntro("leaving");
     introDoneTimer.current = window.setTimeout(() => setIntro("done"), 450);
   }, []);
 
-  useEffect(() => {
-    // Sem movimento: pula o vídeo. Se o vídeo travar/falhar, o timer de
-    // segurança revela a tela mesmo assim (vídeo tem 6,8s).
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setIntro("done");
+  // Toca a intro de verdade: o React não garante a propriedade `muted`
+  // antes do navegador avaliar o autoplay (o vídeo nasce "com som" e o
+  // autoplay é bloqueado, ficando tela preta). Força muted/playsInline
+  // na propriedade e chama play() explicitamente.
+  const playIntro = useCallback(() => {
+    const video = introVideoRef.current;
+    if (!video || introRef.current !== "playing") return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.play().then(
+      () => {
+        introPlayBlocked.current = false;
+      },
+      () => {
+        // Autoplay bloqueado (iframe da prévia, política do navegador):
+        // o poster fica na tela e o primeiro clique/tecla/controle toca
+        // o vídeo em vez de pular a intro.
+        introPlayBlocked.current = true;
+      },
+    );
+  }, []);
+
+  // Clique/tecla/controle durante a intro: se o autoplay foi bloqueado,
+  // toca; senão, pula.
+  const skipIntro = useCallback(() => {
+    const video = introVideoRef.current;
+    if (introPlayBlocked.current && video && video.paused && video.currentTime < 0.1) {
+      playIntro();
       return;
     }
-    const safety = window.setTimeout(finishIntro, 8000);
+    finishIntro();
+  }, [finishIntro, playIntro]);
+
+  useEffect(() => {
+    introMountedAt.current = performance.now();
+    playIntro();
+    // Segurança: se o vídeo travar sem tocar nem dar erro, revela a tela.
+    // (Sem pulo por prefers-reduced-motion: a intro é o pedido do usuário
+    // e o Windows com animações desligadas ligava isso sem ele saber.)
+    introSafetyTimer.current = window.setTimeout(() => finishIntro(true), 10_000);
     return () => {
-      window.clearTimeout(safety);
+      window.clearTimeout(introSafetyTimer.current);
       window.clearTimeout(introDoneTimer.current);
     };
-  }, [finishIntro]);
+  }, [finishIntro, playIntro]);
 
   const exit = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
@@ -583,7 +625,7 @@ export function BigPicture() {
   const handleAction = useCallback(
     (action: BpPadAction) => {
       if (introRef.current !== "done") {
-        finishIntro();
+        skipIntro();
         return;
       }
       if (action === "up" || action === "down" || action === "left" || action === "right") {
@@ -610,7 +652,7 @@ export function BigPicture() {
         setMenuOpen((open) => !open);
       }
     },
-    [move, selectFocused, back, favoriteFocused, searchOpen, overlayOpen, changeSection, section, finishIntro],
+    [move, selectFocused, back, favoriteFocused, searchOpen, overlayOpen, changeSection, section, skipIntro],
   );
 
   const actionRef = useRef(handleAction);
@@ -621,7 +663,7 @@ export function BigPicture() {
     const onKey = (event: KeyboardEvent) => {
       if (introRef.current !== "done") {
         event.preventDefault();
-        finishIntro();
+        skipIntro();
         return;
       }
       const key = event.key;
@@ -657,7 +699,7 @@ export function BigPicture() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [searchOpen, finishIntro]);
+  }, [searchOpen, skipIntro]);
 
   // Controle (Gamepad API): borda de subida + repetição no analógico/direcional.
   // Lê TODOS os controles conectados (o primeiro pode ser um virtual parado,
@@ -916,20 +958,49 @@ export function BigPicture() {
           role="button"
           tabIndex={-1}
           aria-label="Pular intro"
-          onClick={finishIntro}
+          onClick={skipIntro}
           className={cn(
             "bp-intro absolute inset-0 z-50 cursor-default overflow-hidden bg-black",
             intro === "leaving" && "bp-intro-leaving",
           )}
         >
           <video
+            ref={(video) => {
+              introVideoRef.current = video;
+              if (video) {
+                // muted na propriedade, antes de qualquer autoplay:
+                // só o atributo/prop do React não basta em todo navegador.
+                video.muted = true;
+                video.defaultMuted = true;
+                video.playsInline = true;
+              }
+            }}
             src={bigPictureIntroVideo}
+            poster={bigPictureIntroPoster}
             autoPlay
             muted
             playsInline
             preload="auto"
-            onEnded={finishIntro}
-            onError={finishIntro}
+            onCanPlay={playIntro}
+            onPlaying={() => {
+              introPlayBlocked.current = false;
+              // Segurança conta a partir de quando tocou de verdade.
+              window.clearTimeout(introSafetyTimer.current);
+              introSafetyTimer.current = window.setTimeout(() => finishIntro(true), 9_000);
+            }}
+            onEnded={() => finishIntro(true)}
+            onError={() => {
+              // Um erro transitório não some com a intro: recarrega e
+              // tenta de novo; só desiste no segundo erro.
+              const video = introVideoRef.current;
+              if (video && introErrorRetries.current < 1) {
+                introErrorRetries.current += 1;
+                video.load();
+                playIntro();
+                return;
+              }
+              finishIntro(true);
+            }}
             className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
