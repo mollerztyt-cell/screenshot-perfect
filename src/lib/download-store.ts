@@ -110,6 +110,18 @@ export function useDownload(): DownloadState {
   );
 }
 
+/**
+ * Só o "terminou": quem assina não re-renderiza a cada segundo do
+ * progresso, só quando o download conclui (a caixa cai na estante).
+ */
+export function useDownloadCompleted(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => state.completed,
+    () => state.completed,
+  );
+}
+
 export function toggleDownloadPaused() {
   state = { ...state, paused: !state.paused };
   emit();

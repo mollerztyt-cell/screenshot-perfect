@@ -1,13 +1,15 @@
 "use client";
 
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Cpu, Download, Gamepad2, HardDrive, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
+import { ArrowLeft, Cpu, Download, Gamepad2, HardDrive, Heart, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
 import { switchBanner } from "@/lib/switch-banner";
 import { consoles, consoleLibraries, type ConsoleLogo, type Game } from "@/lib/data";
 import { consoleLogos } from "@/lib/console-logos";
+import { groupConsolesByDecade, isHeartConsole, type ConsoleDecadeId } from "@/lib/console-timeline";
+import { useProfileIdentity } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
 const styleClass: Record<NonNullable<ConsoleLogo["style"]> | "default", string> = {
@@ -53,10 +55,13 @@ function ConsoleMark({ console: c, eager }: { console: ConsoleLogo; eager: boole
 const ConsoleTile = memo(function ConsoleTile({
   console: c,
   eager,
+  heart = false,
   onOpen,
 }: {
   console: ConsoleLogo;
   eager: boolean;
+  /** Console do coração: primeiro da década, com brilho e selo próprios. */
+  heart?: boolean;
   onOpen: (name: string) => void;
 }) {
   const [hovered, setHovered] = useState(false);
@@ -73,9 +78,12 @@ const ConsoleTile = memo(function ConsoleTile({
       <button
         type="button"
         id={c.name === "SWITCH 2" ? "switch-2-tile" : undefined}
-        aria-label={c.name}
+        aria-label={heart ? `${c.name}, seu console do coração` : c.name}
         onClick={() => onOpen(c.name)}
-        className="console-tile-button group relative flex h-full w-full items-center justify-center rounded-3xl px-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
+        className={cn(
+          "console-tile-button group relative flex h-full w-full items-center justify-center rounded-3xl px-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary",
+          heart && "ring-1 ring-primary/50",
+        )}
         style={{ ["--console-glow" as string]: c.color }}
         onPointerEnter={(event) => {
           if (event.pointerType !== "touch") setHovered(true);
@@ -101,7 +109,18 @@ const ConsoleTile = memo(function ConsoleTile({
         <span
           className="console-tile-glow pointer-events-none absolute inset-2 rounded-full"
           aria-hidden="true"
+          style={
+            heart && !active
+              ? { opacity: 0.55, transform: "scale(0.92)" }
+              : undefined
+          }
         />
+        {heart && (
+          <span className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-primary/15 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-violet-200">
+            <Heart className="size-3 fill-current" aria-hidden="true" />
+            Console do coração
+          </span>
+        )}
         <span
           className={cn(
             "console-mark pointer-events-none relative flex h-24 w-44 max-w-[88%] items-center justify-center",
@@ -118,11 +137,27 @@ const ConsoleTile = memo(function ConsoleTile({
   );
 });
 
-const ConsoleTiles = memo(function ConsoleTiles({ items, onOpen }: { items: ConsoleLogo[]; onOpen: (name: string) => void }) {
+const ConsoleTiles = memo(function ConsoleTiles({
+  items,
+  heartConsole,
+  eagerFirst = false,
+  onOpen,
+}: {
+  items: ConsoleLogo[];
+  heartConsole: string;
+  eagerFirst?: boolean;
+  onOpen: (name: string) => void;
+}) {
   return (
     <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3 xl:grid-cols-6">
       {items.map((c, index) => (
-        <ConsoleTile key={c.name} console={c} eager={index < 6} onOpen={onOpen} />
+        <ConsoleTile
+          key={c.name}
+          console={c}
+          eager={eagerFirst && index < 6}
+          heart={isHeartConsole(c.name, heartConsole)}
+          onOpen={onOpen}
+        />
       ))}
     </ul>
   );
@@ -143,28 +178,75 @@ export function ConsoleGrid() {
     () => consoles.filter((c) => c.name.toLowerCase().includes(deferredQuery.trim().toLowerCase())),
     [deferredQuery],
   );
+  const identity = useProfileIdentity();
+  const decades = useMemo(
+    () => groupConsolesByDecade(filtered, identity.console),
+    [filtered, identity.console],
+  );
+  const jumpToDecade = useCallback((id: ConsoleDecadeId) => {
+    const heading = document.getElementById(`console-decade-${id}`);
+    if (!heading) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    heading.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    // Foco vai junto: teclado e controle continuam de onde a tela parou.
+    heading.focus({ preventScroll: true });
+  }, []);
 
   return (
     <>
-      <div className="sticky top-6 z-20 mb-8 w-full max-w-sm">
-        <label htmlFor="console-search" className="sr-only">
-          Buscar console ou jogo
-        </label>
-        <Search
-          className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-          aria-hidden="true"
-        />
-        <input
-          id="console-search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar console ou jogo"
-          className="h-10 w-full rounded-xl border border-border bg-card/95 pl-10 pr-3 text-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring motion-reduce:transition-none"
-        />
+      <div className="sticky top-6 z-20 mb-8 flex flex-wrap items-center gap-3">
+        <div className="relative w-full max-w-sm">
+          <label htmlFor="console-search" className="sr-only">
+            Buscar console ou jogo
+          </label>
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <input
+            id="console-search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar console ou jogo"
+            className="h-10 w-full rounded-xl border border-border bg-card/95 pl-10 pr-3 text-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring motion-reduce:transition-none"
+          />
+        </div>
+        {decades.length > 1 && (
+          <nav aria-label="Ir para a década" className="flex flex-wrap items-center gap-1.5">
+            {decades.map((decade, decadeIndex) => (
+              <button
+                key={decade.id}
+                type="button"
+                onClick={() => jumpToDecade(decade.id)}
+                aria-label={`Ir para ${decade.label}`}
+                className="h-10 rounded-xl border border-border bg-card/95 px-3.5 text-sm font-semibold text-muted-foreground transition-[color,border-color] duration-150 hover:border-primary/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+              >
+                {decade.shortcut}
+              </button>
+            ))}
+          </nav>
+        )}
       </div>
 
       <div aria-busy={query !== deferredQuery}>
-        <ConsoleTiles items={filtered} onOpen={openConsole} />
+        {decades.map((decade, decadeIndex) => (
+          <section key={decade.id} aria-labelledby={`console-decade-${decade.id}`} className="mb-10">
+            <div className="mb-2 flex items-baseline gap-3">
+              <h2
+                id={`console-decade-${decade.id}`}
+                tabIndex={-1}
+                className="scroll-mt-32 text-xl font-black tracking-tight outline-none focus-visible:text-primary"
+              >
+                {decade.label}
+              </h2>
+              <span className="text-sm text-muted-foreground">
+                {decade.items.length} {decade.items.length === 1 ? "console" : "consoles"}
+              </span>
+              <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
+            </div>
+            <ConsoleTiles items={decade.items} heartConsole={identity.console} eagerFirst={decadeIndex === 0} onOpen={openConsole} />
+          </section>
+        ))}
         {filtered.length === 0 && (
           <p className="pt-16 text-center text-muted-foreground">Nenhum console encontrado.</p>
         )}
