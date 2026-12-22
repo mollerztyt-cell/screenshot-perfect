@@ -11,9 +11,24 @@ import {
 } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Menu, Star, VolumeX } from "lucide-react";
+import { Gamepad2, Menu, Star, VolumeX } from "lucide-react";
 import Image from "@/components/arena/image";
-import { useGamepads } from "@/components/arena/controller/use-gamepads";
+import { rumble, useGamepads } from "@/components/arena/controller/use-gamepads";
+import {
+  BP_LAUNCH_MS,
+  BpHome,
+  BpIdle,
+  BpKey,
+  BpLaunch,
+  BpPrompt,
+  BpScene,
+  consoleLogoFor,
+  consoleTint,
+  homeConsoleNames,
+  type BpHomeItem,
+  type BpInput,
+  type BpScenery,
+} from "@/components/arena/big-picture/bp-cinema";
 import { consoleLogos } from "@/lib/console-logos";
 import { assetUrl } from "@/lib/assets";
 import { consoleLibraries, consoles, type Game } from "@/lib/data";
@@ -38,7 +53,7 @@ import {
   cycleSection,
   filterSearchGames,
   homeArtFor,
-  homeRowOffset,
+  BP_HOME_ART,
   isParkedPointer,
   normalizeSearch,
   preloadWindowUrls,
@@ -58,6 +73,7 @@ import {
   getBigPictureAudioContext,
   unlockBigPictureAudio,
 } from "@/lib/big-picture-audio";
+import { playBpSound } from "@/lib/big-picture-sounds";
 import { cn } from "@/lib/utils";
 
 type BpGame = {
@@ -71,6 +87,10 @@ type BpGame = {
 
 const CATALOG_FAVORITES_KEY = "vyron.bigPictureFavorites";
 const PAGE_SIZE = 48;
+/** Parado por este tempo no Início, a tela vira vitrine. */
+const IDLE_AFTER_MS = 60_000;
+/** Tempo de cada jogo na vitrine. */
+const IDLE_SLIDE_MS = 14_000;
 
 // Pré-carregamento estilo console: capa/arte entra no cache do navegador
 // antes de aparecer na tela, então navegar não espera rede.
@@ -125,17 +145,6 @@ function relativePlayed(iso?: string): string | null {
   return days === 1 ? "há 1 dia" : `há ${days} dias`;
 }
 
-function Prompt({ button, label }: { button: string; label: string }) {
-  return (
-    <span className="flex items-center gap-2 text-[13px] font-semibold text-white/85">
-      <span className="flex size-6 items-center justify-center rounded-full bg-white text-[11px] font-extrabold text-black">
-        {button}
-      </span>
-      {label}
-    </span>
-  );
-}
-
 /** Imagem que entra com fade (sem piscar) sobre o fundo escuro. */
 function FadeImage({
   src,
@@ -165,88 +174,6 @@ function FadeImage({
         className,
       )}
     />
-  );
-}
-
-/**
- * Fundo do Início/detalhe com crossfade: a arte nova entra por cima da
- * anterior (que só sai depois que a nova carregou) — nada de tela preta
- * piscando ao trocar de jogo, igual ao modelo de console.
- */
-function Backdrop({ src }: { src?: string | undefined }) {
-  const [current, setCurrent] = useState<string | undefined>(src);
-  const [previous, setPrevious] = useState<string | undefined>(undefined);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    if (src === current) return;
-    setPrevious(current);
-    setCurrent(src);
-    setLoaded(false);
-    setFailed(false);
-    // current fora das deps de propósito: só reage à troca de arte pedida.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [src]);
-
-  useEffect(() => {
-    // Arte nova carregou (ou fundo desligado): a anterior sai de cena.
-    if (!previous || (current && !loaded)) return;
-    const timer = window.setTimeout(() => setPrevious(undefined), 800);
-    return () => window.clearTimeout(timer);
-  }, [loaded, previous, current]);
-
-  if (!current && !previous) return null;
-  const layer = (layerSrc: string, visible: boolean, onLoad?: () => void, onError?: () => void) => (
-    <div
-      key={layerSrc}
-      className={cn(
-        "absolute top-0 right-0 h-[68%] w-[78%] transition-opacity duration-700 ease-out",
-        visible ? "opacity-100" : "opacity-0",
-      )}
-      style={{
-        maskImage:
-          "linear-gradient(to right, transparent 0%, black 38%), linear-gradient(to top, transparent 0%, black 45%)",
-        maskComposite: "intersect",
-        WebkitMaskImage:
-          "linear-gradient(to right, transparent 0%, black 38%), linear-gradient(to top, transparent 0%, black 45%)",
-        WebkitMaskComposite: "source-in",
-      }}
-    >
-      <Image
-        src={layerSrc}
-        alt=""
-        priority
-        onLoad={onLoad}
-        onError={onError}
-        ref={(el) => {
-          if (onLoad && el?.complete && el.naturalWidth > 0) onLoad();
-        }}
-        className={cn(
-          "size-full object-cover object-[center_top] transition-transform duration-1000 ease-out motion-safe:scale-[1.02]",
-          visible && "motion-safe:scale-100",
-        )}
-      />
-    </div>
-  );
-  return (
-    <div className="absolute inset-0" aria-hidden="true">
-      {previous && previous !== current && layer(previous, Boolean(current && !loaded))}
-      {current &&
-        layer(
-          current,
-          loaded && !failed,
-          () => setLoaded(true),
-          // Arte nova quebrou (hotlink 403): sem isso a anterior
-          // ficava pra sempre atrás do jogo focado — fundo do jogo
-          // errado. Marca carregada pra anterior sair e esconde a quebrada.
-          () => {
-            setFailed(true);
-            setLoaded(true);
-          },
-        )}
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/70 to-transparent" />
-    </div>
   );
 }
 
@@ -349,36 +276,6 @@ function CoverCard({
   );
 }
 
-let bpLastTick = 0;
-/** Tick suave de navegação, estilo console. */
-function bpTick() {
-  const now = performance.now();
-  if (now - bpLastTick < 70) return;
-  bpLastTick = now;
-  try {
-    const bpAudio = getBigPictureAudioContext();
-    if (!bpAudio) return;
-    if (bpAudio.state !== "running") {
-      // Suspenso (sem gesto ainda): tenta retomar e NÃO agenda o
-      // oscilador — agendado com o relógio parado, ele tocaria junto
-      // com todos os outros ticks acumulados quando o som destravar.
-      void bpAudio.resume().catch(() => {});
-      return;
-    }
-    const osc = bpAudio.createOscillator();
-    const gain = bpAudio.createGain();
-    osc.type = "sine";
-    osc.frequency.value = 880;
-    gain.gain.setValueAtTime(0.018, bpAudio.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, bpAudio.currentTime + 0.07);
-    osc.connect(gain).connect(bpAudio.destination);
-    osc.start();
-    osc.stop(bpAudio.currentTime + 0.08);
-  } catch {
-    // sem áudio, navegação segue muda
-  }
-}
-
 export function BigPicture() {
   const settings = useSettings();
   const identity = useProfileIdentity();
@@ -429,6 +326,14 @@ export function BigPicture() {
   const [catalogLoading, setCatalogLoading] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [detail, setDetail] = useState<BpGame | null>(null);
+  // Abrindo um jogo: a tela toda vira a animação, e só "voltar" cancela.
+  const [launching, setLaunching] = useState<InstalledGame | null>(null);
+  const launchingRef = useRef(false);
+  const launchTimer = useRef<number | undefined>(undefined);
+  // Vitrine: sem ninguém mexer, os menus somem e fica só a arte.
+  const [idleSlide, setIdleSlide] = useState<number | null>(null);
+  const idleRef = useRef(false);
+  const lastInputAt = useRef(0);
 
   const overlayOpen = menuOpen || searchOpen || detail !== null;
   const overlayKind = detail ? "detail" : searchOpen ? "search" : menuOpen ? "menu" : null;
@@ -778,8 +683,44 @@ export function BigPicture() {
     download.completed,
   ]);
 
+  const sound = useCallback(
+    (name: Parameters<typeof playBpSound>[0]) => {
+      if (settings.interfaceSounds) playBpSound(name);
+    },
+    [settings.interfaceSounds],
+  );
+
+  // Início tem duas fileiras que deslizam por transform, com uma delas
+  // fora da tela: a navegação é por fileira, não por posição. Cada
+  // fileira lembra onde o foco estava.
+  const homeRowsRef = useRef({ shelf: 0, consoles: 0, lastShelf: 0, lastConsole: 0 });
+  const moveHome = useCallback(
+    (direction: BpDirection) => {
+      const rows = homeRowsRef.current;
+      const current = mainFocusIndex;
+      const onConsoles = current >= rows.shelf;
+      let next = current;
+      if (direction === "left") {
+        next = Math.max(onConsoles ? rows.shelf : 0, current - 1);
+      } else if (direction === "right") {
+        next = Math.min((onConsoles ? rows.shelf + rows.consoles : rows.shelf) - 1, current + 1);
+      } else if (direction === "down" && !onConsoles && rows.consoles > 0) {
+        rows.lastShelf = current;
+        next = rows.shelf + Math.min(rows.lastConsole, rows.consoles - 1);
+      } else if (direction === "up" && onConsoles) {
+        rows.lastConsole = current - rows.shelf;
+        next = Math.min(rows.lastShelf, rows.shelf - 1);
+      }
+      if (next === current) return;
+      sound("move");
+      setMainFocusIndex(next);
+    },
+    [mainFocusIndex, sound],
+  );
+
   const move = useCallback(
     (direction: BpDirection) => {
+      if (viewKey === "inicio") return moveHome(direction);
       const items = focusables();
       if (items.length === 0) return;
       const current = Math.min(focusIndex, items.length - 1);
@@ -788,10 +729,10 @@ export function BigPicture() {
         return { x: r.x, y: r.y, width: r.width, height: r.height };
       });
       const next = spatialNext(rects, current, direction);
-      if (next !== current && settings.interfaceSounds) bpTick();
+      if (next !== current) sound("move");
       setFocusIndex(next);
     },
-    [focusables, focusIndex, setFocusIndex, settings.interfaceSounds],
+    [viewKey, moveHome, focusables, focusIndex, setFocusIndex, sound],
   );
 
   // Sem efeito colateral dentro do updater do setState (o React pode
@@ -988,6 +929,65 @@ export function BigPicture() {
     });
   }, []);
 
+  const wake = useCallback(() => {
+    idleRef.current = false;
+    lastInputAt.current = performance.now();
+    setIdleSlide(null);
+  }, []);
+
+  const cancelLaunch = useCallback(() => {
+    window.clearTimeout(launchTimer.current);
+    launchingRef.current = false;
+    setLaunching(null);
+  }, []);
+
+  // Abertura do jogo: disco girando, som e o controle vibrando junto.
+  // No app de Windows, é no fim dela que o jogo abre de verdade.
+  const startLaunch = useCallback(
+    (game: InstalledGame) => {
+      if (launchingRef.current) return;
+      launchingRef.current = true;
+      setLaunching(game);
+      sound("launch");
+      pads.forEach((pad) => void rumble(pad.index, 420));
+      launchTimer.current = window.setTimeout(() => {
+        cancelLaunch();
+        lastInputAt.current = performance.now();
+        toast("O jogo abre pelo app Windows; nesta versão web ainda não inicia.");
+      }, BP_LAUNCH_MS);
+    },
+    [sound, pads, cancelLaunch],
+  );
+
+  useEffect(() => () => window.clearTimeout(launchTimer.current), []);
+
+  // Entra na vitrine depois de um tempo parado, só no Início.
+  const canIdle =
+    intro === "done" && viewKey === "inicio" && installed.length > 0 && launching === null;
+  useEffect(() => {
+    if (!canIdle) {
+      idleRef.current = false;
+      setIdleSlide(null);
+      return;
+    }
+    lastInputAt.current = performance.now();
+    const timer = window.setInterval(() => {
+      if (idleRef.current || performance.now() - lastInputAt.current < IDLE_AFTER_MS) return;
+      idleRef.current = true;
+      setIdleSlide(0);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [canIdle]);
+  const idle = idleSlide !== null;
+  useEffect(() => {
+    if (!idle) return;
+    const timer = window.setInterval(
+      () => setIdleSlide((slide) => (slide === null ? null : slide + 1)),
+      IDLE_SLIDE_MS,
+    );
+    return () => window.clearInterval(timer);
+  }, [idle]);
+
   const handleAction = useCallback(
     (action: BpPadAction) => {
       if (introRef.current !== "done") {
@@ -997,6 +997,17 @@ export function BigPicture() {
       // O botão que pulou a intro não pode agir na tela de trás logo
       // em seguida (abrir o jogo focado): respiro curto pós-intro.
       if (performance.now() - introDoneAt.current < 300) return;
+      lastInputAt.current = performance.now();
+      // Na vitrine, o primeiro botão só acorda a tela.
+      if (idleRef.current) {
+        wake();
+        return;
+      }
+      // Jogo abrindo: só dá pra cancelar.
+      if (launchingRef.current) {
+        if (action === "back") cancelLaunch();
+        return;
+      }
       // Controle/teclado no comando: hover do mouse parado fica
       // suspenso até o mouse se mexer (a rolagem suave leva ~meio
       // segundo; 700ms cobre o mouseenter da grade passando embaixo).
@@ -1005,22 +1016,32 @@ export function BigPicture() {
       if (action === "up" || action === "down" || action === "left" || action === "right") {
         move(action);
       } else if (action === "select") {
+        sound("select");
         selectFocused();
       } else if (action === "back") {
+        sound("back");
         back();
       } else if (action === "favorite") {
         if (searchOpen) setQuery((q) => q.slice(0, -1));
-        else favoriteFocused();
+        else {
+          sound("favorite");
+          favoriteFocused();
+        }
       } else if (action === "search") {
         if (searchOpen) appendQuery(" ");
         else {
+          sound("select");
           setMenuOpen(false);
           setDetail(null);
           setSearchOpen(true);
         }
       } else if (action === "prevSection" || action === "nextSection") {
-        if (!overlayOpen) changeSection(cycleSection(section, action === "nextSection" ? 1 : -1));
+        if (!overlayOpen) {
+          sound("section");
+          changeSection(cycleSection(section, action === "nextSection" ? 1 : -1));
+        }
       } else if (action === "menu") {
+        sound(menuOpen ? "back" : "select");
         if (searchOpen) closeSearch();
         setDetail(null);
         setMenuOpen((open) => !open);
@@ -1032,12 +1053,16 @@ export function BigPicture() {
       back,
       favoriteFocused,
       searchOpen,
+      menuOpen,
       overlayOpen,
       changeSection,
       section,
       skipIntro,
       appendQuery,
       closeSearch,
+      sound,
+      wake,
+      cancelLaunch,
     ],
   );
 
@@ -1211,6 +1236,10 @@ export function BigPicture() {
   const trackPointer = (event: ReactPointerEvent) => {
     const previous = pointerRef.current;
     pointerRef.current = { x: event.clientX, y: event.clientY };
+    if (!isParkedPointer(previous, pointerRef.current)) {
+      lastInputAt.current = performance.now();
+      if (idleRef.current) wake();
+    }
     // Movimento real do mouse devolve o hover na hora (rolagem por
     // baixo do cursor parado não gera pointermove).
     if (
@@ -1224,23 +1253,51 @@ export function BigPicture() {
       hoverSuppressedUntilRef.current = 0;
     }
   };
-  const focusedInstalled =
-    section === "inicio" && !selectedConsole && !results
-      ? installed[Math.min(mainFocusIndex, installed.length - 1)]
-      : undefined;
   const detailInstalled = detail ? installedMatch(detail) : undefined;
-  const bgGame = detailInstalled ?? (detail ? undefined : focusedInstalled);
-  const detailLogoKey = detail
-    ? Object.keys(consoleLogos).find(
-        (key) => key === detail.console || consoleLibraries[key]?.title === detail.console,
-      )
-    : undefined;
-  const detailLogo = detailLogoKey ? consoleLogos[detailLogoKey] : undefined;
+  const detailLogo = detail ? consoleLogoFor(detail.console) : undefined;
   const downloadPct = Math.min(
     100,
     Math.max(0, Math.floor((download.downloadedMb / DOWNLOAD_TOTAL_MB) * 100)),
   );
   const padConnected = pads.length > 0;
+  const input: BpInput = pads[0]?.kind ?? "keyboard";
+
+  // Estante do Início: jogos, o que está baixando e a coleção toda.
+  const downloading = download.active && !download.completed;
+  const homeItems: BpHomeItem[] = [
+    ...installed.map((game): BpHomeItem => {
+      const played = relativePlayed(game.lastPlayedAt);
+      const minutes = game.playMinutes ?? BP_HOME_PLAYED_MINUTES[game.id];
+      return {
+        kind: "game",
+        key: game.id,
+        game,
+        meta: [
+          played ? `Jogado ${played}` : "Pronto pra jogar",
+          minutes ? `${minutes} min no total` : "",
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      };
+    }),
+    ...(downloading
+      ? [
+          {
+            kind: "download" as const,
+            key: "download",
+            title: DOWNLOAD_GAME_NAME,
+            console: DOWNLOAD_GAME_CONSOLE,
+            cover: DOWNLOAD_COVER,
+            pct: downloadPct,
+            paused: download.paused,
+          },
+        ]
+      : []),
+    { kind: "library", key: "library", count: installed.length },
+  ];
+  const homeConsoles = useMemo(() => homeConsoleNames(identity.console), [identity.console]);
+  homeRowsRef.current.shelf = homeItems.length;
+  homeRowsRef.current.consoles = homeConsoles.length;
 
   const installedAsBp = (game: InstalledGame): BpGame => ({
     title: game.title,
@@ -1280,6 +1337,56 @@ export function BigPicture() {
       : section === "biblioteca" || section === "inicio"
         ? installedBpList
         : [];
+
+  // Cenário da tela inteira: acompanha o jogo (ou console) em foco.
+  const gameScenery = (game: { id?: string; title: string; console: string; cover: string }) => ({
+    key: `game-${game.console}-${game.title}`,
+    wide: game.id ? BP_HOME_ART[game.id] : undefined,
+    cover: game.cover,
+  });
+  const homeFocus = homeItems[mainFocusIndex];
+  const idleGame = idleSlide === null ? undefined : installed[idleSlide % installed.length];
+  const wantedScenery = ((): BpScenery => {
+    if (idleGame) return gameScenery(idleGame);
+    if (detail) return gameScenery(detailInstalled ?? detail);
+    if (results || selectedConsole) {
+      const game = activeGames[Math.min(mainFocusIndex, activeGames.length - 1)];
+      if (game) return gameScenery({ title: game.title, console: game.console, cover: game.cover });
+      return {
+        key: `console-${selectedConsole ?? "busca"}`,
+        tint: consoleTint(selectedConsole ?? undefined),
+      };
+    }
+    if (section === "biblioteca") {
+      const game = installed[Math.min(mainFocusIndex, installed.length - 1)];
+      return game ? gameScenery(game) : { key: "vazio" };
+    }
+    if (section === "consoles") {
+      const names = consoles.map((c) => c.name).filter((name) => consoleLibraries[name]);
+      const name = names[mainFocusIndex];
+      return { key: `luz-${name ?? ""}`, tint: consoleTint(name) };
+    }
+    if (section === "downloads") return { key: "download", cover: DOWNLOAD_COVER };
+    if (homeFocus?.kind === "game") return gameScenery(homeFocus.game);
+    if (homeFocus?.kind === "download") return { key: "download", cover: homeFocus.cover };
+    if (homeFocus?.kind === "library") return { key: "colecao" };
+    const name = homeConsoles[mainFocusIndex - homeItems.length];
+    return {
+      key: `console-${name ?? ""}`,
+      tint: consoleTint(name),
+      logo: name ? consoleLogos[name]?.src : undefined,
+    };
+  })();
+  // Passar rápido por dez capas não pede dez fundos: espera o foco parar.
+  const [scenery, setScenery] = useState<BpScenery>(wantedScenery);
+  const wantedSceneryRef = useRef(wantedScenery);
+  wantedSceneryRef.current = wantedScenery;
+  useEffect(() => {
+    const timer = window.setTimeout(() => setScenery(wantedSceneryRef.current), 140);
+    return () => window.clearTimeout(timer);
+  }, [wantedScenery.key]);
+  const homeFocusIsGame = section === "inicio" && homeFocus?.kind === "game";
+  const sceneryDim = !detail && baseKey !== "inicio";
 
   // Instalados: capa + arte larga de todos (são poucos) já na entrada,
   // pra fileira e fundo do Início nascerem prontos.
@@ -1414,8 +1521,10 @@ export function BigPicture() {
       }}
       className="fixed inset-0 overflow-hidden bg-black text-white outline-none"
     >
-      {/* Fundo do Início/detalhe com crossfade entre artes. */}
-      <Backdrop src={bgGame ? homeArtFor(bgGame) : undefined} />
+      {/* A tela inteira é o jogo em foco. */}
+      <BpScene scenery={scenery} dim={sceneryDim} idle={idle} />
+      {idleGame && <BpIdle title={idleGame.title} clock={clock} />}
+      {launching && <BpLaunch game={launching} />}
 
       {intro !== "done" && (
         <div
@@ -1480,17 +1589,15 @@ export function BigPicture() {
         </div>
       )}
 
-      <div className="relative flex h-full flex-col">
+      <div
+        className={cn("bpc-chrome relative flex h-full flex-col", idle && "bpc-chrome-off")}
+        aria-hidden={idle || launching ? true : undefined}
+      >
         {/* Topo */}
-        <header className="flex items-center gap-6 px-10 pt-6">
-          <div className="flex items-center gap-2.5">
-            <Image src="/images/vyron-logo.svg" alt="Vyron" width={34} height={34} />
-            <span className="text-[11px] font-bold tracking-widest text-white/50">BETA</span>
-          </div>
-          <nav aria-label="Seções" className="mx-auto flex items-center gap-7">
-            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white/60">
-              LB
-            </span>
+        <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-6 px-14 pt-7">
+          <Image src="/images/vyron-logo.svg" alt="Vyron" width={40} height={40} />
+          <nav aria-label="Seções" className="flex items-center gap-2">
+            <BpKey input={input} glyph="prev" />
             {BP_SECTIONS.map((item) => (
               <button
                 key={item}
@@ -1499,32 +1606,32 @@ export function BigPicture() {
                 onClick={() => changeSection(item)}
                 aria-current={section === item ? "page" : undefined}
                 className={cn(
-                  "border-b-2 pb-1 text-[15px] font-bold transition",
+                  "rounded-full px-5 py-2 text-[17px] font-bold transition duration-300",
                   section === item && !selectedConsole && !results
-                    ? "border-violet-400 text-white"
-                    : "border-transparent text-white/45 hover:text-white",
+                    ? "bg-white text-black"
+                    : "text-white/70 hover:text-white",
                 )}
               >
                 {BP_SECTION_LABELS[item]}
               </button>
             ))}
-            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-white/60">
-              RB
-            </span>
+            <BpKey input={input} glyph="next" />
           </nav>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-end gap-5">
             <button
               type="button"
               tabIndex={-1}
               onClick={() => handleAction("search")}
-              className="flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white"
+              className="flex items-center gap-2 text-[15px] font-semibold text-white/85 hover:text-white"
             >
               Buscar
-              <span className="flex size-5 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-black">
-                Y
-              </span>
+              <BpKey input={input} glyph="search" />
             </button>
-            <span className="text-[15px] font-bold tabular-nums">{clock}</span>
+            <Gamepad2
+              className={cn("size-6", padConnected ? "text-emerald-400" : "text-white/35")}
+              aria-label={padConnected ? "Controle conectado" : "Sem controle"}
+            />
+            <span className="text-[22px] font-bold tabular-nums">{clock}</span>
             <button
               type="button"
               tabIndex={-1}
@@ -1545,10 +1652,15 @@ export function BigPicture() {
         {/* Conteúdo. Com o detalhe aberto, some de verdade: o detalhe é
             só capa + título sobre a arte, sem a fileira atrás. */}
         <main
+          key={baseKey}
           data-bp-main="true"
           aria-hidden={detail ? true : undefined}
           className={cn(
-            "min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-10 pt-8 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            "bpc-section min-h-0 flex-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            // O Início desliza as próprias fileiras; as grades rolam.
+            baseKey === "inicio"
+              ? "overflow-visible"
+              : "overflow-x-hidden overflow-y-auto px-14 pt-8 pb-6",
             detail && "invisible pointer-events-none",
           )}
         >
@@ -1610,69 +1722,22 @@ export function BigPicture() {
               </div>
             </>
           ) : section === "inicio" ? (
-            <div className="-mx-10 flex h-full flex-col justify-end px-10 pb-2">
-              <h1 className="text-[15px] font-bold text-white/90">No seu PC</h1>
-              {installed.length > 0 ? (
-                <>
-                  <div className="mt-3 overflow-visible">
-                    <div
-                      className="flex gap-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                      style={{
-                        transform: `translateX(${homeRowOffset(Math.min(mainFocusIndex, installed.length - 1), 176, 12)}px)`,
-                      }}
-                    >
-                      {installed.map((game, index) => (
-                        <div key={game.id} className="w-44 shrink-0">
-                          {/* Sem onHover: mouse por cima não desliza a
-                              fileira nem troca o fundo; só setas/controle. */}
-                          <CoverCard
-                            game={installedAsBp(game)}
-                            favorite={game.favorite}
-                            favId={game.id}
-                            focused={!overlayOpen && index === mainFocusIndex}
-                            eager
-                            onSelect={() => {
-                              setMainFocusIndex(index);
-                              setDetail(installedAsBp(game));
-                            }}
-                            large
-                            hideTitle
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  {focusedInstalled && (
-                    <div key={focusedInstalled.id} className="bp-title-in mt-5">
-                      <p className="text-[22px] leading-tight font-extrabold">
-                        {focusedInstalled.title}
-                      </p>
-                      <p className="mt-1 text-sm text-white/60">
-                        {focusedInstalled.console}
-                        {relativePlayed(focusedInstalled.lastPlayedAt)
-                          ? ` · Jogado ${relativePlayed(focusedInstalled.lastPlayedAt)}`
-                          : ""}
-                        {BP_HOME_PLAYED_MINUTES[focusedInstalled.id]
-                          ? ` · ${BP_HOME_PLAYED_MINUTES[focusedInstalled.id]} min`
-                          : ""}
-                      </p>
-                    </div>
-                  )}
-                </>
-              ) : (
-                <div className="mt-4">
-                  <p className="text-white/60">Nenhum jogo instalado ainda.</p>
-                  <button
-                    type="button"
-                    data-bp
-                    onClick={() => changeSection("consoles")}
-                    className="mt-4 rounded-lg bg-white px-6 py-3 text-sm font-bold text-black outline-none focus:ring-2 focus:ring-violet-400"
-                  >
-                    Escolher um jogo
-                  </button>
-                </div>
-              )}
-            </div>
+            <BpHome
+              items={homeItems}
+              consoleNames={homeConsoles}
+              focusIndex={mainFocusIndex}
+              active={!overlayOpen && !launching}
+              onSelectItem={(item, index) => {
+                setMainFocusIndex(index);
+                if (item.kind === "game") setDetail(installedAsBp(item.game));
+                else changeSection(item.kind === "download" ? "downloads" : "biblioteca");
+              }}
+              onSelectConsole={(name, index) => {
+                setMainFocusIndex(index);
+                setSection("consoles");
+                openConsole(name);
+              }}
+            />
           ) : section === "biblioteca" ? (
             <>
               <h1 className="text-4xl font-extrabold tracking-tight">Biblioteca</h1>
@@ -1741,25 +1806,30 @@ export function BigPicture() {
             <div className="flex h-full flex-col items-center justify-center text-center">
               {download.active || download.completed ? (
                 <>
-                  <FadeImage
-                    src={DOWNLOAD_COVER}
-                    alt=""
-                    priority
-                    className="aspect-[3/4] w-36 rounded-xl object-cover"
-                  />
-                  <h1 className="mt-6 text-3xl font-extrabold tracking-tight">
-                    {download.completed ? "Download concluído" : "Baixando agora"}
-                  </h1>
-                  <p className="mt-2 text-sm text-white/60">
-                    {DOWNLOAD_GAME_NAME} · {DOWNLOAD_GAME_CONSOLE} · {downloadPct}%
-                    {download.paused && !download.completed ? " · Pausado" : ""}
-                  </p>
-                  <div className="mt-5 h-1.5 w-96 max-w-full overflow-hidden rounded-full bg-white/15">
-                    <div
-                      className="h-full rounded-full bg-violet-400 transition-[width]"
-                      style={{ width: `${downloadPct}%` }}
+                  <span className="relative block aspect-[3/4] w-[clamp(170px,30vh,440px)] overflow-hidden rounded-[14px] shadow-2xl shadow-black/70">
+                    <FadeImage
+                      src={DOWNLOAD_COVER}
+                      alt=""
+                      priority
+                      className="absolute inset-0 size-full object-cover object-top brightness-50 grayscale"
                     />
-                  </div>
+                    {/* A cor sobe na capa junto com o download. */}
+                    <Image
+                      src={DOWNLOAD_COVER}
+                      alt=""
+                      priority
+                      className="absolute inset-0 size-full object-cover object-top transition-[clip-path] duration-1000"
+                      style={{ clipPath: `inset(${100 - downloadPct}% 0 0 0)` }}
+                    />
+                  </span>
+                  <h1 className="mt-7 text-[clamp(30px,5vh,72px)] leading-none font-extrabold tracking-[-0.03em]">
+                    {DOWNLOAD_GAME_NAME}
+                  </h1>
+                  <p className="mt-3 text-lg text-white/75 tabular-nums">
+                    {download.completed
+                      ? "Pronto pra jogar"
+                      : `${download.paused ? "Pausado" : "Baixando"} · ${downloadPct}%`}
+                  </p>
                   {!download.completed && (
                     <button
                       type="button"
@@ -1791,39 +1861,35 @@ export function BigPicture() {
           )}
         </main>
 
-        {/* Rodapé de prompts */}
-        <footer className="flex items-center justify-between px-10 pb-6">
-          <p className="text-[13px] font-semibold text-white/80">
-            {padConnected
-              ? "Controle conectado"
-              : "Aperte qualquer botão do controle pra conectar — ou use as setas, Enter e Esc"}
+        {/* Rodapé: os botões mudam com o controle na mão. */}
+        <footer className="relative flex items-center justify-between px-14 pb-7">
+          <p className="text-[14px] font-medium text-white/60">
+            {padConnected ? "" : "Aperte um botão do controle pra conectar"}
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-7">
             {searchOpen ? (
               <>
-                <Prompt button="A" label="Digitar" />
-                <Prompt button="X" label="Apagar" />
-                <Prompt button="Y" label="Espaço" />
-                <Prompt button="B" label="Fechar a busca" />
+                <BpPrompt input={input} glyph="select" label="Digitar" />
+                <BpPrompt input={input} glyph="favorite" label="Apagar" />
+                <BpPrompt input={input} glyph="search" label="Espaço" />
+                <BpPrompt input={input} glyph="back" label="Fechar a busca" />
               </>
             ) : menuOpen ? (
               <>
-                <Prompt button="A" label="Selecionar" />
-                <Prompt button="B" label="Fechar o menu" />
+                <BpPrompt input={input} glyph="select" label="Selecionar" />
+                <BpPrompt input={input} glyph="back" label="Fechar o menu" />
               </>
             ) : (
               <>
-                <Prompt button="A" label="Selecionar" />
+                <BpPrompt input={input} glyph="select" label="Selecionar" />
                 {!detail &&
-                  (section === "inicio" ||
-                    section === "biblioteca" ||
-                    selectedConsole ||
-                    results) && <Prompt button="X" label="Favoritar" />}
-                <Prompt button="Y" label="Buscar" />
+                  (homeFocusIsGame || section === "biblioteca" || selectedConsole || results) && (
+                    <BpPrompt input={input} glyph="favorite" label="Favoritar" />
+                  )}
                 {(detail || section !== "inicio" || selectedConsole || results) && (
-                  <Prompt button="B" label="Voltar" />
+                  <BpPrompt input={input} glyph="back" label="Voltar" />
                 )}
-                <Prompt button="≡" label="Menu" />
+                <BpPrompt input={input} glyph="menu" label="Menu" />
               </>
             )}
           </div>
@@ -1947,19 +2013,19 @@ export function BigPicture() {
             // (antes só Esc/B do controle fechavam).
             if (event.target === event.currentTarget) setDetail(null);
           }}
-          className="absolute inset-0 z-20 flex items-center pt-24 pb-20"
+          className="absolute inset-0 z-20 flex items-end px-14 pt-24 pb-[13vh]"
         >
-          <div className="bp-detail-in mx-auto flex w-[min(1180px,calc(100vw-5rem))] items-center gap-16">
+          <div className="bp-detail-in flex w-[min(1240px,100%)] items-end gap-12">
             <FadeImage
               src={detail.cover}
               alt=""
               priority
-              className="aspect-[2/3] max-h-[54vh] w-[clamp(200px,16vw,320px)] shrink-0 rounded-[10px] bg-[#101014] object-cover shadow-2xl"
+              className="aspect-[3/4] w-[clamp(180px,29vh,420px)] shrink-0 rounded-[12px] bg-[#101014] object-cover object-top shadow-2xl"
             />
             <div className="min-w-0">
               {detailLogo ? (
                 <FadeImage
-                  src={detailLogo.src}
+                  src={detailLogo}
                   alt={detail.console}
                   priority
                   className="h-9 object-contain"
@@ -1969,7 +2035,7 @@ export function BigPicture() {
                   {detail.console}
                 </p>
               )}
-              <h2 className="mt-4 text-[clamp(40px,3.75vw,72px)] leading-[1.02] font-extrabold tracking-tight">
+              <h2 className="mt-4 text-[clamp(38px,7.4vh,112px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance">
                 {detail.title}
               </h2>
               <p className="mt-5 text-lg text-white/70">
@@ -1987,18 +2053,19 @@ export function BigPicture() {
                     ? `Disponível no catálogo · ${detail.badge}`
                     : "Disponível no catálogo."}
               </p>
-              <div className="mt-9 flex items-center gap-3">
+              <div className="mt-8 flex items-center gap-3">
                 <button
                   type="button"
                   data-bp
                   onMouseEnter={hoverTo(0)}
                   onClick={() => {
                     setOverlayFocusIndex(0);
-                    toast(
-                      detailInstalled
-                        ? "O jogo abre pelo app Windows; nesta versão web ainda não inicia."
-                        : "O download acontece no app Windows; nesta versão web é só o catálogo.",
-                    );
+                    if (detailInstalled) startLaunch(detailInstalled);
+                    else {
+                      toast(
+                        "O download acontece no app Windows; nesta versão web é só o catálogo.",
+                      );
+                    }
                   }}
                   className="h-[54px] rounded-md bg-white px-9 text-base font-bold text-black outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
                 >
