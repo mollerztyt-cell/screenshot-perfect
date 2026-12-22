@@ -341,7 +341,7 @@
 .bpc-disc {
   border-radius: 50%;
   background: #c9cbdc;
-  animation: bpc-spin 14s linear infinite;
+  animation: bpc-spin 7s linear infinite;
 }
 .bpc-disc-art {
   position: absolute;
@@ -680,15 +680,4 @@
 .bpc-key-soft {
   background: rgb(255 255 255 / 0.16);
   color: rgb(255 255 255 / 0.82);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bpc-layer-wide,
-  .bpc-layer-logo,
-  .bpc-disc,
-  .bpc-hero-in,
-  .bpc-section,
-  .bpc-item-focus .bpc-case-sheen {
-    animation: none;
-  }
 }

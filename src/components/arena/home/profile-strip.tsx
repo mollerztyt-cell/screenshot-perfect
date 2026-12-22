@@ -198,12 +198,12 @@ export function ProfileStrip() {
  */
 function SaveMedia({ kind }: { kind: SaveMediaKind }) {
   const slide =
-    "transition-transform duration-300 ease-out motion-reduce:transition-none motion-safe:group-hover:translate-x-[44px] motion-safe:group-focus-within:translate-x-[44px]";
+    "transition-transform duration-300 ease-out group-hover:translate-x-[44px] group-focus-within:translate-x-[44px]";
   if (kind === "disco") {
     return (
       <svg
         viewBox="0 0 100 100"
-        className={`absolute left-[2px] top-[5px] size-[92px] drop-shadow-xl motion-safe:group-hover:rotate-[24deg] motion-safe:group-focus-within:rotate-[24deg] ${slide}`}
+        className={`absolute left-[2px] top-[5px] size-[92px] drop-shadow-xl group-hover:rotate-[24deg] group-focus-within:rotate-[24deg] ${slide}`}
         aria-hidden="true"
       >
         <defs>
@@ -227,7 +227,7 @@ function SaveMedia({ kind }: { kind: SaveMediaKind }) {
   return (
     <svg
       viewBox="0 0 72 96"
-      className={`absolute left-[3px] top-[6px] h-[90px] w-[68px] drop-shadow-xl motion-safe:group-hover:-rotate-3 motion-safe:group-focus-within:-rotate-3 ${slide}`}
+      className={`absolute left-[3px] top-[6px] h-[90px] w-[68px] drop-shadow-xl group-hover:-rotate-3 group-focus-within:-rotate-3 ${slide}`}
       aria-hidden="true"
     >
       <rect x="3" y="3" width="66" height="90" rx="7" fill="#2a2735" stroke="rgb(255 255 255 / 0.22)" strokeWidth="1.5" />
