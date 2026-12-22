@@ -11,8 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { COMFORT_COMPARE_IMAGE } from "@/lib/comfort-compare-image";
-import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
+import { ComfortCompareHeader, ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { useComfort } from "@/lib/comfort";
 import { ControllerDiagram, type DiagramHighlight } from "./controller-diagram";
 import type { PadState } from "./use-gamepads";
@@ -155,49 +154,6 @@ type Props = {
   pad: PadState | undefined;
 };
 
-/**
- * Mesma imagem do lado Ultra, mas desenhada num canvas bem pequeno
- * (128×72) e ampliada sem suavização — pixelado/serrilhado de verdade,
- * como um jogo rodando em resolução baixa sem o Comfort.
- */
-function PixelatedImage({ src }: { src: string }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const image = new Image();
-    image.src = src;
-    image.onload = () => {
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      // Suaviza na redução pra pixelação ficar leve/borrada, não bloco gigante.
-      ctx.imageSmoothingEnabled = true;
-      ctx.filter = "blur(1.1px) saturate(0.9) contrast(0.97)";
-      // Recorte "cover" centralizado, igual ao object-cover do lado Ultra.
-      const targetRatio = canvas.width / canvas.height;
-      const sourceRatio = image.naturalWidth / image.naturalHeight;
-      let sw = image.naturalWidth;
-      let sh = image.naturalHeight;
-      if (sourceRatio > targetRatio) sw = sh * targetRatio;
-      else sh = sw / targetRatio;
-      const sx = (image.naturalWidth - sw) / 2;
-      const sy = (image.naturalHeight - sh) / 2;
-      ctx.drawImage(image, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-    };
-  }, [src]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      width={320}
-      height={180}
-      aria-hidden="true"
-      className="absolute inset-0 size-full [image-rendering:pixelated]"
-    />
-  );
-}
-
 export function ControllerMapping({ pad }: Props) {
   const [profile, setProfile] = useState<MappingProfile>(DEFAULT_PROFILE);
   const [profileNames, setProfileNames] = useState<string[]>([DEFAULT_PROFILE]);
@@ -211,7 +167,6 @@ export function ControllerMapping({ pad }: Props) {
   const comfort = useComfort();
   const [newProfileName, setNewProfileName] = useState("");
   const [profileError, setProfileError] = useState("");
-  const [comparePosition, setComparePosition] = useState(50);
   const menuRef = useRef<HTMLDivElement>(null);
   const mappingRef = useRef<Record<string, MappedInput>>({});
   const armedRef = useRef(true);
@@ -567,7 +522,6 @@ export function ControllerMapping({ pad }: Props) {
                     type="button"
                     onClick={() => {
                       closeMenu();
-                      setComparePosition(50);
                       setComfortOpen(true);
                     }}
                     className="flex w-full items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/10 px-3 py-2.5 text-left transition hover:bg-violet-500/15"
@@ -595,40 +549,7 @@ export function ControllerMapping({ pad }: Props) {
           title="Perfis de controle são do Vyron Comfort"
           description="Até 5 mapeamentos por controle, salvos na sua conta: um para luta, outro para corrida, e cada console com o seu."
           onClose={() => setComfortOpen(false)}
-          header={
-              <div
-                className="relative isolate aspect-video touch-none overflow-hidden bg-[#100c1d] select-none"
-                role="slider"
-                tabIndex={0}
-                aria-label="Divisão da comparação sem o Comfort e em Ultra"
-                aria-valuemin={8}
-                aria-valuemax={92}
-                aria-valuenow={Math.round(comparePosition)}
-                onKeyDown={(event) => {
-                  if (event.key === "ArrowLeft") setComparePosition((p) => Math.max(8, p - 2));
-                  if (event.key === "ArrowRight") setComparePosition((p) => Math.min(92, p + 2));
-                }}
-                onPointerDown={(event) => {
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                  const rect = event.currentTarget.getBoundingClientRect();
-                  setComparePosition(Math.min(92, Math.max(8, ((event.clientX - rect.left) / rect.width) * 100)));
-                }}
-                onPointerMove={(event) => {
-                  if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
-                  const rect = event.currentTarget.getBoundingClientRect();
-                  setComparePosition(Math.min(92, Math.max(8, ((event.clientX - rect.left) / rect.width) * 100)));
-                }}
-              >
-              {/* Imagem travada: só a divisória (clip) se move, nada de pan/zoom. */}
-              <img src={COMFORT_COMPARE_IMAGE} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="pointer-events-none absolute inset-0 size-full object-cover object-center" draggable={false} />
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }}>
-                <PixelatedImage src={COMFORT_COMPARE_IMAGE} />
-              </div>
-              <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
-              <span className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 cursor-ew-resize bg-white/90 shadow-[0_0_8px_rgb(0_0_0/0.4)]" style={{ left: `${comparePosition}%` }} />
-            </div>
-          }
+          header={<ComfortCompareHeader />}
         />
       )}
 

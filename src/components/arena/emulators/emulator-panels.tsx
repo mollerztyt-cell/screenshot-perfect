@@ -2,8 +2,8 @@
 
 import Image from "@/components/arena/image";
 import { useEffect, useState } from "react";
-import { ChevronDown, Gem, Lock } from "lucide-react";
-import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
+import { ChevronDown, Lock } from "lucide-react";
+import { ComfortCompareHeader, ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import {
   COMFORT_GRAPHICS_PRESETS,
   hasComfort,
@@ -252,11 +252,7 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
           title="Médio, Alto, Ultra e Personalizado são do Vyron Comfort"
           description="Só o Baixo é livre. Com o Comfort você libera o Médio, o Alto, o Ultra e o Personalizado em cada emulador."
           onClose={() => setComfortOpen(false)}
-          header={
-            <div className="flex items-center justify-center bg-[radial-gradient(ellipse_70%_120%_at_50%_0%,_rgb(139_61_255/0.45)_0%,_rgb(60_20_120/0.25)_55%,_transparent_100%)] bg-[#150f24] px-6 py-10">
-              <Gem className="size-12 text-violet-300" aria-hidden="true" />
-            </div>
-          }
+          header={<ComfortCompareHeader />}
         />
       )}
       <p className="mt-4 border-b border-border pb-4 text-sm text-muted-foreground">

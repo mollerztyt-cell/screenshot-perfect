@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
+import { COMFORT_COMPARE_IMAGE } from "@/lib/comfort-compare-image";
 
 export const COMFORT_CHECKLIST = [
   "Médio/Alto/Ultra/Personalizado em cada emulador",
@@ -12,6 +13,86 @@ export const COMFORT_CHECKLIST = [
   "Troca de PC grátis todo mês",
   "Atendimento e pedidos de jogo na frente",
 ];
+
+/**
+ * Mesma imagem do lado Ultra, desenhada num canvas pequeno e ampliada
+ * sem suavização — pixelado/serrilhado, como rodar sem o Comfort.
+ */
+function PixelatedImage({ src }: { src: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const image = new Image();
+    image.src = src;
+    image.onload = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.imageSmoothingEnabled = true;
+      ctx.filter = "blur(1.1px) saturate(0.9) contrast(0.97)";
+      const targetRatio = canvas.width / canvas.height;
+      const sourceRatio = image.naturalWidth / image.naturalHeight;
+      let sw = image.naturalWidth;
+      let sh = image.naturalHeight;
+      if (sourceRatio > targetRatio) sw = sh * targetRatio;
+      else sh = sw / targetRatio;
+      const sx = (image.naturalWidth - sw) / 2;
+      const sy = (image.naturalHeight - sh) / 2;
+      ctx.drawImage(image, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+    };
+  }, [src]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={320}
+      height={180}
+      aria-hidden="true"
+      className="absolute inset-0 size-full [image-rendering:pixelated]"
+    />
+  );
+}
+
+/** Comparação visual Sem o Comfort × Ultra; imagem travada, só a divisória move. */
+export function ComfortCompareHeader() {
+  const [comparePosition, setComparePosition] = useState(50);
+  const move = (clientX: number, el: HTMLDivElement) => {
+    const rect = el.getBoundingClientRect();
+    setComparePosition(Math.min(92, Math.max(8, ((clientX - rect.left) / rect.width) * 100)));
+  };
+  return (
+    <div
+      className="relative isolate aspect-video touch-none overflow-hidden bg-[#100c1d] select-none"
+      role="slider"
+      tabIndex={0}
+      aria-label="Divisão da comparação sem o Comfort e em Ultra"
+      aria-valuemin={8}
+      aria-valuemax={92}
+      aria-valuenow={Math.round(comparePosition)}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") setComparePosition((p) => Math.max(8, p - 2));
+        if (event.key === "ArrowRight") setComparePosition((p) => Math.min(92, p + 2));
+      }}
+      onPointerDown={(event) => {
+        event.currentTarget.setPointerCapture(event.pointerId);
+        move(event.clientX, event.currentTarget);
+      }}
+      onPointerMove={(event) => {
+        if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+        move(event.clientX, event.currentTarget);
+      }}
+    >
+      <img src={COMFORT_COMPARE_IMAGE} alt="Jogo em qualidade Ultra com o Vyron Comfort" className="pointer-events-none absolute inset-0 size-full object-cover object-center" draggable={false} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }}>
+        <PixelatedImage src={COMFORT_COMPARE_IMAGE} />
+      </div>
+      <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white">Sem o Comfort</span>
+      <span className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-lg bg-[#19112e]/90 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-violet-200">Ultra</span>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 cursor-ew-resize bg-white/90 shadow-[0_0_8px_rgb(0_0_0/0.4)]" style={{ left: `${comparePosition}%` }} />
+    </div>
+  );
+}
 
 export function ComfortUpsellModal({
   title,
