@@ -6,7 +6,14 @@ import Image from "@/components/arena/image";
 import { pageHead } from "@/lib/metadata";
 import { MOBILE_HERO_IMAGE } from "@/lib/mobile-hero-image";
 import { useComfort } from "@/lib/comfort";
-import { storeProducts } from "@/lib/store-products";
+import {
+  celularStoreProduct,
+  formatPriceCents,
+  mobileComfortCombo,
+  mobileComfortSeparatePrice,
+  priceToCents,
+  storeProducts,
+} from "@/lib/store-products";
 
 // Sem vídeo ainda: o botão Tutorial fica escondido. Quando o vídeo existir,
 // basta apontar o caminho aqui que o botão e a janela voltam sozinhos.
@@ -14,17 +21,6 @@ const TUTORIAL_VIDEO_SRC: string | null = null;
 
 const mobilePrice = storeProducts.find((product) => product.id === "mobile")!.price;
 const comfortPrice = storeProducts.find((product) => product.id === "comfort")!.price;
-
-// Preços vêm como texto da Loja ("R$ 49,90"); soma em centavos pra não
-// escrever total fixo nem cair em erro de ponto flutuante.
-function priceToCents(price: string): number {
-  const digits = price.replace(/[^\d]/g, "");
-  return digits ? Number.parseInt(digits, 10) : 0;
-}
-
-function formatCents(cents: number): string {
-  return (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
 
 function useOwnedMobile(): boolean {
   const [owned, setOwned] = useState(false);
@@ -218,6 +214,7 @@ function CelularPage() {
               ) : (
                 <Link
                   to="/loja"
+                  search={{ produto: celularStoreProduct(hasMobile, hasComfort) ?? "mobile" }}
                   aria-describedby="mobile-requirements"
                   className="vyron-mobile-sale-cta group inline-flex w-full max-w-[17rem] items-center justify-between gap-3 rounded-full py-2.5 pr-3 pl-6 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
@@ -242,7 +239,7 @@ function CelularPage() {
                       <>
                         Falta:{" "}
                         <strong className="font-bold text-white">
-                          {formatCents(
+                          {formatPriceCents(
                             (hasMobile ? 0 : priceToCents(mobilePrice)) +
                               (hasComfort ? 0 : priceToCents(comfortPrice)),
                           )}
@@ -250,10 +247,9 @@ function CelularPage() {
                       </>
                     ) : (
                       <>
-                        Precisa dos dois. Total:{" "}
-                        <strong className="font-bold text-white">
-                          {formatCents(priceToCents(mobilePrice) + priceToCents(comfortPrice))}
-                        </strong>
+                        Precisa dos dois. No combo:{" "}
+                        <span className="line-through">{mobileComfortSeparatePrice()}</span>{" "}
+                        <strong className="font-bold text-white">{mobileComfortCombo.price}</strong>
                       </>
                     )}
                   </p>

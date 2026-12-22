@@ -54,3 +54,40 @@ export const storeProducts: Array<{
     buttonClass: "bg-foreground text-background",
   },
 ];
+
+// Combo fora da lista de propósito: ele não é um quinto cartão da Loja,
+// só aparece como opção na janela de compra do Mobile.
+export const mobileComfortCombo = { title: "Combo Mobile + Comfort", price: "R$ 89,90" };
+
+export function priceToCents(price: string): number {
+  const digits = price.replace(/[^\d]/g, "");
+  return digits ? Number.parseInt(digits, 10) : 0;
+}
+
+export function formatPriceCents(cents: number): string {
+  return (cents / 100)
+    .toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+    .replace(/\u00a0/g, " ");
+}
+
+/** Soma Mobile + Comfort comprados separados (preço riscado do combo). */
+export function mobileComfortSeparatePrice(): string {
+  const mobile = storeProducts.find((product) => product.id === "mobile")!.price;
+  const comfort = storeProducts.find((product) => product.id === "comfort")!.price;
+  return formatPriceCents(priceToCents(mobile) + priceToCents(comfort));
+}
+
+/** O combo só é oferecido pra quem ainda não tem nenhum dos dois. */
+export function shouldOfferMobileComfortCombo(hasMobile: boolean, hasComfort: boolean): boolean {
+  return !hasMobile && !hasComfort;
+}
+
+/** Pra onde o botão da tela Celular leva na Loja (null = já tem os dois). */
+export function celularStoreProduct(
+  hasMobile: boolean,
+  hasComfort: boolean,
+): "mobile" | "comfort" | null {
+  if (hasMobile && hasComfort) return null;
+  if (hasMobile) return "comfort";
+  return "mobile";
+}

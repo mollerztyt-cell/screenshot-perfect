@@ -1,8 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/loja")({
-  validateSearch: (search: Record<string, unknown>): { produto?: "comfort" } =>
-    search.produto === "comfort" ? { produto: "comfort" } : {},
+  validateSearch: (search: Record<string, unknown>): { produto?: "comfort" | "mobile" } =>
+    search.produto === "comfort" || search.produto === "mobile"
+      ? { produto: search.produto }
+      : {},
   component: LojaPage,
   head: () =>
     pageHead("Loja", "Conheça Expansões, Comfort, Mobile e licenças adicionais do Vyron."),
@@ -16,7 +18,12 @@ import { grantComfort, useComfort } from "@/lib/comfort";
 import { useComfortCompareImages } from "@/lib/comfort-compare-image";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { storeProducts as products } from "@/lib/store-products";
+import {
+  mobileComfortCombo,
+  mobileComfortSeparatePrice,
+  shouldOfferMobileComfortCombo,
+  storeProducts as products,
+} from "@/lib/store-products";
 
 const accents = ["#f5c518", "#a36aff", "#69dba4", "#faf9ff"];
 
@@ -57,30 +64,45 @@ function MobileArtwork({ src }: { src: string }) {
 
 
 const ownedKey = (id: string) => `vyron.owned.${id}`;
+const OWNED_EVENT = "vyron:owned-changed";
 
 function useOwned(id: string): [boolean, () => void] {
   const comfort = useComfort();
   const [owned, setOwned] = useState(false);
   useEffect(() => {
-    if (id === "comfort") {
-      setOwned(comfort);
-      return;
-    }
-    try {
-      setOwned(window.localStorage.getItem(ownedKey(id)) === "1");
-    } catch {
-      setOwned(false);
-    }
+    const sync = () => {
+      if (id === "comfort") {
+        setOwned(comfort);
+        return;
+      }
+      try {
+        setOwned(window.localStorage.getItem(ownedKey(id)) === "1");
+      } catch {
+        setOwned(false);
+      }
+    };
+    sync();
+    window.addEventListener(OWNED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(OWNED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
   }, [id, comfort]);
-  const buy = () => {
+  const buy = (combo = false) => {
     // Compra simulada (sem pagamento real): pagamento/conta vêm com o Supabase.
-    if (id === "comfort") grantComfort();
+    if (id === "comfort" || combo) grantComfort();
     try {
       window.localStorage.setItem(ownedKey(id), "1");
+      if (combo) {
+        window.localStorage.setItem(ownedKey("comfort"), "1");
+        window.localStorage.setItem(ownedKey("mobile"), "1");
+      }
     } catch {
       /* storage indisponível */
     }
     setOwned(true);
+    window.dispatchEvent(new Event(OWNED_EVENT));
   };
   return [owned, buy];
 }
@@ -90,59 +112,161 @@ function BuyDialog({
   owned,
   onBuy,
   trigger,
+  open: controlledOpen,
+  onOpenChange,
 }: {
   product: (typeof products)[number];
   owned: boolean;
-  onBuy: () => void;
+  onBuy: (combo?: boolean) => void;
   trigger: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const [choice, setChoice] = useState<"combo" | "mobile">("combo");
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (next: boolean) => {
+    if (next) setChoice("combo");
+    if (controlledOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  };
   const hasComfort = useComfort();
+  const showCombo =
+    product.id === "mobile" && shouldOfferMobileComfortCombo(owned, hasComfort);
+  const separatePrice = mobileComfortSeparatePrice();
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="max-w-md border-white/10 bg-[#100d19]">
-        <DialogTitle>{owned ? `${product.title} já é seu` : `Comprar ${product.title}`}</DialogTitle>
+        <DialogTitle>
+          {showCombo
+            ? "Jogar no celular"
+            : owned
+              ? `${product.title} já é seu`
+              : `Comprar ${product.title}`}
+        </DialogTitle>
         <DialogDescription>
-          {product.price} · {product.priceLabel.toLowerCase()}.
+          {showCombo
+            ? "Pagamento único, sem mensalidade."
+            : `${product.price} · ${product.priceLabel.toLowerCase()}.`}
         </DialogDescription>
-        {product.id === "mobile" && (
+        {showCombo ? (
+          <div role="radiogroup" aria-label="Como você quer comprar" className="grid gap-3">
+            <label
+              className={cn(
+                "flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary",
+                choice === "combo"
+                  ? "border-primary bg-primary/10"
+                  : "border-white/10 bg-white/5 hover:border-white/25",
+              )}
+            >
+              <input
+                type="radio"
+                name="mobile-comfort-choice"
+                value="combo"
+                checked={choice === "combo"}
+                onChange={() => setChoice("combo")}
+                className="mt-1 size-5 shrink-0 accent-violet-500"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold">{mobileComfortCombo.title}</span>
+                <span className="mt-0.5 block text-sm text-muted-foreground">
+                  Tudo que você precisa pra jogar no celular.
+                </span>
+              </span>
+              <span className="shrink-0 text-right">
+                <span className="block text-sm text-muted-foreground line-through tabular-nums">
+                  {separatePrice}
+                </span>
+                <span className="block font-extrabold tabular-nums">{mobileComfortCombo.price}</span>
+              </span>
+            </label>
+            <label
+              className={cn(
+                "flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary",
+                choice === "mobile"
+                  ? "border-primary bg-primary/10"
+                  : "border-white/10 bg-white/5 hover:border-white/25",
+              )}
+            >
+              <input
+                type="radio"
+                name="mobile-comfort-choice"
+                value="mobile"
+                checked={choice === "mobile"}
+                onChange={() => setChoice("mobile")}
+                className="mt-1 size-5 shrink-0 accent-violet-500"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold">Só o Mobile</span>
+                <span className="mt-0.5 block text-sm text-muted-foreground">
+                  Só funciona junto com o Comfort.
+                </span>
+              </span>
+              <span className="shrink-0 font-extrabold tabular-nums">{product.price}</span>
+            </label>
+          </div>
+        ) : product.id === "mobile" && !owned ? (
           <p className="rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-semibold text-violet-200">
             {hasComfort ? "Você já tem o Comfort" : "Precisa também do Vyron Comfort"}
           </p>
+        ) : null}
+        {showCombo ? null : (
+          <p className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-muted-foreground">
+            {owned
+              ? "Este item já está ativo neste navegador."
+              : "Compra simulada: nenhum pagamento é cobrado agora. O pagamento de verdade entra com a conta Vyron (Supabase); até lá, confirmar aqui ativa o item neste navegador pra você testar tudo."}
+          </p>
         )}
-        <p className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-muted-foreground">
-          {owned
-            ? "Este item já está ativo neste navegador."
-            : "Compra simulada: nenhum pagamento é cobrado agora. O pagamento de verdade entra com a conta Vyron (Supabase); até lá, confirmar aqui ativa o item neste navegador pra você testar tudo."}
-        </p>
         {!owned && (
           <button
             type="button"
             onClick={() => {
-              onBuy();
+              const combo = showCombo && choice === "combo";
+              onBuy(combo);
               setOpen(false);
-              toast.success(`${product.title} ativado`, {
+              toast.success(combo ? "Combo ativado" : `${product.title} ativado`, {
                 description: "Compra simulada registrada neste navegador.",
               });
             }}
             className="inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:brightness-110"
           >
-            Confirmar compra simulada · {product.price}
+            {showCombo
+              ? choice === "combo"
+                ? `Comprar combo · ${mobileComfortCombo.price}`
+                : `Comprar Mobile · ${product.price}`
+              : `Confirmar compra simulada · ${product.price}`}
           </button>
+        )}
+        {showCombo && (
+          <p className="text-center text-xs text-muted-foreground">
+            Compra simulada: nada é cobrado agora.
+          </p>
         )}
       </DialogContent>
     </Dialog>
   );
 }
 
-function ProductBuyButton({ product, accent }: { product: (typeof products)[number]; accent: string }) {
+function ProductBuyButton({
+  product,
+  accent,
+  open,
+  onOpenChange,
+}: {
+  product: (typeof products)[number];
+  accent: string;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}) {
   const [owned, buy] = useOwned(product.id);
   return (
     <BuyDialog
       product={product}
       owned={owned}
       onBuy={buy}
+      open={open}
+      onOpenChange={onOpenChange}
       trigger={
         <button
           type="button"
@@ -163,7 +287,9 @@ function ProductBuyButton({ product, accent }: { product: (typeof products)[numb
 
 function LojaPage() {
   const { produto } = Route.useSearch();
+  const navigate = useNavigate();
   const hasComfort = useComfort();
+  const [hasMobile] = useOwned("mobile");
 
   useEffect(() => {
     if (produto === "comfort") {
@@ -210,7 +336,11 @@ function LojaPage() {
                 <p className="mt-2 max-w-[220px] text-[13px] leading-snug text-white [text-shadow:0_1px_4px_black]">{p.description}</p>
                 {p.id === "mobile" && (
                   <p className="mt-2 max-w-[220px] text-[13px] leading-snug font-bold text-violet-300 [text-shadow:0_1px_4px_black]">
-                    {hasComfort ? "Você já tem o Comfort" : "Precisa também do Vyron Comfort"}
+                    {hasComfort
+                      ? "Você já tem o Comfort"
+                      : hasMobile
+                        ? "Precisa também do Vyron Comfort"
+                        : `Combo com o Comfort: ${mobileComfortCombo.price}`}
                   </p>
                 )}
               </div>
@@ -235,7 +365,18 @@ function LojaPage() {
                 </span>
               </Link>
             ) : (
-              <ProductBuyButton product={p} accent={accents[i]!} />
+              <ProductBuyButton
+                product={p}
+                accent={accents[i]!}
+                open={p.id === "mobile" && produto === "mobile" ? true : undefined}
+                onOpenChange={
+                  p.id === "mobile" && produto === "mobile"
+                    ? (next) => {
+                        if (!next) void navigate({ to: "/loja", search: {}, replace: true });
+                      }
+                    : undefined
+                }
+              />
             )}
           </article>
         ))}
