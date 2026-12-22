@@ -8,7 +8,6 @@ import {
   Pencil,
   Plus,
   Search,
-  Trophy,
   Users,
   X,
 } from "lucide-react";
@@ -16,14 +15,16 @@ import { toast } from "sonner";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ConsolePickerDialog } from "@/components/arena/home/first-console";
 import { ComfortBadge } from "@/components/arena/identity-avatar";
+import { MemoryCard, launchGame } from "@/components/arena/moments/moments";
 import { filterSearchGames, normalizeSearch } from "@/lib/big-picture";
 import { consoleLibraries, consoles, currentUser, newArrivals } from "@/lib/data";
 import { consoleLogos } from "@/lib/console-logos";
 import { useFriendsState } from "@/lib/friends";
-import { recentlyPlayedGames, relativePlayedLabel, shortConsoleName, sinceConsoleLabel } from "@/lib/home";
+import { shortConsoleName, sinceConsoleLabel } from "@/lib/home";
 import {
   INSTALLED_GAMES_STORAGE_KEY,
   loadInstalledGames,
+  saveInstalledGames,
   type InstalledGame,
 } from "@/lib/installed-games";
 import { initialFromName, notifyProfileChanged, PROFILE_STORAGE_KEY } from "@/lib/profile";
@@ -457,8 +458,16 @@ function ProfilePage() {
     }
   };
 
+  const playGame = (game: InstalledGame) => {
+    const next = installed.map((g) =>
+      g.id === game.id ? { ...g, lastPlayedAt: new Date().toISOString() } : g,
+    );
+    setInstalled(next);
+    saveInstalledGames(next);
+    launchGame(game);
+  };
+
   const stats = profileStats(installed);
-  const recent = recentlyPlayedGames(installed, 6);
   const topGame = mostPlayedGame(installed);
   const topConsole = mostPlayedConsole(installed);
   const friends = useMemo(
@@ -774,8 +783,7 @@ function ProfilePage() {
                   [
                     ["stats", "Mostrar números de jogo", "Tempo de jogo, jogos e favoritos."],
                     ["highlights", "Mostrar destaques", "Jogo mais jogado e console do coração."],
-                    ["achievements", "Mostrar conquistas", "Conquistas dos jogos de PC e RetroAchievements."],
-                    ["recent", "Mostrar Jogando ultimamente", "Os últimos jogos que você abriu."],
+                    ["recent", "Mostrar memory card", "Os saves dos últimos jogos que você abriu."],
                   ] as const
                 ).map(([key, title, desc]) => (
                   <label
@@ -918,32 +926,8 @@ function ProfilePage() {
       <div className="grid gap-6 xl:grid-cols-[1fr_300px]">
         <div className="space-y-6">
           <section>
-            <h2 className="mb-3 text-xl font-bold">Jogando ultimamente</h2>
-            {recent.length ? (
-              <div className="grid grid-cols-3 gap-4 sm:grid-cols-6">
-                {recent.map((game) => (
-                  <figure key={game.id} className="min-w-0">
-                    <img
-                      src={game.cover}
-                      alt={game.title}
-                      loading="lazy"
-                      className="aspect-[2/3] w-full rounded-xl border border-white/10 object-cover"
-                    />
-                    <figcaption className="mt-2 min-w-0">
-                      <span className="block truncate text-sm font-bold">{game.title}</span>
-                      <span className="block truncate text-xs text-muted-foreground">
-                        {shortConsoleName(game.console)} · {relativePlayedLabel(game.lastPlayedAt)}
-                        {game.playMinutes ? ` · ${formatPlayMinutes(game.playMinutes)}` : ""}
-                      </span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            ) : (
-              <div className={cn(panel, "text-sm text-muted-foreground")}>
-                Nenhum jogo jogado ainda. Quando você jogar, ele aparece aqui.
-              </div>
-            )}
+            <h2 className="mb-3 text-xl font-bold">Seus saves</h2>
+            <MemoryCard games={installed} onPlay={playGame} />
           </section>
 
           <section>
@@ -1100,21 +1084,6 @@ function ProfilePage() {
           </section>
         </aside>
       </div>
-
-      <section
-        className={cn(panel, "flex items-center gap-4")}
-        aria-label="Conquistas"
-      >
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-violet-500/30 bg-violet-500/10">
-          <Trophy className="size-6 text-violet-300" aria-hidden="true" />
-        </span>
-        <div>
-          <h2 className="font-bold">Conquistas</h2>
-          <p className="text-sm text-muted-foreground">
-            Suas conquistas vão aparecer aqui.
-          </p>
-        </div>
-      </section>
 
       <ConsolePickerDialog
         open={consolePickerOpen}

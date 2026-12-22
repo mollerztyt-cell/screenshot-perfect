@@ -15,6 +15,7 @@ export const Route = createFileRoute("/meus-jogos")({
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Play, Plus, Search, Star, Trash2 } from "lucide-react";
 import { EmptyState } from "@/components/arena/empty-state";
+import { CoverCase, hideBroken, launchGame } from "@/components/arena/moments/moments";
 import {
   demoInstalledGames,
   loadInstalledGames,
@@ -44,7 +45,6 @@ import {
   GAME_BOX_WIDTH,
   groupGamesByConsole,
 } from "@/lib/my-games-shelf";
-import { toast } from "sonner";
 
 /** Busca sem acento nem caixa: "pokemon" acha "Pokémon". */
 function normalizeSearch(text: string): string {
@@ -217,10 +217,12 @@ function GameBox({
         className={cn(boxFaceClass, "block text-left focus-visible:outline-none")}
         style={{ boxShadow: boxShadow(selected) }}
       >
+        <CoverCase title={game.title} console={game.console} />
         <img
           src={game.cover}
           alt=""
           loading="lazy"
+          onError={hideBroken}
           className="absolute inset-0 size-full object-cover"
         />
         <BoxFinish consoleLabel={consoleLabel} />
@@ -595,9 +597,7 @@ function MeusJogosPage() {
     updateGames((prev) =>
       prev.map((x) => (x.id === g.id ? { ...x, lastPlayedAt: new Date().toISOString() } : x)),
     );
-    toast.info(`${g.title} abre pelo app Windows do Vyron`, {
-      description: "Nesta versão web o jogo ainda não inicia daqui.",
-    });
+    launchGame(g);
   };
 
   const removeGame = (id: string) => {

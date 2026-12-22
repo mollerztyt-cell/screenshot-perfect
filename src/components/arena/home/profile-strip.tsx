@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Play } from "lucide-react";
-import { toast } from "sonner";
 import Image from "@/components/arena/image";
 import { IdentityAvatar } from "@/components/arena/identity-avatar";
 import { ConsolePickerDialog } from "@/components/arena/home/first-console";
+import { launchGame } from "@/components/arena/moments/moments";
 import { greetingForDate, saveProfileConsole, useProfileIdentity } from "@/lib/profile";
 import { consoles } from "@/lib/data";
 import {
@@ -85,9 +85,7 @@ export function ProfileStrip() {
     // A aba Memory card lê a mesma lista: avisa pra ela não mostrar
     // ordem/tempo velhos depois do clique em Jogar.
     window.dispatchEvent(new Event(HOME_INSTALLED_GAMES_EVENT));
-    toast.info(`${game.title} abre pelo app Windows do Vyron`, {
-      description: "Nesta versão web o jogo ainda não inicia daqui.",
-    });
+    launchGame(game);
   };
 
   return (

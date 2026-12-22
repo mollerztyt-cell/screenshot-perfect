@@ -18,6 +18,12 @@ import {
   type ConsoleEra,
 } from "@/lib/console-timeline";
 import { useProfileIdentity } from "@/lib/profile";
+import {
+  ConsoleLight,
+  ConsoleTitleMark,
+  CoverCase,
+  consoleSinceLabel,
+} from "@/components/arena/moments/moments";
 import { cn } from "@/lib/utils";
 
 const styleClass: Record<NonNullable<ConsoleLogo["style"]> | "default", string> = {
@@ -646,6 +652,9 @@ function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { tit
     if (notice) setNoticeOpen(!noticeDismissed());
   }, [libraryLoaded, libraryGames, initialGameId, notice]);
   const currentGame = libraryGames.find((game) => game.id === selectedGame);
+  // A etiqueta só ajuda quando a biblioteca mistura Grátis e Stars Pack;
+  // quando é tudo igual, o selo do topo já diz.
+  const mixedBadges = libraryGames.some((game) => game.badge !== "Stars Pack");
   const threads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency : undefined;
   const ram = typeof navigator !== "undefined" ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory : undefined;
 
@@ -750,18 +759,15 @@ function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { tit
           }}
           className="fixed inset-0 z-[71] flex flex-col overflow-hidden bg-[#0c0c0e]/90 text-white outline-none"
         >
-          {(/nintendo|switch|game ?boy|wii|gamecube|super nintendo|^nes$|3ds|disk system|virtual boy|satellaview|sufami|64dd|pokémon mini|game & watch/i.test(title) || def.rawg) && libraryGames[0] ? (
-            <img src={/switch/i.test(title) ? switchBanner : libraryGames[0].cover} alt="" className="pointer-events-none absolute inset-x-0 top-0 h-[46%] w-full object-cover object-[center_18%] opacity-60" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-          ) : null}
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.15)_0%,rgba(0,0,0,.45)_20%,rgba(12,12,14,.82)_34%,rgba(12,12,14,.9)_40%)]" />
+          <ConsoleLight title={title} />
           <header className="relative shrink-0 px-5 pb-4 pt-8 sm:px-14">
             <div className="flex flex-wrap items-center gap-3">
               <Dialog.Close aria-label="Voltar aos consoles" className="grid size-10 shrink-0 place-items-center rounded-full bg-black/55 backdrop-blur hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-violet-400">
                 <ArrowLeft className="size-4" />
               </Dialog.Close>
               <div className="mr-auto flex flex-wrap items-center gap-x-3 gap-y-2">
-                <Dialog.Title className="text-2xl font-bold tracking-tight drop-shadow">{title}</Dialog.Title>
-                <span className="text-xs font-medium text-white/60">{libraryLoaded ? `${libraryGames.length} jogos` : libraryError ? "Não carregou" : "Carregando…"}</span>
+                <Dialog.Title className="text-2xl font-bold tracking-tight drop-shadow"><ConsoleTitleMark title={title} /></Dialog.Title>
+                <span className="text-sm font-medium text-white/70">{libraryLoaded ? [consoleSinceLabel(title), `${libraryGames.length} jogos`].filter(Boolean).join(" · ") : libraryError ? "Não carregou" : "Carregando…"}</span>
                 <span className="flex items-center gap-2 rounded-lg bg-black/55 py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold ring-1 ring-white/10 backdrop-blur">
                   <span className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-fuchsia-500 to-pink-600"><Sparkles className="size-3.5" /></span>
                   Stars Pack
@@ -785,13 +791,14 @@ function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { tit
             {games.length ? (
               <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(132px, calc((100% - ${(columns - 1) * 12}px) / ${columns}))), 1fr))` }}>
                 {games.slice(0, visibleCount).map((game) => (
-                  <button type="button" key={game.id} onClick={(event) => { detailReturnRef.current = event.currentTarget; setSelectedGame(game.id); }} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-fuchsia-500/70 shadow-[0_14px_32px_-12px_rgba(236,72,153,.6)] transition hover:-translate-y-0.5 hover:ring-fuchsia-400 focus-visible:outline-2 focus-visible:outline-fuchsia-400 motion-reduce:transform-none">
-                    <div className="relative aspect-[2/3] overflow-hidden">
+                  <button type="button" key={game.id} onClick={(event) => { detailReturnRef.current = event.currentTarget; setSelectedGame(game.id); }} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-white/10 shadow-[0_14px_30px_-14px_rgba(0,0,0,.9)] transition hover:-translate-y-0.5 hover:ring-white/45 focus-visible:outline-2 focus-visible:outline-violet-400 motion-reduce:transform-none">
+                    <div className="relative aspect-[2/3] overflow-hidden rounded-[10px]">
+                      <CoverCase title={game.title} console={title} />
                       <Image src={game.cover} alt="" fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={game.cropTop ? { transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)` } : undefined} className="object-cover transition-[filter] duration-300 group-hover:brightness-110" />
                       {game.showTitle && (
                         <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2.5 pb-2 pt-8 text-[12px] font-semibold leading-tight text-white">{game.title}</span>
                       )}
-                      {game.badge === "Stars Pack" && (
+                      {mixedBadges && game.badge === "Stars Pack" && (
                         <span aria-hidden="true" className="absolute right-3 top-0 flex h-[36px] w-[26px] items-start justify-center bg-gradient-to-b from-[#ff607e] to-[#dc087c] pt-2 text-white shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]">
                           <Sparkles className="size-3" />
                         </span>
