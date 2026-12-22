@@ -140,13 +140,13 @@ export function PlatformScreen({
         : platform.emptyText;
 
   return (
-    <div className="relative isolate flex flex-1 flex-col overflow-hidden">
+    <div className="relative isolate flex min-h-[calc(100dvh-3rem)] flex-1 flex-col overflow-hidden">
       {/* Brilho roxo do Vyron à esquerda e da cor da plataforma à direita. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
-          background: `radial-gradient(ellipse 55% 60% at 22% 38%, rgb(139 61 255 / 0.16), transparent 70%), radial-gradient(ellipse 55% 65% at 82% 34%, rgb(${platform.glow} / 0.22), transparent 70%)`,
+          background: `radial-gradient(ellipse 55% 60% at 22% 46%, rgb(139 61 255 / 0.16), transparent 70%), radial-gradient(ellipse 55% 65% at 82% 44%, rgb(${platform.glow} / 0.22), transparent 70%)`,
         }}
       />
 
