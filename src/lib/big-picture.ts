@@ -67,17 +67,24 @@ export function normalizeSearch(text: string): string {
 
 export type BpSearchGame = { title: string; cover: string; console: string };
 
-/** Filtra jogos pelo nome (sem acento/caixa), sem repetir título+console. */
+/**
+ * Filtra jogos pelo nome (sem acento/caixa), sem repetir título+console.
+ * Com `consoleTitle`, a busca fica só naquele console (busca aberta de
+ * dentro da área dele); sem ele, olha todos.
+ */
 export function filterSearchGames<T extends BpSearchGame>(
   games: T[],
   query: string,
   limit = 120,
+  consoleTitle?: string | null,
 ): T[] {
   const needle = normalizeSearch(query);
   if (needle.length < 2) return [];
+  const scope = consoleTitle ? normalizeSearch(consoleTitle) : null;
   const seen = new Set<string>();
   const results: T[] = [];
   for (const game of games) {
+    if (scope && normalizeSearch(game.console) !== scope) continue;
     if (!normalizeSearch(game.title).includes(needle)) continue;
     const key = `${normalizeSearch(game.title)}|${game.console}`;
     if (seen.has(key)) continue;

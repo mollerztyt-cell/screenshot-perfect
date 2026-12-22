@@ -53,6 +53,25 @@ describe("Big Picture search", () => {
     expect(results.map((g) => g.title)).toEqual(["Pokémon Legends Z-A", "Pokemon Quest"]);
   });
 
+  it("dentro de um console, busca só nele; fora, em todos", () => {
+    const shrek = [
+      { title: "Shrek 2: The Game", cover: "a", console: "PlayStation 2" },
+      { title: "Shrek SuperSlam", cover: "b", console: "PlayStation 2" },
+      { title: "Shrek 2: The Game", cover: "c", console: "GameCube" },
+      { title: "Shrek Smash n' Crash Racing", cover: "d", console: "Nintendo DS" },
+    ];
+    expect(filterSearchGames(shrek, "shrek").map((g) => g.console)).toEqual([
+      "PlayStation 2",
+      "PlayStation 2",
+      "GameCube",
+      "Nintendo DS",
+    ]);
+    expect(
+      filterSearchGames(shrek, "shrek", 120, "PlayStation 2").map((g) => g.title),
+    ).toEqual(["Shrek 2: The Game", "Shrek SuperSlam"]);
+    expect(filterSearchGames(shrek, "shrek", 120, null)).toHaveLength(4);
+  });
+
   it("menos de 2 letras não busca", () => {
     expect(filterSearchGames(games, "p")).toEqual([]);
     expect(filterSearchGames(games, " ")).toEqual([]);

@@ -167,6 +167,8 @@ export function BigPicture() {
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [results, setResults] = useState<BpGame[] | null>(null);
+  // Console da busca que gerou os resultados (null = busca geral).
+  const [resultsConsole, setResultsConsole] = useState<string | null>(null);
   const [selectedConsole, setSelectedConsole] = useState<string | null>(null);
   const [catalog, setCatalog] = useState<Game[] | null>(null);
   const [catalogLoading, setCatalogLoading] = useState(false);
@@ -302,7 +304,13 @@ export function BigPicture() {
     if (query.trim().length < 2 || searching) return;
     setSearching(true);
     try {
-      const entries = Object.entries(consoleLibraries);
+      // Dentro da área de um console, a busca é só dele; fora, é geral.
+      const scopeTitle = selectedConsole
+        ? (consoleLibraries[selectedConsole]?.title ?? selectedConsole)
+        : null;
+      const entries = Object.entries(consoleLibraries).filter(
+        ([name]) => !selectedConsole || name === selectedConsole,
+      );
       const loaded = await Promise.allSettled(
         entries.map(async ([name, def]) => {
           const games = await def.load();
@@ -321,19 +329,24 @@ export function BigPicture() {
         }),
       );
       const all = loaded.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
-      setResults(filterSearchGames(all, query));
+      setResults(filterSearchGames(all, query, 120, scopeTitle));
+      setResultsConsole(scopeTitle);
       setSearchOpen(false);
       setVisibleCount(PAGE_SIZE);
     } finally {
       setSearching(false);
     }
-  }, [query, searching, installed]);
+  }, [query, searching, installed, selectedConsole]);
 
   const back = useCallback(() => {
     if (detail) return setDetail(null);
     if (searchOpen) return setSearchOpen(false);
     if (menuOpen) return setMenuOpen(false);
-    if (results) return setResults(null);
+    if (results) {
+      setResults(null);
+      setResultsConsole(null);
+      return;
+    }
     if (selectedConsole) {
       setSelectedConsole(null);
       setCatalog(null);
@@ -348,6 +361,7 @@ export function BigPicture() {
     setSelectedConsole(null);
     setCatalog(null);
     setResults(null);
+    setResultsConsole(null);
     setDetail(null);
     setMenuOpen(false);
     setSearchOpen(false);
@@ -636,6 +650,7 @@ export function BigPicture() {
               <h1 className="text-4xl font-extrabold tracking-tight">Resultados</h1>
               <p className="mt-1.5 text-sm text-white/50">
                 {results.length} {results.length === 1 ? "jogo encontrado" : "jogos encontrados"} para “{query.trim()}”
+                {resultsConsole ? ` no ${resultsConsole}` : ""}
               </p>
               <div className="mt-7">
                 {results.length > 0 ? (
@@ -887,7 +902,9 @@ export function BigPicture() {
       {searchOpen && (
         <div data-bp-overlay="true" className="absolute inset-0 z-20 bg-black/70 backdrop-blur-sm">
           <div className="absolute top-24 left-10 w-[560px] max-w-[calc(100vw-5rem)] rounded-2xl bg-[#141419] p-6">
-            <h2 className="text-xl font-extrabold">Buscar em todos os jogos</h2>
+            <h2 className="text-xl font-extrabold">
+              {selectedConsole ? `Buscar no ${catalogTitle}` : "Buscar em todos os jogos"}
+            </h2>
             <div className="mt-4 flex h-14 items-center rounded-lg bg-black/60 px-4 text-lg">
               {query ? (
                 <span className="font-semibold">{query}</span>
@@ -935,7 +952,11 @@ export function BigPicture() {
           </div>
           <div className="absolute top-56 right-16 hidden text-right lg:block">
             <p className="text-[15px] text-white/80">Escreva pelo menos 2 letras.</p>
-            <p className="mt-1 text-[15px] text-white/80">A busca olha todos os consoles.</p>
+            <p className="mt-1 text-[15px] text-white/80">
+              {selectedConsole
+                ? `A busca olha só o ${catalogTitle}.`
+                : "A busca olha todos os consoles."}
+            </p>
           </div>
         </div>
       )}
