@@ -505,7 +505,7 @@ a:active {
 /* Console gallery: skip offscreen tiles while allowing the selected mark to overflow. */
 .console-tile {
   content-visibility: auto;
-  contain-intrinsic-block-size: 12rem;
+  contain-intrinsic-block-size: 10rem;
   overflow-clip-margin: 40px;
 }
 

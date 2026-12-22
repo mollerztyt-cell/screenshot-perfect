@@ -16,7 +16,7 @@ function ConsolesPage() {
 
   return (
     <div ref={pageRef} className="px-6 pt-8 pb-16 lg:px-12 xl:px-20 2xl:px-28">
-      <h1 className="sr-only">Consoles</h1>
+      <h1 className="mb-6 text-4xl font-black tracking-tight">Consoles</h1>
       <ConsoleGrid />
     </div>
   );

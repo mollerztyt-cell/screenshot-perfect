@@ -1,14 +1,21 @@
 "use client";
 
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Cpu, Download, Gamepad2, HardDrive, Heart, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, Cpu, Download, Gamepad2, HardDrive, Heart, Info, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
 import { switchBanner } from "@/lib/switch-banner";
+import { filterSearchGames } from "@/lib/big-picture";
 import { consoles, consoleLibraries, type ConsoleLogo, type Game } from "@/lib/data";
 import { consoleLogos } from "@/lib/console-logos";
-import { groupConsolesByDecade, isHeartConsole, type ConsoleDecadeId } from "@/lib/console-timeline";
+import {
+  consoleMatchesSearch,
+  eraVisibleItems,
+  groupConsolesByEra,
+  isHeartConsole,
+  type ConsoleEraId,
+} from "@/lib/console-timeline";
 import { useProfileIdentity } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
@@ -60,7 +67,7 @@ const ConsoleTile = memo(function ConsoleTile({
 }: {
   console: ConsoleLogo;
   eager: boolean;
-  /** Console do coração: primeiro da década, com brilho e selo próprios. */
+  /** Console escolhido no perfil: só um coração pequeno no canto. */
   heart?: boolean;
   onOpen: (name: string) => void;
 }) {
@@ -72,7 +79,7 @@ const ConsoleTile = memo(function ConsoleTile({
 
   return (
     <li
-      className={cn("console-tile-cell h-48 min-w-0", !consoleLogos[c.name]?.blend && "console-tile")}
+      className={cn("console-tile-cell h-40 min-w-0", !consoleLogos[c.name]?.blend && "console-tile")}
       data-console-active={active ? "true" : "false"}
     >
       <button
@@ -82,7 +89,6 @@ const ConsoleTile = memo(function ConsoleTile({
         onClick={() => onOpen(c.name)}
         className={cn(
           "console-tile-button group relative flex h-full w-full items-center justify-center rounded-3xl px-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary",
-          heart && "ring-1 ring-primary/50",
         )}
         style={{ ["--console-glow" as string]: c.color }}
         onPointerEnter={(event) => {
@@ -109,17 +115,12 @@ const ConsoleTile = memo(function ConsoleTile({
         <span
           className="console-tile-glow pointer-events-none absolute inset-2 rounded-full"
           aria-hidden="true"
-          style={
-            heart && !active
-              ? { opacity: 0.55, transform: "scale(0.92)" }
-              : undefined
-          }
         />
         {heart && (
-          <span className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-primary/15 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-violet-200">
-            <Heart className="size-3 fill-current" aria-hidden="true" />
-            Console do coração
-          </span>
+          <Heart
+            className="pointer-events-none absolute top-3 right-3 size-4 fill-primary text-primary"
+            aria-hidden="true"
+          />
         )}
         <span
           className={cn(
@@ -163,37 +164,139 @@ const ConsoleTiles = memo(function ConsoleTiles({
   );
 });
 
+type SearchGame = Game & { console: string; consoleName: string };
+
+/**
+ * Catálogos de todos os consoles, carregados só na primeira busca de
+ * jogo e guardados em memória: digitar nunca espera o carregamento,
+ * e voltar à tela não carrega tudo de novo.
+ */
+let allGamesCache: Promise<SearchGame[]> | null = null;
+function loadAllGames(): Promise<SearchGame[]> {
+  allGamesCache ??= Promise.allSettled(
+    Object.entries(consoleLibraries).map(async ([name, def]) => {
+      const games = await def.load();
+      return games.map((g): SearchGame => ({ ...g, console: def.title, consoleName: name }));
+    }),
+  ).then((loaded) => loaded.flatMap((r) => (r.status === "fulfilled" ? r.value : [])));
+  return allGamesCache;
+}
+
 export function ConsoleGrid() {
   const [query, setQuery] = useState("");
-  const [libraryName, setLibraryName] = useState<string | null>(null);
+  const [library, setLibrary] = useState<{ name: string; gameId?: string } | null>(null);
+  const [expandedEras, setExpandedEras] = useState<ReadonlySet<ConsoleEraId>>(new Set());
+  const [activeEra, setActiveEra] = useState<ConsoleEraId | null>("de-2010-pra-ca");
+  const [allGames, setAllGames] = useState<SearchGame[] | null>(null);
+  const [gamesLoading, setGamesLoading] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const savedScrollRef = useRef<number | null>(null);
+  const identity = useProfileIdentity();
+  const deferredQuery = useDeferredValue(query);
+  const searching = query.trim().length > 0;
+  const searchingGames = deferredQuery.trim().length >= 2;
+
+  const eras = useMemo(() => groupConsolesByEra(consoles), []);
+  const orderedConsoles = useMemo(() => eras.flatMap((era) => era.items), [eras]);
+  const matchedConsoles = useMemo(
+    () =>
+      orderedConsoles.filter((c) =>
+        consoleMatchesSearch(c.name, consoleLibraries[c.name]?.title, deferredQuery),
+      ),
+    [orderedConsoles, deferredQuery],
+  );
+  const matchedGames = useMemo(
+    () => (allGames && searchingGames ? filterSearchGames(allGames, deferredQuery, 24) : []),
+    [allGames, deferredQuery, searchingGames],
+  );
+
   const openConsole = useCallback((name: string) => {
     if (!consoleLibraries[name]) {
       toast(name, { description: "Biblioteca desse console ainda em montagem.", id: name });
       return;
     }
-    setLibraryName(name);
+    setLibrary({ name });
   }, []);
-  const deferredQuery = useDeferredValue(query);
-  const filtered = useMemo(
-    () => consoles.filter((c) => c.name.toLowerCase().includes(deferredQuery.trim().toLowerCase())),
-    [deferredQuery],
-  );
-  const identity = useProfileIdentity();
-  const decades = useMemo(
-    () => groupConsolesByDecade(filtered, identity.console),
-    [filtered, identity.console],
-  );
-  const jumpToDecade = useCallback((id: ConsoleDecadeId) => {
-    const heading = document.getElementById(`console-decade-${id}`);
+  const openGame = useCallback((game: SearchGame) => {
+    setLibrary({ name: game.consoleName, gameId: game.id });
+  }, []);
+
+  // Primeira busca com 2+ letras carrega os catálogos (sem travar a digitação).
+  useEffect(() => {
+    if (!searchingGames || allGames) return;
+    let alive = true;
+    setGamesLoading(true);
+    loadAllGames()
+      .then((games) => {
+        if (alive) setAllGames(games);
+      })
+      .catch(() => {
+        if (alive) setAllGames([]);
+      })
+      .finally(() => {
+        if (alive) setGamesLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [searchingGames, allGames]);
+
+  // Limpar a busca volta pra onde a tela estava.
+  const wasSearchingRef = useRef(false);
+  useEffect(() => {
+    if (!searching && wasSearchingRef.current && savedScrollRef.current !== null) {
+      const main = rootRef.current?.closest<HTMLElement>("main");
+      const target = savedScrollRef.current;
+      savedScrollRef.current = null;
+      requestAnimationFrame(() => {
+        if (main) main.scrollTop = target;
+      });
+    }
+    wasSearchingRef.current = searching;
+  }, [searching]);
+
+  // Botão da época visível fica marcado.
+  useEffect(() => {
+    if (searching) return;
+    const headings = eras
+      .map((era) => document.getElementById(`console-era-${era.id}`))
+      .filter((el): el is HTMLElement => el !== null);
+    if (headings.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveEra(entry.target.id.replace("console-era-", "") as ConsoleEraId);
+          }
+        }
+      },
+      { rootMargin: "-25% 0px -65% 0px" },
+    );
+    headings.forEach((heading) => observer.observe(heading));
+    return () => observer.disconnect();
+  }, [eras, searching, expandedEras]);
+
+  const jumpToEra = useCallback((id: ConsoleEraId) => {
+    const heading = document.getElementById(`console-era-${id}`);
     if (!heading) return;
+    setActiveEra(id);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     heading.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     // Foco vai junto: teclado e controle continuam de onde a tela parou.
     heading.focus({ preventScroll: true });
   }, []);
 
+  const toggleEra = useCallback((id: ConsoleEraId) => {
+    setExpandedEras((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
   return (
-    <>
+    <div ref={rootRef}>
       <div className="sticky top-6 z-20 mb-8 flex flex-wrap items-center gap-3">
         <div className="relative w-full max-w-sm">
           <label htmlFor="console-search" className="sr-only">
@@ -206,60 +309,205 @@ export function ConsoleGrid() {
           <input
             id="console-search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              // Guarda onde a tela estava antes de a busca encolher a página.
+              if (!searching && e.target.value.trim().length > 0) {
+                const main = rootRef.current?.closest<HTMLElement>("main");
+                savedScrollRef.current = main?.scrollTop ?? null;
+              }
+              setQuery(e.target.value);
+            }}
             placeholder="Buscar console ou jogo"
-            className="h-10 w-full rounded-xl border border-border bg-card/95 pl-10 pr-3 text-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring motion-reduce:transition-none"
+            className="h-10 w-full rounded-xl border border-border bg-card/95 pr-10 pl-10 text-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring motion-reduce:transition-none"
           />
+          {query && (
+            <button
+              type="button"
+              aria-label="Limpar busca"
+              onClick={() => setQuery("")}
+              className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
-        {decades.length > 1 && (
-          <nav aria-label="Ir para a década" className="flex flex-wrap items-center gap-1.5">
-            {decades.map((decade, decadeIndex) => (
+        {!searching && (
+          <nav aria-label="Ir para a época" className="flex flex-wrap items-center gap-1.5">
+            {eras.map((era) => (
               <button
-                key={decade.id}
+                key={era.id}
                 type="button"
-                onClick={() => jumpToDecade(decade.id)}
-                aria-label={`Ir para ${decade.label}`}
-                className="h-10 rounded-xl border border-border bg-card/95 px-3.5 text-sm font-semibold text-muted-foreground transition-[color,border-color] duration-150 hover:border-primary/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+                onClick={() => jumpToEra(era.id)}
+                aria-label={`Ir para ${era.label}`}
+                aria-current={activeEra === era.id ? "true" : undefined}
+                className={cn(
+                  "h-9 rounded-xl border px-3 text-[13px] font-semibold transition-[color,border-color,background-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none",
+                  activeEra === era.id
+                    ? "border-primary/60 bg-primary/15 text-foreground"
+                    : "border-border bg-card/95 text-muted-foreground hover:border-primary/60 hover:text-foreground",
+                )}
               >
-                {decade.shortcut}
+                {era.shortcut}
               </button>
             ))}
           </nav>
         )}
       </div>
 
-      <div aria-busy={query !== deferredQuery}>
-        {decades.map((decade, decadeIndex) => (
-          <section key={decade.id} aria-labelledby={`console-decade-${decade.id}`} className="mb-10">
+      {searching ? (
+        <div aria-busy={query !== deferredQuery || gamesLoading}>
+          <section aria-labelledby="console-search-consoles" className="mb-10">
             <div className="mb-2 flex items-baseline gap-3">
-              <h2
-                id={`console-decade-${decade.id}`}
-                tabIndex={-1}
-                className="scroll-mt-32 text-xl font-black tracking-tight outline-none focus-visible:text-primary"
-              >
-                {decade.label}
+              <h2 id="console-search-consoles" className="text-xl font-black tracking-tight">
+                Consoles
               </h2>
               <span className="text-sm text-muted-foreground">
-                {decade.items.length} {decade.items.length === 1 ? "console" : "consoles"}
+                {matchedConsoles.length}{" "}
+                {matchedConsoles.length === 1 ? "console" : "consoles"}
               </span>
               <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
             </div>
-            <ConsoleTiles items={decade.items} heartConsole={identity.console} eagerFirst={decadeIndex === 0} onOpen={openConsole} />
+            {matchedConsoles.length > 0 ? (
+              <ConsoleTiles
+                items={matchedConsoles}
+                heartConsole={identity.console}
+                eagerFirst
+                onOpen={openConsole}
+              />
+            ) : (
+              <p className="py-8 text-muted-foreground">Nenhum console encontrado.</p>
+            )}
           </section>
-        ))}
-        {filtered.length === 0 && (
-          <p className="pt-16 text-center text-muted-foreground">Nenhum console encontrado.</p>
-        )}
-      </div>
-      {libraryName && consoleLibraries[libraryName] && (
-        <ConsoleLibrary key={libraryName} def={consoleLibraries[libraryName]} onClose={() => setLibraryName(null)} />
+
+          {searchingGames && (
+            <section aria-labelledby="console-search-games" className="mb-10">
+              <div className="mb-4 flex items-baseline gap-3">
+                <h2 id="console-search-games" className="text-xl font-black tracking-tight">
+                  Jogos
+                </h2>
+                {!gamesLoading && (
+                  <span className="text-sm text-muted-foreground">
+                    {matchedGames.length} {matchedGames.length === 1 ? "jogo" : "jogos"}
+                  </span>
+                )}
+                <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
+              </div>
+              {gamesLoading && !allGames ? (
+                <p className="py-8 text-muted-foreground">Procurando nos catálogos…</p>
+              ) : matchedGames.length > 0 ? (
+                <ul className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8">
+                  {matchedGames.map((game) => (
+                    <li key={`${game.consoleName}-${game.id}`} className="min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => openGame(game)}
+                        aria-label={`${game.title}, ${game.console}`}
+                        className="group block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                      >
+                        <span className="relative block aspect-[2/3] overflow-hidden rounded-[10px] bg-card ring-1 ring-transparent transition-[box-shadow,transform] duration-200 group-hover:-translate-y-0.5 group-hover:ring-primary group-focus-visible:ring-primary motion-reduce:transform-none motion-reduce:transition-none">
+                          <Image
+                            src={game.cover}
+                            alt=""
+                            fill
+                            loading="lazy"
+                            onError={(event) => {
+                              event.currentTarget.style.display = "none";
+                            }}
+                            style={
+                              game.cropTop
+                                ? {
+                                    transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)`,
+                                  }
+                                : undefined
+                            }
+                            className="object-cover"
+                          />
+                        </span>
+                        <span className="mt-2 block truncate text-sm font-semibold">
+                          {game.title}
+                        </span>
+                        <span className="block truncate text-[13px] text-muted-foreground">
+                          {game.console}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="py-8 text-muted-foreground">Nenhum jogo encontrado.</p>
+              )}
+            </section>
+          )}
+        </div>
+      ) : (
+        <div>
+          {eras.map((era, eraIndex) => {
+            const expanded = expandedEras.has(era.id);
+            const visible = eraVisibleItems(era.items, expanded);
+            const hiddenCount = era.items.length - visible.length;
+            return (
+              <section
+                key={era.id}
+                aria-labelledby={`console-era-${era.id}`}
+                className="mb-10"
+              >
+                <div className="relative z-10 mb-2 flex items-baseline gap-3">
+                  <h2
+                    id={`console-era-${era.id}`}
+                    tabIndex={-1}
+                    className="scroll-mt-32 text-xl font-black tracking-tight outline-none focus-visible:text-primary"
+                  >
+                    {era.label}
+                  </h2>
+                  <span className="text-sm text-muted-foreground">
+                    {era.items.length} {era.items.length === 1 ? "console" : "consoles"}
+                  </span>
+                  <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
+                </div>
+                <ConsoleTiles
+                  items={visible}
+                  heartConsole={identity.console}
+                  eagerFirst={eraIndex === 0}
+                  onOpen={openConsole}
+                />
+                {hiddenCount > 0 || expanded ? (
+                  <div className="mt-2 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => toggleEra(era.id)}
+                      aria-expanded={expanded}
+                      className="flex h-9 items-center gap-1.5 rounded-xl border border-border bg-card/95 px-3.5 text-[13px] font-semibold text-muted-foreground transition-[color,border-color] duration-150 hover:border-primary/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+                    >
+                      {expanded ? "Ver menos" : `Ver os outros ${hiddenCount}`}
+                      <ChevronDown
+                        className={cn(
+                          "size-4 transition-transform duration-200 motion-reduce:transition-none",
+                          expanded && "rotate-180",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                ) : null}
+              </section>
+            );
+          })}
+        </div>
       )}
-    </>
+      {library && consoleLibraries[library.name] && (
+        <ConsoleLibrary
+          key={`${library.name}-${library.gameId ?? ""}`}
+          def={consoleLibraries[library.name]}
+          initialGameId={library.gameId}
+          onClose={() => setLibrary(null)}
+        />
+      )}
+    </div>
   );
 }
 
 const SWITCH_NOTICE_KEY = "vyron.switch2.compatibility.dismissed.v2";
-function ConsoleLibrary({ def, onClose }: { def: { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> }; onClose: () => void }) {
+function ConsoleLibrary({ def, initialGameId, onClose }: { def: { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> }; initialGameId?: string; onClose: () => void }) {
   const { title, notice } = def;
   const [libraryGames, setLibraryGames] = useState<Game[]>([]);
   useEffect(() => { let alive = true; def.load().then((g) => { if (alive) setLibraryGames(g); }).catch(() => {}); return () => { alive = false; }; }, [def]);
@@ -267,8 +515,8 @@ function ConsoleLibrary({ def, onClose }: { def: { title: string; notice?: boole
   useEffect(() => {
     let skipNotice = false;
     try { skipNotice = localStorage.getItem(SWITCH_NOTICE_KEY) === "1"; } catch { /* storage unavailable */ }
-    if (notice) setNoticeOpen(!skipNotice);
-  }, [notice]);
+    if (notice && !initialGameId) setNoticeOpen(!skipNotice);
+  }, [notice, initialGameId]);
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(384);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -281,7 +529,7 @@ function ConsoleLibrary({ def, onClose }: { def: { title: string; notice?: boole
   }
   const [columns, setColumns] = useState(8);
   const [hideNotice, setHideNotice] = useState(false);
-  const [selectedGame, setSelectedGame] = useState<string | null>(null);
+  const [selectedGame, setSelectedGame] = useState<string | null>(initialGameId ?? null);
   const games = libraryGames.filter((game) => game.title.toLowerCase().includes(search.trim().toLowerCase()));
   const currentGame = libraryGames.find((game) => game.id === selectedGame);
   const threads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency : undefined;
