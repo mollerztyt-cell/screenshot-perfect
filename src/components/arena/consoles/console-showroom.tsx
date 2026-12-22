@@ -593,7 +593,6 @@ export function ConsoleShowroom({
         </button>
       </div>
 
-      {photo?.credit && <p className="cs-credit">Foto: {photo.credit}</p>}
     </section>
   );
 }
