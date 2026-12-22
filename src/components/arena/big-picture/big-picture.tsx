@@ -85,6 +85,7 @@ function CoverCard({
   favorite,
   favId,
   favKey,
+  focused = false,
   onSelect,
   onHover,
   large = false,
@@ -95,6 +96,9 @@ function CoverCard({
   favorite?: boolean | undefined;
   favId?: string | undefined;
   favKey?: string | undefined;
+  // Seleção visual pelo estado (não só :focus do DOM): ao entrar no
+  // Big Picture o primeiro jogo já aparece com o anel branco.
+  focused?: boolean;
   onSelect: () => void;
   // Sem onHover, passar o mouse não muda o foco (fileira do Início:
   // só controle/teclado move, igual ao modelo de console).
@@ -115,6 +119,7 @@ function CoverCard({
       <span
         className={cn(
           "relative block overflow-hidden rounded-xl bg-white/5 ring-white transition duration-150 group-focus:ring-2",
+          focused && "ring-2",
           large ? "aspect-[3/4]" : "aspect-[3/4]",
         )}
       >
@@ -224,7 +229,9 @@ export function BigPicture() {
     if (viewKey !== "inicio") {
       el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     }
-  }, [focusIndex, viewKey, focusables, catalog, results, visibleCount]);
+    // installed entra nas deps: os jogos carregam depois da montagem e
+    // o foco precisa cair no primeiro assim que eles aparecem.
+  }, [focusIndex, viewKey, focusables, catalog, results, visibleCount, installed]);
 
   const move = useCallback(
     (direction: BpDirection) => {
@@ -514,6 +521,7 @@ export function BigPicture() {
               favorite={isFavorite}
               favId={game.installedId}
               favKey={game.installedId ? undefined : favKey}
+              focused={!overlayOpen && index === focusIndex}
               onHover={hoverTo(index)}
               onSelect={() => setDetail(game)}
             />
@@ -684,7 +692,7 @@ export function BigPicture() {
                         transform: `translateX(${homeRowOffset(Math.min(focusIndex, installed.length - 1), 176, 12)}px)`,
                       }}
                     >
-                      {installed.map((game) => (
+                      {installed.map((game, index) => (
                         <div key={game.id} className="w-44 shrink-0">
                           {/* Sem onHover: mouse por cima não desliza a
                               fileira nem troca o fundo; só setas/controle. */}
@@ -692,6 +700,7 @@ export function BigPicture() {
                             game={installedAsBp(game)}
                             favorite={game.favorite}
                             favId={game.id}
+                            focused={!overlayOpen && index === focusIndex}
                             onSelect={() => setDetail(installedAsBp(game))}
                             large
                             hideTitle
@@ -745,6 +754,7 @@ export function BigPicture() {
                     subtitle={game.console}
                     favorite={game.favorite}
                     favId={game.id}
+                    focused={!overlayOpen && index === focusIndex}
                     onHover={hoverTo(index)}
                     onSelect={() => setDetail(installedAsBp(game))}
                   />
