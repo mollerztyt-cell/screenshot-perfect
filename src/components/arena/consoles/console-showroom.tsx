@@ -396,6 +396,8 @@ export function ConsoleShowroom({
       const root = rootRef.current;
       if (!root || !(free || root.contains(active))) return;
       const step = { ArrowRight: 1, ArrowLeft: -1, PageDown: 6, PageUp: -6 }[event.key];
+      // Nas capas, as setas andam entre elas (controle), não na prateleira.
+      if (step && active?.closest(".cs-classics")) return;
       const target =
         step !== undefined
           ? indexRef.current + step
@@ -405,8 +407,10 @@ export function ConsoleShowroom({
               ? last
               : null;
       if (target !== null) {
-        event.preventDefault();
         const next = Math.max(0, Math.min(last, target));
+        // Na ponta da prateleira a seta sobra: o controle vai pro menu.
+        if (next === indexRef.current) return;
+        event.preventDefault();
         go(next, true);
         if (active instanceof HTMLElement && active.dataset["shelfIndex"]) {
           root
@@ -530,7 +534,7 @@ export function ConsoleShowroom({
               </li>
             ))}
           </ul>
-          <button type="button" className="cs-enter" onClick={() => enter(index)}>
+          <button type="button" data-pad-first className="cs-enter" onClick={() => enter(index)}>
             Entrar
           </button>
         </div>

@@ -17,6 +17,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { Gamepad2, Check } from "lucide-react";
 import { padKindLabel, useGamepads, rumble } from "@/components/arena/controller/use-gamepads";
+import { PadNavigation } from "@/components/arena/controller/pad-navigation";
 import { playConnectSound } from "@/components/arena/controller/connect-sound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { getLastTab, getSettings, recordLastTab } from "@/lib/settings";
@@ -203,6 +204,8 @@ function RootComponent() {
         </main>
       </div>
       <GameLaunchHost />
+      {/* O Big Picture tem a navegação dele: as duas juntas andariam em dobro. */}
+      {!bigPicture && <PadNavigation />}
       <Toaster
         theme="dark"
         position="bottom-center"
