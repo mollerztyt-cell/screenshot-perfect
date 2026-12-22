@@ -20,7 +20,7 @@ function HomePage() {
       <div className="relative z-10 -mt-16 px-6 lg:px-8">
         <ProfileStrip />
       </div>
-      <div className="mt-6 px-6 lg:px-8">
+      <div className="relative z-10 mt-6 px-6 lg:px-8">
         <HomeRailBlock />
       </div>
     </div>

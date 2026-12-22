@@ -276,7 +276,7 @@ export function HomeRailBlock() {
             {Array.from({ length: 7 }, (_, i) => (
               <div key={i} className="w-[194px] shrink-0">
                 <div className="aspect-[183/277] animate-pulse rounded-xl bg-white/5 motion-reduce:animate-none" />
-                <div className="mt-2 h-10 w-3/4 animate-pulse rounded bg-white/5 motion-reduce:animate-none" />
+                <div className="mt-2 h-5 w-3/4 animate-pulse rounded bg-white/5 motion-reduce:animate-none" />
                 <div className="mt-1.5 h-3 w-1/2 animate-pulse rounded bg-white/5 motion-reduce:animate-none" />
               </div>
             ))}
@@ -284,7 +284,7 @@ export function HomeRailBlock() {
         ) : (
           <div
             ref={scroller}
-            className="no-scrollbar -mx-2 mt-1 flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain px-2 pb-2 pt-3 [scrollbar-width:none]"
+            className="no-scrollbar -mx-2 mt-1 flex snap-x snap-proximity scroll-pl-2 gap-4 overflow-x-auto overscroll-x-contain px-2 pb-2 pt-3 [scrollbar-width:none]"
           >
             {games.map((game, i) => (
               <RailCard key={`${tab}-${game.id}`} game={game} priority={i < 6} />
@@ -321,8 +321,14 @@ function RailCard({ game, priority }: { game: Game; priority: boolean }) {
           priority={priority}
         />
       </span>
-      <span className="block px-0.5 pt-2">
-        <span className="line-clamp-1 min-h-10 text-sm font-bold leading-5 text-white group-focus-visible:line-clamp-2">
+      <span className="relative block pt-2">
+        <span className="block truncate text-sm font-bold leading-5 text-white">
+          {game.title}
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-full left-0 z-20 mb-1 w-max max-w-[220px] rounded-lg bg-black/90 px-2 py-1 text-xs font-bold leading-snug text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+        >
           {game.title}
         </span>
         <span className="block truncate text-xs">

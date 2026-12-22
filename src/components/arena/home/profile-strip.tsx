@@ -212,15 +212,15 @@ export function ProfileStrip() {
       </div>
 
       {current ? (
-        <div className="group relative flex w-full min-w-0 flex-1 items-center gap-3 overflow-hidden rounded-[22px] border border-white/10 p-3.5 shadow-2xl min-[1500px]:gap-4 xl:min-w-[35rem]">
+        <div className="group relative flex w-full min-w-0 flex-1 items-center gap-3 overflow-hidden rounded-[22px] border border-white/10 bg-[#0b0912]/55 p-3.5 shadow-2xl backdrop-blur-xl backdrop-saturate-150 min-[1500px]:gap-4 xl:min-w-[35rem]">
           <Image
             src={current.cover}
             alt=""
             aria-hidden="true"
             fill
-            className="scale-125 object-cover opacity-40 blur-[34px] saturate-150"
+            className="scale-125 object-cover opacity-30 blur-[34px] saturate-150"
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-background/45" />
+          <div aria-hidden="true" className="absolute inset-0 bg-black/25" />
           {/* Capa com a mídia guardada atrás: no hover/foco ela desliza pra fora. */}
           <div className="relative h-[102px] w-[112px] shrink-0" aria-hidden="true">
             <SaveMedia kind={saveMediaKind(current.console)} phase={mediaPhase} />

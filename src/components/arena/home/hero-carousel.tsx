@@ -64,44 +64,55 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carrossel"
       aria-label="Destaques"
-      className="relative h-[45vh] min-h-[300px] w-full overflow-hidden"
+      className="relative h-[45vh] min-h-[300px] w-full"
     >
-      {heroSlides.map((s, i) => {
-        const total = heroSlides.length;
-        const mounted = i === index || i === (index + 1) % total || i === (index + total - 1) % total;
-        if (!mounted || !arts[i]) return null;
-        return (
-          <Image
-            key={s.title}
-            src={arts[i]!}
-            alt=""
-            fill
-            priority={i === index}
-            loading="eager"
-            sizes="100vw"
-            style={{
-              objectPosition: s.position,
-              // Fade inferior por máscara, como no modelo: a arte
-              // dissolve e o campo de estrelas aparece por baixo,
-              // sem a faixa preta sólida que tampava o fundo.
-              maskImage: "linear-gradient(180deg, #000 72%, transparent 100%)",
-              WebkitMaskImage: "linear-gradient(180deg, #000 72%, transparent 100%)",
-            }}
-            className={cn(
-              "hero-art object-cover",
-              i === index ? "opacity-100" : "opacity-0",
-            )}
-          />
-        );
-      })}
+      {/* Arte separada do conteúdo: camada de fundo de 78vh atrás do
+          perfil, do cartão do save e do começo da fileira, enquanto o
+          espaço do banner na página continua 45vh — nada é empurrado.
+          Inteira até ~55% da altura, dissolve até o fim e o campo de
+          estrelas aparece por baixo, sem borda visível. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[78vh] min-h-[520px]"
         style={{
-          background:
-            "linear-gradient(90deg, rgba(1,1,2,0.82) 0%, rgba(1,1,2,0.38) 34%, transparent 58%), linear-gradient(180deg, rgba(1,1,2,0.55) 0%, transparent 22%)",
+          maskImage:
+            "linear-gradient(180deg, #000 55%, rgba(0,0,0,0.55) 78%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(180deg, #000 55%, rgba(0,0,0,0.55) 78%, transparent 100%)",
         }}
-      />
+      >
+        {heroSlides.map((s, i) => {
+          const total = heroSlides.length;
+          const mounted = i === index || i === (index + 1) % total || i === (index + total - 1) % total;
+          if (!mounted || !arts[i]) return null;
+          return (
+            <Image
+              key={s.title}
+              src={arts[i]!}
+              alt=""
+              fill
+              priority={i === index}
+              loading="eager"
+              sizes="100vw"
+              style={{ objectPosition: s.position }}
+              className={cn(
+                "hero-art object-cover",
+                i === index ? "opacity-100" : "opacity-0",
+              )}
+            />
+          );
+        })}
+        <div
+          className="absolute inset-0"
+          style={{
+            // Escurecimento da esquerda (título), topo sutil e um leve
+            // atrás do perfil (canto inferior esquerdo da camada, onde
+            // avatar e nome ficam) pra leitura nunca depender da arte.
+            background:
+              "radial-gradient(ellipse 52% 34% at 16% 60%, rgba(1,1,2,0.55) 0%, transparent 72%), linear-gradient(90deg, rgba(1,1,2,0.82) 0%, rgba(1,1,2,0.38) 34%, transparent 58%), linear-gradient(180deg, rgba(1,1,2,0.55) 0%, transparent 18%)",
+          }}
+        />
+      </div>
 
       <div className="absolute top-5 right-6 z-10 w-[216px] rounded-2xl border border-white/10 bg-[#17141e]/90 p-4 text-white shadow-2xl">
         <button
