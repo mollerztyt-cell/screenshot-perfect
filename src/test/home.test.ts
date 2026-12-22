@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { continueGame, onlineExampleAt, recentlyPlayedGames, relativePlayedLabel } from "@/lib/home";
+import { heroSlides } from "@/lib/data";
 import type { InstalledGame } from "@/lib/installed-games";
 
 const game = (id: string, lastPlayedAt?: string): InstalledGame => ({
@@ -8,6 +9,19 @@ const game = (id: string, lastPlayedAt?: string): InstalledGame => ({
   console: "PlayStation 2",
   cover: "capa.jpg",
   lastPlayedAt,
+});
+
+describe("banners do Início", () => {
+  test("9 banners únicos, cada um com destino", () => {
+    expect(heroSlides).toHaveLength(9);
+    expect(new Set(heroSlides.map((s) => s.title)).size).toBe(9);
+    expect(new Set(heroSlides.map((s) => s.image)).size).toBe(9);
+    for (const slide of heroSlides) {
+      expect(slide.subtitle.length).toBeGreaterThan(0);
+      expect(slide.cta.length).toBeGreaterThan(0);
+      expect(slide.href.startsWith("/")).toBe(true);
+    }
+  });
 });
 
 describe("online de exemplo do Início", () => {

@@ -19,26 +19,24 @@ export function HeroCarousel() {
     }
   };
 
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPaused(motion.matches);
-    updatePreference();
-    motion.addEventListener("change", updatePreference);
-    return () => motion.removeEventListener("change", updatePreference);
-  }, []);
-
-  const [hovering, setHovering] = useState(false);
   const [cycle, setCycle] = useState(0);
   const SLIDE_MS = 6000;
-  const running = !paused && !hovering;
+  // Como no modelo: o banner gira sozinho e passar o mouse por cima não
+  // pausa (o hero ocupa a tela toda, então pausar no hover = nunca trocar).
+  // Só o botão de pausa para a rotação.
+  const running = !paused;
 
   useEffect(() => {
     if (!running) return;
-    const id = setTimeout(() => {
-      setIndex((i) => (i + 1) % heroSlides.length);
+    const deadline = Date.now() + SLIDE_MS;
+    const id = setInterval(() => {
+      const overdue = Date.now() - deadline;
+      if (overdue < 0) return;
+      const steps = 1 + Math.floor(overdue / SLIDE_MS);
+      setIndex((i) => (i + steps) % heroSlides.length);
       setCycle((c) => c + 1);
-    }, SLIDE_MS);
-    return () => clearTimeout(id);
+    }, 250);
+    return () => clearInterval(id);
   }, [running, index, cycle]);
 
   const goTo = (i: number) => {
@@ -53,10 +51,6 @@ export function HeroCarousel() {
       aria-roledescription="carrossel"
       aria-label="Destaques"
       className="relative h-[max(620px,72.5dvh)] w-full overflow-hidden"
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      onFocus={() => setHovering(true)}
-      onBlur={() => setHovering(false)}
     >
       {heroSlides.map((s, i) => (
         <Image
@@ -103,7 +97,8 @@ export function HeroCarousel() {
         </h1>
         <p className="text-lg font-semibold">{slide.subtitle}</p>
         <Link
-          to="/consoles"
+          to={slide.href}
+          search={slide.search ?? {}}
           className="mt-2 flex w-fit items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110"
         >
           {slide.cta}

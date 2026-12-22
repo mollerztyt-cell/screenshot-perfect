@@ -230,24 +230,81 @@ export const newArrivals: Game[] = [
   },
 ];
 
-export const heroSlides = [
+export type HeroSlide = {
+  title: string;
+  subtitle: string;
+  cta: string;
+  image: string;
+  href: "/consoles" | "/celular" | "/big-picture" | "/loja" | "/multiplayer";
+  search?: { produto: "comfort" };
+};
+
+/** Banners do Início: 9, como no modelo, girando sozinhos. */
+export const heroSlides: HeroSlide[] = [
   {
     title: "EA SPORTS FC 27",
     subtitle: "Já disponível no Stars Pack",
-    cta: "Conferir",
-    image: "/images/hero-football.png",
-  },
-  {
-    title: "Crimson Resonance",
-    subtitle: "Nova aventura no Switch 2",
-    cta: "Conferir",
-    image: "/images/covers/crimson-resonance.png",
-  },
-  {
-    title: "The Journey Home",
-    subtitle: "Grátis pra todos os jogadores",
     cta: "Jogar agora",
-    image: "/images/covers/journey-home.png",
+    image: "/images/hero-football.png",
+    href: "/consoles",
+  },
+  {
+    title: "Mario Kart World",
+    subtitle: "Disponível no catálogo do Nintendo Switch 2",
+    cta: "Conferir",
+    image: "/images/mario-kart-world.webp",
+    href: "/consoles",
+  },
+  {
+    title: "Resident Evil 4",
+    subtitle: "Continue de onde parou no PlayStation 2",
+    cta: "Jogar agora",
+    image:
+      "https://the-last-escape.biohazardfrance.net/soluces/img_bio4/og_image/image_bio4.jpg",
+    href: "/consoles",
+  },
+  {
+    title: "The Warriors",
+    subtitle: "A gangue te espera no PlayStation 2",
+    cta: "Jogar agora",
+    image: "https://assets.fanart.tv/fanart/the-warriors-5e6a4c984eaea.jpg",
+    href: "/consoles",
+  },
+  {
+    title: "Big Picture",
+    subtitle: "O Vyron na TV, só com o controle na mão",
+    cta: "Entrar",
+    image: "/images/gta-aprimorado.webp",
+    href: "/big-picture",
+  },
+  {
+    title: "Jogar no celular",
+    subtitle: "Seus jogos do PC no Android, com os mesmos saves",
+    cta: "Conferir",
+    image: "/images/mobile-hands-cinematic.webp",
+    href: "/celular",
+  },
+  {
+    title: "Vyron Comfort",
+    subtitle: "Gráficos de verdade em cada emulador",
+    cta: "Conferir",
+    image: "/images/comfort-clarity.webp",
+    href: "/loja",
+    search: { produto: "comfort" },
+  },
+  {
+    title: "Multiplayer",
+    subtitle: "Até 3 amigos jogam no seu PC, cada um com o controle dele",
+    cta: "Abrir sala",
+    image: "/images/gta-original.webp",
+    href: "/multiplayer",
+  },
+  {
+    title: "Todos os consoles",
+    subtitle: "Do Atari ao Switch 2, num launcher só",
+    cta: "Explorar",
+    image: "/images/covers/crimson-resonance.png",
+    href: "/consoles",
   },
 ];
 
