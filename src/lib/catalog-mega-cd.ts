@@ -254,7 +254,7 @@ const rows: [string, string][] = [
 ["Star Wars Chess", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega-CD_-_Sega_CD/master/Named_Boxarts/Star%20Wars%20Chess%20%28USA%29.png"],
 ["Starblade", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega-CD_-_Sega_CD/master/Named_Boxarts/Starblade%20%28USA%29.png"],
 ["Stellar-Fire", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega-CD_-_Sega_CD/master/Named_Boxarts/Stellar-Fire%20%28USA%29.png"],
-["Supreme Warrior", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega-CD_-_Sega_CD/master/Named_Boxarts/Supreme%20Warrior%20%28USA%29%20%28Disc%201%29%20%28Fire%20_%20Earth%29%20%28Sega%20CD%2032X%29.png"],
+["Supreme Warrior", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega-CD_-_Sega_CD/master/Named_Boxarts/Supreme%20Warrior%20-%20Ying%20Heung%20%28USA%29%20%2832X%29%20%28Disc%201%29.png"],
 ["Supreme Warrior - Ying Heung", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega-CD_-_Sega_CD/master/Named_Boxarts/Supreme%20Warrior%20-%20Ying%20Heung%20%28USA%29%20%2832X%29%20%28Disc%201%29.png"],
 ["Supreme Warrior 32X", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega-CD_-_Sega_CD/master/Named_Boxarts/Supreme%20Warrior%2032X%20%28Europe%29.png"],
 ["Surgical Strike", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega-CD_-_Sega_CD/master/Named_Boxarts/Surgical%20Strike%20%28USA%29%20%28Alt%29.png"],
