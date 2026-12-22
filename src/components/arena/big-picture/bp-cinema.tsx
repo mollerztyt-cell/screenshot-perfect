@@ -185,6 +185,9 @@ function SceneLayer({
           className={layer.wide ? "bpc-layer-wide" : "bpc-layer-blur"}
         />
       )}
+      {image && !layer.wide && !broken && (
+        <Image src={image} alt="" priority className="bpc-layer-cover-art" />
+      )}
       {layer.logo && <Image src={layer.logo} alt="" priority className="bpc-layer-logo" />}
     </div>
   );
