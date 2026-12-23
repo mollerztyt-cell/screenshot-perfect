@@ -130,7 +130,7 @@ export function PadNavigation() {
       {active && !field && !list && (testing || hint) && (
         <div role="status" className="pad-hint">
           {testing ? (
-            <Prompt kind={kind} glyphs={["back"]} label="Segure pra voltar ao menu" />
+            <Prompt kind={kind} glyphs={["back"]} label="Segure pra sair" />
           ) : (
             <>
               <Prompt kind={kind} glyphs={["select"]} label="Escolher" />
