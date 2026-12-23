@@ -1,9 +1,12 @@
-import { useState } from "react";
-import Image from "@/components/arena/image";
-import { Gamepad2 } from "lucide-react";
-import { hasAsset } from "@/lib/assets";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { Check } from "lucide-react";
+import { EMULATOR_ICONS } from "@/components/arena/emulators/emulator-icons";
+import {
+  ConsoleFigures,
+  consolesLabel,
+  stageConsole,
+} from "@/components/arena/emulators/emulator-stage";
 import type { Emulator } from "@/lib/emulators";
-import { cn } from "@/lib/utils";
 
 type Props = {
   items: Emulator[];
@@ -12,151 +15,131 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
+/** A lista segue a marca do console, que é o que a pessoa reconhece. */
+const SHELVES: Array<{ title: string; ids: string[] }> = [
+  { title: "PlayStation", ids: ["pcsx2", "duckstation", "rpcs3", "ppsspp"] },
+  {
+    title: "Nintendo",
+    ids: [
+      "dolphin",
+      "cemu",
+      "rmg",
+      "snes9x",
+      "mesen",
+      "mgba",
+      "sameboy",
+      "melonds",
+      "azahar",
+      "eden",
+      "ryujinx",
+      "sudachi",
+      "eglantine",
+      "pokemini",
+    ],
+  },
+  { title: "Xbox", ids: ["xenia", "xemu"] },
+  { title: "Sega", ids: ["genesis-plus-gx", "flycast", "mednafen"] },
+  {
+    title: "Clássicos e fliperama",
+    ids: ["retroarch", "mame", "finalburn-neo", "stella", "fs-uae", "opera", "beetle-neopop"],
+  },
+];
+
 function EmulatorCard({
-  emu,
+  emulator,
   installed,
   active,
   onSelect,
 }: {
-  emu: Emulator;
+  emulator: Emulator;
   installed: boolean;
   active: boolean;
   onSelect: (id: string) => void;
 }) {
-  const [artFailed, setArtFailed] = useState(false);
-  const coverPath = `/images/emulators/cover-${emu.id}.png`;
-  // Remote icon art, else the local Lovable cover when the manifest has one.
-  // No source at all (e.g. Genesis Plus GX) renders the clean fallback only,
-  // never a broken <img>.
-  const artSrc = emu.art ?? (hasAsset(coverPath) ? coverPath : null);
-  const showArt = artSrc !== null && !artFailed;
-
+  const main = emulator.consoles[0];
+  const label = consolesLabel(emulator);
   return (
     <li>
       <button
         type="button"
-        onClick={() => onSelect(emu.id)}
+        onClick={() => onSelect(emulator.id)}
         aria-pressed={active}
-        title={`${emu.name} · ${emu.consoles.map((c) => c.name).join(", ")}${installed ? " · instalado" : ` · ${emu.size}`}`}
-        className="group flex w-full flex-col gap-1.5 text-left focus-visible:outline-none"
+        data-pad-first={active ? "" : undefined}
+        aria-label={`${emulator.name}, ${label}${installed ? ", instalado" : ""}`}
+        className="em-card"
+        style={main && ({ "--em-tint": stageConsole(main).tint } as CSSProperties)}
       >
-        <span
-          className={cn(
-            "relative block aspect-[2/3] w-full overflow-hidden rounded-xl transition",
-            active
-              ? "ring-[3px] ring-white ring-offset-2 ring-offset-background"
-              : "ring-1 ring-white/10 group-hover:ring-2 group-hover:ring-white/35 group-focus-visible:ring-2 group-focus-visible:ring-ring",
-          )}
-        >
-          {showArt ? (
-            <>
-              <span
-                aria-hidden="true"
-                className="absolute inset-0"
-                style={{
-                  background: `radial-gradient(circle at 50% 32%, ${emu.heroColor} 0%, #000 135%)`,
-                }}
-              />
-              <Image
-                onError={() => setArtFailed(true)}
-                src={artSrc}
-                alt=""
-                fill
-                sizes="150px"
-                className={cn(
-                  emu.art
-                    ? "object-contain p-4 transition duration-300"
-                    : "object-cover transition duration-300",
-                  active ? "brightness-100" : "brightness-90 group-hover:brightness-105",
-                )}
-              />
-            </>
-          ) : (
-            <span
-              className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center"
-              style={{
-                background: `radial-gradient(circle at 50% 32%, ${emu.heroColor} 0%, #000 135%)`,
-              }}
-            >
-              <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
-                <Gamepad2 className="size-7 text-white/80" aria-hidden="true" />
-              </span>
-              <span className="text-sm font-extrabold tracking-tight text-balance">{emu.name}</span>
-              <span className="text-[10px] font-semibold tracking-wide text-white/60 uppercase">
-                {emu.consoles[0]?.name}
-              </span>
+        <ConsoleFigures emulator={emulator} className="em-card-figure" />
+        <span className="em-card-foot">
+          <img
+            src={EMULATOR_ICONS[emulator.id]}
+            alt=""
+            draggable={false}
+            className="em-card-icon"
+          />
+          <span className="min-w-0 flex-1">
+            <span className="em-card-name">{emulator.name}</span>
+            <span className="em-card-console">{label}</span>
+          </span>
+          {installed && (
+            <span className="em-card-check">
+              <Check aria-hidden="true" className="size-3" strokeWidth={3.5} />
             </span>
           )}
-          {!installed ? (
-            <span className="absolute top-2 left-2 z-10 rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] leading-none font-bold tabular-nums text-white shadow">
-              {emu.size}
-            </span>
-          ) : null}
         </span>
-        <span className="truncate text-[13px] font-semibold tracking-[-0.01em] text-foreground">{emu.name}</span>
       </button>
     </li>
   );
 }
 
-function Section({
-  title,
-  items,
-  installedIds,
-  selectedId,
-  onSelect,
-}: {
-  title: string;
-  items: Emulator[];
-  installedIds: ReadonlySet<string>;
-  selectedId: string;
-  onSelect: (id: string) => void;
-}) {
-  if (items.length === 0) return null;
-  return (
-    <section aria-label={`${title} ${items.length}`}>
-      <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-muted-foreground">
-        {title} <span className="ml-1 text-xs font-medium tabular-nums">{items.length}</span>
-      </h2>
-      <ul className="mt-3 grid grid-cols-3 content-start gap-x-2.5 gap-y-3 px-1 pt-1">
-        {items.map((emu) => (
-          <EmulatorCard
-            key={emu.id}
-            emu={emu}
-            installed={installedIds.has(emu.id)}
-            active={emu.id === selectedId}
-            onSelect={onSelect}
-          />
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 export function EmulatorGrid({ items, installedIds, selectedId, onSelect }: Props) {
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Instalou: o card muda pra prateleira de cima, a lista vai junto.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || installedIds.size === 0 || list.scrollHeight <= list.clientHeight) return;
+    list.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [installedIds]);
+
   if (items.length === 0) {
     return <p className="mt-6 text-sm text-muted-foreground">Nenhum emulador encontrado.</p>;
   }
 
-  const installed = items.filter((e) => installedIds.has(e.id));
-  const notInstalled = items.filter((e) => !installedIds.has(e.id));
+  const placed = new Set(SHELVES.flatMap((shelf) => shelf.ids));
+  const shelves = [
+    { title: "Instalados", emulators: items.filter((item) => installedIds.has(item.id)) },
+    ...SHELVES.map(({ title, ids }) => ({
+      title,
+      emulators: ids
+        .map((id) => items.find((item) => item.id === id && !installedIds.has(id)))
+        .filter((item) => item !== undefined),
+    })),
+    // Emulador novo que ainda não ganhou prateleira.
+    {
+      title: "Outros",
+      emulators: items.filter((item) => !placed.has(item.id) && !installedIds.has(item.id)),
+    },
+  ].filter((shelf) => shelf.emulators.length > 0);
 
   return (
-    <div className="no-scrollbar mt-5 flex flex-col gap-6 pb-6 xl:min-h-0 xl:flex-1 xl:overflow-y-auto">
-      <Section
-        title="Instalados"
-        items={installed}
-        installedIds={installedIds}
-        selectedId={selectedId}
-        onSelect={onSelect}
-      />
-      <Section
-        title="Não instalados"
-        items={notInstalled}
-        installedIds={installedIds}
-        selectedId={selectedId}
-        onSelect={onSelect}
-      />
+    <div ref={listRef} className="em-list no-scrollbar">
+      {shelves.map(({ title, emulators }) => (
+        <section key={title} aria-label={title}>
+          <h2 className="em-shelf-title">{title}</h2>
+          <ul className="em-shelf">
+            {emulators.map((emulator) => (
+              <EmulatorCard
+                key={emulator.id}
+                emulator={emulator}
+                installed={installedIds.has(emulator.id)}
+                active={emulator.id === selectedId}
+                onSelect={onSelect}
+              />
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

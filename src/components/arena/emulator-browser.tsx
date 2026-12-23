@@ -1,26 +1,39 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
+import { toast } from "sonner";
 import {
   demoInstalledEmulatorIds,
   emulators,
+  INSTALLED_EMULATORS_STORAGE_KEY,
   loadInstalledEmulatorIds,
 } from "@/lib/emulators";
 import { EmulatorGrid } from "@/components/arena/emulators/emulator-grid";
 import { EmulatorHero } from "@/components/arena/emulators/emulator-hero";
+import { isCollection, stageConsole } from "@/components/arena/emulators/emulator-stage";
 import {
   AdjustmentsPanel,
   ConsolesPanel,
+  GamesPanel,
   GraphicsPanel,
 } from "@/components/arena/emulators/emulator-panels";
+import "./emulators/emulators.css";
+
+/** Quem abre a tela sem nada instalado começa pelo PlayStation 2. */
+const FIRST = "pcsx2";
+const TICK_MS = 90;
 
 export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState(demo ? "pcsx2" : (emulators[0]?.id ?? ""));
+  const [selectedId, setSelectedId] = useState(FIRST);
+  /** Console escolhido dentro do emulador (Dolphin: GameCube ou Wii). */
+  const [pickedKey, setPickedKey] = useState<string | null>(null);
   const [installedIds, setInstalledIds] = useState<string[]>(() =>
     demo ? demoInstalledEmulatorIds() : [],
   );
+  /** Instalação simulada em andamento: id -> quanto já baixou. */
+  const [downloads, setDownloads] = useState<Record<string, number>>({});
 
   useEffect(() => {
     // Sem duplicar: id repetido no storage inflava a contagem de instalados
@@ -29,6 +42,50 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
     setInstalledIds(ids);
     if (ids.length > 0) setSelectedId(ids[0]!);
   }, [demo]);
+
+  const changeInstalled = (change: (ids: string[]) => string[]) => {
+    setInstalledIds((ids) => {
+      const next = change(ids);
+      try {
+        if (!demo) {
+          window.localStorage.setItem(INSTALLED_EMULATORS_STORAGE_KEY, JSON.stringify(next));
+        }
+      } catch {
+        /* storage indisponível: vale só até fechar a tela */
+      }
+      return next;
+    });
+  };
+
+  // Simulação: no app Windows, quem conta o andamento é o download de verdade.
+  const busy = Object.keys(downloads).length > 0;
+  useEffect(() => {
+    if (!busy) return;
+    const timer = window.setInterval(() => {
+      setDownloads((current) =>
+        Object.fromEntries(
+          Object.entries(current).map(([id, done]) => [
+            id,
+            Math.min(100, done + 1.5 + Math.random() * 4),
+          ]),
+        ),
+      );
+    }, TICK_MS);
+    return () => window.clearInterval(timer);
+  }, [busy]);
+
+  const finished = Object.keys(downloads).find((id) => downloads[id] === 100);
+  useEffect(() => {
+    if (!finished) return;
+    setDownloads((current) =>
+      Object.fromEntries(Object.entries(current).filter(([id]) => id !== finished)),
+    );
+    changeInstalled((ids) => [...new Set([...ids, finished])]);
+    toast(`${emulators.find((item) => item.id === finished)?.name} instalado`, {
+      description: "Simulação: no app Windows ele baixa de verdade.",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished]);
 
   const installed = useMemo(() => new Set(installedIds), [installedIds]);
 
@@ -51,19 +108,45 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
   }, [query]);
 
   const selected = emulators.find((e) => e.id === selectedId) ?? emulators[0]!;
-  const installedCount = installedIds.length;
+  const consoles = useMemo(() => selected.consoles.map(stageConsole), [selected]);
+  const picked = consoles.find((item) => item.key === pickedKey) ?? null;
+  const current = picked ?? consoles[0]!;
+  const isInstalled = installed.has(selected.id);
+
+  // Escolheu lá embaixo (ou com a tela estreita): o palco volta pra vista.
+  const sideRef = useRef<HTMLDivElement>(null);
+  const showStage = () =>
+    sideRef.current?.firstElementChild?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+
+  const select = (id: string) => {
+    setSelectedId(id);
+    setPickedKey(null);
+    showStage();
+  };
+
+  const pick = (key: string) => {
+    setPickedKey(key);
+    showStage();
+  };
 
   return (
-    <div className="flex flex-col gap-6 px-6 pt-10 pb-6 xl:h-dvh xl:px-8 xl:pt-12 xl:flex-row xl:overflow-hidden xl:pb-0">
-      <div className="flex w-full flex-col xl:min-h-0 xl:w-[460px] xl:shrink-0">
+    <div className="flex flex-col gap-6 px-6 pt-10 pb-6 xl:h-dvh xl:flex-row xl:overflow-hidden xl:px-8 xl:pt-12 xl:pb-0">
+      {/* Tira o fundo branco das poucas fotos que não vêm recortadas. */}
+      <svg aria-hidden="true" width="0" height="0" className="absolute">
+        <filter id="em-no-white" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 -5 -5 14.85 0" />
+        </filter>
+      </svg>
+
+      <div className="flex w-full flex-col xl:min-h-0 xl:w-[380px] xl:shrink-0 2xl:w-[440px]">
         <h1 className="text-[42px] leading-none font-extrabold tracking-[-0.03em]">Emuladores</h1>
         <p className="mt-2.5 text-[13px] font-medium tracking-[-0.01em] text-muted-foreground">
           <b className="font-bold text-foreground tabular-nums">{emulators.length}</b> emuladores
-          {installedCount > 0 ? (
+          {installedIds.length > 0 ? (
             <>
               {" · "}
-              <b className="font-bold text-emerald-400 tabular-nums">{installedCount}</b>{" "}
-              {installedCount === 1 ? "instalado" : "instalados"}
+              <b className="font-bold text-emerald-400 tabular-nums">{installedIds.length}</b>{" "}
+              {installedIds.length === 1 ? "instalado" : "instalados"}
             </>
           ) : null}
         </p>
@@ -87,39 +170,38 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
           items={filtered}
           installedIds={installed}
           selectedId={selected.id}
-          onSelect={setSelectedId}
+          onSelect={select}
         />
       </div>
 
-      <div className="no-scrollbar flex flex-1 flex-col gap-4 pb-6 xl:min-h-0 xl:overflow-y-auto">
-        <EmulatorHero emulator={selected} installed={installed.has(selected.id)} />
+      <div ref={sideRef} className="em-side no-scrollbar">
+        <EmulatorHero
+          emulator={selected}
+          current={current}
+          picked={picked}
+          onPick={pick}
+          installed={isInstalled}
+          progress={downloads[selected.id]}
+          onInstall={() =>
+            setDownloads((others) =>
+              selected.id in others ? others : { ...others, [selected.id]: 0 },
+            )
+          }
+          onUninstall={() => changeInstalled((ids) => ids.filter((id) => id !== selected.id))}
+        />
 
-        {selected.settings ? (
-          <div className="grid items-start gap-4 lg:grid-cols-2">
-            <GraphicsPanel key={selected.id} emulator={selected} />
-            <div className="flex flex-col gap-4">
-              {selected.hasAdjustments ? (
-                <AdjustmentsPanel
-                  key={`adj-${selected.id}`}
-                  emulator={selected}
-                  installed={installed.has(selected.id)}
-                />
-              ) : null}
-              <ConsolesPanel emulator={selected} />
-            </div>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-4">
-            {selected.hasAdjustments ? (
-              <AdjustmentsPanel
-                key={`adj-${selected.id}`}
-                emulator={selected}
-                installed={installed.has(selected.id)}
-              />
+        <div className={selected.settings ? "em-panels" : "flex flex-col gap-4"}>
+          {selected.settings ? <GraphicsPanel key={selected.id} emulator={selected} /> : null}
+          <div className="flex min-w-0 flex-col gap-4">
+            <GamesPanel key={current.key} item={current} />
+            {selected.hasAdjustments && isInstalled ? (
+              <AdjustmentsPanel key={`adj-${selected.id}`} emulator={selected} />
             ) : null}
-            <ConsolesPanel emulator={selected} />
           </div>
-        )}
+        </div>
+        {isCollection(selected) ? (
+          <ConsolesPanel emulator={selected} pickedKey={picked?.key ?? null} onPick={pick} />
+        ) : null}
       </div>
     </div>
   );
