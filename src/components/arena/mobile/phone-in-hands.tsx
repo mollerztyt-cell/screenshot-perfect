@@ -1,26 +1,287 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { assetUrl } from "@/lib/assets";
+import type { Gameplay, PhoneButton, Take } from "./phone-gameplay";
+import { BEHIND_LAYER, THUMBS_LAYER } from "./thumb-layers";
 import "./mobile-page.css";
 
 const HANDS_PHOTO = "/images/mobile-hands-cinematic.webp";
-/** A tela do celular na foto das mãos (1672 x 941). */
-const SCREEN = { x: 881, y: 281, width: 614, height: 297 };
-/** Contorno dos dois polegares: o jogo passa por baixo deles. */
-const THUMBS =
-  "M872 559C874.2 556.3 880.1 547.9 883.7 541.8 887.2 535.8 889.9 529 893.7 522.8 897.5 516.7 901.3 510 906.3 504.9 911.4 499.8 918.6 497 924 492 929.5 487 934.5 480.9 939 475 943.5 469.2 947.3 463 951 456.8 954.7 450.6 958.7 444.6 961.1 437.9 963.6 431.2 965.8 423.7 965.8 416.6 965.7 409.5 964.6 401.1 960.9 395.4 957.3 389.8 950.1 384.1 943.8 382.6 937.5 381 929.5 383.1 923.2 386.1 916.9 389 911.6 395.5 906 400.5 900.4 405.5 895 410.9 889.4 415.9 883.7 420.9 875.1 428.1 872.2 430.5H840V559ZM1505 418C1501.9 417.4 1493 415.2 1487.4 411.7 1481.8 408.2 1476.5 402.3 1471.1 397.6 1465.6 392.9 1460.7 386.9 1454.7 383.5 1448.8 380 1441.5 376.2 1435.4 377 1429.3 377.8 1422 383.2 1418.1 388.4 1414.2 393.6 1412.4 401.4 1412 408.1 1411.6 414.8 1413.7 422.2 1415.9 428.7 1418.2 435.2 1422.1 441 1425.5 447 1428.8 453 1432.2 459 1436.2 464.7 1440.2 470.5 1444.6 476.5 1449.6 481.4 1454.7 486.3 1461 490 1466.4 494.1 1471.8 498.2 1477.7 501 1482 505.9 1486.3 510.9 1488.6 518.2 1492.4 523.9 1496.1 529.5 1502.7 537.1 1504.8 539.8H1540V418Z";
-/** Botões em volta do polegar direito; o dedo cobre dois deles. */
-const BUTTONS = [
-  { label: "Y", x: 1421, y: 403 },
-  { label: "X", x: 1384, y: 440 },
-  { label: "B", x: 1458, y: 440 },
-  { label: "A", x: 1421, y: 477 },
-];
 
-export type PhoneGame = { id: string; image: string };
+/** Centro do analógico e dos botões, em pontos da tela (614 x 297). */
+const STICK = { x: 57, y: 123 };
+const BUTTONS: Array<{ label: PhoneButton; x: number; y: number }> = [
+  { label: "Y", x: 543, y: 80 },
+  { label: "X", x: 501, y: 122 },
+  { label: "B", x: 585, y: 122 },
+  { label: "A", x: 543, y: 164 },
+];
+/** Quanto a ponta do polegar direito anda até cada botão. */
+const REACH: Record<PhoneButton, { x: number; y: number }> = {
+  Y: { x: -5, y: -20 },
+  X: { x: -29, y: 5 },
+  B: { x: 14, y: 6 },
+  A: { x: -5, y: 25 },
+};
+const STICK_TRAVEL = 21;
+const TAP_SECONDS = 0.17;
+
+type Pose = { left: [number, number]; right: [number, number]; press: number };
+
+/* ------------------------------------------------------------------ */
+/* Polegares: a foto recortada, dobrando da junta até a ponta           */
+/* ------------------------------------------------------------------ */
+
+const VERTEX = `#version 300 es
+in vec2 corner; out vec2 at;
+void main() { at = vec2(corner.x, 1.0 - corner.y); gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0); }`;
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform sampler2D thumbs; uniform vec4 move; uniform float press;
+in vec2 at; out vec4 color;
+const vec2 size = vec2(820.0, 300.0);
+// Acha de que ponto da foto veio este pixel: a base fica, a ponta anda.
+vec2 source(vec2 p) {
+  bool left = p.x < 410.0;
+  vec2 base = left ? vec2(32.0, 235.0) : vec2(780.0, 235.0);
+  vec2 tip = left ? vec2(160.0, 55.0) : vec2(652.0, 50.0);
+  vec2 shift = left ? move.xy : move.zw;
+  vec2 axis = (tip - base) / dot(tip - base, tip - base);
+  vec2 q = p;
+  for (int i = 0; i < 4; i++) q = p - shift * pow(clamp(dot(q - base, axis), 0.0, 1.15), 2.4);
+  return q / size;
+}
+void main() {
+  vec2 p = at * size;
+  vec4 thumb = texture(thumbs, source(p));
+  float inside = step(101.0, p.x) * step(p.x, 715.0) * step(p.y, 238.0);
+  float lift = p.x < 410.0 ? 1.0 : 1.0 - press * 0.7;
+  float shade = textureLod(thumbs, source(p - vec2(2.0, 7.0) * lift), 3.2).a * 0.55 * inside;
+  color = thumb + vec4(0.0, 0.0, 0.0, shade * (1.0 - thumb.a));
+}`;
+
+/** Prepara o desenho; devolve null se a placa de vídeo não deixar. */
+function createThumbs(canvas: HTMLCanvasElement, image: HTMLImageElement) {
+  const gl = canvas.getContext("webgl2", { premultipliedAlpha: true });
+  if (!gl) return null;
+  const program = gl.createProgram();
+  for (const [kind, code] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(kind);
+    if (!shader) return null;
+    gl.shaderSource(shader, code);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+  const corner = gl.getAttribLocation(program, "corner");
+  gl.enableVertexAttribArray(corner);
+  gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const move = gl.getUniformLocation(program, "move");
+  const press = gl.getUniformLocation(program, "press");
+  return (pose: Pose) => {
+    gl.uniform4f(move, ...pose.left, ...pose.right);
+    gl.uniform1f(press, pose.press);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Vídeo: dois players se revezam, pra troca de trecho não engasgar     */
+/* ------------------------------------------------------------------ */
+
+type Reel = { read: () => { take: Take; time: number } | null; stop: () => void };
+
+function startReel(videos: HTMLVideoElement[], { src, speed, takes }: Gameplay): Reel {
+  let live = 0;
+  let index = 0;
+  let started = false;
+  const takeAt = (i: number) => takes[i % takes.length] ?? null;
+  const cue = (video: HTMLVideoElement | undefined, take: Take | null) => {
+    if (video && take) video.currentTime = take.from;
+  };
+  for (const video of videos) {
+    video.muted = true;
+    video.src = src;
+    video.dataset["live"] = "";
+  }
+  cue(videos[0], takeAt(0));
+  cue(videos[1], takeAt(1));
+  const ready = (video: HTMLVideoElement) => video.readyState >= 3 && !video.seeking;
+  // Sem permissão pra tocar, fica a arte do jogo.
+  const play = (video: HTMLVideoElement, then: () => void) => {
+    video.playbackRate = speed;
+    void video.play().then(then, () => undefined);
+  };
+  return {
+    read() {
+      const video = videos[live];
+      const take = takeAt(index);
+      if (!video || !take) return null;
+      if (!started) {
+        if (!ready(video)) return null;
+        started = true;
+        play(video, () => (video.dataset["live"] = "on"));
+      }
+      if (video.currentTime >= take.to) {
+        const other = videos[1 - live];
+        if (other && ready(other)) {
+          // O trecho velho só sai de baixo quando o novo já está pintado.
+          video.pause();
+          video.dataset["live"] = "under";
+          other.dataset["live"] = "on";
+          live = 1 - live;
+          index += 1;
+          const upcoming = takeAt(index + 1);
+          play(other, () =>
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                video.dataset["live"] = "";
+                cue(video, upcoming);
+              }),
+            ),
+          );
+          const next = takeAt(index);
+          return next && { take: next, time: other.currentTime };
+        }
+        // O próximo ainda está carregando: segura no último quadro.
+        video.pause();
+      }
+      return { take, time: video.currentTime };
+    },
+    stop() {
+      for (const video of videos) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+    },
+  };
+}
+
+/** O que os dedos fazem agora, segundo o trecho que está tocando. */
+function handsAt(take: Take, time: number) {
+  const stick = take.stick.findLast((step) => step.at <= time + 0.04) ?? take.stick[0];
+  const tap = take.taps.find(({ at }) => time >= at - 0.09 && time < at - 0.09 + TAP_SECONDS);
+  return { x: stick?.x ?? 0, y: stick?.y ?? 0, button: tap?.button ?? null };
+}
+
+function useLivePhone({
+  gameplay,
+  rig,
+  canvas,
+  videos,
+  controls,
+}: {
+  gameplay: Gameplay | undefined;
+  rig: RefObject<HTMLDivElement | null>;
+  canvas: RefObject<HTMLCanvasElement | null>;
+  videos: RefObject<HTMLDivElement | null>;
+  controls: RefObject<SVGSVGElement | null>;
+}) {
+  /** Sem WebGL, a foto dos polegares entra parada no lugar. */
+  const [still, setStill] = useState(false);
+  const gameplayRef = useRef(gameplay);
+  const reelRef = useRef<Reel | null>(null);
+
+  useEffect(() => {
+    gameplayRef.current = gameplay;
+    const players = [...(videos.current?.querySelectorAll("video") ?? [])];
+    if (!gameplay || players.length === 0) return;
+    const reel = startReel(players, gameplay);
+    reelRef.current = reel;
+    return () => {
+      reelRef.current = null;
+      reel.stop();
+    };
+  }, [gameplay, videos]);
+
+  useEffect(() => {
+    let frame = 0;
+    let alive = true;
+    let last = performance.now();
+    const pose: Pose = { left: [0, 0], right: [0, 0], press: 0 };
+    const image = new window.Image();
+    image.src = THUMBS_LAYER;
+    const begin = () => {
+      const surface = canvas.current;
+      if (!alive || !surface) return;
+      const draw = createThumbs(surface, image);
+      if (!draw) {
+        setStill(true);
+        return;
+      }
+      const tick = (now: number) => {
+        frame = requestAnimationFrame(tick);
+        const step = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const playing = reelRef.current?.read();
+        // Sem vídeo os dedos só descansam, com um balanço de quem segura.
+        const hands = playing
+          ? handsAt(playing.take, playing.time)
+          : { x: Math.sin(now / 1900) * 0.12, y: Math.sin(now / 1400) * 0.1, button: null };
+        const reach = hands.button ? REACH[hands.button] : { x: 0, y: 0 };
+        const ease = (from: number, to: number, pace: number) =>
+          from + (to - from) * (1 - Math.exp(-step * pace));
+        pose.left = [
+          ease(pose.left[0], hands.x * STICK_TRAVEL, 13),
+          ease(pose.left[1], hands.y * STICK_TRAVEL, 13),
+        ];
+        const pace = hands.button ? 42 : 15;
+        pose.right = [ease(pose.right[0], reach.x, pace), ease(pose.right[1], reach.y, pace)];
+        pose.press = ease(pose.press, hands.button ? 1 : 0, pace);
+        draw(pose);
+        const svg = controls.current;
+        svg
+          ?.querySelector("[data-knob]")
+          ?.setAttribute(
+            "transform",
+            `translate(${pose.left[0].toFixed(1)} ${pose.left[1].toFixed(1)})`,
+          );
+        for (const button of svg?.querySelectorAll("[data-button]") ?? []) {
+          button.toggleAttribute("data-on", button.getAttribute("data-button") === hands.button);
+        }
+        // O aparelho acompanha a mão, bem de leve.
+        if (rig.current) {
+          const tilt = pose.left[0] * 0.011 - pose.press * 0.12;
+          const sink = pose.left[1] * 0.05 + pose.press * 1.1;
+          rig.current.style.transform = `translate(${(pose.left[0] * 0.07).toFixed(2)}px, ${sink.toFixed(2)}px) rotate(${tilt.toFixed(3)}deg)`;
+        }
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    image.decode().then(begin, () => alive && setStill(true));
+    return () => {
+      alive = false;
+      cancelAnimationFrame(frame);
+    };
+  }, [canvas, controls, rig]);
+
+  return still;
+}
+
+/* ------------------------------------------------------------------ */
+/* A cena                                                               */
+/* ------------------------------------------------------------------ */
+
+export type PhoneGame = { id: string; image: string; gameplay?: Gameplay | undefined };
 
 /**
- * A foto das mãos com o jogo de verdade na tela. Sem jogo, o celular
- * fica na espera, com a logo. `children` entra no vão embaixo dele.
+ * A foto das mãos jogando de verdade: o vídeo do jogo na tela e os
+ * polegares acompanhando. Sem vídeo fica a arte do jogo; sem jogo, a
+ * logo na espera. `children` entra no vão embaixo do celular.
  */
 export function PhoneInHands({
   game,
@@ -34,87 +295,66 @@ export function PhoneInHands({
   chips?: ReactNode;
   children?: ReactNode;
 }) {
+  const rig = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const videos = useRef<HTMLDivElement>(null);
+  const controls = useRef<SVGSVGElement>(null);
+  const still = useLivePhone({ gameplay: game?.gameplay, rig, canvas, videos, controls });
+
   return (
     <div className="cl-photo">
-      <img
-        src={assetUrl(HANDS_PHOTO)}
-        alt=""
-        draggable={false}
-        fetchPriority="high"
-        className="cl-hands"
-      />
-      <svg viewBox="0 0 1672 941" aria-hidden="true" className="cl-phone">
-        <defs>
-          <mask id="cl-phone-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
-            <rect {...SCREEN} rx="37" fill="#fff" />
-            <path d={THUMBS} fill="#000" />
-          </mask>
-          <filter id="cl-thumb-shadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="7" />
-          </filter>
-          <linearGradient id="cl-glass" x1="0" y1="0" x2="0.4" y2="1">
-            <stop offset="0" stopColor="#fff" stopOpacity="0.1" />
-            <stop offset="0.6" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>
-          <radialGradient id="cl-wait" cx="0.5" cy="0.5" r="0.7">
-            <stop offset="0" stopColor="#2c1a55" />
-            <stop offset="1" stopColor="#0a0713" />
-          </radialGradient>
-        </defs>
-        <g mask="url(#cl-phone-mask)">
-          <rect {...SCREEN} fill="url(#cl-wait)" />
+      <div ref={rig} className="cl-rig" aria-hidden="true">
+        <img
+          src={assetUrl(HANDS_PHOTO)}
+          alt=""
+          draggable={false}
+          fetchPriority="high"
+          className="cl-hands"
+        />
+        <img src={BEHIND_LAYER} alt="" draggable={false} className="cl-layer" />
+        <div className="cl-screen">
           {game ? (
-            <g key={game.id} className="cl-game">
-              <image
-                href={game.image}
-                {...SCREEN}
-                preserveAspectRatio="xMidYMid slice"
+            <>
+              <img
+                key={game.id}
+                src={game.image}
+                alt=""
+                draggable={false}
+                className="cl-game"
                 onError={(event) => {
                   event.currentTarget.style.visibility = "hidden";
                 }}
               />
-              <g className="cl-touch">
-                <circle cx="941" cy="418" r="52" />
-                <circle cx="947" cy="410" r="25" className="cl-touch-on" />
+              {game.gameplay && (
+                <div key={`${game.id}-video`} ref={videos}>
+                  <video muted playsInline preload="auto" tabIndex={-1} className="cl-video" />
+                  <video muted playsInline preload="auto" tabIndex={-1} className="cl-video" />
+                </div>
+              )}
+              <svg ref={controls} viewBox="0 0 614 297" className="cl-touch">
+                <circle cx={STICK.x} cy={STICK.y} r="51" />
+                <circle data-knob="" cx={STICK.x} cy={STICK.y} r="26" />
                 {BUTTONS.map(({ label, x, y }) => (
-                  <g key={label}>
-                    <circle
-                      cx={x}
-                      cy={y}
-                      r="17"
-                      className={label === "Y" ? "cl-touch-on" : undefined}
-                    />
+                  <g key={label} data-button={label}>
+                    <circle cx={x} cy={y} r="17.5" />
                     <text x={x} y={y + 5.5}>
                       {label}
                     </text>
                   </g>
                 ))}
-              </g>
-            </g>
+              </svg>
+            </>
           ) : (
-            <g className="cl-game">
-              <image
-                href={assetUrl("/images/vyron-logo.svg")}
-                x="1143"
-                y="352"
-                width="90"
-                height="90"
-              />
-              <text x="1188" y="478" className="cl-wait-text">
-                {emptyText}
-              </text>
-            </g>
+            <div className="cl-wait">
+              <img src={assetUrl("/images/vyron-logo.svg")} alt="" draggable={false} />
+              <span>{emptyText}</span>
+            </div>
           )}
-          <path
-            d={THUMBS}
-            transform="translate(3 6)"
-            filter="url(#cl-thumb-shadow)"
-            fill="#000"
-            opacity="0.6"
-          />
-          <rect {...SCREEN} fill="url(#cl-glass)" />
-        </g>
-      </svg>
+          <span className="cl-glass" />
+        </div>
+        <canvas ref={canvas} width={820} height={300} className="cl-layer" />
+        {still && <img src={THUMBS_LAYER} alt="" draggable={false} className="cl-layer" />}
+      </div>
       {chips}
       {children && <div className="cl-under">{children}</div>}
     </div>

@@ -9,6 +9,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Image from "@/components/arena/image";
+import { gameplayFor, type Gameplay } from "@/components/arena/mobile/phone-gameplay";
 import { PhoneInHands } from "@/components/arena/mobile/phone-in-hands";
 import { hideBroken, roomArt } from "@/components/arena/multiplayer/living-room";
 import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
@@ -142,9 +143,11 @@ const SAMPLE_GAME = {
   image: "https://media.rawg.io/media/screenshots/fd6/fd66df70879dd582c5b4c47fa5a30a82.jpeg",
 };
 
+type RecentGame = InstalledGame & { image: string; gameplay: Gameplay | undefined };
+
 /** Os últimos jogos da pessoa que têm arte deitada pra encher a tela. */
-function useRecentGames(): Array<InstalledGame & { image: string }> {
-  const [games, setGames] = useState<Array<InstalledGame & { image: string }>>([]);
+function useRecentGames(): Array<RecentGame> {
+  const [games, setGames] = useState<Array<RecentGame>>([]);
   useEffect(() => {
     setGames(
       loadInstalledGames()
@@ -152,7 +155,7 @@ function useRecentGames(): Array<InstalledGame & { image: string }> {
         .sort((a, b) => (b.lastPlayedAt ?? "").localeCompare(a.lastPlayedAt ?? ""))
         .flatMap((game) => {
           const image = roomArt(game).wide;
-          return image ? [{ ...game, image }] : [];
+          return image ? [{ ...game, image, gameplay: gameplayFor(game.id) }] : [];
         })
         .slice(0, 3),
     );
@@ -176,7 +179,12 @@ function CelularPage() {
   const [pickedId, setPickedId] = useState<string | null>(null);
   // Simulação: a conexão de verdade entra na fase do app.
   const [connected, setConnected] = useState(false);
-  const picked = games.find((game) => game.id === pickedId) ?? games[0] ?? null;
+  const picked =
+    games.find((game) => game.id === pickedId) ??
+    // Começa pelo que tem vídeo: a mão já aparece jogando.
+    games.find((game) => game.gameplay) ??
+    games[0] ??
+    null;
   const waiting = hasBoth && !connected;
   // Conectou: teclado e controle já caem no jogo que está no celular.
   const gamesRef = useRef<HTMLDivElement>(null);
