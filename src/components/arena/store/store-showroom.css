@@ -73,7 +73,7 @@
   left: var(--ls-side);
   top: 4.5rem;
   bottom: calc(var(--ls-shelf) + 1rem);
-  width: min(29rem, 36cqw);
+  width: min(36rem, 38cqw);
   display: flex;
   align-items: center;
   pointer-events: none;
@@ -109,11 +109,11 @@
 }
 .ls-text {
   margin-top: 0.7rem;
-  max-width: 27rem;
+  max-width: 28rem;
   font-size: 1rem;
   line-height: 1.55;
   color: rgb(255 255 255 / 0.8);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .ls-price {
   margin-top: clamp(1rem, 3cqh, 1.75rem);
@@ -289,24 +289,62 @@
 }
 
 /* ---------- Comfort: arrastar ---------- */
+/* A cena para na metade da prateleira: os personagens aparecem inteiros. */
+.ls-compare {
+  background: #07070c var(--ls-photo) 50% 0 / cover no-repeat;
+}
 .ls-low,
-.ls-ultra,
-.ls-ultra img,
-.ls-rain {
+.ls-ultra {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% - var(--ls-shelf) * 0.55);
+}
+.ls-low,
+.ls-ultra img {
   object-fit: cover;
-  object-position: 70% 50%;
+  object-position: 50% 100%;
 }
 .ls-low {
   image-rendering: pixelated;
-  filter: saturate(0.62) contrast(0.92) brightness(0.92);
+  filter: saturate(0.62) contrast(0.95) brightness(1.3);
 }
 .ls-ultra {
   clip-path: inset(0 0 0 var(--ls-cut));
   transition: clip-path 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ls-ultra img {
+  width: 100%;
+  height: 100%;
+  filter: brightness(1.18) saturate(1.16);
+}
+.ls-motes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+/* O jogo já é escuro na esquerda: sombra só até onde vai o texto. */
+.ls-compare ~ .ls-shade {
+  background:
+    linear-gradient(0deg, #07070c 8%, rgb(7 7 12 / 0.72) 14%, transparent 30%),
+    linear-gradient(
+      90deg,
+      rgb(7 7 12 / 0.9) 0%,
+      rgb(7 7 12 / 0.82) 24%,
+      rgb(7 7 12 / 0.28) 36%,
+      transparent 43%
+    );
+}
+/* Embaixo do texto: longe do céu claro e fora do caminho da linha. */
+.ls-compare .ls-note {
+  z-index: 2;
+  top: auto;
+  right: auto;
+  left: var(--ls-side);
+  bottom: calc(var(--ls-shelf) + 1.25rem);
+  color: rgb(255 255 255 / 0.78);
 }
 .ls-cut {
   position: absolute;
@@ -760,33 +798,25 @@
   overflow: hidden;
   border-radius: 18px;
 }
-.ls-benefits {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.5rem 2rem;
-}
-.ls-benefits article:first-child {
-  grid-column: span 2;
-}
-.ls-benefits h3,
 .ls-steps h3 {
   font-size: 1.1875rem;
   font-weight: 800;
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-.ls-benefits p,
 .ls-steps p {
   margin-top: 0.4rem;
-  max-width: 26rem;
+  max-width: 19rem;
   font-size: 0.9375rem;
   line-height: 1.55;
   color: rgb(255 255 255 / 0.7);
+  text-wrap: balance;
 }
 .ls-steps {
   margin-top: 2.25rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  gap: 2.75rem 2rem;
 }
 .ls-steps svg {
   margin-bottom: 1rem;
@@ -859,7 +889,8 @@
     top: 25%;
     width: 150cqw;
   }
-  .ls-shade {
+  .ls-shade,
+  .ls-compare ~ .ls-shade {
     background: linear-gradient(
       0deg,
       rgb(7 7 12 / 0.97) 34%,
@@ -886,6 +917,9 @@
     top: 5rem;
     bottom: auto;
   }
+  .ls-compare .ls-note {
+    inset: 1.25rem 1.25rem auto auto;
+  }
   .ls-gift-card {
     top: 26%;
     width: 80cqw;
@@ -895,12 +929,8 @@
     height: 50%;
   }
   .ls-tube,
-  .ls-benefits,
   .ls-steps {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .ls-benefits article:first-child {
-    grid-column: auto;
   }
   .ls-stores {
     flex-direction: column;

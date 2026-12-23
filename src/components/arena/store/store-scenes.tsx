@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * As cenas da Loja: em vez de ler o que o produto faz, a pessoa mexe nele.
- * - Comfort: arrasta e vê a mesma rua no Baixo e no Ultra.
+ * - Comfort: arrasta e vê o mesmo jogo no Baixo e no Ultra.
  * - Mobile: o jogo sai do PC e acende na tela do celular.
  * - Licença: escreve o nome e o cartão já fica pronto pra dar.
  */
@@ -14,50 +14,73 @@ import { cn } from "@/lib/utils";
 /* Comfort                                                              */
 /* ------------------------------------------------------------------ */
 
-const COMFORT_PHOTO = "/images/comfort-clarity.webp";
+type ComfortGame = { name: string; photo: string };
+
+/** Captura do jogo na RAWG, a mesma fonte das artes do Big Picture. */
+const COMFORT_GAME: ComfortGame = {
+  name: "The Last of Us",
+  photo: "https://media.rawg.io/media/screenshots/9ce/9ce9018611e2931782b87ef8b4bcd012.jpeg?loja=1",
+};
+/** Versão leve: capinha da prateleira e fundo enquanto a grande chega. */
+export const COMFORT_THUMB =
+  "https://media.rawg.io/media/resize/420/-/screenshots/9ce/9ce9018611e2931782b87ef8b4bcd012.jpeg";
+/** Sem internet ou se a captura sair do ar: a arte que já mora no projeto. */
+const COMFORT_BACKUP: ComfortGame = { name: "", photo: "/images/comfort-clarity.webp" };
+
 const CUT_MIN = 40;
 const CUT_MAX = 97;
-const CUT_START = 66;
+const CUT_START = 51;
 
-/** A mesma foto em poucos pontos e sem suavizar: é assim que o Baixo aparece. */
-function useLowQuality(src: string): string | null {
-  const [low, setLow] = useState<string | null>(null);
+/** A mesma imagem em poucos pontos, esticada sem suavizar: é assim que o Baixo aparece. */
+async function lowQuality(src: string): Promise<string> {
+  const image = new window.Image();
+  // Sem isto o navegador não deixa ler os pontos de imagem de outro site.
+  image.crossOrigin = "anonymous";
+  image.src = src;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 144;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("sem canvas");
+  // Cada quadradinho é a média da área dele: pixel limpo, sem chiado.
+  context.imageSmoothingQuality = "high";
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/png");
+}
+
+function useComfortGame(): (ComfortGame & { low: string }) | null {
+  const [game, setGame] = useState<(ComfortGame & { low: string }) | null>(null);
   useEffect(() => {
     let alive = true;
-    const image = new window.Image();
-    image.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 384;
-      canvas.height = 216;
-      const context = canvas.getContext("2d");
-      if (!alive || !context) return;
-      context.imageSmoothingEnabled = false;
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      try {
-        setLow(canvas.toDataURL("image/png"));
-      } catch {
-        // Foto de outro endereço sem permissão: fica só o Ultra.
-      }
+    const load = async ({ name, photo }: ComfortGame) => {
+      const src = assetUrl(photo);
+      const low = await lowQuality(src);
+      if (alive) setGame({ name, photo: src, low });
     };
-    image.src = src;
+    load(COMFORT_GAME)
+      .catch(() => load(COMFORT_BACKUP))
+      .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [src]);
-  return low;
+  }, []);
+  return game;
 }
 
-/** Chuva só do lado do Ultra: a cena parada ganha vida. */
-function Rain() {
+/** Poeira na luz, só do lado do Ultra: a cena parada ganha vida. */
+function Motes() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
-    const drops = Array.from({ length: 110 }, () => ({
+    const motes = Array.from({ length: 70 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      size: 0.4 + Math.random() * 0.6,
+      size: 0.7 + Math.random() * 1.7,
+      phase: Math.random() * 6.3,
+      speed: 0.006 + Math.random() * 0.016,
     }));
     let frame = 0;
     let previous = performance.now();
@@ -74,19 +97,18 @@ function Rain() {
       previous = now;
       const { width, height } = canvas;
       context.clearRect(0, 0, width, height);
-      context.lineWidth = 1;
-      for (const drop of drops) {
-        drop.y += step * (1.1 + drop.size);
-        drop.x -= step * 0.06;
-        if (drop.y > 1.05) {
-          drop.y = -0.05;
-          drop.x = Math.random() * 1.1;
+      for (const mote of motes) {
+        mote.y -= step * mote.speed;
+        mote.x += step * 0.012 * Math.sin(now / 2600 + mote.phase);
+        if (mote.y < -0.02) {
+          mote.y = 1.02;
+          mote.x = Math.random();
         }
-        context.strokeStyle = `rgba(200, 216, 255, ${0.1 + drop.size * 0.16})`;
+        const glow = 0.5 + 0.5 * Math.sin(now / 900 + mote.phase);
+        context.fillStyle = `rgba(255, 224, 170, ${0.12 + glow * 0.5})`;
         context.beginPath();
-        context.moveTo(drop.x * width, drop.y * height);
-        context.lineTo(drop.x * width - 2, drop.y * height + 14 + drop.size * 16);
-        context.stroke();
+        context.arc(mote.x * width, mote.y * height, mote.size, 0, 6.3);
+        context.fill();
       }
     };
     frame = requestAnimationFrame(draw);
@@ -95,40 +117,39 @@ function Rain() {
       observer.disconnect();
     };
   }, []);
-  return <canvas ref={canvasRef} className="ls-rain" />;
+  return <canvas ref={canvasRef} className="ls-motes" />;
 }
 
 export function ComfortScene() {
-  const photo = assetUrl(COMFORT_PHOTO);
-  const low = useLowQuality(photo);
+  const game = useComfortGame();
   const [cut, setCut] = useState(100);
   const [dragging, setDragging] = useState(false);
 
   // Abre no Baixo e o Ultra entra varrendo: a diferença se mostra sozinha.
   useEffect(() => {
-    if (!low) return;
+    if (!game) return;
     const id = window.setTimeout(() => setCut(CUT_START), 450);
     return () => window.clearTimeout(id);
-  }, [low]);
+  }, [game]);
 
   return (
     <div
       className="ls-scene ls-compare"
       data-dragging={dragging ? "" : undefined}
-      style={{ "--ls-cut": `${low ? cut : 0}%` } as CSSProperties}
+      style={{ "--ls-cut": `${cut}%`, "--ls-photo": `url("${COMFORT_THUMB}")` } as CSSProperties}
     >
-      {low && <img src={low} alt="" draggable={false} className="ls-low" />}
-      <div className="ls-ultra">
-        <img src={photo} alt="" draggable={false} />
-        <Rain />
-      </div>
-      {low && (
+      {game && (
         <>
-          <span className="ls-side ls-side-low" data-hidden={cut < 58 ? "" : undefined}>
-            <b>Sem Comfort</b> como era
+          <img src={game.low} alt="" draggable={false} className="ls-low" />
+          <div className="ls-ultra">
+            <img src={game.photo} alt="" crossOrigin="anonymous" draggable={false} />
+            <Motes />
+          </div>
+          <span className="ls-side ls-side-low" data-hidden={cut < 46 ? "" : undefined}>
+            <b>Sem Comfort</b> no Baixo
           </span>
           <span className="ls-side ls-side-ultra" data-hidden={cut > 84 ? "" : undefined}>
-            <b>Com Comfort</b> como você lembra
+            <b>Com Comfort</b> no Ultra
           </span>
           <span className="ls-cut" aria-hidden="true">
             <span>
@@ -148,7 +169,9 @@ export function ComfortScene() {
             onChange={(event) => setCut(Number(event.target.value))}
             style={{ left: `${CUT_MIN}%`, width: `${CUT_MAX - CUT_MIN}%` }}
           />
-          <span className="ls-note">Imagem ilustrativa</span>
+          <span className="ls-note">
+            {game.name ? `${game.name} · imagem ilustrativa` : "Imagem ilustrativa"}
+          </span>
         </>
       )}
     </div>

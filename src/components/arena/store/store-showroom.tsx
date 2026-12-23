@@ -7,7 +7,19 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, Check, Gamepad2, Smartphone, Wifi } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Check,
+  Download,
+  Gamepad2,
+  Headset,
+  MonitorUp,
+  Smartphone,
+  UserRound,
+  Users,
+  Wifi,
+} from "lucide-react";
 import Image from "@/components/arena/image";
 import {
   BuyDialog,
@@ -18,6 +30,7 @@ import {
 import {
   ArtScene,
   Celebration,
+  COMFORT_THUMB,
   ComfortScene,
   GiftScene,
   MobileScene,
@@ -58,8 +71,8 @@ const PITCH: Record<StoreProductId, Pitch> = {
     hook: "Seus jogos como você lembra deles.",
     want: "Quero o Comfort",
     next: { to: "/emuladores", label: "Ligar o Ultra nos emuladores" },
-    thumb: "/images/comfort-clarity.webp",
-    thumbAt: "78% 60%",
+    thumb: COMFORT_THUMB,
+    thumbAt: "58% 60%",
   },
   mobile: {
     tint: "#69dba4",
@@ -116,6 +129,13 @@ function ShelfTab({
           src={assetUrl(thumb || product.image)}
           alt=""
           draggable={false}
+          onError={(event) => {
+            // Sem internet: a arte do produto no lugar da captura.
+            const backup = assetUrl(product.image);
+            if (event.currentTarget.getAttribute("src") !== backup) {
+              event.currentTarget.src = backup;
+            }
+          }}
           style={{ objectPosition: thumbAt }}
         />
       </span>
@@ -282,24 +302,37 @@ const PC_STORES = [
   { id: "xbox", name: "Xbox", color: "#279c39" },
 ];
 
-const COMFORT_BENEFITS = [
+const COMFORT_EXTRAS = [
   {
-    title: "Qualidade por emulador",
-    description:
-      "Baixo, Médio, Alto, Ultra ou Personalizado. Ajustes de qualidade antes de abrir o jogo.",
+    title: "Jogue com os amigos",
+    description: "Abra uma sala e até 3 amigos jogam no seu PC pela internet.",
+    icon: Users,
   },
-  { title: "Multiplayer", description: "Explore as opções de multiplayer do launcher." },
   {
-    title: "Perfis de controle",
-    description: "Personalize os mapeamentos de controle para cada console.",
+    title: "Um controle pra cada jogo",
+    description: "Até 5 perfis por controle: um pra luta, outro pra corrida.",
+    icon: Gamepad2,
+  },
+  {
+    title: "Perfil animado",
+    description: "Foto que se mexe, capa própria e o selo do Comfort.",
+    icon: UserRound,
   },
   {
     title: "Atendimento na frente",
-    description: "Prioridade no atendimento e nos pedidos de jogo.",
+    description: "Suas dúvidas e seus pedidos de jogo passam primeiro.",
+    icon: Headset,
   },
-  { title: "Mais conexões no download", description: "Opções de conexão para downloads." },
-  { title: "Troca de PC", description: "Gerencie a licença ao trocar de computador." },
-  { title: "Perfil animado", description: "Personalização de foto, capa e selos do perfil." },
+  {
+    title: "Mais conexões no download",
+    description: "Cada jogo baixa com mais conexões ao mesmo tempo.",
+    icon: Download,
+  },
+  {
+    title: "Troca de PC grátis",
+    description: "Leve sua licença pra outro computador, todo mês se precisar.",
+    icon: MonitorUp,
+  },
 ];
 
 function ComfortDetails() {
@@ -325,13 +358,19 @@ function ComfortDetails() {
           ))}
         </ul>
       </section>
-      <section aria-label="Tudo que vem no Comfort" className="ls-benefits">
-        {COMFORT_BENEFITS.map(({ title, description }) => (
-          <article key={title}>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </article>
-        ))}
+      <section aria-labelledby="ls-extras-title">
+        <h2 id="ls-extras-title" className="ls-h2">
+          E ainda vem com
+        </h2>
+        <ul className="ls-steps">
+          {COMFORT_EXTRAS.map(({ title, description, icon: Icon }) => (
+            <li key={title}>
+              <Icon className="size-8" strokeWidth={1.6} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
