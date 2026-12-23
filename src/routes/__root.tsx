@@ -171,7 +171,6 @@ function RootComponent() {
     // Só na abertura da sessão; pathname/router aqui são os iniciais.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const standaloneComfort = useLocation({ select: (location) => location.pathname === "/loja" && (location.search as Record<string, unknown>).produto === "comfort" });
   const bigPicture = pathname === "/big-picture";
 
   return (
@@ -187,7 +186,7 @@ function RootComponent() {
       <Starfield />
       {pathname !== "/controle" && !bigPicture && <GlobalControllerNotice />}
       <div className="relative z-10 flex h-dvh overflow-hidden">
-        {!standaloneComfort && !bigPicture && <AppSidebar />}
+        {!bigPicture && <AppSidebar />}
         <main
           id="conteudo"
           tabIndex={-1}

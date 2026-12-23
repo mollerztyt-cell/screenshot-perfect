@@ -179,7 +179,7 @@ function reveal(el: HTMLElement) {
       target = top + height - y.clientHeight + room;
     }
     // Perto do começo: mostra o título da página também.
-    if (top < y.clientHeight * 0.45) target = 0;
+    if (top < y.clientHeight * 0.45 || el.closest("[data-pad-top]")) target = 0;
     if (Math.abs(target - y.scrollTop) > 2) y.scrollTo({ top: target, behavior: "smooth" });
   }
   const x = scrollParent(el, "x");
@@ -276,6 +276,9 @@ export function startPadNavigation(ring: HTMLElement, hooks: PadHooks): PadNavig
   function setTesting(next: boolean) {
     if (testing === next) return;
     testing = next;
+    // O ○ que trouxe pra cá (voltar do menu) não conta como segurar
+    // pra sair: só vale depois de soltar e apertar de novo.
+    if (next) backHeldAt = Infinity;
     hooks.onTesting(next);
   }
 
@@ -471,7 +474,12 @@ export function startPadNavigation(ring: HTMLElement, hooks: PadHooks): PadNavig
         all.findIndex((other) => other.pathname === link.pathname) === i,
     );
     const at = links.findIndex((link) => link.pathname === location.pathname);
-    const next = links[(at + step + links.length) % links.length];
+    // Tela fora do menu (Perfil, Configurações): R1 vai pra primeira
+    // aba, L1 pra última — sem isto o L1 pulava a última.
+    const next =
+      at < 0
+        ? links[step > 0 ? 0 : links.length - 1]
+        : links[(at + step + links.length) % links.length];
     if (!next) return;
     hooks.play("section");
     next.click();
@@ -646,11 +654,11 @@ export function startPadNavigation(ring: HTMLElement, hooks: PadHooks): PadNavig
 
     const go = (next: PadDirection) => {
       if (!active) {
+        // O primeiro toque só acende o anel, mesmo se já havia foco
+        // (clique do mouse deixou um botão focado): andar é do segundo.
         setActive(true);
-        if (location.pathname === TEST_PATH || !activeElement()) {
-          if (location.pathname !== TEST_PATH) focusMain();
-          return;
-        }
+        if (location.pathname !== TEST_PATH && !activeElement()) focusMain();
+        return;
       }
       if (testing) return;
       if (hooks.overlay(next) || move(next)) hooks.play("move");
