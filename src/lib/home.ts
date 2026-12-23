@@ -137,7 +137,7 @@ export function saveMediaKind(consoleName: string): SaveMediaKind {
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
   const disc =
-    /playstation|^ps[1-5]$|^psp$|xbox|gamecube|wii|dreamcast|saturn|mega-?cd|sega cd|3do|cd-i|neo.?geo cd|pc engine cd|jaguar cd|cdtv|atomiswave|naomi|cps|finalburn|mame|light gun/;
+    /^pc$|playstation|^ps[1-5]$|^psp$|xbox|gamecube|wii|dreamcast|saturn|mega-?cd|sega cd|3do|cd-i|neo.?geo cd|pc engine cd|jaguar cd|cdtv|atomiswave|naomi|cps|finalburn|mame|light gun/;
   return disc.test(name) ? "disco" : "cartucho";
 }
 
