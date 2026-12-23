@@ -1,5 +1,12 @@
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowLeft, Check, Download, ExternalLink, LoaderCircle, Play } from "lucide-react";
+import { toast } from "sonner";
 import Image from "@/components/arena/image";
-import { ArrowLeft, ExternalLink, X } from "lucide-react";
+import { STORE_SHOWS, type StoreGame } from "@/components/arena/connections/store-games";
+import { CoverCase, hideBroken, launchGame } from "@/components/arena/moments/moments";
+import { ToastButton } from "@/components/arena/toast-button";
+import { cn } from "@/lib/utils";
+import "./connections.css";
 
 export type PlatformState = "install" | "connect" | "empty";
 
@@ -11,7 +18,7 @@ export type PlatformInfo = {
   app: string;
   /** Cor do brilho, "r g b". */
   glow: string;
-  /** Estado padrão exibido ao abrir a plataforma. */
+  /** O que falta pra loja aparecer aqui. */
   state: PlatformState;
   /** Página oficial de download do app. */
   downloadUrl: string;
@@ -40,8 +47,7 @@ export const platforms: Record<string, PlatformInfo> = {
     connectLabel: "Conectar Steam",
     connectNote:
       "O login é feito no site da Steam, e sua senha não passa pelo launcher. Seu perfil da Steam passa a aparecer no seu perfil do Vyron.",
-    emptyText:
-      "Instale um jogo pela Steam e ele aparece aqui, com capa, pronto para abrir.",
+    emptyText: "Instale um jogo pela Steam e ele aparece aqui, com capa, pronto para abrir.",
   },
   epic: {
     id: "epic",
@@ -55,8 +61,7 @@ export const platforms: Record<string, PlatformInfo> = {
     connectLabel: "Conectar Epic Games",
     connectNote:
       "O login é feito no site da Epic Games, e sua senha não passa pelo launcher. Seu perfil da Epic passa a aparecer no seu perfil do Vyron.",
-    emptyText:
-      "Instale um jogo pela Epic Games e ele aparece aqui, com capa, pronto para abrir.",
+    emptyText: "Instale um jogo pela Epic Games e ele aparece aqui, com capa, pronto para abrir.",
   },
   xbox: {
     id: "xbox",
@@ -65,8 +70,7 @@ export const platforms: Record<string, PlatformInfo> = {
     glow: "40 190 70",
     state: "empty",
     downloadUrl: "https://www.xbox.com/pt-BR/apps/xbox-app-for-pc",
-    emptyText:
-      "Instale um jogo pelo app Xbox e ele aparece aqui, com capa, pronto para abrir.",
+    emptyText: "Instale um jogo pelo app Xbox e ele aparece aqui, com capa, pronto para abrir.",
   },
   ea: {
     id: "ea",
@@ -75,8 +79,7 @@ export const platforms: Record<string, PlatformInfo> = {
     glow: "240 60 75",
     state: "empty",
     downloadUrl: "https://www.ea.com/pt-br/ea-app",
-    emptyText:
-      "Instale um jogo pelo EA App e ele aparece aqui, com capa, pronto para abrir.",
+    emptyText: "Instale um jogo pelo EA App e ele aparece aqui, com capa, pronto para abrir.",
   },
   battle: {
     id: "battle",
@@ -85,8 +88,7 @@ export const platforms: Record<string, PlatformInfo> = {
     glow: "40 160 255",
     state: "install",
     downloadUrl: "https://www.blizzard.com/download",
-    emptyText:
-      "Instale um jogo pelo Battle.net e ele aparece aqui, com capa, pronto para abrir.",
+    emptyText: "Instale um jogo pelo Battle.net e ele aparece aqui, com capa, pronto para abrir.",
   },
   ubisoft: {
     id: "ubisoft",
@@ -100,176 +102,313 @@ export const platforms: Record<string, PlatformInfo> = {
   },
 };
 
-const installSteps = [
-  {
-    title: "Baixe e instale",
-    text: "Direto do site oficial, no seu navegador.",
-  },
-  {
-    title: "Entre na sua conta",
-    text: "A mesma onde estão os seus jogos.",
-  },
-  {
-    title: "Volte para cá",
-    text: "Seus jogos aparecem sem você fazer nada.",
-  },
+const INSTALL_STEPS = [
+  { title: "Baixe e instale", text: "Direto do site oficial, no seu navegador." },
+  { title: "Entre na sua conta", text: "A mesma onde estão os seus jogos." },
+  { title: "Volte para cá", text: "Seus jogos aparecem sem você fazer nada." },
 ];
 
-export function PlatformScreen({
-  platform,
-  onBack,
-}: {
-  platform: PlatformInfo;
-  onBack: () => void;
-}) {
-  const { state } = platform;
-  const installed = state !== "install";
+/** Simulação: no app, este tempo é o login ou a busca de verdade no PC. */
+const SEARCH_MS = 1700;
+const windowsOnly = "Disponível no app Windows";
 
-  const title =
-    state === "install"
-      ? `Instale o ${platform.app} para jogar aqui`
-      : state === "connect"
-        ? (platform.connectTitle ?? `Conecte sua conta ${platform.name}`)
-        : "Nenhum jogo instalado ainda";
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
-  const subtitle =
-    state === "install"
-      ? "Os jogos abrem pelo app oficial. O Vyron reúne tudo aqui, com capa, e você joga com um clique."
-      : state === "connect"
-        ? "Depois de conectar, todos os seus jogos aparecem aqui, com as capas, para instalar e jogar com um clique."
-        : platform.emptyText;
+/** O que a pessoa lê antes de a loja estar pronta. */
+function copyOf(platform: PlatformInfo) {
+  if (platform.state === "connect") {
+    return {
+      title: platform.connectTitle ?? `Conecte sua conta ${platform.name}`,
+      text: "Todos os seus jogos aparecem aqui, com as capas, para instalar e jogar com um clique.",
+      action: platform.connectLabel ?? `Conectar ${platform.name}`,
+      busy: "Conectando…",
+      note: platform.connectNote,
+    };
+  }
+  if (platform.state === "install") {
+    return {
+      title: `Instale o ${platform.app} para jogar aqui`,
+      text: "Os jogos abrem pelo app oficial. O Vyron reúne tudo aqui, com capa, e você joga com um clique.",
+      action: "Já instalei",
+      busy: "Procurando neste PC…",
+    };
+  }
+  return {
+    title: "Nenhum jogo instalado ainda",
+    text: platform.emptyText,
+    action: "Procurar jogos",
+    busy: "Procurando neste PC…",
+    note: "Esta tela também atualiza sozinha quando você instalar um.",
+  };
+}
 
+function Waiting({ platform, onReady }: { platform: PlatformInfo; onReady: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const { title, text, action, busy: busyLabel, note } = copyOf(platform);
+  const show = STORE_SHOWS[platform.id];
+
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
+  useEffect(() => {
+    if (!busy) return;
+    const timer = window.setTimeout(() => onReadyRef.current(), SEARCH_MS);
+    return () => window.clearTimeout(timer);
+  }, [busy]);
+
+  const install = platform.state === "install";
   return (
-    <div className="relative isolate flex min-h-dvh flex-1 flex-col overflow-hidden">
-      {/* Brilho roxo do Vyron à esquerda e da cor da plataforma à direita. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background: `radial-gradient(ellipse 60% 80% at 16% 42%, rgb(139 61 255 / 0.13), transparent 72%), radial-gradient(ellipse 60% 85% at 86% 40%, rgb(${platform.glow} / 0.20), transparent 72%)`,
-        }}
-      />
-
-      <button
-        type="button"
-        onClick={onBack}
-        className="absolute top-6 left-6 z-10 flex items-center gap-2 rounded-xl bg-white/[0.06] px-3.5 py-2 text-[13px] font-semibold text-white/70 transition hover:bg-white/10 hover:text-white"
-      >
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        Voltar às conexões
-      </button>
-
-      <div className="flex flex-1 flex-col items-center justify-center px-6 py-14 text-center">
-        <div className="flex items-center gap-5 sm:gap-7">
-          <div aria-label="Vyron Comfort" className="flex flex-col items-center gap-1.5">
-            <span className="pl-[.17em] text-[clamp(22px,3.4vw,34px)] leading-none font-bold tracking-[.17em] text-white">
-              VYRON
-            </span>
-            <span className="pl-[.32em] text-[10px] font-semibold tracking-[.32em] text-violet-300">
-              COMFORT
-            </span>
-          </div>
-
-          <div aria-hidden="true" className="flex items-center gap-3">
-            <span
-              className="h-px w-10 sm:w-16"
-              style={
-                installed
-                  ? { background: "linear-gradient(90deg, transparent, rgb(168 122 255 / .8))" }
-                  : {
-                      backgroundImage:
-                        "repeating-linear-gradient(90deg, rgb(255 255 255 / .45) 0 5px, transparent 5px 10px)",
-                    }
-              }
-            />
-            <X className={`size-5 ${installed ? "text-white" : "text-white/50"}`} />
-            <span
-              className="h-px w-10 sm:w-16"
-              style={
-                installed
-                  ? {
-                      background: `linear-gradient(90deg, rgb(${platform.glow} / .85), transparent)`,
-                    }
-                  : {
-                      backgroundImage:
-                        "repeating-linear-gradient(90deg, rgb(255 255 255 / .45) 0 5px, transparent 5px 10px)",
-                    }
-              }
-            />
-          </div>
-
-          <Image
-            src={`/images/stores/${platform.id}.png`}
-            alt={platform.name}
-            width={112}
-            height={112}
-            priority
-            className="size-24 shrink-0 rounded-[26px] object-cover sm:size-28"
-            style={{
-              boxShadow: `0 14px 44px rgb(${platform.glow} / .45), 0 0 70px rgb(${platform.glow} / .22)`,
-            }}
-          />
-        </div>
-
-        <h2 className="mt-12 max-w-4xl text-3xl font-extrabold tracking-tight text-balance text-white sm:text-4xl">
-          {title}
-        </h2>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/55">{subtitle}</p>
-
-        {state === "install" && (
-          <>
+    <>
+      <div className="cx-copy">
+        <Image
+          src={`/images/stores/${platform.id}.png`}
+          alt={platform.name}
+          priority
+          className="cx-logo"
+        />
+        <h1 className="cx-title">{title}</h1>
+        <p className="cx-text">{text}</p>
+        <div className="cx-actions">
+          {install && (
             <a
               href={platform.downloadUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-9 flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#8b3dff] to-[#c13dff] px-8 py-4 text-base font-bold text-white shadow-[0_14px_40px_rgb(139_61_255/0.45)] transition hover:-translate-y-0.5 hover:brightness-110"
+              data-pad-first
+              className="cx-button cx-button-main"
             >
               Baixar o {platform.app}
               <ExternalLink className="size-4" aria-hidden="true" />
             </a>
-
-            <ol className="mt-12 grid w-full max-w-3xl grid-cols-1 gap-8 text-left sm:grid-cols-3">
-              {installSteps.map((step, index) => (
-                <li key={step.title}>
-                  <span className="text-xl font-extrabold text-violet-400">{index + 1}</span>
-                  <p className="mt-2 text-[15px] font-bold text-white">{step.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-white/50">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-
-            <p className="mt-12 flex items-center gap-2.5 text-sm text-white/50">
-              <span className="size-2 animate-pulse rounded-full bg-violet-400" aria-hidden="true" />
-              Procurando o {platform.app} neste PC
-            </p>
-          </>
-        )}
-
-        {state === "connect" && (
-          <>
-            <a
-              href={platform.loginUrl ?? platform.downloadUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-9 rounded-2xl bg-gradient-to-r from-[#8b3dff] to-[#c13dff] px-8 py-4 text-base font-bold text-white shadow-[0_14px_40px_rgb(139_61_255/0.45)] transition hover:-translate-y-0.5 hover:brightness-110"
-            >
-              {platform.connectLabel ?? `Conectar ${platform.name}`}
-            </a>
-            {platform.connectNote && (
-              <p className="mt-9 max-w-md text-[13px] leading-relaxed text-white/40">
-                {platform.connectNote}
-              </p>
-            )}
-          </>
-        )}
-
-        {state === "empty" && (
-          <p className="mt-10 flex items-center gap-2.5 text-sm text-white/50">
-            <span className="size-2 animate-pulse rounded-full bg-violet-400" aria-hidden="true" />
-            Esta tela atualiza sozinha.
-          </p>
+          )}
+          <button
+            type="button"
+            data-pad-first={install ? undefined : ""}
+            aria-disabled={busy || undefined}
+            onClick={() => setBusy(true)}
+            className={cn("cx-button", install ? "cx-button-soft" : "cx-button-main")}
+          >
+            {busy && <LoaderCircle className="cx-spin size-4" aria-hidden="true" />}
+            <span role={busy ? "status" : undefined}>{busy ? busyLabel : action}</span>
+          </button>
+        </div>
+        {note && <p className="cx-note">{note}</p>}
+        {install && (
+          <ol className="cx-steps">
+            {INSTALL_STEPS.map((step, index) => (
+              <li key={step.title}>
+                <span className="cx-step-number">{index + 1}</span>
+                <span>
+                  <b>{step.title}</b>
+                  {step.text}
+                </span>
+              </li>
+            ))}
+          </ol>
         )}
       </div>
+
+      {/* Os jogos esperando na beirada da tela: sobem quando a loja conecta. */}
+      <ul className="cx-shelf" data-busy={busy ? "" : undefined} aria-hidden="true">
+        {show?.games.slice(0, 7).map((item) => (
+          <li key={item.id}>
+            <Image cover src={item.cover} alt="" draggable={false} onError={hideBroken} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function GameCard({
+  item,
+  index,
+  installed,
+  onPlay,
+  onInstalled,
+}: {
+  item: StoreGame;
+  index: number;
+  installed: boolean;
+  onPlay: () => void;
+  onInstalled: () => void;
+}) {
+  const [installing, setInstalling] = useState(false);
+  const Icon = installed ? Play : Download;
+  return (
+    <li className="cx-game" style={{ "--cx-i": index } as CSSProperties}>
+      <button
+        type="button"
+        data-pad-first={index === 0 ? "" : undefined}
+        aria-label={`${installed ? "Jogar" : installing ? "Instalando" : "Instalar"} ${item.title}`}
+        onClick={installed ? onPlay : () => setInstalling(true)}
+        data-installed={installed ? "" : undefined}
+        className="cx-cover"
+      >
+        <CoverCase title={item.title} console="PC" />
+        <Image cover fill src={item.cover} alt="" draggable={false} onError={hideBroken} />
+        {/* Instalando: a cor sobe pela capa até encher. */}
+        {installing && !installed && (
+          <Image
+            cover
+            fill
+            src={item.cover}
+            alt=""
+            onError={hideBroken}
+            onAnimationEnd={onInstalled}
+            className="cx-cover-fill"
+          />
+        )}
+        <span className="cx-cover-action">
+          <Icon
+            className={cn("size-4", installed && "fill-current")}
+            strokeWidth={installed ? 0 : 2.5}
+            aria-hidden="true"
+          />
+          {installed ? "Jogar" : installing ? "Instalando…" : "Instalar"}
+        </span>
+      </button>
+      <p className="cx-game-title" title={item.title}>
+        {item.title}
+      </p>
+    </li>
+  );
+}
+
+function Library({
+  platform,
+  installedIds,
+  onInstall,
+  onDisconnect,
+}: {
+  platform: PlatformInfo;
+  installedIds: string[];
+  onInstall: (gameId: string) => void;
+  onDisconnect: () => void;
+}) {
+  const games = STORE_SHOWS[platform.id]?.games ?? [];
+  const shelves = [
+    { title: "Prontos para jogar", games: games.filter((item) => installedIds.includes(item.id)) },
+    { title: "Na sua conta", games: games.filter((item) => !installedIds.includes(item.id)) },
+  ].filter((shelf) => shelf.games.length > 0);
+
+  const play = (item: StoreGame) =>
+    launchGame({ id: item.id, title: item.title, console: "PC", cover: item.cover });
+
+  return (
+    <>
+      <div className="cx-head">
+        <Image
+          src={`/images/stores/${platform.id}.png`}
+          alt=""
+          priority
+          className="cx-logo cx-logo-small"
+        />
+        <div className="min-w-0 flex-1">
+          <h1 className="cx-title cx-title-small">{platform.name}</h1>
+          <p className="cx-count">
+            <Check className="size-4 text-emerald-400" strokeWidth={3} aria-hidden="true" />
+            {plural(games.length, "jogo", "jogos")},{" "}
+            {plural(installedIds.length, "instalado", "instalados")}
+          </p>
+        </div>
+        <div className="cx-actions">
+          <ToastButton
+            message={windowsOnly}
+            description={`Abrir o app ${platform.app} pelo Vyron chega com o app Windows.`}
+            className="cx-button cx-button-soft"
+          >
+            Abrir o app
+          </ToastButton>
+          <button type="button" onClick={onDisconnect} className="cx-button cx-button-plain">
+            Desconectar
+          </button>
+        </div>
+      </div>
+      <div className="cx-library">
+        {shelves.map((shelf) => (
+          <section key={shelf.title} aria-label={shelf.title}>
+            <h2 className="cx-shelf-title">{shelf.title}</h2>
+            <ul className="cx-games">
+              {shelf.games.map((item) => (
+                <GameCard
+                  key={item.id}
+                  item={item}
+                  index={games.indexOf(item)}
+                  installed={installedIds.includes(item.id)}
+                  onPlay={() => play(item)}
+                  onInstalled={() => onInstall(item.id)}
+                />
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p className="cx-note">
+          Jogos de exemplo. No app de Windows entram os{" "}
+          {platform.state === "connect" ? "da sua conta" : "deste PC"}.
+        </p>
+      </div>
+    </>
+  );
+}
+
+export function PlatformScreen({
+  platform,
+  installedIds,
+  onBack,
+  onConnect,
+  onDisconnect,
+  onInstall,
+}: {
+  platform: PlatformInfo;
+  /** Jogos instalados; sem a loja conectada, undefined. */
+  installedIds: string[] | undefined;
+  onBack: () => void;
+  onConnect: () => void;
+  onDisconnect: () => void;
+  onInstall: (gameId: string) => void;
+}) {
+  const show = STORE_SHOWS[platform.id];
+  const connected = installedIds !== undefined;
+
+  const ready = () => {
+    onConnect();
+    toast(platform.state === "connect" ? `${platform.name} conectada` : `${platform.name} pronto`, {
+      description:
+        platform.state === "connect"
+          ? `Simulação: no app Windows o login abre no site ${show?.of ?? "da loja"}.`
+          : "Simulação: no app Windows ele procura os jogos de verdade.",
+    });
+  };
+
+  return (
+    <div
+      className="cx-screen"
+      data-connected={connected ? "" : undefined}
+      style={{ "--cx": platform.glow, "--cx-focus": show?.focus } as CSSProperties}
+    >
+      <div aria-hidden="true" className="cx-backdrop">
+        {show && <img src={show.art} alt="" draggable={false} onError={hideBroken} />}
+      </div>
+      <button type="button" onClick={onBack} className="cx-back">
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        Conexões
+      </button>
+      {connected ? (
+        <Library
+          platform={platform}
+          installedIds={installedIds}
+          onInstall={(gameId) => {
+            onInstall(gameId);
+            const title = show?.games.find((item) => item.id === gameId)?.title;
+            toast(`${title} instalado`, {
+              description: "Simulação: no app Windows ele baixa de verdade.",
+            });
+          }}
+          onDisconnect={onDisconnect}
+        />
+      ) : (
+        <Waiting platform={platform} onReady={ready} />
+      )}
     </div>
   );
 }
