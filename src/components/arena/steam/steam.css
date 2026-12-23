@@ -142,6 +142,223 @@
   outline-offset: 6px;
 }
 
+/* ---------- VSL no monitor ---------- */
+.vs-vsl {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #07060b;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 420ms ease-out,
+    visibility 0s 420ms;
+}
+.vs-vsl[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 420ms ease-out;
+}
+.vs-vsl video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Na prévia o vídeo preenche o monitor; pra valer, aparece inteiro. */
+.vs-vsl:not([data-watching]) video {
+  object-fit: cover;
+}
+.vs-vsl-art {
+  position: absolute;
+  inset: 0;
+  transition: opacity 700ms ease-out;
+}
+.vs-vsl-art .mp-art {
+  object-position: 50% 24%;
+  animation: vs-drift 26s ease-in-out infinite alternate;
+}
+.vs-vsl-art .mp-art-cover {
+  display: none;
+}
+.vs-vsl[data-watching] .vs-vsl-art {
+  opacity: 0.12;
+}
+.vs-vsl-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  background: linear-gradient(0deg, rgb(7 6 11 / 0.92), transparent 46%), rgb(7 6 11 / 0.22);
+  color: #fff;
+  place-items: center;
+  transition: opacity 320ms ease-out;
+}
+.vs-vsl[data-watching] .vs-vsl-poster {
+  opacity: 0;
+  pointer-events: none;
+}
+.vs-room .vs-vsl-poster:focus-visible {
+  outline-width: 5px;
+  outline-offset: 6px;
+}
+.vs-vsl-play {
+  display: grid;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0b0b12;
+  place-items: center;
+  transition: scale 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.vs-vsl-play svg {
+  translate: 5px 0;
+}
+.vs-vsl-poster:hover .vs-vsl-play {
+  scale: 1.07;
+}
+.vs-vsl-title {
+  position: absolute;
+  bottom: 3rem;
+  left: 3.25rem;
+  text-align: left;
+}
+.vs-vsl-title b {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.vs-vsl-title span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.75rem;
+  color: rgb(255 255 255 / 0.85);
+}
+.vs-vsl-soon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  animation: vs-fade 700ms 500ms ease-out both;
+}
+.vs-vsl-soon b {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.vs-vsl-soon span {
+  font-size: 1.25rem;
+  color: rgb(255 255 255 / 0.75);
+}
+/* Escondido é opacity 0 de verdade: assim o controle não para neles. */
+.vs-vsl-bar {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease-out;
+}
+.vs-vsl[data-controls] .vs-vsl-bar {
+  opacity: 1;
+}
+.vs-vsl[data-controls] .vs-vsl-bar :is(button, input) {
+  pointer-events: auto;
+}
+.vs-vsl-back {
+  position: absolute;
+  top: 1.75rem;
+  left: 1.75rem;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 16px;
+  background: rgb(7 6 11 / 0.72);
+  padding-inline: 1.125rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.vs-vsl-line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(0deg, rgb(7 6 11 / 0.92), transparent);
+  padding: 4.5rem 1.75rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.vs-vsl-line button {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: 50%;
+  place-items: center;
+  transition: background-color 150ms ease-out;
+}
+.vs-vsl-line button:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+.vs-vsl-line input {
+  height: 40px;
+  min-width: 0;
+  flex: 1;
+  appearance: none;
+  background: linear-gradient(
+      90deg,
+      #a274ff var(--vs-at, 0%),
+      rgb(255 255 255 / 0.3) var(--vs-at, 0%)
+    )
+    center / 100% 7px no-repeat;
+  cursor: pointer;
+}
+.vs-vsl-line input::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  border-radius: 50%;
+  background: #fff;
+}
+.vs-vsl-line input::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.vs-room[data-idle] {
+  cursor: none;
+}
+.vs-replay {
+  position: absolute;
+  top: 17cqh;
+  right: 8.6cqw;
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  background: rgb(7 6 11 / 0.72);
+  padding-inline: 0.875rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 150ms ease-out;
+}
+.vs-replay:hover {
+  background: #7c3aed;
+}
+
 /* ---------- Biblioteca ---------- */
 .vs-library {
   position: absolute;
@@ -658,6 +875,34 @@
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
+.vs-pitch small {
+  margin-bottom: 0.625rem;
+  border-radius: 9px;
+  background: #fff;
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0b0b12;
+  animation: vs-turn 700ms 700ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes vs-turn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+  }
+}
+/* Três pulsos no botão, e para. */
+.vs-pitch[data-invited] .vs-button-main {
+  animation: vs-call 1300ms 1100ms ease-out 3;
+}
+@keyframes vs-call {
+  from {
+    box-shadow: 0 0 0 0 rgb(162 116 255 / 0.75);
+  }
+  to {
+    box-shadow: 0 0 0 22px rgb(162 116 255 / 0);
+  }
+}
 .vs-pitch p {
   display: flex;
   align-items: center;
@@ -890,6 +1135,50 @@
     transition: opacity 200ms ease-in;
   }
 }
+/* O vídeo: as luzes apagam, a câmera chega perto e o monitor fica reto.
+   A luz dele na parede e na mesa é o que sobra do quarto. */
+.vs-wall,
+.vs-glow,
+.vs-desk {
+  transition:
+    transform 1000ms var(--vs-camera),
+    opacity 700ms ease-out;
+}
+.vs-room[data-stage="theater"] {
+  & .vs-monitor {
+    transform: translate(0, 3cqh) perspective(2000px) rotateY(0deg) rotateX(0deg) scale(0.8);
+    transition: transform 1000ms var(--vs-camera);
+  }
+  & .vs-set {
+    opacity: 0;
+    transform: scale(1.5);
+    transition:
+      transform 1000ms var(--vs-camera),
+      opacity 360ms ease-in;
+  }
+  & .vs-wall {
+    opacity: 0;
+  }
+  & .vs-glow {
+    transform: translate(-16cqw, 7cqh) scale(1.3);
+  }
+  & .vs-desk {
+    transform: translateY(28cqh);
+  }
+  & .vs-stand {
+    opacity: 0;
+    transition: opacity 200ms ease-in;
+  }
+}
+.vs-buy {
+  transition:
+    background-color 150ms ease-out,
+    opacity 320ms ease-out;
+}
+.vs-room[data-idle] .vs-buy {
+  opacity: 0;
+  pointer-events: none;
+}
 /* Volta pro quarto: a câmera recua na mesma linha. */
 .vs-room[data-stage="room"] .vs-monitor {
   transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -947,6 +1236,29 @@
       transform 1100ms var(--vs-camera),
       bottom 1100ms var(--vs-camera);
   }
+  .vs-room[data-stage="theater"] .vs-monitor {
+    transform: translate(0, 22cqh) scale(0.94);
+  }
+  .vs-vsl-play {
+    width: 128px;
+    height: 128px;
+    margin-bottom: 7cqh;
+  }
+  .vs-vsl-title {
+    right: 1.75rem;
+    bottom: 1.75rem;
+    left: 1.75rem;
+  }
+  .vs-vsl-title b {
+    font-size: 2.5rem;
+  }
+  .vs-vsl-title span {
+    font-size: 1.25rem;
+  }
+  .vs-replay {
+    top: 11cqh;
+    right: 9cqw;
+  }
   .vs-stand {
     display: none;
   }
@@ -987,55 +1299,4 @@
     right: auto;
     left: 0;
   }
-}
-
-/* ---------- VSL (abaixo da cena) ---------- */
-.vs-vsl {
-  padding: 3.5rem 2rem 4rem;
-  text-align: center;
-  background: linear-gradient(180deg, #050409, #0a0812);
-}
-.vs-vsl h2 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.vs-vsl p {
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: rgb(255 255 255 / 0.6);
-}
-.vs-vsl-frame {
-  display: grid;
-  width: min(880px, 100%);
-  margin: 1.75rem auto 0;
-  aspect-ratio: 16 / 9;
-  place-items: center;
-  align-content: center;
-  gap: 1rem;
-  border: 1px solid rgb(167 139 250 / 0.35);
-  border-radius: 18px;
-  background:
-    radial-gradient(60% 80% at 50% 40%, rgb(124 58 237 / 0.22), transparent),
-    linear-gradient(180deg, #171126, #0b0914);
-  box-shadow: 0 30px 70px rgb(0 0 0 / 0.55);
-}
-.vs-vsl-play {
-  display: grid;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: #7c3aed;
-  color: #fff;
-  place-items: center;
-  box-shadow: 0 14px 34px rgb(124 58 237 / 0.45);
-}
-.vs-vsl-play svg {
-  translate: 3px 0;
-}
-.vs-vsl-soon {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: rgb(255 255 255 / 0.75);
 }

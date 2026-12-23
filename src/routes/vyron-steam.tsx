@@ -6,6 +6,7 @@ import { GameArt, hideBroken } from "@/components/arena/multiplayer/living-room"
 import { DiscFlight, type Flight, type Spot } from "@/components/arena/steam/disc-flight";
 import { GameCase } from "@/components/arena/steam/game-case";
 import { SteamLibrary } from "@/components/arena/steam/steam-library";
+import { VSL_SRC, VslLight, VslScreen, type VslHandle } from "@/components/arena/steam/vsl-screen";
 import { OWNED, useSteamShelf, type ShelfGame } from "@/components/arena/steam/steam-shelf";
 import { playBpSound } from "@/lib/big-picture-sounds";
 import { pageHead } from "@/lib/metadata";
@@ -21,11 +22,16 @@ export const Route = createFileRoute("/vyron-steam")({
 /**
  * O quarto (room), a caixinha abrindo (opening), o disco no ar (flying),
  * o jogo acendendo na tela (landed), a câmera entrando (entering) e a
- * biblioteca em tela cheia (inside).
+ * biblioteca em tela cheia (inside). No vídeo (theater) as luzes apagam e
+ * a câmera chega perto do monitor, sem sair do quarto.
  */
-type Stage = "room" | "opening" | "flying" | "landed" | "entering" | "inside";
+type Stage = "room" | "theater" | "opening" | "flying" | "landed" | "entering" | "inside";
+/** O que está passando no monitor. */
+type Screen = "vsl" | "library";
 
 const OPEN_MS = 640;
+/** Já assistiu: na próxima visita o monitor abre direto na biblioteca. */
+const SEEN_KEY = "vyron.steam.vsl.seen";
 const LANDED_MS = 620;
 const ENTER_MS = 1150;
 /** Céu azul de noite: a luz do quarto muda toda quando o jogo entra. */
@@ -42,12 +48,18 @@ function VyronSteamPage() {
   const [flights, setFlights] = useState<Flight[]>([]);
   /** A caixinha grande está aberta, até a biblioteca cobrir a mesa. */
   const [opened, setOpened] = useState(false);
+  const [screen, setScreen] = useState<Screen>("vsl");
+  /** Acabou de ver o vídeo: o convite pra testar aparece em cima do botão. */
+  const [invited, setInvited] = useState(false);
+  const [controls, setControls] = useState(true);
 
   const room = useRef<HTMLDivElement>(null);
   const tray = useRef<HTMLSpanElement>(null);
   const slot = useRef<HTMLSpanElement>(null);
   const play = useRef<HTMLButtonElement>(null);
   const call = useRef<HTMLButtonElement>(null);
+  const vsl = useRef<VslHandle>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const thumbs = useRef(new Map<string, HTMLElement>());
   const timers = useRef<number[]>([]);
   /** Quem ainda falta entrar nesta viagem. */
@@ -60,7 +72,8 @@ function VyronSteamPage() {
   const featured =
     [...added, ...OWNED].find((game) => game.id === featuredId) ?? added[0] ?? OWNED_FRONT;
   const inside = stage === "inside";
-  const busy = stage !== "room" && !inside;
+  const theater = stage === "theater";
+  const busy = stage !== "room" && !theater && !inside;
 
   const after = (ms: number, run: () => void) => {
     timers.current.push(window.setTimeout(run, ms));
@@ -70,6 +83,13 @@ function VyronSteamPage() {
     timers.current = [];
   };
   useEffect(() => stopTimers, []);
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(SEEN_KEY)) setScreen("library");
+    } catch {
+      // Sem armazenamento: o vídeo aparece de novo, sem problema.
+    }
+  }, []);
 
   const spotOf = (el: Element | null | undefined): Spot | null => {
     const frame = room.current?.getBoundingClientRect();
@@ -80,6 +100,8 @@ function VyronSteamPage() {
   };
 
   const enter = () => {
+    setScreen("library");
+    setInvited(false);
     setStage("entering");
     after(ENTER_MS, () => {
       setOpened(false);
@@ -120,8 +142,10 @@ function VyronSteamPage() {
 
   const send = (games: readonly ShelfGame[]) => {
     const first = games[0];
-    if (busy || !first) return;
+    if (stage !== "room" || !first) return;
     stopTimers();
+    setScreen("library");
+    setInvited(false);
     pending.current = games.map((game) => game.id);
     // Fixa quem está na mesa: senão ela trocaria a cada jogo que entra.
     setPickedId(first.id);
@@ -154,6 +178,26 @@ function VyronSteamPage() {
     after(LANDED_MS, enter);
   };
 
+  const watch = () => {
+    if (stage !== "room") return;
+    setScreen("vsl");
+    setStage("theater");
+    vsl.current?.start();
+  };
+
+  /** Fim do vídeo, ou "Voltar" no meio: a luz acende e é a vez da pessoa. */
+  const lightsOn = useCallback(() => {
+    try {
+      window.localStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      // Sem armazenamento: vale só nesta visita.
+    }
+    setScreen("library");
+    setInvited(true);
+    setStage("room");
+    window.setTimeout(() => call.current?.focus({ preventScroll: true }), 60);
+  }, []);
+
   const leave = useCallback(() => {
     playBpSound("back");
     setStage("room");
@@ -174,11 +218,12 @@ function VyronSteamPage() {
       if (event.key !== "Escape" || event.defaultPrevented) return;
       event.preventDefault();
       if (stage === "inside") leave();
+      else if (stage === "theater") lightsOn();
       else if (stage !== "landed") skip.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [stage, leave]);
+  }, [stage, leave, lightsOn]);
 
   const pick = (id: string) => {
     if (busy || id === picked?.id) return;
@@ -195,12 +240,13 @@ function VyronSteamPage() {
   };
 
   return (
-    <>
     <div
       ref={room}
       className="vs-room"
       data-stage={stage}
-      data-pad-layer={inside ? "" : undefined}
+      data-screen={screen}
+      data-idle={theater && !controls ? "" : undefined}
+      data-pad-layer={stage !== "room" ? "" : undefined}
       onPointerMove={(event) => {
         if (stage !== "room") return;
         const box = event.currentTarget.getBoundingClientRect();
@@ -213,19 +259,33 @@ function VyronSteamPage() {
       <span className="vs-wall" aria-hidden="true">
         {picked && <GameArt key={picked.id} art={picked.art} />}
       </span>
-      {/* A luz do monitor na parede é a própria arte do jogo. */}
-      {featured && (
-        <span
-          key={`luz-${featured.id}`}
-          className="vs-glow"
-          data-lit={featured.fromVyron ? "" : undefined}
-          aria-hidden="true"
-        >
-          <GameArt art={featured.art} />
+      {/* A luz do monitor na parede: as cores do vídeo, ou a arte do jogo. */}
+      {screen === "vsl" ? (
+        <span key="luz-vsl" className="vs-glow" data-lit="" aria-hidden="true">
+          {VSL_SRC ? <VslLight videoRef={video} /> : picked && <GameArt art={picked.art} />}
         </span>
+      ) : (
+        featured && (
+          <span
+            key={`luz-${featured.id}`}
+            className="vs-glow"
+            data-lit={featured.fromVyron ? "" : undefined}
+            aria-hidden="true"
+          >
+            <GameArt art={featured.art} />
+          </span>
+        )
       )}
       <span className="vs-desk" aria-hidden="true">
-        {featured && <GameArt key={featured.id} art={featured.art} />}
+        {screen === "vsl" ? (
+          VSL_SRC ? (
+            <VslLight videoRef={video} />
+          ) : (
+            picked && <GameArt art={picked.art} />
+          )
+        ) : (
+          featured && <GameArt key={featured.id} art={featured.art} />
+        )}
       </span>
       <span className="vs-stand" aria-hidden="true" />
 
@@ -243,7 +303,19 @@ function VyronSteamPage() {
           onRemove={takeOut}
           onLeave={leave}
         />
-        {stage === "room" && (
+        <VslScreen
+          ref={vsl}
+          src={VSL_SRC}
+          videoRef={video}
+          art={picked?.art ?? OWNED_FRONT?.art}
+          watching={theater}
+          shown={screen === "vsl" && (stage === "room" || theater)}
+          onPlay={watch}
+          onLeave={lightsOn}
+          onEnd={lightsOn}
+          onAwake={setControls}
+        />
+        {stage === "room" && screen === "library" && (
           <button type="button" className="vs-peek" onClick={enter} aria-label="Ver a biblioteca" />
         )}
       </div>
@@ -257,6 +329,13 @@ function VyronSteamPage() {
             Um clique, e o jogo do seu Vyron aparece na sua Steam.
           </p>
         </header>
+
+        {screen === "library" && (
+          <button type="button" className="vs-replay" onClick={watch}>
+            <Play className="size-4 fill-current" aria-hidden="true" />
+            Ver o vídeo
+          </button>
+        )}
 
         {ready && !picked && (
           <div className="vs-none">
@@ -278,7 +357,8 @@ function VyronSteamPage() {
                 trayRef={tray}
               />
             </div>
-            <div className="vs-pitch">
+            <div className="vs-pitch" data-invited={invited && !pickedAdded ? "" : undefined}>
+              {invited && !pickedAdded && <small>Agora é a sua vez</small>}
               <h2>{picked.title}</h2>
               <p>
                 {pickedAdded && <Check className="size-4" strokeWidth={3} aria-hidden="true" />}
@@ -357,18 +437,5 @@ function VyronSteamPage() {
         <DiscFlight key={flight.game.id} flight={flight} onLand={() => land(flight)} />
       ))}
     </div>
-
-    {/* VSL: o vídeo de apresentação entra aqui quando estiver pronto. */}
-    <section className="vs-vsl" aria-label="Vídeo de apresentação do Vyron Steam">
-      <h2>Veja como funciona</h2>
-      <p>Em menos de um minuto, do clique até o jogo na sua biblioteca.</p>
-      <div className="vs-vsl-frame">
-        <span className="vs-vsl-play" aria-hidden="true">
-          <Play className="size-8" fill="currentColor" />
-        </span>
-        <span className="vs-vsl-soon">O vídeo entra aqui</span>
-      </div>
-    </section>
-    </>
   );
 }
