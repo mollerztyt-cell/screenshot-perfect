@@ -14,7 +14,7 @@ export const Route = createFileRoute("/loja")({
     isProduct(search["produto"]) ? { produto: search["produto"] } : {},
   component: LojaPage,
   head: () =>
-    pageHead("Loja", "Conheça Expansões, Comfort, Mobile e licenças adicionais do Vyron."),
+    pageHead("Loja", "Conheça Comfort, Vyron Steam, Mobile, Expansões e licenças adicionais do Vyron."),
 });
 
 function LojaPage() {

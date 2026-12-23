@@ -220,7 +220,7 @@
   inset: auto var(--ls-side) 1.25rem;
   height: calc(var(--ls-shelf) - 1.25rem);
   display: grid;
-  grid-template: 100% / repeat(4, minmax(0, 1fr));
+  grid-template: 100% / repeat(5, minmax(0, 1fr));
   gap: 0.75rem;
 }
 .ls-tab {
@@ -1391,3 +1391,21 @@
 .ls-exp-packs:has(.ls-exp-pack:hover) .ls-exp-pack:not(:hover),
 .ls-exp-packs:has(.ls-exp-pack:focus-visible) .ls-exp-pack:not(:focus-visible) { opacity: 0.45; filter: brightness(0.6) saturate(0.7); }
 .ls-exp-pack:hover, .ls-exp-pack:focus-visible { flex-grow: 1.7; border-color: rgb(255 255 255 / 0.35); }
+
+/* ---------- Vyron Steam: capas à direita ---------- */
+.ls-steam {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  padding: 0 var(--ls-side) calc(var(--ls-shelf) + 1rem) 42%;
+}
+.ls-steam-cover {
+  width: min(13vw, 190px);
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  transform: translateY(calc((var(--ls-i) - 1.5) * 1.1rem)) rotate(calc((var(--ls-i) - 1.5) * 1.6deg));
+}

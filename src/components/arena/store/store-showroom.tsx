@@ -33,7 +33,12 @@ import {
   MobileScene,
 } from "@/components/arena/store/store-scenes";
 import { MobileDetails } from "@/components/arena/store/store-mobile";
-import { CatalogCount, ExpansionPacks, ExpansionsScene } from "@/components/arena/store/store-expansions";
+import {
+  CatalogCount,
+  ExpansionPacks,
+  ExpansionsScene,
+  STARS_COVERS,
+} from "@/components/arena/store/store-expansions";
 import { TubeDemo } from "@/components/arena/store/store-tube";
 import { assetUrl } from "@/lib/assets";
 import { useComfort } from "@/lib/comfort";
@@ -50,7 +55,7 @@ import "./store-showroom.css";
  * A Loja: um produto por vez, com a tela inteira pra pessoa mexer nele
  * antes de comprar. Embaixo, a prateleira troca de produto.
  */
-export const STORE_ORDER = ["comfort", "mobile", "licenca", "expansoes"] as const;
+export const STORE_ORDER = ["comfort", "vyron-steam", "mobile", "licenca", "expansoes"] as const;
 export type StoreProductId = (typeof STORE_ORDER)[number];
 
 type Pitch = {
@@ -61,7 +66,7 @@ type Pitch = {
   closing?: string;
   want: string;
   /** Depois de comprar: o que fazer agora. */
-  next?: { to: "/emuladores" | "/celular" | "/meus-jogos"; label: string };
+  next?: { to: "/emuladores" | "/celular" | "/meus-jogos" | "/vyron-steam"; label: string };
   thumb: string;
   thumbAt?: string;
 };
@@ -75,6 +80,16 @@ const PITCH: Record<StoreProductId, Pitch> = {
     next: { to: "/emuladores", label: "Ligar o Ultra nos emuladores" },
     thumb: COMFORT_THUMB,
     thumbAt: "58% 60%",
+  },
+  "vyron-steam": {
+    tint: "#7c3aed",
+    hook: "Jogos na sua Steam com um clique.",
+    closing: "Um clique e o jogo é seu na Steam.",
+    want: "Quero o Vyron Steam",
+    next: { to: "/vyron-steam", label: "Adicionar um jogo" },
+    thumb:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg",
+    thumbAt: "50% 35%",
   },
   mobile: {
     tint: "#69dba4",
@@ -102,6 +117,28 @@ const PITCH: Record<StoreProductId, Pitch> = {
 
 const productOf = (id: StoreProductId): StoreProduct =>
   storeProducts.find((product) => product.id === id)!;
+
+/** Cena simples do Vyron Steam: capas famosas esperando o clique. */
+function VyronSteamScene() {
+  const covers = ["Elden Ring", "Cyberpunk 2077", "Marvel's Spider-Man 2", "The Last of Us Part I"]
+    .map((name) => STARS_COVERS.find((cover) => cover.name === name))
+    .filter((cover): cover is NonNullable<typeof cover> => Boolean(cover));
+  return (
+    <div className="ls-scene ls-steam" aria-hidden="true">
+      {covers.map((cover, i) => (
+        <img
+          key={cover.name}
+          src={cover.src}
+          alt=""
+          draggable={false}
+          loading="lazy"
+          className="ls-steam-cover"
+          style={{ "--ls-i": i } as CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
 
 function ShelfTab({
   id,
@@ -503,6 +540,8 @@ export function StoreShowroom({
             <ComfortScene />
           ) : selected === "mobile" ? (
             <MobileScene />
+          ) : selected === "vyron-steam" ? (
+            <VyronSteamScene />
           ) : selected === "licenca" ? (
             <GiftScene image={productOf("licenca").image} from={from} to={giftTo} />
           ) : (
