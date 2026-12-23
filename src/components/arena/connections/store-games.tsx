@@ -215,3 +215,12 @@ export function useConnections() {
 
   return { connections, connect, disconnect, install };
 }
+
+/** "12 jogos, 3 instalados" nas lojas de conta; nas do PC só entra o que está instalado. */
+export function gameCount(id: string, installedIds: string[], fromAccount: boolean): string {
+  const installed = installedIds.length;
+  const total = STORE_SHOWS[id]?.games.length ?? 0;
+  const label = installed === 1 ? "instalado" : "instalados";
+  if (!fromAccount) return `${installed} ${installed === 1 ? "jogo" : "jogos"} ${label}`;
+  return `${total} ${total === 1 ? "jogo" : "jogos"}, ${installed} ${label}`;
+}
