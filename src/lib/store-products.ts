@@ -1,4 +1,5 @@
 import { COMFORT_PRICE } from "./comfort";
+import { VYRON_STEAM_PRICE } from "./vyron-steam";
 import vyronGiftCardV2 from "./store-art/vyron-gift-card-v2";
 import vyronMobileV2 from "./store-art/vyron-mobile-v2";
 
@@ -38,6 +39,18 @@ export const storeProducts: Array<{
     buttonClass: "bg-primary text-primary-foreground",
   },
   {
+    id: "vyron-steam",
+    title: "Vyron Steam",
+    badge: "NOVO",
+    description: "Adicione jogos à sua Steam com um clique, direto do Vyron.",
+    priceLabel: "Uma vez só · sem mensalidade",
+    price: VYRON_STEAM_PRICE,
+    image:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg",
+    priceClass: "text-primary",
+    buttonClass: "bg-primary text-primary-foreground",
+  },
+  {
     id: "mobile",
     title: "Mobile",
     description: "Seus jogos do PC no Android, por transmissão do seu PC.",
@@ -59,7 +72,7 @@ export const storeProducts: Array<{
   },
 ];
 
-// Combo fora da lista de propósito: ele não é um quinto cartão da Loja,
+// Combo fora da lista de propósito: ele não é um cartão da Loja,
 // só aparece como opção na janela de compra do Mobile.
 export const mobileComfortCombo = { title: "Combo Mobile + Comfort", price: "R$ 89,90" };
 

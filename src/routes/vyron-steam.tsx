@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, LoaderCircle, MousePointerClick, Play, Sparkles } from "lucide-react";
 import { STARS_COVERS } from "@/components/arena/store/store-expansions";
 import { pageHead } from "@/lib/metadata";
+import { VYRON_STEAM_PRICE } from "@/lib/vyron-steam";
 
 export const Route = createFileRoute("/vyron-steam")({
   component: VyronSteamPage,
@@ -80,6 +81,12 @@ function VyronSteamPage() {
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Jogos na sua Steam com um clique. Assista, escolha um jogo de teste e veja como é
             simples.
+          </p>
+          <p className="mt-5 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+            <strong className="text-3xl font-black tracking-tight tabular-nums">
+              {VYRON_STEAM_PRICE}
+            </strong>
+            <span className="text-sm text-muted-foreground">Uma vez só · sem mensalidade</span>
           </p>
         </header>
 
@@ -195,9 +202,10 @@ function VyronSteamPage() {
             </p>
             <Link
               to="/loja"
-              className="text-sm font-bold text-violet-300 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              search={{ produto: "vyron-steam" }}
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-black transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              Ver os produtos do Vyron na Loja
+              Quero o Vyron Steam · {VYRON_STEAM_PRICE}
             </Link>
           </div>
         </section>
