@@ -37,7 +37,6 @@ import {
   CatalogCount,
   ExpansionPacks,
   ExpansionsScene,
-  STARS_COVERS,
 } from "@/components/arena/store/store-expansions";
 import { TubeDemo } from "@/components/arena/store/store-tube";
 import { assetUrl } from "@/lib/assets";
@@ -83,12 +82,12 @@ const PITCH: Record<StoreProductId, Pitch> = {
   },
   "vyron-steam": {
     tint: "#7c3aed",
-    hook: "Jogos na sua Steam com um clique.",
-    closing: "Um clique e o jogo é seu na Steam.",
+    hook: "Os jogos do seu Vyron, na sua Steam.",
+    closing: "Um clique e ele aparece na sua biblioteca.",
     want: "Quero o Vyron Steam",
     next: { to: "/vyron-steam", label: "Adicionar um jogo" },
     thumb:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg",
+      "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg",
     thumbAt: "50% 35%",
   },
   mobile: {
@@ -120,9 +119,12 @@ const productOf = (id: StoreProductId): StoreProduct =>
 
 /** Cena simples do Vyron Steam: capas famosas esperando o clique. */
 function VyronSteamScene() {
-  const covers = ["Elden Ring", "Cyberpunk 2077", "Marvel's Spider-Man 2", "The Last of Us Part I"]
-    .map((name) => STARS_COVERS.find((cover) => cover.name === name))
-    .filter((cover): cover is NonNullable<typeof cover> => Boolean(cover));
+  const covers = [
+    { name: "The Warriors", src: "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg" },
+    { name: "Resident Evil 4", src: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg" },
+    { name: "Shadow of the Colossus", src: "https://images.igdb.com/igdb/image/upload/t_cover_big/co272w.jpg" },
+    { name: "Bully", src: "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/Bully%20%28USA%29.png" },
+  ];
   return (
     <div className="ls-scene ls-steam" aria-hidden="true">
       {covers.map((cover, i) => (

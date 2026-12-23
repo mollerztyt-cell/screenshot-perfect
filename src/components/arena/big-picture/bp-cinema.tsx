@@ -197,7 +197,7 @@ function SceneLayer({
 /* Mídia: disco ou cartucho que sai de trás da capa                      */
 /* ------------------------------------------------------------------ */
 
-function BpMedia({
+export function BpMedia({
   kind,
   cover,
   size,

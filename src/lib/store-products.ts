@@ -42,11 +42,11 @@ export const storeProducts: Array<{
     id: "vyron-steam",
     title: "Vyron Steam",
     badge: "NOVO",
-    description: "Adicione jogos à sua Steam com um clique, direto do Vyron.",
+    description: "Os jogos do seu Vyron dentro da sua Steam, com um clique.",
     priceLabel: "Uma vez só · sem mensalidade",
     price: VYRON_STEAM_PRICE,
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg",
+      "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg",
     priceClass: "text-primary",
     buttonClass: "bg-primary text-primary-foreground",
   },
