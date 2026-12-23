@@ -2,10 +2,19 @@
 
 import Image from "@/components/arena/image";
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ChevronDown, Lock } from "lucide-react";
+import { SQUARE_COVERS } from "@/components/arena/consoles/console-hardware";
+import { splitTitle } from "@/components/arena/consoles/classics";
+import {
+  ConsoleMark,
+  stageConsole,
+  useClassics,
+  type StageConsole,
+} from "@/components/arena/emulators/emulator-stage";
+import { CoverCase, hideBroken } from "@/components/arena/moments/moments";
 import { ComfortCompareHeader, ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { COMFORT_GRAPHICS_PRESETS, isComfortGraphicsPreset, useComfort } from "@/lib/comfort";
-import { hasAsset } from "@/lib/assets";
 import {
   customGraphicsFromLevel,
   customGraphicsOptions,
@@ -53,14 +62,16 @@ function Segmented({
           onClick={() => onChange(o.id)}
           aria-label={lockedIds?.includes(o.id) ? `${o.label} (Vyron Comfort)` : o.label}
           className={cn(
-            "flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg px-1.5 py-2.5 text-center text-[13px] font-semibold tracking-tight whitespace-nowrap transition",
-            compact ? "px-2" : "sm:px-2.5 sm:text-sm",
+            "flex min-w-0 flex-auto items-center justify-center gap-1 rounded-lg px-2.5 py-2.5 text-center text-[13px] font-semibold tracking-tight whitespace-nowrap transition",
+            compact && "px-2",
             o.id === value
               ? "bg-primary text-primary-foreground"
-              : "text-muted-foreground/40 hover:text-muted-foreground",
+              : "text-muted-foreground/70 hover:text-foreground",
           )}
         >
-          {lockedIds?.includes(o.id) ? <Lock className="size-3 shrink-0 opacity-70" aria-hidden="true" /> : null}
+          {lockedIds?.includes(o.id) ? (
+            <Lock className="size-3 shrink-0 opacity-70" aria-hidden="true" />
+          ) : null}
           {o.label}
         </button>
       ))}
@@ -83,7 +94,7 @@ function SettingValue({ setting }: { setting: EmulatorSetting }) {
       className={cn(
         "font-semibold tabular-nums",
         tone === "accent" && "text-primary",
-        tone === "off" && "font-medium text-muted-foreground/40",
+        tone === "off" && "font-medium text-muted-foreground/60",
       )}
     >
       {setting.value}
@@ -137,10 +148,8 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
   // Sem Comfort, nível acima do Baixo cai pra Baixo na tela (inclusive se o
   // Comfort sair com a tela aberta), mas o salvo continua guardado: voltar o
   // Comfort restaura o nível, e mexer no Filtro de TV não apaga a preferência.
-  const effectivePreset =
-    isComfortGraphicsPreset(preset) && !comfort ? "baixo" : preset;
-  const activePreset =
-    graphicsPresets.find((p) => p.id === effectivePreset) ?? graphicsPresets[0]!;
+  const effectivePreset = isComfortGraphicsPreset(preset) && !comfort ? "baixo" : preset;
+  const activePreset = graphicsPresets.find((p) => p.id === effectivePreset) ?? graphicsPresets[0]!;
   const isCustom = effectivePreset === "personalizado";
 
   // Recupera o nível salvo deste emulador (só no cliente, pra não divergir do SSR)
@@ -276,6 +285,18 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
       )}
       <p className="mt-4 border-b border-border pb-4 text-sm text-muted-foreground">
         {activePreset.description}
+        {comfort ? null : (
+          <>
+            {" "}
+            <button
+              type="button"
+              onClick={() => setComfortOpen(true)}
+              className="font-semibold text-violet-300 transition hover:text-violet-200 hover:underline"
+            >
+              Os outros vêm com o Comfort
+            </button>
+          </>
+        )}
       </p>
       <dl className="text-sm">
         {settings.map((s) => {
@@ -289,7 +310,7 @@ export function GraphicsPanel({ emulator }: { emulator: Emulator }) {
               key={s.label}
               className="flex items-center justify-between gap-4 border-b border-border py-3 last:border-b-0"
             >
-              <dt className={cn(off && !isCustom && "text-muted-foreground/40")}>{s.label}</dt>
+              <dt className={cn(off && !isCustom && "text-muted-foreground/60")}>{s.label}</dt>
               {options ? (
                 <CustomSelect
                   label={s.label}
@@ -407,13 +428,8 @@ function validatedAdjustments(stored: unknown): { values: Adjustments; hasSaved:
   return { values, hasSaved };
 }
 
-export function AdjustmentsPanel({
-  emulator,
-  installed,
-}: {
-  emulator: Emulator;
-  installed: boolean;
-}) {
+/** Só faz sentido com o emulador instalado: quem mostra é a tela. */
+export function AdjustmentsPanel({ emulator }: { emulator: Emulator }) {
   const storageKey = `vyron.adjustments.${emulator.id}`;
   const [values, setValues] = useState<Adjustments>(adjustmentDefaults);
   const [saved, setSaved] = useState(false);
@@ -470,106 +486,134 @@ export function AdjustmentsPanel({
           </span>
         ) : null}
       </div>
-      {installed ? (
-        <div>
-          {showRenderer ? (
-            <AdjustmentRow
-              label="Renderizador"
-              description="Troque se o jogo fechar sozinho ou a imagem sair errada."
-              options={[
-                { id: "vulkan", label: "Vulkan" },
-                { id: "d3d11", label: "D3D11" },
-                { id: "d3d12", label: "D3D12" },
-                { id: "opengl", label: "OpenGL" },
-              ]}
-              value={values.renderer}
-              onChange={change("renderer")}
-            />
-          ) : null}
+      <div>
+        {showRenderer ? (
           <AdjustmentRow
-            label="VSync"
-            description="Evita a imagem cortada. Desligado pode dar um pouco mais de velocidade."
-            options={onOff}
-            value={values.vsync}
-            onChange={change("vsync")}
+            label="Renderizador"
+            description="Troque se o jogo fechar sozinho ou a imagem sair errada."
+            options={[
+              { id: "vulkan", label: "Vulkan" },
+              { id: "d3d11", label: "D3D11" },
+              { id: "d3d12", label: "D3D12" },
+              { id: "opengl", label: "OpenGL" },
+            ]}
+            value={values.renderer}
+            onChange={change("renderer")}
           />
-          <AdjustmentRow
-            label="Mostrar FPS"
-            description="Mostra os quadros por segundo no canto da tela, durante o jogo."
-            options={onOff}
-            value={values.showFps}
-            onChange={change("showFps")}
-          />
-          <AdjustmentRow
-            label="Início rápido"
-            description={`Pula a tela de abertura do ${consoleName}.`}
-            options={onOff}
-            value={values.fastBoot}
-            onChange={change("fastBoot")}
-          />
-        </div>
-      ) : (
-        <p className="mt-3 text-sm text-muted-foreground">
-          Instale o {emulator.name} para ver e mudar os ajustes dele.
-        </p>
-      )}
+        ) : null}
+        <AdjustmentRow
+          label="VSync"
+          description="Evita a imagem cortada. Desligado pode dar um pouco mais de velocidade."
+          options={onOff}
+          value={values.vsync}
+          onChange={change("vsync")}
+        />
+        <AdjustmentRow
+          label="Mostrar FPS"
+          description="Mostra os quadros por segundo no canto da tela, durante o jogo."
+          options={onOff}
+          value={values.showFps}
+          onChange={change("showFps")}
+        />
+        <AdjustmentRow
+          label="Início rápido"
+          description={`Pula a tela de abertura do ${consoleName}.`}
+          options={onOff}
+          value={values.fastBoot}
+          onChange={change("fastBoot")}
+        />
+      </div>
     </section>
   );
 }
 
-export function ConsolesPanel({ emulator }: { emulator: Emulator }) {
-  const [expanded, setExpanded] = useState(false);
-  const total = emulator.totalConsoles ?? emulator.consoles.length;
-  const many = emulator.consoles.length > 3;
-  const visible = expanded ? emulator.consoles : emulator.consoles.slice(0, 12);
+const GAMES_SHOWN = 10;
 
+/** Os jogos que a pessoa vai abrir com ele, direto do catálogo do console. */
+export function GamesPanel({ item }: { item: StageConsole }) {
+  const games = useClassics(item, GAMES_SHOWN);
+  if (games?.length === 0) return null;
+  const square = SQUARE_COVERS.has(item.key);
   return (
-    <section className={panel}>
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-bold tracking-tight">Abre os jogos de</h3>
-        <span className="text-xs font-medium text-muted-foreground tabular-nums">
-          {total} {total === 1 ? "console" : "consoles"}
-        </span>
-      </div>
-      <ul
-        className={cn(
-          "mt-4",
-          many ? "grid grid-cols-3 gap-x-4 gap-y-2" : "flex flex-wrap gap-x-10 gap-y-4",
-        )}
-      >
-        {visible.map((c) => {
-          const manifestPath = `/images/emulators/console-${c.id}.png`;
-          const logoSrc = hasAsset(manifestPath) ? manifestPath : c.src;
-          return (
-            <li
-              key={c.id}
-              className={cn("flex items-center", many ? "h-20 justify-center" : "h-20 px-4")}
-            >
-              {logoSrc ? (
-                <Image
-                  src={logoSrc}
-                  alt={c.name}
-                  title={c.name}
-                  width={c.width}
-                  height={c.height}
-                  className="h-auto max-h-full w-auto max-w-full object-contain mix-blend-lighten"
-                />
-              ) : (
-                <span className="text-center text-sm font-semibold tracking-tight">{c.name}</span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      {emulator.consoles.length > 12 ? (
-        <button
-          type="button"
-          onClick={() => setExpanded((v) => !v)}
-          className="mt-4 text-sm text-muted-foreground transition hover:text-foreground"
+    <section className={panel} aria-labelledby="jogos-title">
+      <div className="flex items-center justify-between gap-4">
+        <h3 id="jogos-title" className="truncate text-base font-bold tracking-tight">
+          Clássicos do {item.title}
+        </h3>
+        <Link
+          to="/consoles"
+          search={{ console: item.key }}
+          className="shrink-0 text-[13px] font-semibold text-violet-300 transition hover:text-violet-200 hover:underline"
         >
-          {expanded ? "Mostrar menos" : `Mostrar todos os ${total}`}
-        </button>
-      ) : null}
+          Ver todos
+        </Link>
+      </div>
+      <ul className="em-games" data-square={square ? "" : undefined}>
+        {games
+          ? games.map((game) => {
+              const { name } = splitTitle(game.title);
+              return (
+                <li key={game.id}>
+                  <Link
+                    to="/consoles"
+                    search={{ console: item.key, jogo: game.id }}
+                    aria-label={name}
+                    title={name}
+                    className="em-game"
+                  >
+                    <CoverCase title={game.title} console={item.key} />
+                    <Image
+                      cover
+                      fill
+                      src={game.cover}
+                      alt=""
+                      onError={hideBroken}
+                      className="object-cover"
+                    />
+                  </Link>
+                </li>
+              );
+            })
+          : Array.from({ length: GAMES_SHOWN }, (_, i) => (
+              <li key={i} aria-hidden="true">
+                <span className="em-game" />
+              </li>
+            ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Todos os consoles do RetroArch: clicar põe o aparelho no palco. */
+export function ConsolesPanel({
+  emulator,
+  pickedKey,
+  onPick,
+}: {
+  emulator: Emulator;
+  pickedKey: string | null;
+  onPick: (key: string) => void;
+}) {
+  return (
+    <section className={panel} aria-labelledby="consoles-title">
+      <h3 id="consoles-title" className="text-base font-bold tracking-tight">
+        Todos os consoles
+      </h3>
+      <ul className="em-consoles">
+        {emulator.consoles.map(stageConsole).map((item) => (
+          <li key={item.key}>
+            <button
+              type="button"
+              title={item.title}
+              aria-pressed={item.key === pickedKey}
+              onClick={() => onPick(item.key)}
+              className="em-console"
+            >
+              <ConsoleMark item={item} />
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
