@@ -270,7 +270,7 @@ const PHONE_BUTTONS = [
   { label: "A", x: 1421, y: 477 },
 ];
 
-function usePhoneGame(): string | null {
+export function usePhoneGame(): string | null {
   const [game, setGame] = useState<string | null>(null);
   useEffect(() => {
     let alive = true;

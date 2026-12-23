@@ -724,13 +724,14 @@
 
 /* ---------- Tudo que vem ---------- */
 .ls-details {
-  max-width: 1500px;
-  margin-inline: auto;
+  /* Mesma margem da prateleira: tudo começa na mesma linha. */
   padding: clamp(3rem, 8vh, 5.5rem) var(--ls-side) 5rem;
   display: grid;
   gap: clamp(3.5rem, 9vh, 6rem);
 }
 .ls-h2 {
+  width: fit-content;
+  outline: none;
   font-size: clamp(1.75rem, 2.7vw, 2.6rem);
   line-height: 1.1;
   font-weight: 900;
@@ -739,7 +740,7 @@
 }
 .ls-tube {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 46rem) minmax(20rem, 1fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
 }
@@ -872,6 +873,386 @@
     color-mix(in oklab, var(--ls-tint) 14%, #0b0912)
   );
 }
+.ls-closing > div:first-child {
+  flex: 1 1 22rem;
+}
+.ls-closing .ls-text {
+  max-width: 36rem;
+}
+.ls-closing-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.ls-closing-buy s {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* ---------- Mobile: por que comprar ---------- */
+.ls-gains {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.ls-gains h3 {
+  font-size: clamp(2rem, 3.3vw, 3.5rem);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--ls-tint) 82%, white);
+}
+.ls-gains p,
+.ls-walk p {
+  margin-top: 0.6rem;
+  max-width: 23rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.76);
+  text-wrap: balance;
+}
+
+/* ---------- Mobile: os três passos ---------- */
+.ls-walk {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.ls-walk h3 {
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.ls-walk h3 span {
+  margin-right: 0.2rem;
+  color: var(--ls-tint);
+}
+/* A cena mede tudo pela própria largura (cqw). */
+.ls-shot {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 24px;
+  background: radial-gradient(70% 70% at 62% 62%, rgb(105 219 164 / 0.2), transparent), #100f17;
+}
+.ls-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ls-pc,
+.ls-cell {
+  position: absolute;
+  overflow: hidden;
+  background: #07060c;
+}
+.ls-pc {
+  aspect-ratio: 16 / 10;
+  border: 1.4cqw solid #262431;
+  border-radius: 2.6cqw;
+  box-shadow: 0 5cqw 9cqw rgb(0 0 0 / 0.5);
+}
+.ls-cell {
+  border: 1.1cqw solid #3a3748;
+  border-radius: 5cqw;
+  box-shadow:
+    0 0 0 0.35cqw #0a0910,
+    0 5cqw 10cqw rgb(0 0 0 / 0.65);
+}
+.ls-qr {
+  display: block;
+  border-radius: 1.4cqw;
+}
+
+/* 1: a câmera acha o código. */
+.ls-pc-code {
+  left: -8cqw;
+  top: 9cqw;
+  width: 74cqw;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, #1d2b28, #0b0f12);
+}
+.ls-pc-code .ls-qr {
+  width: 27cqw;
+}
+.ls-cell-tall {
+  right: 11cqw;
+  top: 14cqw;
+  width: 32cqw;
+  height: 66cqw;
+  display: grid;
+  place-items: center;
+}
+.ls-finder {
+  position: relative;
+  padding: 2.4cqw;
+  margin-top: -8cqw;
+  /* Só os cantinhos da mira. */
+  background:
+    linear-gradient(#69dba4 0 0) 0 0 / 5cqw 0.7cqw,
+    linear-gradient(#69dba4 0 0) 0 0 / 0.7cqw 5cqw,
+    linear-gradient(#69dba4 0 0) 100% 0 / 5cqw 0.7cqw,
+    linear-gradient(#69dba4 0 0) 100% 0 / 0.7cqw 5cqw,
+    linear-gradient(#69dba4 0 0) 0 100% / 5cqw 0.7cqw,
+    linear-gradient(#69dba4 0 0) 0 100% / 0.7cqw 5cqw,
+    linear-gradient(#69dba4 0 0) 100% 100% / 5cqw 0.7cqw,
+    linear-gradient(#69dba4 0 0) 100% 100% / 0.7cqw 5cqw;
+  background-repeat: no-repeat;
+}
+.ls-finder .ls-qr {
+  width: 17cqw;
+  opacity: 0.92;
+}
+.ls-scan {
+  position: absolute;
+  inset: 2.4cqw 1cqw auto;
+  height: 0.8cqw;
+  border-radius: 1cqw;
+  background: #69dba4;
+  box-shadow: 0 0 3cqw 0.6cqw rgb(105 219 164 / 0.8);
+  animation: ls-scan 3.6s ease-in-out infinite;
+}
+@keyframes ls-scan {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(0, 16cqw, 0);
+  }
+  50% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  56%,
+  94% {
+    opacity: 0;
+  }
+}
+.ls-found {
+  position: absolute;
+  bottom: 6cqw;
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 999px;
+  background: #69dba4;
+  color: #06140e;
+  animation: ls-found 3.6s ease-out infinite;
+}
+.ls-found svg {
+  width: 56%;
+  height: 56%;
+}
+@keyframes ls-found {
+  0%,
+  52% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60%,
+  92% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* 2: o jogo atravessa a casa. */
+.ls-pc-game {
+  left: 7cqw;
+  top: 8cqw;
+  width: 46cqw;
+}
+.ls-cell-wide {
+  aspect-ratio: 2.08;
+}
+.ls-cell-far {
+  right: 7cqw;
+  bottom: 8cqw;
+  width: 46cqw;
+  border-radius: 4cqw;
+}
+.ls-signal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+}
+.ls-signal-line {
+  stroke: rgb(105 219 164 / 0.28);
+  stroke-width: 3;
+  stroke-dasharray: 1 9;
+}
+.ls-signal-pulse {
+  stroke: #69dba4;
+  stroke-width: 5;
+  stroke-dasharray: 14 200;
+  filter: drop-shadow(0 0 6px #69dba4);
+  animation: ls-pulse 1.7s linear infinite;
+}
+@keyframes ls-pulse {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* 3: na tela ou no controle. */
+.ls-cell-near {
+  left: 8cqw;
+  top: 17cqw;
+  width: 84cqw;
+  border-radius: 6cqw;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ls-shot[data-pad] .ls-cell-near {
+  transform: translate3d(0, -9.5cqw, 0) scale(0.86);
+}
+.ls-tap {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 7.4cqw;
+  height: 7.4cqw;
+  border: 0.45cqw solid rgb(255 255 255 / 0.75);
+  border-radius: 999px;
+  background: rgb(12 10 20 / 0.42);
+  font-size: 3.3cqw;
+  font-weight: 800;
+  line-height: 1;
+  transition: opacity 200ms ease-out;
+}
+.ls-shot[data-pad] .ls-tap {
+  opacity: 0;
+}
+.ls-tap-stick {
+  left: 5cqw;
+  bottom: 4cqw;
+  width: 16cqw;
+  height: 16cqw;
+}
+.ls-tap-stick::after {
+  content: "";
+  width: 7.5cqw;
+  height: 7.5cqw;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+  animation: ls-stick 3.2s ease-in-out infinite;
+}
+@keyframes ls-stick {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translate3d(2.6cqw, -2cqw, 0);
+  }
+  65% {
+    transform: translate3d(2.2cqw, 1.8cqw, 0);
+  }
+}
+.ls-tap-x {
+  right: 19cqw;
+  bottom: 9.5cqw;
+}
+.ls-tap-b {
+  right: 5cqw;
+  bottom: 9.5cqw;
+}
+.ls-tap-y {
+  right: 12cqw;
+  bottom: 16.5cqw;
+}
+.ls-tap-a {
+  right: 12cqw;
+  bottom: 2.5cqw;
+}
+.ls-pad {
+  position: absolute;
+  left: 26cqw;
+  bottom: 1cqw;
+  width: 48cqw;
+  filter: drop-shadow(0 2cqw 4cqw rgb(0 0 0 / 0.7));
+  opacity: 0;
+  transform: translate3d(0, 24cqw, 0);
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease-out;
+}
+.ls-shot[data-pad] .ls-pad {
+  opacity: 1;
+  transform: none;
+}
+.ls-pad-on {
+  fill: #69dba4;
+  filter: drop-shadow(0 0 5px #69dba4);
+}
+.ls-pad-press {
+  fill: #0f0e15;
+  animation: ls-press 1.9s steps(1) infinite;
+}
+@keyframes ls-press {
+  0%,
+  70% {
+    fill: #0f0e15;
+  }
+  72% {
+    fill: #69dba4;
+  }
+  86%,
+  100% {
+    fill: #0f0e15;
+  }
+}
+.ls-pick {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ls-pick-option {
+  height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: rgb(255 255 255 / 0.85);
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.ls-pick-option:hover {
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
+}
+.ls-pick-on,
+.ls-pick-on:hover {
+  background: #fff;
+  color: #0c0812;
+}
+.ls-pick-option:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 
 /* ---------- Janela pequena ---------- */
 @container (max-width: 1000px) {
@@ -972,6 +1353,8 @@
     height: 50%;
   }
   .ls-tube,
+  .ls-gains,
+  .ls-walk,
   .ls-steps {
     grid-template-columns: minmax(0, 1fr);
   }

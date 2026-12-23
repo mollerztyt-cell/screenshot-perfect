@@ -15,10 +15,8 @@ import {
   Gamepad2,
   Headset,
   MonitorUp,
-  Smartphone,
   UserRound,
   Users,
-  Wifi,
 } from "lucide-react";
 import Image from "@/components/arena/image";
 import {
@@ -35,6 +33,7 @@ import {
   GiftScene,
   MobileScene,
 } from "@/components/arena/store/store-scenes";
+import { MobileDetails } from "@/components/arena/store/store-mobile";
 import { TubeDemo } from "@/components/arena/store/store-tube";
 import { assetUrl } from "@/lib/assets";
 import { useComfort } from "@/lib/comfort";
@@ -58,6 +57,8 @@ type Pitch = {
   /** Luz da cena. */
   tint: string;
   hook?: string;
+  /** Frase do convite final, embaixo de tudo. */
+  closing?: string;
   want: string;
   /** Depois de comprar: o que fazer agora. */
   next?: { to: "/emuladores" | "/celular" | "/meus-jogos"; label: string };
@@ -69,6 +70,7 @@ const PITCH: Record<StoreProductId, Pitch> = {
   comfort: {
     tint: "#a36aff",
     hook: "Seus jogos como você lembra deles.",
+    closing: "Hora de matar a saudade.",
     want: "Quero o Comfort",
     next: { to: "/emuladores", label: "Ligar o Ultra nos emuladores" },
     thumb: COMFORT_THUMB,
@@ -77,6 +79,7 @@ const PITCH: Record<StoreProductId, Pitch> = {
   mobile: {
     tint: "#69dba4",
     hook: "Começa no PC, continua no sofá.",
+    closing: "Seu PC inteiro no bolso.",
     want: "Quero o Mobile",
     next: { to: "/celular", label: "Conectar meu celular" },
     thumb: "/images/mobile-hands-cinematic.webp",
@@ -376,57 +379,38 @@ function ComfortDetails() {
   );
 }
 
-const MOBILE_STEPS = [
-  { title: "Baixe o Vyron Mobile", description: "No Android, leva 2 minutos.", icon: Smartphone },
-  {
-    title: "Conecte na mesma rede",
-    description: "PC e celular na mesma rede. Wi-Fi de 5 GHz é o melhor.",
-    icon: Wifi,
-  },
-  {
-    title: "Jogue do seu jeito",
-    description: "Use a tela ou um controle Bluetooth.",
-    icon: Gamepad2,
-  },
-];
-
-function MobileDetails() {
-  return (
-    <section aria-labelledby="ls-steps-title">
-      <h2 id="ls-steps-title" className="ls-h2">
-        Do PC pro celular em três passos
-      </h2>
-      <ol className="ls-steps">
-        {MOBILE_STEPS.map(({ title, description, icon: Icon }) => (
-          <li key={title}>
-            <Icon className="size-8" strokeWidth={1.6} aria-hidden="true" />
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 /** Última chance de comprar, pra quem leu até o fim. */
 function Closing({ id, onBought }: { id: StoreProductId; onBought: () => void }) {
   const product = productOf(id);
   const [owned, buy] = useOwned(id);
+  const hasComfort = useComfort();
   if (owned) return null;
+  // Mobile sozinho não funciona: aqui o preço já é o dos dois juntos.
+  const combo = id === "mobile" && shouldOfferMobileComfortCombo(false, hasComfort);
   return (
     <section className="ls-closing">
-      <p className="ls-h2">{PITCH[id].hook}</p>
-      <BuyDialog
-        product={product}
-        onBuy={buy}
-        onBought={onBought}
-        trigger={
-          <button type="button" className="ls-buy">
-            {PITCH[id].want} · {product.price}
-          </button>
-        }
-      />
+      <div>
+        <p className="ls-h2">{PITCH[id].closing}</p>
+        <p className="ls-text">
+          {combo ? "O Mobile funciona junto com o Comfort, então aqui vão os dois. " : null}
+          Paga uma vez só, sem mensalidade.
+          {id === "mobile" ? " Em beta, só pra Android." : null}
+        </p>
+      </div>
+      <div className="ls-closing-buy">
+        {combo && <s>{mobileComfortSeparatePrice()}</s>}
+        <BuyDialog
+          product={product}
+          onBuy={buy}
+          onBought={onBought}
+          trigger={
+            <button type="button" className="ls-buy">
+              {combo ? "Quero os dois" : PITCH[id].want} ·{" "}
+              {combo ? mobileComfortCombo.price : product.price}
+            </button>
+          }
+        />
+      </div>
     </section>
   );
 }
@@ -449,6 +433,17 @@ export function StoreShowroom({
 
   const scrollTo = (top: number) =>
     rootRef.current?.closest("main")?.scrollTo({ top, behavior: "smooth" });
+
+  function showDetails() {
+    const details = detailsRef.current;
+    if (!details) return;
+    scrollTo(details.offsetTop);
+    // O foco desce junto: teclado e controle continuam a partir dali.
+    const title = details.querySelector("h2");
+    if (!title) return;
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
 
   function pick(id: StoreProductId) {
     setBought(null);
@@ -525,11 +520,7 @@ export function StoreShowroom({
             onGiftTo={setGiftTo}
             onBought={celebrate}
             onSelect={pickAndFocus}
-            onDetails={
-              hasDetails
-                ? () => scrollTo(detailsRef.current?.offsetTop ?? window.innerHeight)
-                : undefined
-            }
+            onDetails={hasDetails ? showDetails : undefined}
           />
         </div>
 
