@@ -7,7 +7,7 @@ import { useComfortCompareImages } from "@/lib/comfort-compare-image";
 import { COMFORT_PRICE } from "@/lib/comfort";
 
 export const COMFORT_CHECKLIST = [
-  "Médio/Alto/Ultra/Personalizado em cada emulador",
+  "Imagem do Médio ao Ultra, ou do seu jeito, em cada emulador",
   "Steam, Epic, EA, Ubisoft, Battle.net e Xbox no launcher",
   "Salas de Multiplayer pros amigos jogarem no seu PC",
   "Capa própria e foto animada no perfil",
@@ -43,11 +43,14 @@ export function ComfortUpsellModal({
   title,
   description,
   header,
+  hideItem,
   onClose,
 }: {
   title: string;
   description: string;
   header: ReactNode;
+  /** Benefício que o título já contou: sai da lista pra não repetir. */
+  hideItem?: string;
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -126,8 +129,9 @@ export function ComfortUpsellModal({
             {title}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-          <ul className="mt-4 space-y-2 text-sm text-white/90">
-            {COMFORT_CHECKLIST.map((item) => (
+          {hideItem && <p className="mt-5 text-sm font-bold text-white">O Comfort também libera:</p>}
+          <ul className={`${hideItem ? "mt-3" : "mt-4"} space-y-2 text-sm text-white/90`}>
+            {COMFORT_CHECKLIST.filter((item) => item !== hideItem).map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <Check className="mt-0.5 size-4 shrink-0 text-violet-300" aria-hidden="true" />
                 {item}

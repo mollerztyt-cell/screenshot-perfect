@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "@/components/arena/image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, Gamepad2, Gem, Globe, KeyRound, LoaderCircle, Mic, MicOff, Play, Plus, Power, Search, Send, ShieldCheck, SlidersHorizontal, Speaker, User, Users, Volume2, X } from "lucide-react";
-import { LivingRoom, Seat, roomArt } from "@/components/arena/multiplayer/living-room";
+import { LivingRoom, Seat, roomArt, seatColor } from "@/components/arena/multiplayer/living-room";
 import { MultiplayerLobby } from "@/components/arena/multiplayer/multiplayer-lobby";
 import { RoomInvite } from "@/components/arena/multiplayer/room-invite";
 import { currentUser, rooms } from "@/lib/data";
@@ -261,7 +261,8 @@ function MultiplayerPage() {
       {comfortOpen && (
         <ComfortUpsellModal
           title="Abrir sala é do Vyron Comfort"
-          description="Até 3 amigos jogam no seu PC pela internet, cada um com o controle dele, só com o launcher. Entrar na sala de alguém continua livre."
+          description="Até 3 amigos jogam no seu PC pela internet, cada um com o controle dele. Entrar na sala dos outros continua de graça."
+          hideItem="Salas de Multiplayer pros amigos jogarem no seu PC"
           onClose={() => setComfortOpen(false)}
           header={
             <div className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_120%_at_50%_0%,_rgb(139_61_255/0.45)_0%,_rgb(60_20_120/0.25)_55%,_transparent_100%)] bg-[#150f24] px-6 py-8">
@@ -276,7 +277,8 @@ function MultiplayerPage() {
                   <div
                     key={player}
                     aria-hidden="true"
-                    className="flex size-[72px] items-center justify-center rounded-full border-2 border-white/15 text-white/40"
+                    className="flex size-[72px] items-center justify-center rounded-full border-2 bg-black/25"
+                    style={{ borderColor: `${seatColor(player)}99`, color: seatColor(player) }}
                   >
                     <Plus className="size-6" />
                   </div>
