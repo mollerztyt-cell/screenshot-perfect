@@ -12,7 +12,10 @@ export const Route = createFileRoute("/multiplayer")({
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/arena/image";
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
-import { ArrowRight, Bell, ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, Gamepad2, Gem, Globe, KeyRound, LoaderCircle, Lock, Mic, MicOff, Play, Plus, Power, RefreshCw, Search, Send, ShieldCheck, SlidersHorizontal, Speaker, Users, Volume2, X } from "lucide-react";
+import { ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, Gamepad2, Gem, Globe, KeyRound, LoaderCircle, Mic, MicOff, Play, Plus, Power, Search, Send, ShieldCheck, SlidersHorizontal, Speaker, User, Users, Volume2, X } from "lucide-react";
+import { LivingRoom, Seat, roomArt } from "@/components/arena/multiplayer/living-room";
+import { MultiplayerLobby } from "@/components/arena/multiplayer/multiplayer-lobby";
+import { RoomInvite } from "@/components/arena/multiplayer/room-invite";
 import { currentUser, rooms } from "@/lib/data";
 import { exampleResidentEvil4, loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import { readVoiceConfig, RoomVoiceClient, type VoiceStatus } from "@/lib/voice-signaling";
@@ -43,7 +46,14 @@ type ActiveRoom = {
   role?: "host" | "guest";
   /** Dono da sala quando você é convidado (sem isso, o dono é você). */
   host?: { name: string; tag: string };
+  /** Quem já estava na sala quando você entrou, contando o dono. */
+  taken?: number;
 };
+
+/** Seu lugar no sofá: dono é o P1; convidado senta no primeiro vazio. */
+function seatNumber(room: ActiveRoom): number {
+  return room.role === "guest" ? (room.taken ?? 1) + 1 : 1;
+}
 
 /** Copia de verdade: clipboard moderno, com fallback; false se nada funcionou. */
 async function copyText(text: string): Promise<boolean> {
@@ -81,6 +91,10 @@ function MultiplayerPage() {
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [activeRoom, setActiveRoom] = useState<ActiveRoom | null>(null);
   const [invite, setInvite] = useState<number | null>(null);
+  const enterRoom = (room: ActiveRoom) => {
+    setInvite(null);
+    setActiveRoom(room);
+  };
   const [joinCode, setJoinCode] = useState("");
   const [codeError, setCodeError] = useState(false);
 
@@ -97,7 +111,7 @@ function MultiplayerPage() {
       document.getElementById("room-code")?.focus();
       return;
     }
-    setActiveRoom({
+    enterRoom({
       id: room.id,
       name: room.name ?? `Sala de ${room.host}`,
       game: { id: `${room.id}-game`, title: room.game, console: "", cover: room.cover },
@@ -105,6 +119,7 @@ function MultiplayerPage() {
       settings: { access: room.private ? "code" : "public", players: room.max, image: "4K", fps: 60, locked: false, fullscreen: false },
       role: "guest",
       host: { name: room.host, tag: room.tag },
+      taken: room.players,
     });
   };
 
@@ -118,7 +133,7 @@ function MultiplayerPage() {
       return;
     }
     setCodeError(false);
-    setActiveRoom({
+    enterRoom({
       id: `codigo-${code}`,
       name: "Sala de Nozes",
       game: exampleResidentEvil4(),
@@ -161,9 +176,13 @@ function MultiplayerPage() {
     refreshTimer.current = setTimeout(() => setRefreshing(false), 800);
   };
 
-  if (activeRoom) {
-    return (
-      <>
+  const tutorial = tutorialOpen && (
+    <TutorialModal src={tutorialSrc} error={tutorialError} onClose={() => setTutorialOpen(false)} onRetry={openTutorial} />
+  );
+
+  return (
+    <>
+      {activeRoom ? (
         <RoomScreen
           room={activeRoom}
           onTutorial={openTutorial}
@@ -186,231 +205,33 @@ function MultiplayerPage() {
             );
           }}
         />
-        {tutorialOpen && (
-        <TutorialModal
-          src={tutorialSrc}
-          error={tutorialError}
-          onClose={() => setTutorialOpen(false)}
-          onRetry={openTutorial}
+      ) : (
+        <MultiplayerLobby
+          rooms={roomList}
+          refreshing={refreshing}
+          onRefresh={refreshRooms}
+          onOpenRoom={() => (hasComfort ? setCreateOpen(true) : setComfortOpen(true))}
+          onJoin={joinListedRoom}
+          code={joinCode}
+          codeError={codeError}
+          onCodeChange={(code) => {
+            setJoinCode(code);
+            setCodeError(false);
+          }}
+          onSubmitCode={joinByCode}
+          onTutorial={openTutorial}
+          onSimulateInvite={() => setInvite(Date.now())}
         />
       )}
 
-      </>
-    );
-  }
-
-  return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center gap-[clamp(28px,5vh,56px)] overflow-hidden px-6 py-8 sm:px-8">
-      {/* Brilho roxo centralizado atrás dos lugares. */}
-      <div
-        className="pointer-events-none absolute top-[42%] left-1/2 h-[560px] w-[min(980px,92%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse_55%_55%_at_50%_50%,_color-mix(in_oklch,var(--color-primary)_42%,transparent)_0%,_color-mix(in_oklch,var(--color-primary)_16%,transparent)_48%,_transparent_78%)]"
-        aria-hidden="true"
-      />
-
-      <button
-        type="button"
-        onClick={openTutorial}
-        className="absolute top-6 left-6 z-20 flex cursor-pointer items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-1.5 text-sm font-bold backdrop-blur transition hover:bg-background/80"
-      >
-        <span className="flex size-7 items-center justify-center rounded-full bg-primary">
-          <Play className="size-3 fill-current" aria-hidden="true" />
-        </span>
-        Tutorial <span className="text-xs font-medium text-muted-foreground">1 min</span>
-      </button>
-
-      <div className="relative z-10 text-center">
-        <h1 className="text-[44px] leading-none font-black tracking-[-0.03em]">Multiplayer</h1>
-        <p className="mt-3 text-base text-white/60">Seu sofá, com os amigos de qualquer lugar.</p>
-      </div>
-
-      <div className="relative z-10 flex flex-wrap items-start justify-center gap-[clamp(24px,5vw,72px)]">
-        <div className="flex w-[clamp(104px,14vh,148px)] flex-col items-center">
-          <div className="relative">
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-3 left-1/2 h-8 w-[85%] -translate-x-1/2 rounded-full bg-[#1fa2ff]/45 blur-xl"
-            />
-            <IdentityAvatar
-              identity={identity}
-              className="relative size-[clamp(104px,14vh,148px)] bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-[clamp(2.75rem,6vh,4rem)] font-black shadow-[0_0_36px_-6px_#1fa2ff] ring-[3px] ring-[#1fa2ff]"
-            />
-            <span className="absolute -bottom-2.5 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#1fa2ff] px-2.5 py-0.5 text-[11px] font-black text-black">
-              P1
-            </span>
-          </div>
-          <p className="mt-6 max-w-full truncate text-base font-bold">{identity.name}</p>
-          <p className="mt-1 text-sm text-muted-foreground">Você</p>
-        </div>
-        {[
-          { label: "P2", color: "#a78bfa" },
-          { label: "P3", color: "#34d399" },
-          { label: "P4", color: "#fbbf24" },
-        ].map((slot) => (
-          <button
-            key={slot.label}
-            type="button"
-            onClick={() => (hasComfort ? setCreateOpen(true) : setComfortOpen(true))}
-            aria-label={`Abrir sala no lugar ${slot.label}`}
-            className="group flex w-[clamp(104px,14vh,148px)] flex-col items-center"
-          >
-            <span className="relative block">
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-3 left-1/2 h-8 w-[85%] -translate-x-1/2 rounded-full opacity-45 blur-xl transition group-hover:opacity-70"
-                style={{ backgroundColor: slot.color }}
-              />
-              <span
-                className="relative flex size-[clamp(104px,14vh,148px)] items-center justify-center rounded-full border-2 bg-black/45 backdrop-blur transition group-hover:bg-black/65"
-                style={{ borderColor: slot.color, color: slot.color, boxShadow: `0 0 36px -10px ${slot.color}` }}
-              >
-                <Gamepad2 className="size-[clamp(2.5rem,5.5vh,3.5rem)]" aria-hidden="true" />
-              </span>
-              <span
-                className="absolute -bottom-2.5 left-1/2 z-10 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[11px] font-black text-black"
-                style={{ backgroundColor: slot.color }}
-              >
-                {slot.label}
-              </span>
-            </span>
-            <span className="mt-6 text-base font-bold text-white">Vazio</span>
-            <span className="mt-1 text-sm text-muted-foreground">Abrir sala</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="relative z-10 flex flex-wrap items-center justify-center gap-4">
-        <button
-          type="button"
-          data-pad-first
-          onClick={() => (hasComfort ? setCreateOpen(true) : setComfortOpen(true))}
-          className="flex h-14 items-center gap-3 rounded-2xl bg-primary px-8 text-lg font-bold text-primary-foreground shadow-[0_12px_40px_-8px_var(--color-primary)] transition hover:brightness-110"
-        >
-          Abrir sala
-          <span className="flex items-center gap-1 rounded-full bg-primary-foreground/20 px-2.5 py-1 text-xs">
-            <Gem className="size-3" aria-hidden="true" />
-            Comfort
-          </span>
-        </button>
-        <span className="text-sm text-muted-foreground">ou</span>
-        <div className="relative">
-          <form
-            className={`flex h-14 overflow-hidden rounded-2xl border bg-black/55 backdrop-blur transition ${codeError ? "border-red-400/70 shadow-[0_0_0_3px_rgb(248_113_113/0.15)]" : "border-white/10"}`}
-            onSubmit={(e) => {
-              e.preventDefault();
-              joinByCode();
-            }}
-          >
-            <label htmlFor="room-code" className="sr-only">
-              Código da sala
-            </label>
-            <input
-              id="room-code"
-              value={joinCode}
-              onChange={(e) => {
-                setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 6));
-                setCodeError(false);
-              }}
-              placeholder="Código"
-              maxLength={6}
-              autoComplete="off"
-              className="w-[176px] bg-transparent px-5 text-lg font-bold tracking-[0.18em] uppercase placeholder:font-semibold placeholder:tracking-normal placeholder:normal-case placeholder:text-white/70 focus:outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="Entrar na sala"
-              className="flex w-[52px] items-center justify-center transition hover:bg-white/5 active:scale-95"
-            >
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
-          </form>
-          {codeError && (
-            <p className="absolute top-full left-1/2 mt-2 -translate-x-1/2 text-[13px] font-bold whitespace-nowrap text-red-300">
-              O código tem 6 letras.
-            </p>
-          )}
-        </div>
-      </div>
-
-      <section className="relative z-10 w-full max-w-[1240px]">
-        <h2 className="flex items-center gap-3 text-lg font-extrabold">
-          Salas abertas
-          <button
-            type="button"
-            aria-label="Atualizar salas"
-            aria-busy={refreshing}
-            onClick={refreshRooms}
-            className="text-muted-foreground transition hover:text-foreground"
-          >
-            <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
-          </button>
-        </h2>
-
-        {roomList.length === 0 ? (
-          <p className="mt-5 text-sm text-muted-foreground">Nenhuma sala aberta agora.</p>
-        ) : (
-          <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {roomList.map((room) => {
-              const full = room.players >= room.max;
-              return (
-                <li
-                  key={room.id}
-                  className={`flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-black/55 p-3 shadow-[0_18px_45px_-24px_rgb(0_0_0/0.9)] backdrop-blur ${full ? "opacity-55" : ""}`}
-                >
-                  <Image
-                    src={room.cover}
-                    alt={`Capa de ${room.game}`}
-                    width={66}
-                    height={88}
-                    className="h-[88px] w-[66px] shrink-0 rounded-lg object-cover"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[17px] leading-tight font-bold whitespace-nowrap">
-                      {room.name ?? `Sala de ${room.host}`}
-                    </p>
-                    <p className="mt-1 truncate text-sm text-white/45">{room.game}</p>
-                    <p className="mt-2.5 flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-white/50">
-                      {room.private ? (
-                        <Lock className="size-3.5 shrink-0 text-amber-200/60" aria-hidden="true" />
-                      ) : (
-                        <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-sky-400" />
-                      )}
-                      {room.private ? "Privada" : "Pública"} · {room.players}/{room.max} jogadores
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={full}
-                    onClick={() => joinListedRoom(room)}
-                    className={
-                      full
-                        ? "h-10 w-[72px] shrink-0 cursor-not-allowed rounded-xl bg-white/[0.08] text-sm font-bold text-white/80"
-                        : "h-10 w-[72px] shrink-0 rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-[0_8px_28px_-8px_var(--color-primary)] transition hover:brightness-110"
-                    }
-                  >
-                    {full ? "Cheia" : "Entrar"}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-
-      <button
-        type="button"
-        onClick={() => setInvite(Date.now())}
-        className="absolute right-6 bottom-6 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/45 px-3.5 py-2 text-xs font-bold text-white/55 backdrop-blur transition hover:border-violet-400/40 hover:text-white active:scale-[0.98]"
-      >
-        <Bell className="size-3.5" aria-hidden="true" />
-        Simular convite
-      </button>
-
-      {invite !== null && (
-        <InviteToast
+      {invite !== null && !activeRoom && (
+        <RoomInvite
           key={invite}
-          onAccept={() => {
-            setInvite(null);
-            setActiveRoom({
+          from="Nozes"
+          roomName="Sala de Nozes"
+          game={exampleResidentEvil4()}
+          onAccept={() =>
+            enterRoom({
               id: `convite-${invite}`,
               name: "Sala de Nozes",
               game: exampleResidentEvil4(),
@@ -418,15 +239,13 @@ function MultiplayerPage() {
               settings: { access: "code", players: 4, image: "4K", fps: 60, locked: false, fullscreen: false },
               role: "guest",
               host: { name: "Nozes", tag: "4666" },
-            });
-          }}
+            })
+          }
           onDecline={() => setInvite(null)}
         />
       )}
 
-      {tutorialOpen && (
-        <TutorialModal src={tutorialSrc} error={tutorialError} onClose={() => setTutorialOpen(false)} onRetry={openTutorial} />
-      )}
+      {tutorial}
 
       {createOpen && (
         <CreateRoomModal
@@ -434,7 +253,7 @@ function MultiplayerPage() {
           onCreate={(room, active) => {
             setRoomList((list) => [room, ...list]);
             setCreateOpen(false);
-            setActiveRoom(active);
+            enterRoom(active);
           }}
         />
       )}
@@ -467,7 +286,7 @@ function MultiplayerPage() {
           }
         />
       )}
-    </div>
+    </>
   );
 }
 
@@ -1297,11 +1116,12 @@ function RoomScreen({
     }
   };
 
+  const yourSeat = seatNumber(room);
   const inviteFriend = (profile: FriendProfile) => {
     setInviteOpen(false);
     if (invitedIdsRef.current.has(profile.id)) return;
     // Lotação: dono+você (ou só você) + convidados não passa do ajuste.
-    const occupied = (room.role === "guest" ? 2 : 1) + invitedIdsRef.current.size;
+    const occupied = yourSeat + invitedIdsRef.current.size;
     if (occupied >= room.settings.players) return;
     invitedIdsRef.current.add(profile.id);
     setInvitedGuests((list) => [...list, { profile, status: "calling" as const }]);
@@ -1317,13 +1137,18 @@ function RoomScreen({
   const [draft, setDraft] = useState("");
   const settings = room.settings;
   const isGuest = room.role === "guest";
+  // No controle, a sala começa no Jogar.
+  useEffect(() => {
+    if (!document.documentElement.hasAttribute("data-pad")) return;
+    document.querySelector<HTMLElement>(".mp-room [data-pad-first]")?.focus({ preventScroll: true });
+  }, []);
   const host = room.host ?? { name: identity.name, tag: identity.tag };
 
   const patch = (partial: Partial<RoomSettings>) => {
     // Não reduz a lotação pra baixo de quem já está na sala (senão os
     // lugares passam do máximo e aparece P5 numa sala de 2).
     if (partial.players !== undefined) {
-      const occupied = (isGuest ? 2 : 1) + invitedGuests.length;
+      const occupied = yourSeat + invitedGuests.length;
       partial = { ...partial, players: Math.max(partial.players, occupied) };
     }
     onUpdate({ ...room, settings: { ...settings, ...partial } });
@@ -1374,338 +1199,290 @@ function RoomScreen({
   };
 
   return (
-    <div className="relative flex h-dvh overflow-hidden">
-      <Image
-        src={room.game.cover}
-        alt=""
-        aria-hidden="true"
-        width={960}
-        height={540}
-        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-3xl"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-black/65" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_60%_at_42%_38%,_color-mix(in_oklch,var(--color-primary)_30%,transparent)_0%,_color-mix(in_oklch,var(--color-primary)_12%,transparent)_48%,_transparent_82%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,_color-mix(in_oklch,var(--color-foreground)_4%,transparent)_0px,_color-mix(in_oklch,var(--color-foreground)_4%,transparent)_1px,_transparent_1px,_transparent_14px)] [mask-image:linear-gradient(to_bottom,black_0%,black_60%,transparent_95%)]"
-        aria-hidden="true"
-      />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent" aria-hidden="true" />
-
-      <button
-        type="button"
-        onClick={onTutorial}
-        className="absolute left-8 top-6 z-20 flex cursor-pointer items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-1.5 text-sm font-bold backdrop-blur transition hover:bg-background/80"
-      >
-        <span className="flex size-7 items-center justify-center rounded-full bg-primary">
-          <Play className="size-3 fill-current" aria-hidden="true" />
-        </span>
-        Tutorial <span className="text-xs font-medium text-muted-foreground">1 min</span>
-      </button>
-
-      <main className="relative z-10 flex min-w-0 flex-1 flex-col items-center px-6 pt-20 pb-5">
-        <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center">
-        <div className="flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <h1 className="min-w-0 truncate text-3xl font-black tracking-[-0.03em] text-white">{room.name}</h1>
-          <div className="flex shrink-0 items-center gap-1.5 rounded-2xl border border-white/[0.07] bg-black/55 p-1.5 backdrop-blur" aria-label="Código da sala">
-            {room.code.split("").map((letter, i) => (
-              <span key={i} className="flex size-9 items-center justify-center rounded-lg bg-white/[0.08] text-base font-black text-white">
-                {codeVisible ? letter : "•"}
-              </span>
-            ))}
-            <button
-              type="button"
-              aria-label={codeVisible ? "Ocultar código" : "Mostrar código"}
-              onClick={() => setCodeVisible((v) => !v)}
-              className="ml-0.5 flex size-9 items-center justify-center rounded-lg text-white/55 transition hover:bg-white/[0.08] hover:text-white"
-            >
-              {codeVisible ? <Eye className="size-4" aria-hidden="true" /> : <EyeOff className="size-4" aria-hidden="true" />}
-            </button>
-            <button type="button" onClick={copyCode} className="flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-extrabold text-white/70 transition hover:bg-white/[0.08] hover:text-white">
-              {copied ? <Check className="size-4 text-emerald-300" strokeWidth={3} aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
-              {copied ? "Copiado" : "Copiar"}
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-5 flex w-full max-w-[560px] items-center gap-5 rounded-[22px] border border-white/[0.07] bg-black/55 p-4 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.9)] backdrop-blur">
-          <Image src={room.game.cover} alt={`Capa de ${room.game.title}`} width={80} height={102} className="h-[102px] w-[80px] shrink-0 rounded-xl object-cover" />
-          <div className="min-w-0">
-            <p className="text-[11px] font-black uppercase tracking-[0.14em] text-white/40">Jogo da sala</p>
-            <p className="mt-1.5 truncate text-[22px] font-black leading-tight tracking-[-0.02em] text-white">{room.game.title}</p>
-            <div className="mt-3.5 flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                onClick={() => setStarted(true)}
-                className="flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-base font-extrabold text-primary-foreground shadow-[0_12px_36px_-10px_var(--color-primary)] transition hover:brightness-110 active:scale-[0.98]"
-              >
-                <Play className="size-4 fill-current" aria-hidden="true" /> {started ? "Jogando" : "Jogar"}
-              </button>
-              <button
-                type="button"
-                disabled={room.role === "guest"}
-                title={room.role === "guest" ? "Só o dono da sala troca o jogo" : undefined}
-                onClick={() => setSwapOpen(true)}
-                className="flex h-11 items-center gap-2 rounded-xl bg-white/[0.09] px-5 text-base font-extrabold text-white transition hover:bg-white/[0.15] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white/[0.09]"
-              >
-                <ArrowLeftRight className="size-4" aria-hidden="true" /> Trocar
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-7 flex flex-wrap items-start justify-center gap-8 sm:gap-12">
-          {room.role === "guest" && (
-            <div className="flex w-[130px] flex-col items-center">
-              <div className="relative">
-                <div className="flex size-[96px] items-center justify-center rounded-full bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-5xl font-black text-white ring-[3px] ring-p1 ring-offset-[3px] ring-offset-background shadow-[0_0_28px_-4px_var(--color-p1)]">
-                  {host.name.charAt(0).toUpperCase()}
-                </div>
-                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-p1 px-2 py-0.5 text-[10px] font-bold text-background">P1</span>
-              </div>
-              <p className="mt-5 text-base font-bold text-white">
-                {host.name}
-                <span className="font-medium text-white/45">#{host.tag}</span>
-              </p>
-              <p className="mt-1.5 text-sm text-white/50">Dono da sala</p>
-            </div>
-          )}
-          <div className="flex w-[130px] flex-col items-center">
-            <div className="relative">
-              {speaking && (
-                <span className="absolute inset-0 animate-pulse rounded-full ring-4 ring-emerald-300/40" aria-hidden="true" />
-              )}
-              <div className={`relative flex size-[96px] items-center justify-center overflow-hidden rounded-full text-5xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background transition-shadow duration-150 ${speaking ? "ring-emerald-300 shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_0_52px_-2px_rgb(52_211_153/0.95)]" : room.role === "guest" ? "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]" : "ring-p1 shadow-[0_0_28px_-4px_var(--color-p1)]"} ${room.role === "guest" ? "bg-gradient-to-br from-violet-500 to-indigo-900" : "bg-gradient-to-br from-[#2b4a9a] to-[#141b3d]"}`}>
-                <IdentityAvatar identity={identity} className="size-full" />
-              </div>
-              <ComfortBadge size="md" position="bottom-left" className="bottom-1 left-1" />
-              <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold ${room.role === "guest" ? "bg-violet-400 text-black" : "bg-p1 text-background"}`}>{room.role === "guest" ? "P2" : "P1"}</span>
-              <span className={`absolute bottom-1 right-0 z-10 flex size-8 items-center justify-center rounded-full ring-2 ring-background transition-all duration-150 ${speaking ? "scale-125 bg-emerald-300 text-black shadow-[0_0_22px_rgb(52_211_153/0.95)]" : micOn ? "bg-emerald-400 text-black" : "bg-[#1c1c22] text-white/70"}`}>
-                {micOn ? <Mic className="size-4" aria-hidden="true" /> : <MicOff className="size-4" aria-hidden="true" />}
-              </span>
-            </div>
-            {room.role === "guest" ? (
-              <p className="mt-5 text-base font-bold text-white">Você</p>
-            ) : (
-              <>
-                <p className="mt-5 text-base font-bold text-white">
-                  {identity.name}
-                  <span className="font-medium text-white/45">#{identity.tag}</span>
-                </p>
-                <p className="mt-1.5 text-sm font-semibold text-white/50">Você</p>
-              </>
-            )}
-          </div>
-
-          {invitedGuests.map((guest, i) => {
-            const playerNumber = (room.role === "guest" ? 2 : 1) + i + 1;
-            return (
-              <div key={guest.profile.id} className="flex w-[130px] flex-col items-center">
-                <div className="relative">
-                  <div className={`flex size-[96px] items-center justify-center rounded-full text-4xl font-black text-white ring-[3px] ring-offset-[3px] ring-offset-background ${playerNumber === 3 ? "bg-gradient-to-br from-emerald-500 to-teal-900" : playerNumber === 4 ? "bg-gradient-to-br from-amber-500 to-orange-900" : "bg-gradient-to-br from-violet-500 to-indigo-900"} ${guest.status === "calling" ? "animate-pulse opacity-70 ring-white/30" : playerNumber === 3 ? "ring-emerald-400 shadow-[0_0_28px_-4px_rgb(52_211_153)]" : playerNumber === 4 ? "ring-amber-400 shadow-[0_0_28px_-4px_rgb(251_191_36)]" : "ring-violet-400 shadow-[0_0_28px_-4px_rgb(167_139_250)]"}`}>
-                    {guest.profile.name.charAt(0).toUpperCase()}
-                  </div>
-                  <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold text-black ${playerNumber === 3 ? "bg-emerald-400" : playerNumber === 4 ? "bg-amber-400" : "bg-violet-400"}`}>P{playerNumber}</span>
-                </div>
-                <p className="mt-4 max-w-full truncate text-base font-bold text-white">
-                  {guest.profile.name}
-                  <span className="font-medium text-white/45">#{guest.profile.tag}</span>
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white/50">{guest.status === "calling" ? "Chamando…" : "Na sala"}</p>
-              </div>
-            );
-          })}
-
-          {Array.from({ length: Math.max(0, settings.players - (room.role === "guest" ? 2 : 1) - invitedGuests.length) }).map((_, i) => {
-            const playerNumber = (room.role === "guest" ? 2 : 1) + invitedGuests.length + i + 1;
-            const slot =
-              playerNumber === 3
-                ? { ring: "border-emerald-400/50 text-emerald-300 group-hover:border-emerald-300", badge: "bg-emerald-400" }
-                : playerNumber === 4
-                  ? { ring: "border-amber-400/50 text-amber-300 group-hover:border-amber-300", badge: "bg-amber-400" }
-                  : { ring: "border-violet-400/50 text-violet-300 group-hover:border-violet-300", badge: "bg-violet-400" };
-            return (
-              <button key={i} type="button" onClick={() => setInviteOpen(true)} className="group flex w-[130px] flex-col items-center" aria-label={`Convidar amigo para o lugar P${playerNumber}`}>
-                <span className="relative">
-                  <span className={`flex size-[96px] items-center justify-center rounded-full border-2 bg-black/35 backdrop-blur transition group-hover:bg-black/55 ${slot.ring}`}>
-                    <Plus className="size-6" aria-hidden="true" />
-                  </span>
-                  <span className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold text-background ${slot.badge}`}>P{playerNumber}</span>
+    <div className="relative flex h-dvh min-h-[600px] overflow-hidden">
+      <main className="relative min-w-0 flex-1">
+        <LivingRoom
+          art={roomArt(room.game)}
+          channel={room.game.id}
+          top={
+            <div className="mp-inside-top">
+              <button type="button" onClick={onTutorial} className="mp-pill" aria-label="Tutorial, 1 minuto">
+                <span className="flex size-7 items-center justify-center rounded-full bg-primary">
+                  <Play className="size-3 fill-current" aria-hidden="true" />
                 </span>
-                <span className="mt-5 text-sm font-semibold text-white/50 transition group-hover:text-white/80">Convidar</span>
+                <span className="mp-pill-text">
+                  Tutorial <span className="text-xs font-medium text-white/60">1 min</span>
+                </span>
               </button>
-            );
-          })}
-        </div>
+              <div className="mp-inside-name flex min-w-0 flex-1 items-center justify-center gap-4">
+                <h1 className="min-w-0 truncate text-[26px] font-black tracking-[-0.03em] text-white">{room.name}</h1>
+                <div className="flex shrink-0 items-center gap-1 rounded-2xl bg-black/60 p-1.5 ring-1 ring-white/10" aria-label="Código da sala">
+                  {room.code.split("").map((letter, i) => (
+                    <span key={i} className="flex h-9 w-8 items-center justify-center rounded-lg bg-white/[0.1] text-base font-black text-white">
+                      {codeVisible ? letter : "•"}
+                    </span>
+                  ))}
+                  <button
+                    type="button"
+                    aria-label={codeVisible ? "Ocultar código" : "Mostrar código"}
+                    onClick={() => setCodeVisible((v) => !v)}
+                    className="ml-0.5 flex size-9 items-center justify-center rounded-lg text-white/60 transition hover:bg-white/[0.1] hover:text-white"
+                  >
+                    {codeVisible ? <Eye className="size-4" aria-hidden="true" /> : <EyeOff className="size-4" aria-hidden="true" />}
+                  </button>
+                  <button type="button" onClick={copyCode} className="flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-extrabold text-white/75 transition hover:bg-white/[0.1] hover:text-white">
+                    {copied ? <Check className="size-4 text-emerald-300" strokeWidth={3} aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+                    {copied ? "Copiado" : "Copiar"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+          tv={
+            <>
+              <div className="min-w-0">
+                <h2 className="mp-osd-title">{room.game.title}</h2>
+                <p className="mp-osd-text" role="status">
+                  <span className={`size-2 shrink-0 rounded-full ${started ? "bg-emerald-400" : "bg-white/45"}`} aria-hidden="true" />
+                  {started ? "Jogo aberto, boa partida!" : "Aperte Jogar pra começar"}
+                </p>
+              </div>
+              <div className="flex shrink-0 gap-2.5">
+                <button
+                  type="button"
+                  disabled={room.role === "guest"}
+                  title={room.role === "guest" ? "Só o dono da sala troca o jogo" : undefined}
+                  onClick={() => setSwapOpen(true)}
+                  className="mp-cta mp-cta-quiet"
+                >
+                  <ArrowLeftRight className="size-4" aria-hidden="true" /> Trocar
+                </button>
+                <button type="button" data-pad-first onClick={() => setStarted(true)} className="mp-cta">
+                  <Play className="size-4 fill-current" aria-hidden="true" /> {started ? "Jogando" : "Jogar"}
+                </button>
+              </div>
+            </>
+          }
+          seats={
+            <>
+              {isGuest && (
+                <Seat
+                  player={1}
+                  state="here"
+                  head={host.name.charAt(0).toUpperCase()}
+                  name={<>{host.name}<span className="font-medium text-white/45">#{host.tag}</span></>}
+                  note="Dono da sala"
+                />
+              )}
+              {/* Quem já estava na sala; o nome vem do servidor depois. */}
+              {Array.from({ length: Math.max(0, yourSeat - 2) }).map((_, i) => (
+                <Seat key={`ja-${i}`} player={i + 2} state="taken" head={<User className="size-[46%]" />} name={`Jogador ${i + 2}`} note="Na sala" />
+              ))}
+              <Seat
+                player={yourSeat}
+                state="here"
+                speaking={speaking}
+                head={<IdentityAvatar identity={identity} className="size-full" />}
+                name={isGuest ? "Você" : <>{identity.name}<span className="font-medium text-white/45">#{identity.tag}</span></>}
+                note={isGuest ? undefined : "Você"}
+                extra={
+                  <>
+                    <ComfortBadge size="md" position="bottom-left" className="bottom-0 -left-1" />
+                    <span className={`absolute -right-1 bottom-0 z-10 flex size-8 items-center justify-center rounded-full ring-2 ring-[#0d0a13] transition-all duration-150 ${speaking ? "scale-125 bg-emerald-300 text-black shadow-[0_0_22px_rgb(52_211_153/0.95)]" : micOn ? "bg-emerald-400 text-black" : "bg-[#1c1c22] text-white/75"}`}>
+                      {micOn ? <Mic className="size-4" aria-hidden="true" /> : <MicOff className="size-4" aria-hidden="true" />}
+                    </span>
+                  </>
+                }
+              />
+              {invitedGuests.map((guest, i) => (
+                <Seat
+                  // Troca de chave quando entra: a pessoa "senta" de novo no sofá.
+                  key={`${guest.profile.id}-${guest.status}`}
+                  player={yourSeat + i + 1}
+                  state={guest.status === "calling" ? "calling" : "here"}
+                  head={guest.profile.name.charAt(0).toUpperCase()}
+                  name={<>{guest.profile.name}<span className="font-medium text-white/45">#{guest.profile.tag}</span></>}
+                  note={guest.status === "calling" ? "Chamando…" : "Na sala"}
+                />
+              ))}
+              {Array.from({ length: Math.max(0, settings.players - yourSeat - invitedGuests.length) }).map((_, i) => {
+                const player = yourSeat + invitedGuests.length + i + 1;
+                return (
+                  <Seat
+                    key={`vazio-${player}`}
+                    player={player}
+                    state="free"
+                    head={<Plus className="size-[34%]" aria-hidden="true" />}
+                    name="Convidar"
+                    onSelect={() => setInviteOpen(true)}
+                    label={`Convidar amigo para o lugar P${player}`}
+                  />
+                );
+              })}
+            </>
+          }
+          below={
+              <div className="relative flex items-end gap-10">
+                {panel === "settings" && (
+                  <div className="absolute bottom-[calc(100%+18px)] left-1/2 z-30 w-[min(560px,92vw)] -translate-x-1/2 rounded-[22px] border border-white/10 bg-[#0b0b0f]/95 p-5 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur">
+                    {isGuest && (
+                      <p className="mb-4 rounded-xl bg-white/[0.06] px-3.5 py-2.5 text-[13px] font-bold text-white/60">
+                        Você está de convidado — só {host.name}, o dono da sala, muda os ajustes.
+                      </p>
+                    )}
+                    <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] pb-4">
+                      <div>
+                        <p className="text-[17px] font-black text-white">Quem entra</p>
+                        <p className="mt-0.5 text-sm font-semibold text-white/45">{settings.access === "code" ? "Na lista, mas só entra com o código." : "Qualquer um entra pela lista de salas."}</p>
+                      </div>
+                      <div className="w-[248px] shrink-0">
+                        <Segmented
+                          disabled={isGuest}
+                          ariaLabel="Quem entra"
+                          value={settings.access}
+                          onChange={(access) => patch({ access })}
+                          options={[
+                            { value: "code", label: (<><KeyRound className="size-4 shrink-0" aria-hidden="true" /> Com código</>) },
+                            { value: "public", label: (<><Globe className="size-4 shrink-0" aria-hidden="true" /> Pública</>) },
+                          ]}
+                        />
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
+                      <div>
+                        <p className="text-[17px] font-black text-white">Jogadores</p>
+                        <p className="mt-0.5 text-sm font-semibold text-white/45">Contando com você.</p>
+                      </div>
+                      <div className="w-[196px] shrink-0">
+                        <Segmented disabled={isGuest} ariaLabel="Jogadores" value={settings.players} onChange={(players) => patch({ players })} options={[2, 3, 4].map((n) => ({ value: n, label: n }))} />
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
+                      <div>
+                        <p className="text-[17px] font-black text-white">Trancar a sala</p>
+                        <p className="mt-0.5 text-sm font-semibold text-white/45">Ninguém novo entra.</p>
+                      </div>
+                      <Toggle disabled={isGuest} label="Trancar a sala" value={settings.locked} onChange={(locked) => patch({ locked })} />
+                    </div>
+                    <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
+                      <div>
+                        <p className="text-[17px] font-black text-white">Imagem</p>
+                        <p className="mt-0.5 max-w-[250px] text-sm font-semibold text-white/45">{IMAGE_NOTES[settings.image]}</p>
+                      </div>
+                      <div className="w-[220px] shrink-0">
+                        <Segmented disabled={isGuest} ariaLabel="Imagem" value={settings.image} onChange={(image) => patch({ image })} options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))} />
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
+                      <div>
+                        <p className="text-[17px] font-black text-white">Quadros</p>
+                        <p className="mt-0.5 text-sm font-semibold text-white/45">{FPS_NOTES[settings.fps]}</p>
+                      </div>
+                      <div className="w-[196px] shrink-0">
+                        <Segmented disabled={isGuest} ariaLabel="Quadros por segundo" value={settings.fps} onChange={(fps) => patch({ fps })} options={[15, 30, 60].map((n) => ({ value: n, label: n }))} />
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 pt-4">
+                      <div>
+                        <p className="text-[17px] font-black text-white">Mostrar a tela inteira</p>
+                        <p className="mt-0.5 text-sm font-semibold text-white/45">Pra jogo aberto fora do launcher.</p>
+                      </div>
+                      <Toggle disabled={isGuest} label="Mostrar a tela inteira" value={settings.fullscreen} onChange={(fullscreen) => patch({ fullscreen })} />
+                    </div>
+                  </div>
+                )}
 
-        <p className="mt-5 flex items-center gap-2.5 text-[15px] font-semibold text-white/55">
-          <span className={`size-2 rounded-full ${started ? "bg-emerald-400" : "bg-white/40"}`} aria-hidden="true" />
-          {started ? "Jogo aberto — boa partida!" : "Abra um jogo pra começar"}
-        </p>
+                {panel === "mic" && (
+                  <div className="absolute bottom-[calc(100%+18px)] left-1/2 z-30 flex w-[min(420px,92vw)] -translate-x-1/2 flex-col gap-5 rounded-[22px] border border-white/10 bg-[#0b0b0f]/95 p-5 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur">
+                    <DeviceSelect label="Microfone" icon={<Mic className="size-5" aria-hidden="true" />} options={MIC_OPTIONS} value={micDevice} onChange={changeMicDevice} />
+                    {micOn && (
+                      <div>
+                        <div className="flex items-center justify-between gap-3 text-[13px] font-bold">
+                          <span className="text-white/55">Ouvindo seu microfone</span>
+                          {activeMicLabel && <span className="min-w-0 truncate text-white/40">{activeMicLabel}</span>}
+                        </div>
+                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.08]" aria-hidden="true">
+                          <div className={`h-full rounded-full transition-[width] duration-100 ${speaking ? "bg-emerald-300" : "bg-emerald-500/70"}`} style={{ width: `${Math.round(micLevel * 100)}%` }} />
+                        </div>
+                      </div>
+                    )}
+                    <p className="text-[12px] font-semibold leading-snug text-white/40">
+                      {voiceStatus === "unconfigured" &&
+                        "Seu microfone já é capturado aqui. A transmissão pra sala entra quando o servidor de voz (WebRTC) estiver ligado."}
+                      {voiceStatus === "connecting" && (voiceDetail ?? "Conectando no servidor de voz…")}
+                      {voiceStatus === "connected" &&
+                        (voicePeers > 0
+                          ? `Voz da sala conectada · ${voicePeers} ${voicePeers === 1 ? "pessoa" : "pessoas"} na chamada.`
+                          : "Voz da sala conectada · esperando alguém entrar.")}
+                      {voiceStatus === "error" && (voiceDetail ?? "Não consegui conectar no servidor de voz.")}
+                      {voiceStatus === "closed" && "Voz da sala desligada."}
+                    </p>
+                    <DeviceSelect label="Ouvir em" icon={<Speaker className="size-5" aria-hidden="true" />} options={OUTPUT_OPTIONS} value={outputDevice} onChange={(name) => void changeOutputDevice(name)} />
+                    <button type="button" onClick={testSound} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-white/[0.07] text-sm font-extrabold text-white/75 transition hover:bg-white/[0.12] hover:text-white active:scale-[0.99]">
+                      <Volume2 className="size-4" aria-hidden="true" /> Tocar um som de teste
+                    </button>
+                  </div>
+                )}
 
-        </div>
+                <div className="flex flex-col items-center gap-2.5">
+                  <button
+                    type="button"
+                    aria-expanded={panel === "settings"}
+                    onClick={() => setPanel(panel === "settings" ? null : "settings")}
+                    className={`flex size-14 items-center justify-center rounded-full transition active:scale-95 ${panel === "settings" ? "bg-primary text-primary-foreground shadow-[0_12px_36px_-10px_var(--color-primary)]" : "bg-black/60 text-white backdrop-blur hover:bg-black/80"}`}
+                  >
+                    <SlidersHorizontal className="size-6" aria-hidden="true" />
+                  </button>
+                  <span className={`text-sm font-bold ${panel === "settings" ? "text-violet-300" : "text-white/60"}`}>Ajustes</span>
+                </div>
+
+                <div className="flex flex-col items-center gap-2.5">
+                  <div className="relative">
+                    <button
+                      type="button"
+                      aria-pressed={micOn}
+                      aria-label={micOn ? "Desligar microfone" : "Ligar microfone"}
+                      onClick={toggleMic}
+                      className={`flex size-[72px] items-center justify-center rounded-full transition active:scale-95 ${speaking ? "bg-emerald-300 text-black shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_16px_52px_-8px_rgb(52_211_153/1)]" : micOn ? "bg-emerald-400 text-black shadow-[0_16px_44px_-12px_rgb(52_211_153/0.8)]" : "bg-black/70 text-white backdrop-blur hover:bg-black/85"}`}
+                    >
+                      {micStarting ? <LoaderCircle className="size-8 animate-spin" aria-hidden="true" /> : micOn ? <Mic className="size-8" aria-hidden="true" /> : <MicOff className="size-8" aria-hidden="true" />}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Escolher microfone e saída de som"
+                      aria-expanded={panel === "mic"}
+                      onClick={() => setPanel(panel === "mic" ? null : "mic")}
+                      className={`absolute -bottom-1 -right-2 flex size-8 items-center justify-center rounded-full ring-2 ring-background transition active:scale-95 ${panel === "mic" ? "bg-primary text-primary-foreground" : "bg-[#1c1c22] text-white"}`}
+                    >
+                      <ChevronUp className={`size-4 transition-transform duration-200 ${panel === "mic" ? "rotate-180" : ""}`} strokeWidth={3} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <span className={`text-sm font-bold ${micOn || micStarting ? "text-emerald-300" : "text-white/60"}`}>{micStarting ? "Ligando…" : micOn ? "Microfone ligado" : "Microfone"}</span>
+                </div>
+
+                <div className="flex flex-col items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopMic();
+                      onExit();
+                    }}
+                    aria-label="Encerrar sala"
+                    className="flex size-14 items-center justify-center rounded-full bg-black/60 text-red-400 backdrop-blur transition hover:bg-red-500/20 active:scale-95"
+                  >
+                    <Power className="size-6" aria-hidden="true" />
+                  </button>
+                  <span className="text-sm font-bold text-white/60">{room.role === "guest" ? "Sair" : "Encerrar"}</span>
+                </div>
+              </div>
+          }
+        />
 
         {micError && (
           <p role="alert" className="absolute bottom-32 left-1/2 z-30 w-[min(560px,92%)] -translate-x-1/2 rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-center text-sm font-bold leading-snug text-red-200">
             {micError}
           </p>
         )}
-
-        <div className="relative mt-auto flex items-end gap-10 pt-4">
-          {panel === "settings" && (
-            <div className="absolute bottom-[calc(100%+18px)] left-1/2 z-30 w-[min(560px,92vw)] -translate-x-[72%] rounded-[22px] border border-white/10 bg-[#0b0b0f]/95 p-5 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur">
-              {isGuest && (
-                <p className="mb-4 rounded-xl bg-white/[0.06] px-3.5 py-2.5 text-[13px] font-bold text-white/60">
-                  Você está de convidado — só {host.name}, o dono da sala, muda os ajustes.
-                </p>
-              )}
-              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] pb-4">
-                <div>
-                  <p className="text-[17px] font-black text-white">Quem entra</p>
-                  <p className="mt-0.5 text-sm font-semibold text-white/45">{settings.access === "code" ? "Na lista, mas só entra com o código." : "Qualquer um entra pela lista de salas."}</p>
-                </div>
-                <div className="w-[248px] shrink-0">
-                  <Segmented
-                    disabled={isGuest}
-                    ariaLabel="Quem entra"
-                    value={settings.access}
-                    onChange={(access) => patch({ access })}
-                    options={[
-                      { value: "code", label: (<><KeyRound className="size-4 shrink-0" aria-hidden="true" /> Com código</>) },
-                      { value: "public", label: (<><Globe className="size-4 shrink-0" aria-hidden="true" /> Pública</>) },
-                    ]}
-                  />
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
-                <div>
-                  <p className="text-[17px] font-black text-white">Jogadores</p>
-                  <p className="mt-0.5 text-sm font-semibold text-white/45">Contando com você.</p>
-                </div>
-                <div className="w-[196px] shrink-0">
-                  <Segmented disabled={isGuest} ariaLabel="Jogadores" value={settings.players} onChange={(players) => patch({ players })} options={[2, 3, 4].map((n) => ({ value: n, label: n }))} />
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
-                <div>
-                  <p className="text-[17px] font-black text-white">Trancar a sala</p>
-                  <p className="mt-0.5 text-sm font-semibold text-white/45">Ninguém novo entra.</p>
-                </div>
-                <Toggle disabled={isGuest} label="Trancar a sala" value={settings.locked} onChange={(locked) => patch({ locked })} />
-              </div>
-              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
-                <div>
-                  <p className="text-[17px] font-black text-white">Imagem</p>
-                  <p className="mt-0.5 max-w-[250px] text-sm font-semibold text-white/45">{IMAGE_NOTES[settings.image]}</p>
-                </div>
-                <div className="w-[220px] shrink-0">
-                  <Segmented disabled={isGuest} ariaLabel="Imagem" value={settings.image} onChange={(image) => patch({ image })} options={["720p", "1080p", "4K"].map((v) => ({ value: v, label: v }))} />
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] py-4">
-                <div>
-                  <p className="text-[17px] font-black text-white">Quadros</p>
-                  <p className="mt-0.5 text-sm font-semibold text-white/45">{FPS_NOTES[settings.fps]}</p>
-                </div>
-                <div className="w-[196px] shrink-0">
-                  <Segmented disabled={isGuest} ariaLabel="Quadros por segundo" value={settings.fps} onChange={(fps) => patch({ fps })} options={[15, 30, 60].map((n) => ({ value: n, label: n }))} />
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-4 pt-4">
-                <div>
-                  <p className="text-[17px] font-black text-white">Mostrar a tela inteira</p>
-                  <p className="mt-0.5 text-sm font-semibold text-white/45">Pra jogo aberto fora do launcher.</p>
-                </div>
-                <Toggle disabled={isGuest} label="Mostrar a tela inteira" value={settings.fullscreen} onChange={(fullscreen) => patch({ fullscreen })} />
-              </div>
-            </div>
-          )}
-
-          {panel === "mic" && (
-            <div className="absolute bottom-[calc(100%+18px)] left-1/2 z-30 flex w-[min(420px,92vw)] -translate-x-1/2 flex-col gap-5 rounded-[22px] border border-white/10 bg-[#0b0b0f]/95 p-5 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur">
-              <DeviceSelect label="Microfone" icon={<Mic className="size-5" aria-hidden="true" />} options={MIC_OPTIONS} value={micDevice} onChange={changeMicDevice} />
-              {micOn && (
-                <div>
-                  <div className="flex items-center justify-between gap-3 text-[13px] font-bold">
-                    <span className="text-white/55">Ouvindo seu microfone</span>
-                    {activeMicLabel && <span className="min-w-0 truncate text-white/40">{activeMicLabel}</span>}
-                  </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.08]" aria-hidden="true">
-                    <div className={`h-full rounded-full transition-[width] duration-100 ${speaking ? "bg-emerald-300" : "bg-emerald-500/70"}`} style={{ width: `${Math.round(micLevel * 100)}%` }} />
-                  </div>
-                </div>
-              )}
-              <p className="text-[12px] font-semibold leading-snug text-white/40">
-                {voiceStatus === "unconfigured" &&
-                  "Seu microfone já é capturado aqui. A transmissão pra sala entra quando o servidor de voz (WebRTC) estiver ligado."}
-                {voiceStatus === "connecting" && (voiceDetail ?? "Conectando no servidor de voz…")}
-                {voiceStatus === "connected" &&
-                  (voicePeers > 0
-                    ? `Voz da sala conectada · ${voicePeers} ${voicePeers === 1 ? "pessoa" : "pessoas"} na chamada.`
-                    : "Voz da sala conectada · esperando alguém entrar.")}
-                {voiceStatus === "error" && (voiceDetail ?? "Não consegui conectar no servidor de voz.")}
-                {voiceStatus === "closed" && "Voz da sala desligada."}
-              </p>
-              <DeviceSelect label="Ouvir em" icon={<Speaker className="size-5" aria-hidden="true" />} options={OUTPUT_OPTIONS} value={outputDevice} onChange={(name) => void changeOutputDevice(name)} />
-              <button type="button" onClick={testSound} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-white/[0.07] text-sm font-extrabold text-white/75 transition hover:bg-white/[0.12] hover:text-white active:scale-[0.99]">
-                <Volume2 className="size-4" aria-hidden="true" /> Tocar um som de teste
-              </button>
-            </div>
-          )}
-
-          <div className="flex flex-col items-center gap-2.5">
-            <button
-              type="button"
-              aria-expanded={panel === "settings"}
-              onClick={() => setPanel(panel === "settings" ? null : "settings")}
-              className={`flex size-14 items-center justify-center rounded-full transition active:scale-95 ${panel === "settings" ? "bg-primary text-primary-foreground shadow-[0_12px_36px_-10px_var(--color-primary)]" : "bg-black/60 text-white backdrop-blur hover:bg-black/80"}`}
-            >
-              <SlidersHorizontal className="size-6" aria-hidden="true" />
-            </button>
-            <span className={`text-sm font-bold ${panel === "settings" ? "text-violet-300" : "text-white/60"}`}>Ajustes</span>
-          </div>
-
-          <div className="flex flex-col items-center gap-2.5">
-            <div className="relative">
-              <button
-                type="button"
-                aria-pressed={micOn}
-                aria-label={micOn ? "Desligar microfone" : "Ligar microfone"}
-                onClick={toggleMic}
-                className={`flex size-[72px] items-center justify-center rounded-full transition active:scale-95 ${speaking ? "bg-emerald-300 text-black shadow-[0_0_0_6px_rgb(52_211_153/0.28),0_16px_52px_-8px_rgb(52_211_153/1)]" : micOn ? "bg-emerald-400 text-black shadow-[0_16px_44px_-12px_rgb(52_211_153/0.8)]" : "bg-black/70 text-white backdrop-blur hover:bg-black/85"}`}
-              >
-                {micStarting ? <LoaderCircle className="size-8 animate-spin" aria-hidden="true" /> : micOn ? <Mic className="size-8" aria-hidden="true" /> : <MicOff className="size-8" aria-hidden="true" />}
-              </button>
-              <button
-                type="button"
-                aria-label="Escolher microfone e saída de som"
-                aria-expanded={panel === "mic"}
-                onClick={() => setPanel(panel === "mic" ? null : "mic")}
-                className={`absolute -bottom-1 -right-2 flex size-8 items-center justify-center rounded-full ring-2 ring-background transition active:scale-95 ${panel === "mic" ? "bg-primary text-primary-foreground" : "bg-[#1c1c22] text-white"}`}
-              >
-                <ChevronUp className={`size-4 transition-transform duration-200 ${panel === "mic" ? "rotate-180" : ""}`} strokeWidth={3} aria-hidden="true" />
-              </button>
-            </div>
-            <span className={`text-sm font-bold ${micOn || micStarting ? "text-emerald-300" : "text-white/60"}`}>{micStarting ? "Ligando…" : micOn ? "Microfone ligado" : "Microfone"}</span>
-          </div>
-
-          <div className="flex flex-col items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                stopMic();
-                onExit();
-              }}
-              aria-label="Encerrar sala"
-              className="flex size-14 items-center justify-center rounded-full bg-black/60 text-red-400 backdrop-blur transition hover:bg-red-500/20 active:scale-95"
-            >
-              <Power className="size-6" aria-hidden="true" />
-            </button>
-            <span className="text-sm font-bold text-white/60">{room.role === "guest" ? "Sair" : "Encerrar"}</span>
-          </div>
-        </div>
       </main>
 
       <aside className="relative z-10 m-4 ml-0 hidden w-[350px] shrink-0 flex-col rounded-[22px] border border-white/[0.07] bg-black/55 backdrop-blur lg:flex">
@@ -2020,135 +1797,6 @@ function InviteModal({
           )}
           {copied ? "Código copiado" : "Copiar o código da sala"}
         </button>
-      </div>
-    </div>
-  );
-}
-
-const INVITE_TTL_MS = 30_000;
-
-function InviteToast({ onAccept, onDecline }: { onAccept: () => void; onDecline: () => void }) {
-  const game = exampleResidentEvil4();
-  const [remaining, setRemaining] = useState(INVITE_TTL_MS);
-  const [paused, setPaused] = useState(false);
-
-  // Som de aviso ao chegar: dois tons suaves via WebAudio (sem arquivo).
-  useEffect(() => {
-    let ctx: AudioContext | null = null;
-    try {
-      const AudioCtor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtor) return;
-      ctx = new AudioCtor();
-      void ctx.resume().catch(() => undefined);
-      const start = ctx.currentTime + 0.02;
-      [659.25, 880].forEach((freq, i) => {
-        if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const t = start + i * 0.14;
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0, t);
-        gain.gain.linearRampToValueAtTime(0.08, t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + 0.36);
-      });
-    } catch {
-      // Sem áudio (autoplay bloqueado etc.): o aviso visual continua.
-    }
-    return () => {
-      if (ctx) window.setTimeout(() => void ctx?.close().catch(() => undefined), 600);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => setRemaining((ms) => Math.max(0, ms - 100)), 100);
-    return () => clearInterval(timer);
-  }, [paused]);
-
-  useEffect(() => {
-    if (remaining <= 0) onDecline();
-  }, [remaining, onDecline]);
-
-  return (
-    <div
-      role="alertdialog"
-      aria-label="Convite de Nozes para Sala de Nozes"
-      // Pausa só com mouse de verdade: no toque, o mouseenter dispara sem
-      // mouseleave depois e o convite nunca expiraria.
-      onMouseEnter={() => {
-        if (window.matchMedia("(hover: hover)").matches) setPaused(true);
-      }}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
-      }}
-      className="invite-slide-in fixed right-6 bottom-6 z-[60] w-[min(380px,calc(100vw-3rem))] overflow-hidden rounded-[22px] border border-white/[0.12] bg-[#0e0e12]/95 shadow-[0_36px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur"
-    >
-      <div className="p-5 pb-4">
-        <div className="flex items-start gap-3.5">
-          <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-900 text-lg font-black text-white ring-2 ring-violet-400">
-            N
-            <span className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0e0e12]" aria-hidden="true" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-black uppercase tracking-[0.14em] text-violet-300">Convite pra sala</p>
-            <p className="mt-1 text-[16px] font-extrabold leading-snug tracking-[-0.015em] text-white">
-              Nozes te convidou pra Sala de Nozes
-            </p>
-          </div>
-          <button
-            type="button"
-            aria-label="Fechar convite"
-            onClick={onDecline}
-            className="flex size-8 shrink-0 items-center justify-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white"
-          >
-            <X className="size-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.04] p-3">
-          <Image src={game.cover} alt={`Capa de ${game.title}`} width={44} height={56} className="h-14 w-11 shrink-0 rounded-lg object-cover" />
-          <div className="min-w-0">
-            <p className="truncate text-[15px] font-extrabold text-white">{game.title}</p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.12em] text-white/40">
-              {game.console}
-              <span aria-hidden="true" className="text-white/25">·</span>
-              <span className="inline-flex items-center gap-1 normal-case tracking-normal text-emerald-300">
-                <Users className="size-3.5" aria-hidden="true" />
-                2 de 4 na sala
-              </span>
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-4 flex gap-2.5">
-          <button
-            type="button"
-            onClick={onDecline}
-            className="h-12 flex-[0.8] rounded-xl bg-white/[0.08] text-[15px] font-extrabold text-white/80 transition hover:bg-white/[0.14] hover:text-white active:scale-[0.98]"
-          >
-            Recusar
-          </button>
-          <button
-            type="button"
-            onClick={onAccept}
-            className="flex h-12 flex-[1.6] items-center justify-center gap-2 rounded-xl bg-primary text-[17px] font-black tracking-[-0.01em] text-primary-foreground shadow-[0_12px_36px_-10px_var(--color-primary)] transition hover:brightness-110 active:scale-[0.98]"
-          >
-            <Gamepad2 className="size-5" aria-hidden="true" />
-            Aceitar
-          </button>
-        </div>
-      </div>
-      <div className="h-1 bg-white/[0.07]" aria-hidden="true">
-        <div
-          className="h-full bg-violet-400 transition-[width] duration-100 ease-linear"
-          style={{ width: `${(remaining / INVITE_TTL_MS) * 100}%` }}
-        />
       </div>
     </div>
   );

@@ -1,0 +1,709 @@
+/* ---------- comum ---------- */
+.mp-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 99px;
+  background: rgb(8 6 13 / 0.6);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  padding: 6px 16px 6px 6px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s ease-out;
+}
+.mp-pill:hover {
+  background: rgb(38 32 54 / 0.8);
+}
+.mp-pill-quiet {
+  padding: 9px 14px;
+  color: rgb(255 255 255 / 0.62);
+  font-size: 12.5px;
+}
+.mp-pill-quiet:hover {
+  color: #fff;
+}
+.mp-cta {
+  display: flex;
+  height: 52px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 14px;
+  background: var(--color-primary);
+  padding: 0 26px;
+  color: var(--color-primary-foreground);
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition:
+    filter 0.15s ease-out,
+    background-color 0.15s ease-out;
+}
+.mp-cta:hover {
+  filter: brightness(1.12);
+}
+.mp-cta-quiet {
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
+}
+.mp-cta:disabled {
+  background: rgb(255 255 255 / 0.1);
+  color: rgb(255 255 255 / 0.62);
+  cursor: not-allowed;
+  filter: none;
+}
+.mp-cta-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.2);
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.mp-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mp-art-blur {
+  filter: blur(22px) brightness(0.7);
+  scale: 1.15;
+}
+.mp-art-cover {
+  position: absolute;
+  top: 7%;
+  right: 6%;
+  height: 65%;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px -10px #000;
+}
+
+/* ---------- entrada ---------- */
+.mp-lobby {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100dvh;
+  max-width: 1320px;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(26px, 4.4vh, 46px);
+  margin: 0 auto;
+  padding: 28px 40px 36px;
+  color: #fff;
+  container-type: inline-size;
+}
+.mp-lobby-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.mp-title {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.mp-lead {
+  margin-top: 12px;
+  color: rgb(255 255 255 / 0.66);
+  font-size: 16px;
+}
+.mp-start {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 18px;
+}
+.mp-panel {
+  position: relative;
+  display: flex;
+  min-height: clamp(230px, 32vh, 310px);
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: clip;
+  border-radius: 22px;
+  background: rgb(15 12 22 / 0.86);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  padding: 28px;
+}
+.mp-panel-art {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent 32%, #000 82%);
+}
+.mp-panel-title {
+  position: relative;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.mp-panel-text {
+  position: relative;
+  max-width: 330px;
+  margin-top: 8px;
+  color: rgb(255 255 255 / 0.74);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.mp-panel .mp-cta {
+  position: relative;
+  align-self: flex-start;
+  margin-top: 20px;
+}
+.mp-code-title {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.mp-slots {
+  position: relative;
+  display: grid;
+  margin-top: 16px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+.mp-slot {
+  display: flex;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: rgb(0 0 0 / 0.4);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13);
+  font-size: 20px;
+  font-weight: 900;
+}
+.mp-slot[data-filled] {
+  box-shadow: inset 0 0 0 1px rgb(196 168 255 / 0.6);
+}
+.mp-slots:focus-within .mp-slot[data-next] {
+  box-shadow: inset 0 0 0 2px #c4a8ff;
+}
+.mp-code[data-error] .mp-slot {
+  box-shadow: inset 0 0 0 1.5px rgb(248 113 113 / 0.8);
+}
+/* O campo de verdade fica por cima, sem texto: quem aparece são as letras. */
+.mp-code-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: transparent;
+  caret-color: transparent;
+  color: transparent;
+  outline: none;
+}
+.mp-code-input::selection {
+  background: transparent;
+}
+.mp-panel .mp-code-go {
+  width: 100%;
+  margin-top: 14px;
+}
+.mp-code-error {
+  position: absolute;
+  top: 26px;
+  right: 28px;
+  color: #fca5a5;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.mp-rooms-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.mp-rooms {
+  display: grid;
+  margin-top: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.mp-room-card {
+  position: relative;
+  display: flex;
+  aspect-ratio: 16 / 9;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: clip;
+  border-radius: 18px;
+  background: #14101c;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  padding: 18px;
+}
+.mp-room-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(6 4 11 / 0.95), rgb(6 4 11 / 0.6) 34%, transparent 72%);
+  content: "";
+}
+.mp-room-card > * {
+  position: relative;
+  z-index: 2;
+}
+.mp-room-card > .mp-room-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+.mp-room-card[data-full] .mp-room-art {
+  opacity: 0.4;
+}
+.mp-room-name {
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-room-game {
+  overflow: hidden;
+  margin-top: 2px;
+  color: rgb(255 255 255 / 0.74);
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-room-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 13px;
+  font-weight: 700;
+}
+.mp-room-card .mp-cta {
+  height: 42px;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.mp-spin {
+  animation: mp-spin 0.8s linear infinite;
+}
+@container (max-width: 900px) {
+  .mp-room-name {
+    font-size: 16px;
+  }
+}
+@container (max-width: 780px) {
+  .mp-start {
+    grid-template-columns: 1fr;
+  }
+  .mp-panel {
+    min-height: 210px;
+  }
+  .mp-rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 560px) {
+  .mp-rooms {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- sala aberta ---------- */
+.mp-room {
+  --a: clamp(68px, 11cqh, 104px);
+  container: mp-room / size;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  overflow: clip;
+  color: #fff;
+  animation: mp-fade 0.35s ease-out;
+}
+/* Borra a imagem pequena e estica: mesma luz, bem mais leve. */
+.mp-glow {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: 36cqw;
+  height: 26cqh;
+  margin-left: -18cqw;
+  object-fit: cover;
+  filter: blur(26px);
+  opacity: 0.34;
+  transform: scale(2.2, 2.5);
+  transform-origin: 50% 20%;
+}
+.mp-inside-top {
+  display: flex;
+  width: 100%;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px 0;
+}
+.mp-tv {
+  --tv-h: min(43cqh, 42cqw);
+  position: relative;
+  width: calc(var(--tv-h) * 16 / 9);
+  height: var(--tv-h);
+  flex: none;
+  margin-top: 3cqh;
+  overflow: clip;
+  border: 5px solid #0b0910;
+  border-radius: 14px;
+  background: #0b0910;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 30px 60px -30px #000;
+}
+.mp-picture {
+  position: absolute;
+  inset: 0;
+  animation: mp-fade 0.35s ease-out;
+}
+.mp-osd {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(to top, rgb(4 3 8 / 0.92), rgb(4 3 8 / 0.55) 26%, transparent 58%);
+  padding: clamp(14px, 2.4cqh, 24px) clamp(16px, 1.9cqw, 28px);
+}
+.mp-osd-title {
+  overflow: hidden;
+  font-size: clamp(21px, 3.5cqh, 32px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.mp-osd-text {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+  color: rgb(255 255 255 / 0.76);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* O sofá é uma forma só, escura: quem aparece são as pessoas. */
+.mp-couch {
+  position: relative;
+  display: flex;
+  width: min(960px, 90cqw);
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: calc(var(--a) * 0.62 + 3.4cqh);
+  border-radius: 40px 40px 0 0;
+  background: linear-gradient(rgb(46 40 68 / 0.9), rgb(24 20 37 / 0.6) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+.mp-seats {
+  display: flex;
+  justify-content: center;
+  margin-top: calc(var(--a) * -0.62);
+  padding: 0 3%;
+}
+.mp-seat {
+  display: flex;
+  min-width: 0;
+  flex: 0 1 25%;
+  flex-direction: column;
+  align-items: center;
+  outline: none;
+  text-align: center;
+}
+.mp-head {
+  position: relative;
+  display: block;
+  width: var(--a);
+  height: var(--a);
+}
+.mp-seat[data-state="here"] .mp-head {
+  animation: mp-sit 0.35s ease-out;
+}
+.mp-face {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--seat) 58%, #1a1626), #14101f);
+  box-shadow: 0 0 0 3px var(--seat);
+  color: #fff;
+  font-size: calc(var(--a) * 0.44);
+  font-weight: 900;
+  transition:
+    box-shadow 0.15s ease-out,
+    background-color 0.15s ease-out;
+}
+.mp-player {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  border-radius: 99px;
+  background: var(--seat);
+  padding: 1px 9px;
+  color: #08060d;
+  font-size: 11px;
+  font-weight: 900;
+  transform: translateX(-50%);
+}
+.mp-label {
+  display: flex;
+  max-width: 96%;
+  flex-direction: column;
+  padding-top: 18px;
+}
+.mp-name {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-note {
+  margin-top: 1px;
+  overflow: hidden;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-seat[data-state="free"] .mp-face {
+  background: #110d19;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--seat) 60%, #110d19);
+  color: var(--seat);
+}
+.mp-seat[data-state="free"] .mp-name {
+  color: rgb(255 255 255 / 0.74);
+}
+button.mp-seat:is(:hover, :focus-visible) .mp-face {
+  background: color-mix(in srgb, var(--seat) 18%, #110d19);
+  box-shadow: 0 0 0 3px var(--seat);
+}
+.mp-seat[data-state="calling"] .mp-face {
+  animation: mp-call 1.2s ease-in-out infinite;
+}
+.mp-seat[data-speaking] .mp-face {
+  box-shadow:
+    0 0 0 4px #6ee7b7,
+    0 0 0 9px rgb(52 211 153 / 0.26);
+}
+.mp-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(10px, 2.4cqh, 24px);
+}
+@container mp-room (max-width: 860px) {
+  .mp-inside-top .mp-pill {
+    padding: 6px;
+  }
+  .mp-pill-text {
+    display: none;
+  }
+}
+@container mp-room (max-width: 640px) {
+  .mp-inside-name {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .mp-inside-name h1 {
+    width: 100%;
+    text-align: center;
+  }
+  .mp-osd {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 12px;
+    background: linear-gradient(to top, rgb(4 3 8 / 0.94), rgb(4 3 8 / 0.6) 50%, transparent 90%);
+  }
+  .mp-osd .mp-cta {
+    height: 44px;
+    font-size: 15px;
+  }
+  .mp-name {
+    font-size: 13.5px;
+  }
+  .mp-note {
+    font-size: 12px;
+  }
+}
+
+/* ---------- convite ---------- */
+.mp-invite {
+  position: fixed;
+  z-index: 60;
+  right: 24px;
+  bottom: 24px;
+  width: min(384px, calc(100vw - 32px));
+  overflow: clip;
+  border-radius: 22px;
+  background: #0f0c16;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 36px 80px -20px #000;
+  color: #fff;
+  animation: mp-invite-in 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.mp-invite-art {
+  position: relative;
+  height: 156px;
+  overflow: clip;
+}
+.mp-invite-art .mp-art {
+  object-position: 50% 24%;
+}
+.mp-invite-art::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #0f0c16, transparent 62%);
+  content: "";
+}
+.mp-invite-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgb(8 6 13 / 0.66);
+  color: rgb(255 255 255 / 0.8);
+}
+.mp-invite-close:hover {
+  background: rgb(8 6 13 / 0.92);
+  color: #fff;
+}
+.mp-invite-body {
+  position: relative;
+  margin-top: -30px;
+  padding: 0 18px 18px;
+}
+.mp-invite-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mp-invite-caller {
+  position: relative;
+  display: flex;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.mp-invite-caller svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+.mp-invite-caller circle {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.18);
+  stroke-width: 3;
+}
+.mp-invite-caller circle + circle {
+  stroke: #1fa2ff;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.mp-invite-caller > span {
+  display: flex;
+  width: 49px;
+  height: 49px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2f6fc4, #141b3d);
+  font-size: 21px;
+  font-weight: 900;
+}
+.mp-invite-from {
+  color: rgb(255 255 255 / 0.76);
+  font-size: 14px;
+  font-weight: 700;
+}
+.mp-invite-game {
+  overflow: hidden;
+  margin-top: 1px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-invite-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.mp-invite-actions .mp-cta {
+  height: 48px;
+  flex: 1.6;
+  font-size: 16px;
+}
+.mp-invite-actions .mp-cta-quiet {
+  flex: 1;
+  background: rgb(255 255 255 / 0.09);
+  font-size: 15px;
+}
+
+@keyframes mp-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mp-sit {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes mp-call {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes mp-invite-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes mp-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
