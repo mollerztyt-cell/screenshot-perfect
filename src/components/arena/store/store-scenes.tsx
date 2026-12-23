@@ -238,9 +238,6 @@ export function ComfortScene() {
             onChange={(event) => setCut(Number(event.target.value))}
             style={{ left: `${CUT_MIN}%`, width: `${CUT_MAX - CUT_MIN}%` }}
           />
-          <span className="ls-note">
-            {game.name ? `${game.name} · imagem ilustrativa` : "Imagem ilustrativa"}
-          </span>
         </>
       )}
     </div>
@@ -390,9 +387,6 @@ export function MobileScene() {
           {onPhone ? "Voltar pro PC" : "Passar pro celular"}
         </button>
       </div>
-      <span className="ls-note">
-        {game === PHONE_GAME ? "The Last of Us · imagem ilustrativa" : "Imagem ilustrativa"}
-      </span>
     </div>
   );
 }
