@@ -307,7 +307,6 @@
 }
 .ls-low {
   image-rendering: pixelated;
-  filter: saturate(0.62) contrast(0.95) brightness(1.3);
 }
 .ls-ultra {
   clip-path: inset(0 0 0 var(--ls-cut));
@@ -451,23 +450,16 @@
 }
 .ls-monitor {
   position: absolute;
-  left: 62.6%;
-  top: 3.4%;
-  width: 17.2%;
-  height: 17.4%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
+  left: 62.4%;
+  top: 3.2%;
+  width: 17.4%;
+  aspect-ratio: 16 / 9;
   border-radius: 6px;
   background: #0b0a12;
   box-shadow:
     0 0 0 4px #1b1a24,
     0 0 0 5px #34323f,
-    0 0 60px 6px rgb(105 219 164 / 0.12);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: rgb(255 255 255 / 0.62);
+    0 0 60px 6px rgb(255 170 110 / 0.12);
 }
 .ls-monitor::before,
 .ls-monitor::after {
@@ -489,46 +481,90 @@
   border-radius: 4px 4px 0 0;
   background: #34323f;
 }
-.ls-phone-off {
+/* O que fica no PC: o jogo apagado, esperando a pessoa voltar. */
+.ls-monitor img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  filter: brightness(0.3) saturate(0.5);
+}
+.ls-monitor > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.88);
+}
+.ls-phone {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  transition: opacity 260ms ease-out;
+}
+.ls-phone-game {
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.ls-touch circle,
+.ls-touch rect {
+  fill: rgb(12 10 20 / 0.34);
+  stroke: rgb(255 255 255 / 0.62);
+  stroke-width: 1.6;
+}
+.ls-touch .ls-touch-on {
+  fill: rgb(255 255 255 / 0.42);
+  stroke: #fff;
+}
+.ls-touch text {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.ls-touch rect + text {
+  font-size: 11.5px;
+}
+.ls-thumb-shadow {
+  fill: rgb(0 0 0 / 0.62);
 }
 /* O jogo: sai da tela do PC e pousa na do celular. */
 .ls-picture {
   position: absolute;
-  left: 52.75%;
-  top: 29.9%;
-  width: 36.6%;
-  height: 31.4%;
+  left: 62.4%;
+  top: 3.2%;
+  width: 17.4%;
+  height: 17.4%;
   overflow: hidden;
-  border-radius: 10px;
-  transform: translate3d(0.4%, -106.7%, 0) scale(0.47, 0.555);
+  border-radius: 6px;
+  box-shadow: 0 0 70px rgb(255 170 110 / 0.35);
   transition:
-    transform 620ms cubic-bezier(0.45, 0, 0.2, 1),
+    left 620ms cubic-bezier(0.45, 0, 0.2, 1),
+    top 620ms cubic-bezier(0.45, 0, 0.2, 1),
+    width 620ms cubic-bezier(0.45, 0, 0.2, 1),
+    height 620ms cubic-bezier(0.45, 0, 0.2, 1),
     opacity 120ms ease-out;
-  box-shadow: 0 0 70px rgb(105 219 164 / 0.4);
 }
-/* Só o miolo da tela da foto, sem os dedos nem os botões. */
-.ls-picture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--ls-photo);
-  background-size: 484.6% 486.5%;
-  background-position: 76.3% 38%;
+.ls-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .ls-hands[data-on-phone] .ls-picture {
-  transform: none;
+  left: 52.7%;
+  top: 29.9%;
+  width: 36.7%;
+  height: 31.5%;
   opacity: 0;
-  transition:
-    transform 620ms cubic-bezier(0.45, 0, 0.2, 1),
-    opacity 260ms ease-out 600ms;
+  transition-duration: 620ms, 620ms, 620ms, 620ms, 260ms;
+  transition-delay: 0ms, 0ms, 0ms, 0ms, 600ms;
 }
-.ls-hands[data-on-phone] .ls-phone-off {
-  opacity: 0;
+.ls-hands[data-on-phone] .ls-phone-game {
+  opacity: 1;
   transition-delay: 560ms;
 }
 .ls-swap {
@@ -919,6 +955,13 @@
   }
   .ls-compare .ls-note {
     inset: 1.25rem 1.25rem auto auto;
+  }
+  .ls-hands .ls-note {
+    top: 49%;
+  }
+  .ls-monitor > span {
+    font-size: 0.6875rem;
+    white-space: nowrap;
   }
   .ls-gift-card {
     top: 26%;

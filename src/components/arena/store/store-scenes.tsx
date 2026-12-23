@@ -31,22 +31,91 @@ const CUT_MIN = 40;
 const CUT_MAX = 97;
 const CUT_START = 51;
 
-/** A mesma imagem em poucos pontos, esticada sem suavizar: é assim que o Baixo aparece. */
+const LOW_WIDTH = 800;
+const LOW_HEIGHT = 450;
+/** Lado do pedacinho comparado: quanto maior, mais lavada fica a textura. */
+const PATCH = 3;
+/** Poucas cores, como nos consoles antigos: o céu fica em faixas. */
+const COLOR_STEP = 14;
+
+/**
+ * Deixa a cena com cara de gráfico velho sem virar quadradão: cada ponto
+ * pega a cor do pedacinho mais liso em volta dele. O contorno continua lá,
+ * mas o detalhe da textura some. Depois a cor desbota.
+ */
+function wornGraphics(frame: ImageData) {
+  const { data, width, height } = frame;
+  const from = Uint8ClampedArray.from(data);
+  const pixel = (i: number) => from[i] ?? 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      let calmest = Infinity;
+      let red = 0;
+      let green = 0;
+      let blue = 0;
+      // Os 4 pedacinhos que têm este ponto num canto.
+      for (let side = 0; side < 4; side++) {
+        const left = side % 2 ? x : x - PATCH + 1;
+        const top = side < 2 ? y : y - PATCH + 1;
+        if (left < 0 || top < 0 || left + PATCH > width || top + PATCH > height) continue;
+        let r = 0;
+        let g = 0;
+        let b = 0;
+        let squares = 0;
+        for (let row = top; row < top + PATCH; row++) {
+          for (let i = (row * width + left) * 4, n = 0; n < PATCH; n++, i += 4) {
+            const light = pixel(i) + pixel(i + 1) + pixel(i + 2);
+            r += pixel(i);
+            g += pixel(i + 1);
+            b += pixel(i + 2);
+            squares += light * light;
+          }
+        }
+        const noise = squares - (r + g + b) ** 2 / PATCH ** 2;
+        if (noise < calmest) {
+          calmest = noise;
+          red = r;
+          green = g;
+          blue = b;
+        }
+      }
+      const gray = (red + green + blue) / 3;
+      const to = (y * width + x) * 4;
+      const fade = (total: number) => {
+        const washed = (gray + (total - gray) * 0.7) / PATCH ** 2;
+        const flat = ((washed - 80) * 0.86 + 80) * 1.5 + 14;
+        return Math.round(flat / COLOR_STEP) * COLOR_STEP;
+      };
+      data[to] = fade(red);
+      data[to + 1] = fade(green);
+      data[to + 2] = fade(blue);
+    }
+  }
+}
+
+const lowCache = new Map<string, string>();
+
 async function lowQuality(src: string): Promise<string> {
+  const ready = lowCache.get(src);
+  if (ready) return ready;
   const image = new window.Image();
   // Sem isto o navegador não deixa ler os pontos de imagem de outro site.
   image.crossOrigin = "anonymous";
   image.src = src;
   await image.decode();
   const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 144;
-  const context = canvas.getContext("2d");
+  canvas.width = LOW_WIDTH;
+  canvas.height = LOW_HEIGHT;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("sem canvas");
-  // Cada quadradinho é a média da área dele: pixel limpo, sem chiado.
   context.imageSmoothingQuality = "high";
-  context.drawImage(image, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/png");
+  context.drawImage(image, 0, 0, LOW_WIDTH, LOW_HEIGHT);
+  const frame = context.getImageData(0, 0, LOW_WIDTH, LOW_HEIGHT);
+  wornGraphics(frame);
+  context.putImageData(frame, 0, 0);
+  const low = canvas.toDataURL("image/png");
+  lowCache.set(src, low);
+  return low;
 }
 
 function useComfortGame(): (ComfortGame & { low: string }) | null {
@@ -183,34 +252,128 @@ export function ComfortScene() {
 /* ------------------------------------------------------------------ */
 
 const HANDS_PHOTO = "/images/mobile-hands-cinematic.webp";
-/** A tela do celular na foto (1672 x 941), contornando os dois polegares. */
-const PHONE_SCREEN =
-  "M882 318Q882 281 920 281H1456Q1494 282 1494 320V418L1480 407 1467 392 1455 381 1441 376 1427 380 1416 391 1411 405 1413 420 1420 440 1430 458 1442 473 1454 487 1467 497 1479 504 1487 517 1495 530V540Q1492 577 1456 577H920Q888 575 884 546L886 533 894 517 901 502 917 492 932 477 946 460 960 440 966 423 967 410 964 397 954 386 940 380 926 382 916 390 905 402 892 415 882 422Z";
+/** Captura do jogo na RAWG; sem internet, a arte que já mora no projeto. */
+const PHONE_GAME =
+  "https://media.rawg.io/media/screenshots/fd6/fd66df70879dd582c5b4c47fa5a30a82.jpeg";
+const PHONE_BACKUP = "/images/comfort-clarity.webp";
+
+/** A tela do celular na foto das mãos (1672 x 941). */
+const SCREEN = { x: 881, y: 281, width: 614, height: 297 };
+/** Contorno dos dois polegares: o jogo passa por baixo deles. */
+const THUMBS =
+  "M872 559C874.2 556.3 880.1 547.9 883.7 541.8 887.2 535.8 889.9 529 893.7 522.8 897.5 516.7 901.3 510 906.3 504.9 911.4 499.8 918.6 497 924 492 929.5 487 934.5 480.9 939 475 943.5 469.2 947.3 463 951 456.8 954.7 450.6 958.7 444.6 961.1 437.9 963.6 431.2 965.8 423.7 965.8 416.6 965.7 409.5 964.6 401.1 960.9 395.4 957.3 389.8 950.1 384.1 943.8 382.6 937.5 381 929.5 383.1 923.2 386.1 916.9 389 911.6 395.5 906 400.5 900.4 405.5 895 410.9 889.4 415.9 883.7 420.9 875.1 428.1 872.2 430.5H840V559ZM1505 418C1501.9 417.4 1493 415.2 1487.4 411.7 1481.8 408.2 1476.5 402.3 1471.1 397.6 1465.6 392.9 1460.7 386.9 1454.7 383.5 1448.8 380 1441.5 376.2 1435.4 377 1429.3 377.8 1422 383.2 1418.1 388.4 1414.2 393.6 1412.4 401.4 1412 408.1 1411.6 414.8 1413.7 422.2 1415.9 428.7 1418.2 435.2 1422.1 441 1425.5 447 1428.8 453 1432.2 459 1436.2 464.7 1440.2 470.5 1444.6 476.5 1449.6 481.4 1454.7 486.3 1461 490 1466.4 494.1 1471.8 498.2 1477.7 501 1482 505.9 1486.3 510.9 1488.6 518.2 1492.4 523.9 1496.1 529.5 1502.7 537.1 1504.8 539.8H1540V418Z";
+/** Botões em volta do polegar direito; o dedo cobre dois deles. */
+const PHONE_BUTTONS = [
+  { label: "Y", x: 1421, y: 403 },
+  { label: "X", x: 1384, y: 440 },
+  { label: "B", x: 1458, y: 440 },
+  { label: "A", x: 1421, y: 477 },
+];
+
+function usePhoneGame(): string | null {
+  const [game, setGame] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const image = new window.Image();
+    image.onload = () => alive && setGame(image.src);
+    image.onerror = () => alive && setGame(assetUrl(PHONE_BACKUP));
+    image.src = PHONE_GAME;
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return game;
+}
+
+function PhoneScreen({ game }: { game: string | null }) {
+  return (
+    <svg viewBox="0 0 1672 941" aria-hidden="true" className="ls-phone">
+      <defs>
+        <mask id="ls-phone-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+          <rect {...SCREEN} rx="37" fill="#fff" />
+          <path d={THUMBS} fill="#000" />
+        </mask>
+        <filter id="ls-thumb-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+        <linearGradient id="ls-glass" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.1" />
+          <stop offset="0.6" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <g mask="url(#ls-phone-mask)">
+        <rect {...SCREEN} fill="#07060c" />
+        <g className="ls-phone-game">
+          {game && <image href={game} {...SCREEN} preserveAspectRatio="xMidYMid slice" />}
+          <g className="ls-touch">
+            <circle cx="941" cy="418" r="52" />
+            <circle cx="947" cy="410" r="25" className="ls-touch-on" />
+            {PHONE_BUTTONS.map(({ label, x, y }) => (
+              <g key={label}>
+                <circle
+                  cx={x}
+                  cy={y}
+                  r="17"
+                  className={label === "Y" ? "ls-touch-on" : undefined}
+                />
+                <text x={x} y={y + 5.5}>
+                  {label}
+                </text>
+              </g>
+            ))}
+            <rect x="912" y="296" width="50" height="19" rx="9.5" />
+            <text x="937" y="310">
+              LB
+            </text>
+            <rect x="1414" y="296" width="50" height="19" rx="9.5" />
+            <text x="1439" y="310">
+              RB
+            </text>
+          </g>
+          <path
+            d={THUMBS}
+            transform="translate(3 6)"
+            filter="url(#ls-thumb-shadow)"
+            className="ls-thumb-shadow"
+          />
+        </g>
+        <rect {...SCREEN} fill="url(#ls-glass)" />
+      </g>
+    </svg>
+  );
+}
 
 export function MobileScene() {
   const photo = assetUrl(HANDS_PHOTO);
+  const game = usePhoneGame();
   const [onPhone, setOnPhone] = useState(false);
   const touchedRef = useRef(false);
 
   // O jogo passa pro celular sozinho uma vez; depois é a pessoa que manda.
   useEffect(() => {
+    if (!game) return;
     const id = window.setTimeout(() => {
       if (!touchedRef.current) setOnPhone(true);
     }, 1400);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [game]);
 
   return (
     <div className="ls-scene ls-hands" data-on-phone={onPhone ? "" : undefined}>
-      <div className="ls-hands-photo" style={{ "--ls-photo": `url("${photo}")` } as CSSProperties}>
+      <div className="ls-hands-photo">
         <img src={photo} alt="" draggable={false} />
         <span className="ls-monitor" aria-hidden="true">
-          <Smartphone className="size-4" /> No celular
+          {game && <img src={game} alt="" draggable={false} />}
+          <span>
+            <Smartphone className="size-4" /> Continuando no celular
+          </span>
         </span>
-        <svg viewBox="0 0 1672 941" aria-hidden="true" className="ls-phone-off">
-          <path d={PHONE_SCREEN} fill="#07060c" />
-        </svg>
-        <span aria-hidden="true" className="ls-picture" />
+        <PhoneScreen game={game} />
+        {game && (
+          <span aria-hidden="true" className="ls-picture">
+            <img src={game} alt="" draggable={false} />
+          </span>
+        )}
         <button
           type="button"
           onClick={() => {
@@ -227,7 +390,9 @@ export function MobileScene() {
           {onPhone ? "Voltar pro PC" : "Passar pro celular"}
         </button>
       </div>
-      <span className="ls-note">Imagem ilustrativa</span>
+      <span className="ls-note">
+        {game === PHONE_GAME ? "The Last of Us · imagem ilustrativa" : "Imagem ilustrativa"}
+      </span>
     </div>
   );
 }
