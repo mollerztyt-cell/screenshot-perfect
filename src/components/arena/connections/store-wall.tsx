@@ -3,7 +3,11 @@ import { ArrowRight } from "lucide-react";
 import Image from "@/components/arena/image";
 import { hideBroken } from "@/components/arena/moments/moments";
 import type { PlatformInfo } from "@/components/arena/connections/platform-screen";
-import { STORE_SHOWS, type Connections } from "@/components/arena/connections/store-games";
+import {
+  STORE_SHOWS,
+  gameCount,
+  type Connections,
+} from "@/components/arena/connections/store-games";
 import "./connections.css";
 
 /** Ordem da parede: as duas de conta primeiro, depois as do PC. */
@@ -16,9 +20,16 @@ const ACTION: Record<PlatformInfo["state"], string> = {
   empty: "Procurar meus jogos",
 };
 
+/** O que a loja traz. Capa só aparece depois, quando é jogo da pessoa. */
+const PROMISE: Record<PlatformInfo["state"], string> = {
+  connect: "Todos os jogos da sua conta aqui, instalados ou não.",
+  install: "Os jogos que você instalar por ele aparecem aqui.",
+  empty: "Os jogos que você tem instalados neste PC aparecem aqui.",
+};
+
 /**
  * A parede das lojas: seis painéis, cada um com a arte de um jogo dela.
- * O painel em foco abre e mostra o que vem junto; os outros encolhem.
+ * O painel em foco abre e mostra os jogos da pessoa; os outros encolhem.
  */
 export function StoreWall({
   platforms,
@@ -38,9 +49,17 @@ export function StoreWall({
         const platform = platforms[id];
         const show = STORE_SHOWS[id];
         if (!platform || !show) return null;
-        const connected = hasComfort && connections[id] !== undefined;
+        const installed = hasComfort ? connections[id] : undefined;
+        const connected = installed !== undefined;
         const active = open === id;
-        const count = `${show.games.length} jogos`;
+        const count = installed && gameCount(id, installed, platform.state === "connect");
+        // Instalados primeiro: são os que abrem com um clique.
+        const mine = [
+          ...show.games.filter((item) => installed?.includes(item.id)),
+          ...show.games.filter(
+            (item) => platform.state === "connect" && !installed?.includes(item.id),
+          ),
+        ];
         return (
           <li
             key={id}
@@ -82,18 +101,23 @@ export function StoreWall({
                 {connected && <span className="cx-panel-status">{count}</span>}
                 <span className="cx-panel-more">
                   <span>
-                    <span className="cx-peek">
-                      {show.games.slice(0, PEEK).map((item) => (
-                        <Image
-                          key={item.id}
-                          cover
-                          src={item.cover}
-                          alt=""
-                          draggable={false}
-                          onError={hideBroken}
-                        />
-                      ))}
-                    </span>
+                    {connected ? (
+                      <span className="cx-peek">
+                        {mine.slice(0, PEEK).map((item) => (
+                          <Image
+                            key={item.id}
+                            cover
+                            src={item.cover}
+                            alt=""
+                            draggable={false}
+                            onError={hideBroken}
+                            className={installed.includes(item.id) ? undefined : "cx-peek-off"}
+                          />
+                        ))}
+                      </span>
+                    ) : (
+                      <span className="cx-panel-promise">{PROMISE[platform.state]}</span>
+                    )}
                     <span className="cx-panel-action">
                       {!hasComfort
                         ? "Liberar com o Comfort"

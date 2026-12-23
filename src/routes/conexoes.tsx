@@ -71,7 +71,7 @@ function ConexoesPage() {
         <div>
           <h1 className="text-[42px] leading-none font-extrabold tracking-[-0.03em]">Conexões</h1>
           <p className="mt-2.5 text-sm font-medium text-muted-foreground">
-            Suas lojas de PC num lugar só, com capa e um clique pra jogar.
+            Os jogos que você tem ou instalou em cada loja, num lugar só.
           </p>
         </div>
         {hasComfort ? (

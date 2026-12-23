@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, Check, Download, ExternalLink, LoaderCircle, Play } from "lucide-react";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
-import { STORE_SHOWS, type StoreGame } from "@/components/arena/connections/store-games";
+import { STORE_SHOWS, gameCount, type StoreGame } from "@/components/arena/connections/store-games";
 import { CoverCase, hideBroken, launchGame } from "@/components/arena/moments/moments";
 import { ToastButton } from "@/components/arena/toast-button";
 import { cn } from "@/lib/utils";
@@ -112,8 +112,6 @@ const INSTALL_STEPS = [
 const SEARCH_MS = 1700;
 const windowsOnly = "Disponível no app Windows";
 
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
-
 /** O que a pessoa lê antes de a loja estar pronta. */
 function copyOf(platform: PlatformInfo) {
   if (platform.state === "connect") {
@@ -207,11 +205,11 @@ function Waiting({ platform, onReady }: { platform: PlatformInfo; onReady: () =>
         )}
       </div>
 
-      {/* Os jogos esperando na beirada da tela: sobem quando a loja conecta. */}
+      {/* Lugares vazios na estante: as capas só entram quando a busca acha jogo da pessoa. */}
       <ul className="cx-shelf" data-busy={busy ? "" : undefined} aria-hidden="true">
-        {show?.games.slice(0, 7).map((item) => (
-          <li key={item.id}>
-            <Image cover src={item.cover} alt="" draggable={false} onError={hideBroken} />
+        {show?.games.slice(0, 7).map((item, index) => (
+          <li key={item.id} style={{ "--cx-i": index } as CSSProperties}>
+            {busy && <Image cover src={item.cover} alt="" draggable={false} onError={hideBroken} />}
           </li>
         ))}
       </ul>
@@ -288,7 +286,13 @@ function Library({
   const games = STORE_SHOWS[platform.id]?.games ?? [];
   const shelves = [
     { title: "Prontos para jogar", games: games.filter((item) => installedIds.includes(item.id)) },
-    { title: "Na sua conta", games: games.filter((item) => !installedIds.includes(item.id)) },
+    {
+      title: "Na sua conta",
+      // Loja sem conta ligada só conhece o que está instalado no PC.
+      games: games.filter(
+        (item) => platform.state === "connect" && !installedIds.includes(item.id),
+      ),
+    },
   ].filter((shelf) => shelf.games.length > 0);
 
   const play = (item: StoreGame) =>
@@ -307,8 +311,7 @@ function Library({
           <h1 className="cx-title cx-title-small">{platform.name}</h1>
           <p className="cx-count">
             <Check className="size-4 text-emerald-400" strokeWidth={3} aria-hidden="true" />
-            {plural(games.length, "jogo", "jogos")},{" "}
-            {plural(installedIds.length, "instalado", "instalados")}
+            {gameCount(platform.id, installedIds, platform.state === "connect")}
           </p>
         </div>
         <div className="cx-actions">
