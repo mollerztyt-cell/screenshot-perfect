@@ -9,7 +9,11 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Image from "@/components/arena/image";
-import { gameplayFor, type Gameplay } from "@/components/arena/mobile/phone-gameplay";
+import {
+  gameplayFor,
+  warmPhoneGameplay,
+  type Gameplay,
+} from "@/components/arena/mobile/phone-gameplay";
 import { PhoneInHands } from "@/components/arena/mobile/phone-in-hands";
 import { hideBroken, roomArt } from "@/components/arena/multiplayer/living-room";
 import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
@@ -115,11 +119,18 @@ function RequirementItem({ name, price, owned }: { name: string; price: string; 
 
 export const Route = createFileRoute("/celular")({
   component: CelularPage,
-  head: () =>
-    pageHead(
+  head: () => ({
+    ...pageHead(
       "Jogar no celular",
       "Leve os jogos do seu PC para o celular Android com o Vyron Mobile.",
     ),
+    // Os vídeos de gameplay vêm desses dois endereços: abrir a conexão
+    // antes poupa o aperto de mão na hora de tocar.
+    links: [
+      { rel: "preconnect", href: "https://video.akamai.steamstatic.com" },
+      { rel: "preconnect", href: "https://archive.org" },
+    ],
+  }),
 });
 
 const STEPS = [
@@ -371,6 +382,8 @@ function CelularPage() {
                           aria-pressed={on}
                           {...(on ? { "data-pad-first": true } : {})}
                           onClick={() => setPickedId(game.id)}
+                          onPointerEnter={() => warmPhoneGameplay(game.gameplay)}
+                          onFocus={() => warmPhoneGameplay(game.gameplay)}
                           className="cl-row"
                         >
                           <Image
@@ -438,6 +451,8 @@ function CelularPage() {
                       aria-label={game.title}
                       aria-pressed={game.id === picked?.id}
                       onClick={() => setPickedId(game.id)}
+                      onPointerEnter={() => warmPhoneGameplay(game.gameplay)}
+                      onFocus={() => warmPhoneGameplay(game.gameplay)}
                       className="cl-cover"
                     >
                       <Image

@@ -233,3 +233,40 @@ const GAMEPLAY: Record<string, Gameplay> = {
 export function gameplayFor(gameId: string): Gameplay | undefined {
   return GAMEPLAY[gameId];
 }
+
+/** Todos os vídeos, pra pré-carregar os outros jogos em segundo plano. */
+export const ALL_GAMEPLAY: Gameplay[] = [...new Set(Object.values(GAMEPLAY))];
+
+/**
+ * Liga um player uma única vez, já apontando pro trecho (`#t=`): o
+ * navegador pede direto aquele pedaço do arquivo em vez de baixar do
+ * começo e descartar ao buscar. Player já ligado nunca troca de `src`,
+ * então o que já baixou fica no cache ao trocar de jogo e voltar.
+ */
+export function armPhoneVideo(
+  video: HTMLVideoElement | undefined,
+  gameplay: Gameplay,
+  takeIndex: number,
+) {
+  if (!video) return;
+  if (video.dataset["armed"]) {
+    // Já ligado e suspenso: só retoma o download, sem trocar o `src`.
+    video.preload = "auto";
+    return;
+  }
+  const take = gameplay.takes[takeIndex % gameplay.takes.length];
+  video.dataset["armed"] = "1";
+  video.muted = true;
+  video.preload = "auto";
+  video.src = take ? `${gameplay.src}#t=${take.from}` : gameplay.src;
+}
+
+/** Pré-carrega o primeiro trecho de um jogo (passar o mouse na capinha). */
+export function warmPhoneGameplay(gameplay: Gameplay | undefined) {
+  if (!gameplay || typeof document === "undefined") return;
+  const pair = document.querySelectorAll<HTMLVideoElement>(
+    `video[data-gameplay="${CSS.escape(gameplay.src)}"]`,
+  );
+  armPhoneVideo(pair[0], gameplay, 0);
+  armPhoneVideo(pair[1], gameplay, 1);
+}

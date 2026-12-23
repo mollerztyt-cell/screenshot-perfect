@@ -7,7 +7,13 @@ import {
   type RefObject,
 } from "react";
 import { assetUrl } from "@/lib/assets";
-import type { Gameplay, PhoneButton, Take } from "./phone-gameplay";
+import {
+  ALL_GAMEPLAY,
+  armPhoneVideo as arm,
+  type Gameplay,
+  type PhoneButton,
+  type Take,
+} from "./phone-gameplay";
 import { BEHIND_LAYER, THUMBS_LAYER } from "./thumb-layers";
 import "./mobile-page.css";
 
@@ -111,22 +117,40 @@ function createThumbs(canvas: HTMLCanvasElement, image: HTMLImageElement) {
 
 type Reel = { read: () => { take: Take; time: number } | null; stop: () => void };
 
-function startReel(videos: HTMLVideoElement[], { src, speed, takes }: Gameplay): Reel {
+function startReel(videos: HTMLVideoElement[], gameplay: Gameplay): Reel {
+  const { speed, takes } = gameplay;
   let live = 0;
   let index = 0;
   let started = false;
+  let armTimer = 0;
   const takeAt = (i: number) => takes[i % takes.length] ?? null;
   const cue = (video: HTMLVideoElement | undefined, take: Take | null) => {
-    if (video && take) video.currentTime = take.from;
+    // Já está no trecho (voltou pro jogo): não busca à toa.
+    if (video && take && Math.abs(video.currentTime - take.from) > 0.35) {
+      video.currentTime = take.from;
+    }
   };
   for (const video of videos) {
     video.muted = true;
-    video.src = src;
     video.dataset["live"] = "";
   }
+  // Um player por vez no começo: os dois baixando juntos dividem a rede
+  // e o primeiro quadro demora o dobro. O segundo entra quando o
+  // primeiro já toca (ou em 1,2s, pros trechos curtos).
+  arm(videos[0], gameplay, 0);
   cue(videos[0], takeAt(0));
-  cue(videos[1], takeAt(1));
-  const ready = (video: HTMLVideoElement) => video.readyState >= 3 && !video.seeking;
+  const armSecond = () => {
+    window.clearTimeout(armTimer);
+    arm(videos[1], gameplay, 1);
+    cue(videos[1], takeAt(1));
+  };
+  if (videos[1]?.dataset["armed"]) armSecond();
+  else {
+    videos[0]?.addEventListener("canplay", armSecond, { once: true });
+    armTimer = window.setTimeout(armSecond, 1200);
+  }
+  // Quadro atual em mãos já toca; esperar dado futuro só atrasava.
+  const ready = (video: HTMLVideoElement) => video.readyState >= 2 && !video.seeking;
   // Sem permissão pra tocar, fica a arte do jogo.
   const play = (video: HTMLVideoElement, then: () => void) => {
     video.playbackRate = speed;
@@ -163,16 +187,22 @@ function startReel(videos: HTMLVideoElement[], { src, speed, takes }: Gameplay):
           const next = takeAt(index);
           return next && { take: next, time: other.currentTime };
         }
-        // O próximo ainda está carregando: segura no último quadro.
-        video.pause();
+        // O próximo ainda está carregando: segue tocando um pouco em vez
+        // de congelar; só segura se demorar demais.
+        if (video.currentTime > take.to + 2.5) video.pause();
       }
       return { take, time: video.currentTime };
     },
     stop() {
+      // Só pausa e esconde: tirar o `src` jogava fora tudo que já tinha
+      // baixado e voltar pro jogo começava do zero.
+      window.clearTimeout(armTimer);
+      videos[0]?.removeEventListener("canplay", armSecond);
       for (const video of videos) {
         video.pause();
-        video.removeAttribute("src");
-        video.load();
+        // Suspende o download em segundo plano; o buffer fica.
+        video.preload = "metadata";
+        video.dataset["live"] = "";
       }
     },
   };
@@ -214,8 +244,13 @@ function useLivePhone({
 
   useEffect(() => {
     gameplayRef.current = gameplay;
-    const players = [...(videos.current?.querySelectorAll("video") ?? [])];
-    if (!gameplay || players.length === 0) return;
+    if (!gameplay) return;
+    const players = [
+      ...(videos.current?.querySelectorAll<HTMLVideoElement>(
+        `video[data-gameplay="${CSS.escape(gameplay.src)}"]`,
+      ) ?? []),
+    ];
+    if (players.length === 0) return;
     const reel = startReel(players, gameplay);
     reelRef.current = reel;
     return () => {
@@ -223,6 +258,47 @@ function useLivePhone({
       reel.stop();
     };
   }, [gameplay, videos]);
+
+  // Os outros jogos pré-carregam em segundo plano, um por vez e só o
+  // primeiro trecho, depois que o jogo da tela já teve a vez. Assim
+  // tocar numa capinha já mostra vídeo, sem disputar rede no começo.
+  useEffect(() => {
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+    ).connection;
+    if (connection?.saveData || connection?.effectiveType?.includes("2g")) return;
+    let cancelled = false;
+    let timer = 0;
+    const queue = ALL_GAMEPLAY.filter((other) => other.src !== gameplayRef.current?.src);
+    const next = () => {
+      if (cancelled) return;
+      const other = queue.shift();
+      if (!other) return;
+      const player = videos.current?.querySelector<HTMLVideoElement>(
+        `video[data-gameplay="${CSS.escape(other.src)}"]`,
+      );
+      if (!player || player.dataset["armed"]) {
+        next();
+        return;
+      }
+      arm(player, other, 0);
+      const done = () => {
+        // Primeiro quadro em mãos: suspende pra não baixar o arquivo
+        // inteiro (o do Warriors tem 160 MB) em segundo plano.
+        player.preload = "metadata";
+        player.removeEventListener("canplay", done);
+        window.clearTimeout(timer);
+        timer = window.setTimeout(next, 400);
+      };
+      player.addEventListener("canplay", done, { once: true });
+      timer = window.setTimeout(done, 6000);
+    };
+    timer = window.setTimeout(next, 900);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [videos]);
 
   useEffect(() => {
     let frame = 0;
@@ -329,7 +405,7 @@ export function PhoneInHands({
           className="cl-hands"
         />
         <img src={BEHIND_LAYER} alt="" draggable={false} className="cl-layer" />
-        <div className="cl-screen">
+        <div ref={videos} className="cl-screen">
           {game ? (
             <>
               <img
@@ -337,26 +413,12 @@ export function PhoneInHands({
                 src={game.image}
                 alt=""
                 draggable={false}
+                fetchPriority="high"
                 className="cl-game"
                 onError={(event) => {
                   event.currentTarget.style.visibility = "hidden";
                 }}
               />
-              {gameplay && (
-                <div key={`${game.id}-video`} ref={videos}>
-                  {["a", "b"].map((player) => (
-                    <video
-                      key={player}
-                      muted
-                      playsInline
-                      preload="auto"
-                      tabIndex={-1}
-                      className="cl-video"
-                      style={framing(gameplay)}
-                    />
-                  ))}
-                </div>
-              )}
               <svg ref={controls} viewBox="0 0 614 297" className="cl-touch">
                 <circle cx={STICK.x} cy={STICK.y} r="51" />
                 <circle data-knob="" cx={STICK.x} cy={STICK.y} r="26" />
@@ -375,6 +437,23 @@ export function PhoneInHands({
               <img src={assetUrl("/images/vyron-logo.svg")} alt="" draggable={false} />
               <span>{emptyText}</span>
             </div>
+          )}
+          {/* Players de todos os jogos ficam montados: trocar de capinha
+              não remonta nem perde o que já baixou. Só o da tela toca. */}
+          {ALL_GAMEPLAY.map((entry) =>
+            ["a", "b"].map((player) => (
+              <video
+                key={`${entry.src}-${player}`}
+                data-gameplay={entry.src}
+                muted
+                playsInline
+                preload="none"
+                poster={entry.src === gameplay?.src ? game?.image : undefined}
+                tabIndex={-1}
+                className="cl-video"
+                style={framing(entry)}
+              />
+            )),
           )}
           <span className="cl-glass" />
         </div>
