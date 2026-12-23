@@ -26,7 +26,6 @@ import {
   type StoreProduct,
 } from "@/components/arena/store/store-purchase";
 import {
-  ArtScene,
   Celebration,
   COMFORT_THUMB,
   ComfortScene,
@@ -34,6 +33,7 @@ import {
   MobileScene,
 } from "@/components/arena/store/store-scenes";
 import { MobileDetails } from "@/components/arena/store/store-mobile";
+import { CatalogCount, ExpansionPacks, ExpansionsScene } from "@/components/arena/store/store-expansions";
 import { TubeDemo } from "@/components/arena/store/store-tube";
 import { assetUrl } from "@/lib/assets";
 import { useComfort } from "@/lib/comfort";
@@ -199,6 +199,12 @@ function Copy({
       <h2 className="ls-name">{product.title}</h2>
       {pitch.hook && <p className="ls-hook">{pitch.hook}</p>}
       <p className="ls-text">{product.description}</p>
+      {id === "expansoes" && (
+        <>
+          <CatalogCount />
+          <ExpansionPacks />
+        </>
+      )}
 
       {id === "licenca" && (
         <label className="ls-gift-field">
@@ -500,7 +506,7 @@ export function StoreShowroom({
           ) : selected === "licenca" ? (
             <GiftScene image={productOf("licenca").image} from={from} to={giftTo} />
           ) : (
-            <ArtScene image={productOf(selected).image} />
+            <ExpansionsScene />
           )}
           <span aria-hidden="true" className="ls-shade" />
         </div>

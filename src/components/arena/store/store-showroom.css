@@ -1366,3 +1366,28 @@
     flex-wrap: wrap;
   }
 }
+
+/* ---------- Expansões: parede de capas + dois pacotes ---------- */
+.ls-exp-scene { display: flex; }
+.ls-exp-half { flex: 1; display: flex; gap: 0.75rem; padding: 0 0.75rem; overflow: hidden; }
+.ls-exp-stars { background: linear-gradient(160deg, rgb(120 20 45 / 0.55), transparent 70%); }
+.ls-exp-expand { background: linear-gradient(200deg, rgb(120 85 10 / 0.5), transparent 70%); }
+.ls-exp-col { flex: 1; overflow: hidden; }
+.ls-exp-track { display: flex; flex-direction: column; gap: 0.75rem; animation: ls-exp-drift 46s linear infinite; }
+.ls-exp-col:nth-child(2) .ls-exp-track { animation-direction: reverse; animation-duration: 58s; }
+.ls-exp-col:nth-child(3) .ls-exp-track { animation-duration: 52s; }
+@keyframes ls-exp-drift { to { transform: translate3d(0, -50%, 0); } }
+.ls-exp-cover { display: block; border-radius: 0.6rem; overflow: hidden; opacity: 0.85; }
+.ls-exp-cover[data-big] { transform: scale(1.06); opacity: 1; box-shadow: 0 18px 40px rgb(0 0 0 / 0.55); }
+.ls-exp-cover img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+.ls-exp-count { margin-top: 0.9rem; font-size: 1.05rem; color: rgb(255 255 255 / 0.85); font-variant-numeric: tabular-nums; }
+.ls-exp-count strong { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.03em; }
+.ls-exp-packs { margin-top: 1rem; display: flex; gap: 0.75rem; max-width: 34rem; }
+.ls-exp-pack { flex: 1; padding: 1rem; border-radius: 1rem; background: rgb(10 10 18 / 0.72); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / 0.12); transition: flex-grow 420ms cubic-bezier(0.22,1,0.36,1), opacity 300ms, filter 300ms; outline: none; }
+.ls-exp-pack h3 { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.03em; }
+.ls-exp-pack[data-pack="stars"] h3 { color: #ff7d9c; }
+.ls-exp-pack[data-pack="expand"] h3 { color: #f5c518; }
+.ls-exp-pack p { margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.45; color: rgb(255 255 255 / 0.78); }
+.ls-exp-packs:has(.ls-exp-pack:hover) .ls-exp-pack:not(:hover),
+.ls-exp-packs:has(.ls-exp-pack:focus-visible) .ls-exp-pack:not(:focus-visible) { opacity: 0.45; filter: brightness(0.6) saturate(0.7); }
+.ls-exp-pack:hover, .ls-exp-pack:focus-visible { flex-grow: 1.7; border-color: rgb(255 255 255 / 0.35); }
