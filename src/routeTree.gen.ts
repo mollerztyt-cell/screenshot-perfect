@@ -25,6 +25,7 @@ import { Route as MeusJogosRouteImport } from './routes/meus-jogos'
 import { Route as MultiplayerRouteImport } from './routes/multiplayer'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as SuporteRouteImport } from './routes/suporte'
+import { Route as VyronSteamRouteImport } from './routes/vyron-steam'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -106,6 +107,11 @@ const SuporteRoute = SuporteRouteImport.update({
   path: '/suporte',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VyronSteamRoute = VyronSteamRouteImport.update({
+  id: '/vyron-steam',
+  path: '/vyron-steam',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/multiplayer': typeof MultiplayerRoute
   '/perfil': typeof PerfilRoute
   '/suporte': typeof SuporteRoute
+  '/vyron-steam': typeof VyronSteamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/multiplayer': typeof MultiplayerRoute
   '/perfil': typeof PerfilRoute
   '/suporte': typeof SuporteRoute
+  '/vyron-steam': typeof VyronSteamRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/multiplayer': typeof MultiplayerRoute
   '/perfil': typeof PerfilRoute
   '/suporte': typeof SuporteRoute
+  '/vyron-steam': typeof VyronSteamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/multiplayer'
     | '/perfil'
     | '/suporte'
+    | '/vyron-steam'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/multiplayer'
     | '/perfil'
     | '/suporte'
+    | '/vyron-steam'
   id:
     | '__root__'
     | '/'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/multiplayer'
     | '/perfil'
     | '/suporte'
+    | '/vyron-steam'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -236,6 +248,7 @@ export interface RootRouteChildren {
   MultiplayerRoute: typeof MultiplayerRoute
   PerfilRoute: typeof PerfilRoute
   SuporteRoute: typeof SuporteRoute
+  VyronSteamRoute: typeof VyronSteamRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -352,6 +365,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuporteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vyron-steam': {
+      id: '/vyron-steam'
+      path: '/vyron-steam'
+      fullPath: '/vyron-steam'
+      preLoaderRoute: typeof VyronSteamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -372,6 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   MultiplayerRoute: MultiplayerRoute,
   PerfilRoute: PerfilRoute,
   SuporteRoute: SuporteRoute,
+  VyronSteamRoute: VyronSteamRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

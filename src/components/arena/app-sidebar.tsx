@@ -14,6 +14,7 @@ import {
   Plug,
   ShoppingBag,
   Smartphone,
+  Sparkles,
   Swords,
   Users,
   type LucideIcon,
@@ -39,6 +40,7 @@ type RoutePath =
   | "/consoles"
   | "/multiplayer"
   | "/celular"
+  | "/vyron-steam"
   | "/amigos"
   | "/conexoes"
   | "/downloads"
@@ -67,6 +69,7 @@ const navGroups: { title: string; items: NavItem[] }[] = [
       { href: "/consoles", label: "Consoles", icon: Joystick },
       { href: "/multiplayer", label: "Multiplayer", icon: Swords, badge: "NOVO" },
       { href: "/celular", label: "Jogar no celular", icon: Smartphone, badge: "BETA" },
+      { href: "/vyron-steam", label: "Vyron Steam", icon: Sparkles, badge: "NOVO" },
     ],
   },
   {
@@ -89,6 +92,7 @@ const navGroups: { title: string; items: NavItem[] }[] = [
 /** Etiquetas NOVO/bolinha somem depois da primeira visita à página. */
 const SEEN_KEYS: Partial<Record<RoutePath, string>> = {
   "/multiplayer": "vyron.sidebar.seen.multiplayer",
+  "/vyron-steam": "vyron.sidebar.seen.vyron-steam",
   "/loja": "vyron.sidebar.seen.loja",
 };
 
