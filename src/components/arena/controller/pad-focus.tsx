@@ -36,6 +36,8 @@ const LAYERS =
   '[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper], [data-pad-layer], .vm-launch';
 const TEXT_TYPES = new Set(["text", "search", "email", "url", "tel", "password", "number", ""]);
 const TEST_PATH = "/controle";
+/** Janela que quer ouvir os botões crus (mapear botões): aqui o ○ é resposta, não "voltar". */
+const LISTENS = "[data-pad-listen]";
 
 const REPEAT_DELAY = 360;
 const REPEAT_EVERY = 115;
@@ -541,7 +543,10 @@ export function startPadNavigation(ring: HTMLElement, hooks: PadHooks): PadNavig
         if (better && better !== current) focus(better);
       }
     }
-    setTesting(active && path === TEST_PATH && !layer && !inSidebar(activeElement()));
+    setTesting(
+      active &&
+        (layer ? layer.matches(LISTENS) : path === TEST_PATH && !inSidebar(activeElement())),
+    );
     // O que estava em foco sumiu da tela (lista filtrou, item saiu).
     if (activeElement() || testing) lostAt = 0;
     else if (!lostAt) lostAt = now;
@@ -648,7 +653,8 @@ export function startPadNavigation(ring: HTMLElement, hooks: PadHooks): PadNavig
       else if (now - backHeldAt > HOLD_TO_LEAVE) {
         backHeldAt = Infinity;
         hooks.play("back");
-        focusSidebar();
+        if (layer) pressKey("Escape");
+        else focusSidebar();
       }
     }
 
