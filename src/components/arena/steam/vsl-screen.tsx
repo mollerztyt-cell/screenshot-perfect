@@ -43,6 +43,7 @@ export function VslScreen({
   onPlay,
   onLeave,
   onEnd,
+  onNearEnd,
   onAwake,
 }: {
   ref: Ref<VslHandle>;
@@ -57,6 +58,8 @@ export function VslScreen({
   onPlay: () => void;
   onLeave: () => void;
   onEnd: () => void;
+  /** Chegou no fim (ou quase): libera o "Colocar na Steam". */
+  onNearEnd?: () => void;
   onAwake: (awake: boolean) => void;
 }) {
   const [paused, setPaused] = useState(false);
@@ -186,7 +189,17 @@ export function VslScreen({
           onEnded={() => watching && onEnd()}
           onTimeUpdate={(event) => {
             const video = event.currentTarget;
-            if (watching) setTime(video.currentTime);
+            if (watching) {
+              setTime(video.currentTime);
+              const left = video.duration - video.currentTime;
+              if (
+                Number.isFinite(left) &&
+                video.duration > 0 &&
+                (left <= 5 || video.currentTime / video.duration >= 0.95)
+              ) {
+                onNearEnd?.();
+              }
+            }
             else if (shown && (video.currentTime > TEASER_SECONDS || video.ended)) {
               video.currentTime = 0;
               void video.play().catch(() => {});

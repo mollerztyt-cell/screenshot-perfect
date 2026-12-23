@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { Check, Play } from "lucide-react";
+import { Check, Lock, Play } from "lucide-react";
 import Image from "@/components/arena/image";
 import { GameArt, hideBroken } from "@/components/arena/multiplayer/living-room";
 import { DiscFlight, type Flight, type Spot } from "@/components/arena/steam/disc-flight";
@@ -51,6 +51,9 @@ function VyronSteamPage() {
   const [screen, setScreen] = useState<Screen>("vsl");
   /** Acabou de ver o vídeo: o convite pra testar aparece em cima do botão. */
   const [invited, setInvited] = useState(false);
+  /** Só libera "Colocar na Steam" depois de ver a VSL até o fim (ou quase). */
+  const [watched, setWatched] = useState(false);
+  const watchedRef = useRef(false);
   const [controls, setControls] = useState(true);
 
   const room = useRef<HTMLDivElement>(null);
@@ -85,7 +88,11 @@ function VyronSteamPage() {
   useEffect(() => stopTimers, []);
   useEffect(() => {
     try {
-      if (window.localStorage.getItem(SEEN_KEY)) setScreen("library");
+      if (window.localStorage.getItem(SEEN_KEY)) {
+        watchedRef.current = true;
+        setWatched(true);
+        setScreen("library");
+      }
     } catch {
       // Sem armazenamento: o vídeo aparece de novo, sem problema.
     }
@@ -142,7 +149,7 @@ function VyronSteamPage() {
 
   const send = (games: readonly ShelfGame[]) => {
     const first = games[0];
-    if (stage !== "room" || !first) return;
+    if (stage !== "room" || !first || !watchedRef.current) return;
     stopTimers();
     setScreen("library");
     setInvited(false);
@@ -185,17 +192,38 @@ function VyronSteamPage() {
     vsl.current?.start();
   };
 
-  /** Fim do vídeo, ou "Voltar" no meio: a luz acende e é a vez da pessoa. */
-  const lightsOn = useCallback(() => {
+  /** Viu até o fim (ou quase): libera o botão e guarda pra próxima visita. */
+  const markWatched = useCallback(() => {
+    if (watchedRef.current) return;
+    watchedRef.current = true;
+    setWatched(true);
     try {
       window.localStorage.setItem(SEEN_KEY, "1");
     } catch {
       // Sem armazenamento: vale só nesta visita.
     }
+  }, []);
+
+  /** Fim do vídeo: a luz acende e é a vez da pessoa. */
+  const lightsOn = useCallback(() => {
+    markWatched();
     setScreen("library");
     setInvited(true);
     setStage("room");
     window.setTimeout(() => call.current?.focus({ preventScroll: true }), 60);
+  }, [markWatched]);
+
+  /** "Voltar" no meio não libera: o monitor continua no vídeo. */
+  const leaveVideo = useCallback(() => {
+    playBpSound("back");
+    setStage("room");
+    if (watchedRef.current) {
+      setScreen("library");
+      window.setTimeout(() => call.current?.focus({ preventScroll: true }), 60);
+    } else {
+      setScreen("vsl");
+      setInvited(false);
+    }
   }, []);
 
   const leave = useCallback(() => {
@@ -218,12 +246,12 @@ function VyronSteamPage() {
       if (event.key !== "Escape" || event.defaultPrevented) return;
       event.preventDefault();
       if (stage === "inside") leave();
-      else if (stage === "theater") lightsOn();
+      else if (stage === "theater") leaveVideo();
       else if (stage !== "landed") skip.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [stage, leave, lightsOn]);
+  }, [stage, leave, leaveVideo]);
 
   const pick = (id: string) => {
     if (busy || id === picked?.id) return;
@@ -311,8 +339,9 @@ function VyronSteamPage() {
           watching={theater}
           shown={screen === "vsl" && (stage === "room" || theater)}
           onPlay={watch}
-          onLeave={lightsOn}
+          onLeave={leaveVideo}
           onEnd={lightsOn}
+          onNearEnd={markWatched}
           onAwake={setControls}
         />
         {stage === "room" && screen === "library" && (
@@ -369,6 +398,8 @@ function VyronSteamPage() {
                 type="button"
                 data-pad-first={stage === "room" ? "" : undefined}
                 className="vs-button vs-button-main"
+                disabled={!watched && !pickedAdded}
+                aria-describedby={!watched && !pickedAdded ? "vs-locked-note" : undefined}
                 onClick={() => {
                   if (!pickedAdded) {
                     send([picked]);
@@ -380,12 +411,18 @@ function VyronSteamPage() {
               >
                 {pickedAdded ? "Ver na Steam" : "Colocar na Steam"}
               </button>
+              {!watched && !pickedAdded && (
+                <span id="vs-locked-note" className="vs-locked-note">
+                  <Lock className="size-3.5" aria-hidden="true" />
+                  Assista ao vídeo no monitor pra liberar
+                </span>
+              )}
             </div>
             <div className="vs-rack">
               <div className="vs-rack-top">
                 <h2>Do seu Vyron</h2>
                 {missing.length > 1 && (
-                  <button type="button" onClick={() => send(missing)}>
+                  <button type="button" disabled={!watched} onClick={() => send(missing)}>
                     Colocar todos de uma vez
                   </button>
                 )}
