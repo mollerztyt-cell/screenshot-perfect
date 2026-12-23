@@ -14,7 +14,8 @@ import { cn } from "@/lib/utils";
 import { ComfortCompareHeader, ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { useComfort } from "@/lib/comfort";
 import { useModalFocus } from "@/lib/use-modal-focus";
-import { ControllerDiagram, type DiagramHighlight } from "./controller-diagram";
+import { OWN_LAYOUTS, ownPadFor, padLabels, type OwnPad } from "./pad-layouts";
+import { OwnPadPhoto, type PadHighlight } from "./pad-photo";
 import type { PadState } from "./use-gamepads";
 
 export const MAPPING_STORAGE_KEY = "vyron.controllerMapping";
@@ -46,12 +47,12 @@ type Step = {
   id: string;
   name: string;
   icon: string;
-  highlight: DiagramHighlight;
+  highlight: PadHighlight;
   /** Standard-mapping index expected when simulating without a pad. */
   simulated: Exclude<MappedInput, null>;
 };
 
-const btn = (index: number): DiagramHighlight => ({ type: "button", index });
+const btn = (index: number): PadHighlight => ({ type: "button", index });
 const simBtn = (index: number): Exclude<MappedInput, null> => ({ type: "button", index });
 
 // 20 passos: ação, ombros/gatilhos, direcionais, cliques dos analógicos,
@@ -97,6 +98,13 @@ export const MAPPING_STEPS: Step[] = [
     simulated: { type: "axis", index: 2, sign: 1 },
   },
 ];
+
+const FALLBACK_KIND: Record<OwnPad, PadState["kind"]> = {
+  xone: "xbox",
+  ds4: "playstation",
+  ds5: "playstation",
+  swpro: "nintendo",
+};
 
 const REMOVED_PROFILES = new Set(["Arcade", "Invertido"]);
 
@@ -237,9 +245,11 @@ function persistMappings(stored: StoredMappings) {
 
 type Props = {
   pad: PadState | undefined;
+  /** Foto usada quando não tem controle ligado. */
+  fallback?: OwnPad;
 };
 
-export function ControllerMapping({ pad }: Props) {
+export function ControllerMapping({ pad, fallback = "xone" }: Props) {
   const [profile, setProfile] = useState<MappingProfile>(DEFAULT_PROFILE);
   const [profileNames, setProfileNames] = useState<string[]>([DEFAULT_PROFILE]);
   const [mappings, setMappings] = useState<Record<string, ControllerMapping | undefined>>({});
@@ -307,6 +317,16 @@ export function ControllerMapping({ pad }: Props) {
   );
 
   const step = MAPPING_STEPS[stepIndex];
+  // O passo fala do jeito do controle ligado: LB no Xbox, L1 no PlayStation.
+  const written =
+    step?.highlight.type === "button" && step.highlight.index < 8
+      ? padLabels(pad?.kind ?? FALLBACK_KIND[fallback])[step.highlight.index]
+      : undefined;
+  const stepIcon = written ?? step?.icon;
+  const stepName =
+    written && step?.highlight.type === "button" && step.highlight.index > 3
+      ? written
+      : step?.name;
 
   const finish = useCallback(
     (mapping: Record<string, MappedInput>) => {
@@ -526,14 +546,14 @@ export function ControllerMapping({ pad }: Props) {
     <>
       {/* Sem painel fixo: só botão de mapear + dropdown Perfil lado a lado.
           O popup "Perfis deste controle" abre ACIMA do dropdown ao clicar. */}
-      <div className="mt-4 flex w-full flex-wrap items-center justify-end gap-3">
+      <div className="flex w-full items-center gap-2">
         <button
           ref={mapButtonRef}
           type="button"
           onClick={start}
-          className="flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-[#1f8fff] px-6 text-[15px] font-bold whitespace-nowrap text-white shadow-[0_10px_30px_rgb(31_143_255/0.35)] transition hover:bg-[#3aa0ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f8fff]"
+          className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-white px-3 text-sm font-bold whitespace-nowrap text-[#0b0b12] transition hover:bg-white/90"
         >
-          <WandSparkles className="size-5" aria-hidden="true" />
+          <WandSparkles className="size-[18px]" aria-hidden="true" />
           {saved ? "Mapear de novo" : "Mapear botões"}
         </button>
         <div ref={menuRef} className="relative">
@@ -544,8 +564,8 @@ export function ControllerMapping({ pad }: Props) {
             aria-label="Perfil de mapeamento"
             onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
             className={cn(
-              "relative block h-[48px] min-w-[148px] rounded-2xl border bg-[#14131c] pr-10 pl-3.5 text-left transition",
-              menuOpen ? "border-[#1f8fff]" : "border-white/15 hover:border-white/30",
+              "relative block h-12 w-[136px] rounded-xl border bg-[#14131c] pr-9 pl-3.5 text-left transition",
+              menuOpen ? "border-violet-400" : "border-white/15 hover:border-white/30",
             )}
           >
             <span className="block text-[11px] leading-tight font-medium text-muted-foreground">
@@ -594,10 +614,10 @@ export function ControllerMapping({ pad }: Props) {
                           aria-hidden="true"
                           className={cn(
                             "flex size-[18px] shrink-0 items-center justify-center rounded-full border-2",
-                            selected ? "border-[#1f8fff]" : "border-white/30",
+                            selected ? "border-violet-400" : "border-white/30",
                           )}
                         >
-                          {selected && <span className="size-2 rounded-full bg-[#1f8fff]" />}
+                          {selected && <span className="size-2 rounded-full bg-violet-400" />}
                         </span>
                         <span className="min-w-0">
                           <span className="flex items-center gap-1.5 truncate text-[15px] leading-tight font-bold text-white">
@@ -726,7 +746,8 @@ export function ControllerMapping({ pad }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="Mapear botões do controle"
-          className="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-black/85 px-6 py-8 outline-none"
+          data-pad-listen
+          className="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-[#09080d] px-6 pt-8 pb-24 outline-none"
         >
           <button
             type="button"
@@ -751,7 +772,7 @@ export function ControllerMapping({ pad }: Props) {
                   key={s.id}
                   className={cn(
                     "h-1.5 flex-1 rounded-full",
-                    i <= stepIndex ? "bg-[#2e9bff]" : "bg-white/15",
+                    i <= stepIndex ? "bg-violet-400" : "bg-white/15",
                   )}
                 />
               ))}
@@ -761,12 +782,14 @@ export function ControllerMapping({ pad }: Props) {
             </span>
           </div>
 
-          <div className="flex w-full max-w-[680px] flex-1 items-center justify-center py-8">
-            <ControllerDiagram
+          <div className="flex w-full flex-1 items-center justify-center py-5">
+            <OwnPadPhoto
+              layout={OWN_LAYOUTS[pad ? ownPadFor(pad) : fallback]}
               pad={pad}
               highlight={step.highlight}
               onHighlightClick={pad ? undefined : () => advance(step.simulated)}
-              className="w-full"
+              label={`${step.name} destacado no controle`}
+              className="pd-ask-photo"
             />
           </div>
 
@@ -774,14 +797,14 @@ export function ControllerMapping({ pad }: Props) {
             <p className="flex items-center gap-3.5 text-3xl font-extrabold tracking-tight sm:text-4xl">
               <span
                 aria-hidden="true"
-                className="flex size-12 items-center justify-center rounded-xl bg-[#1f8fff] text-xl font-bold text-white"
+                className="flex size-12 items-center justify-center rounded-xl bg-white text-xl font-bold text-[#0b0b12]"
               >
-                {step.icon}
+                {stepIcon}
               </span>
-              {step.name}
+              {stepName}
             </p>
             <p className="mt-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
-              <span className="size-2 animate-pulse rounded-full bg-[#2e9bff]" aria-hidden="true" />
+              <span className="size-2 animate-pulse rounded-full bg-violet-400" aria-hidden="true" />
               {pad
                 ? "Aperte o que está piscando"
                 : "Sem controle conectado: clique no botão que está piscando pra simular"}
