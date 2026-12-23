@@ -29,7 +29,7 @@
 .vsa-banner>*:first-child{position:absolute;inset:0}
 .vsa-banner img{width:100%;height:100%;object-fit:cover}
 .vsa-banner-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,8,6,.92),rgba(3,8,6,.55) 45%,transparent 75%),linear-gradient(0deg,rgba(3,8,6,.85),transparent 45%)}
-.vsa-banner-copy{position:absolute;z-index:2;left:clamp(24px,4vw,56px);bottom:clamp(28px,6vh,64px);max-width:640px}
+.vsa-banner-copy{position:absolute;z-index:2;left:clamp(24px,4vw,56px);bottom:clamp(28px,6vh,64px);max-width:min(780px,62%)}
 .vsa-banner-copy h2{margin:10px 0;font-size:clamp(44px,5.5vw,84px);font-weight:900;letter-spacing:-.04em;line-height:.95;text-shadow:0 10px 40px rgba(0,0,0,.6)}
 .vsa-banner-copy p:last-of-type{color:rgba(255,255,255,.78);font-size:17px}
 .vsa-banner-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
@@ -52,7 +52,7 @@
 .vsa-card-cover .vsa-mark{inset:auto;right:10px;top:10px;width:30px;height:30px;border-radius:9px}
 .vsa-card-row{display:flex;align-items:flex-start;gap:8px;margin-top:12px}
 .vsa-card-row b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vsa-card-row small{color:rgba(255,255,255,.5)}
+.vsa-card-row small{display:block;text-wrap:balance;color:rgba(255,255,255,.5)}
 .vsa-heart{margin-left:auto;padding:8px;border-radius:999px;color:rgba(255,255,255,.55)}
 .vsa-heart:hover,.vsa-heart.is-on{color:#ff5c8a;background:rgba(255,92,138,.12)}
 .vsa-card-action{width:100%;margin-top:10px;padding:11px;border-radius:13px;background:rgba(46,229,157,.14);color:var(--g2);font-weight:800;transition:.25s}
@@ -82,3 +82,5 @@
 .vsa-steps b{font-size:18px}.vsa-steps p{margin-top:8px;color:rgba(255,255,255,.6);line-height:1.55}
 .vsa-foot{display:flex;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.4);font-size:13px}
 @media(max-width:900px){.vsa-side{width:84px}.vsa-brand span,.vsa-side-title,.vsa-account{display:none}.vsa-nav-item,.vsa-exit{justify-content:center;font-size:0}.vsa-banner-rail{display:none}}
+@media(min-width:1600px){.vsa-grid{grid-template-columns:repeat(auto-fill,minmax(232px,1fr))}}
+@media(max-height:820px){.vsa-side{margin:12px 0 12px 12px;padding:16px 12px 10px;overflow-y:hidden}.vsa-brand{padding-bottom:10px}.vsa-brand img{width:38px;height:38px}.vsa-side-title{margin:12px 10px 6px}.vsa-nav-item{padding:9px 12px}.vsa-side-spacer{min-height:10px}.vsa-account{padding:11px 14px}.vsa-exit{margin-top:6px;padding:9px 12px}}
