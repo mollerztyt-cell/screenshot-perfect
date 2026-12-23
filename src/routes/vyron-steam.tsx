@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { Check } from "lucide-react";
+import { Check, Play } from "lucide-react";
 import Image from "@/components/arena/image";
 import { GameArt, hideBroken } from "@/components/arena/multiplayer/living-room";
 import { DiscFlight, type Flight, type Spot } from "@/components/arena/steam/disc-flight";
@@ -195,6 +195,7 @@ function VyronSteamPage() {
   };
 
   return (
+    <>
     <div
       ref={room}
       className="vs-room"
@@ -356,5 +357,18 @@ function VyronSteamPage() {
         <DiscFlight key={flight.game.id} flight={flight} onLand={() => land(flight)} />
       ))}
     </div>
+
+    {/* VSL: o vídeo de apresentação entra aqui quando estiver pronto. */}
+    <section className="vs-vsl" aria-label="Vídeo de apresentação do Vyron Steam">
+      <h2>Veja como funciona</h2>
+      <p>Em menos de um minuto, do clique até o jogo na sua biblioteca.</p>
+      <div className="vs-vsl-frame">
+        <span className="vs-vsl-play" aria-hidden="true">
+          <Play className="size-8" fill="currentColor" />
+        </span>
+        <span className="vs-vsl-soon">O vídeo entra aqui</span>
+      </div>
+    </section>
+    </>
   );
 }

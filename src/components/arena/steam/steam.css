@@ -988,3 +988,54 @@
     left: 0;
   }
 }
+
+/* ---------- VSL (abaixo da cena) ---------- */
+.vs-vsl {
+  padding: 3.5rem 2rem 4rem;
+  text-align: center;
+  background: linear-gradient(180deg, #050409, #0a0812);
+}
+.vs-vsl h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.vs-vsl p {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.6);
+}
+.vs-vsl-frame {
+  display: grid;
+  width: min(880px, 100%);
+  margin: 1.75rem auto 0;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  border: 1px solid rgb(167 139 250 / 0.35);
+  border-radius: 18px;
+  background:
+    radial-gradient(60% 80% at 50% 40%, rgb(124 58 237 / 0.22), transparent),
+    linear-gradient(180deg, #171126, #0b0914);
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.55);
+}
+.vs-vsl-play {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: #fff;
+  place-items: center;
+  box-shadow: 0 14px 34px rgb(124 58 237 / 0.45);
+}
+.vs-vsl-play svg {
+  translate: 3px 0;
+}
+.vs-vsl-soon {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.75);
+}
