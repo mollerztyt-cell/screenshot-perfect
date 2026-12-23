@@ -1,215 +1,360 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { Check, LoaderCircle, MousePointerClick, Play, Sparkles } from "lucide-react";
-import { STARS_COVERS } from "@/components/arena/store/store-expansions";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Check } from "lucide-react";
+import Image from "@/components/arena/image";
+import { GameArt, hideBroken } from "@/components/arena/multiplayer/living-room";
+import { DiscFlight, type Flight, type Spot } from "@/components/arena/steam/disc-flight";
+import { GameCase } from "@/components/arena/steam/game-case";
+import { SteamLibrary } from "@/components/arena/steam/steam-library";
+import { OWNED, useSteamShelf, type ShelfGame } from "@/components/arena/steam/steam-shelf";
+import { playBpSound } from "@/lib/big-picture-sounds";
 import { pageHead } from "@/lib/metadata";
 import { VYRON_STEAM_PRICE } from "@/lib/vyron-steam";
+import "@/components/arena/steam/steam.css";
 
 export const Route = createFileRoute("/vyron-steam")({
   component: VyronSteamPage,
   head: () =>
-    pageHead(
-      "Vyron Steam",
-      "Adicione jogos à sua Steam com um clique. Escolha um jogo e faça o teste.",
-    ),
+    pageHead("Vyron Steam", "Os jogos que você tem no Vyron, dentro da sua biblioteca da Steam."),
 });
 
-const CUSTOM_COVERS = [
-  {
-    name: "Resident Evil 4 Remake",
-    src: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg",
-  },
-  {
-    name: "Hollow Knight",
-    src: "https://images.launchbox-app.com/145a5aef-9025-409b-ad53-a881b2435150.jpg",
-  },
-];
+/**
+ * O quarto (room), a caixinha abrindo (opening), o disco no ar (flying),
+ * o jogo acendendo na tela (landed), a câmera entrando (entering) e a
+ * biblioteca em tela cheia (inside).
+ */
+type Stage = "room" | "opening" | "flying" | "landed" | "entering" | "inside";
 
-const TEST_GAMES = [
-  "Elden Ring",
-  "Resident Evil 4 Remake",
-  "Cyberpunk 2077",
-  "Marvel's Spider-Man 2",
-  "Hollow Knight",
-  "The Witcher 3: Wild Hunt",
-  "God of War: Ragnarök",
-  "The Last of Us Part I",
-]
-  .map((name) => [...CUSTOM_COVERS, ...STARS_COVERS].find((cover) => cover.name === name))
-  .filter((cover): cover is NonNullable<typeof cover> => Boolean(cover));
-
-type TestState = "idle" | "adding" | "done";
+const OPEN_MS = 640;
+const LANDED_MS = 620;
+const ENTER_MS = 1150;
+/** Céu azul de noite: a luz do quarto muda toda quando o jogo entra. */
+const OWNED_FRONT = OWNED.find((game) => game.title === "Stardew Valley") ?? OWNED[0];
+/** Discos no ar ao mesmo tempo; o que passar disso entra junto do último. */
+const MAX_FLIGHTS = 10;
 
 function VyronSteamPage() {
-  const [vslStarted, setVslStarted] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [state, setState] = useState<TestState>("idle");
-  const timer = useRef<number | null>(null);
+  const { ready, mine, added, add, remove } = useSteamShelf();
+  const [stage, setStage] = useState<Stage>("room");
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  const [featuredId, setFeaturedId] = useState<string | null>(null);
+  const [landed, setLanded] = useState<string | null>(null);
+  const [flights, setFlights] = useState<Flight[]>([]);
+  /** A caixinha grande está aberta, até a biblioteca cobrir a mesa. */
+  const [opened, setOpened] = useState(false);
 
-  useEffect(
-    () => () => {
-      if (timer.current !== null) window.clearTimeout(timer.current);
-    },
-    [],
-  );
+  const room = useRef<HTMLDivElement>(null);
+  const tray = useRef<HTMLSpanElement>(null);
+  const slot = useRef<HTMLSpanElement>(null);
+  const play = useRef<HTMLButtonElement>(null);
+  const call = useRef<HTMLButtonElement>(null);
+  const thumbs = useRef(new Map<string, HTMLElement>());
+  const timers = useRef<number[]>([]);
+  /** Quem ainda falta entrar nesta viagem. */
+  const pending = useRef<string[]>([]);
 
-  function pick(name: string) {
-    if (state === "adding") return;
-    setSelected(name);
-    setState("idle");
-  }
+  const isAdded = (id: string) => added.some((game) => game.id === id);
+  const missing = mine.filter((game) => !isAdded(game.id));
+  const picked = mine.find((game) => game.id === pickedId) ?? missing[0] ?? mine[0];
+  const pickedAdded = picked !== undefined && isAdded(picked.id);
+  const featured =
+    [...added, ...OWNED].find((game) => game.id === featuredId) ?? added[0] ?? OWNED_FRONT;
+  const inside = stage === "inside";
+  const busy = stage !== "room" && !inside;
 
-  function addTest() {
-    if (!selected || state !== "idle") return;
-    setState("adding");
-    // Teste simulado: nada é adicionado numa conta Steam de verdade aqui.
-    timer.current = window.setTimeout(() => setState("done"), 1400);
-  }
+  const after = (ms: number, run: () => void) => {
+    timers.current.push(window.setTimeout(run, ms));
+  };
+  const stopTimers = () => {
+    timers.current.forEach((id) => window.clearTimeout(id));
+    timers.current = [];
+  };
+  useEffect(() => stopTimers, []);
+
+  const spotOf = (el: Element | null | undefined): Spot | null => {
+    const frame = room.current?.getBoundingClientRect();
+    const box = el?.getBoundingClientRect();
+    if (!frame || !box || box.width === 0) return null;
+    const x = Math.min(frame.width, Math.max(0, box.left - frame.left + box.width / 2));
+    return { x, y: box.top - frame.top + box.height / 2, size: box.width };
+  };
+
+  const enter = () => {
+    setStage("entering");
+    after(ENTER_MS, () => {
+      setOpened(false);
+      setStage("inside");
+    });
+  };
+
+  /** Pula a cena: tudo que faltava entra e a biblioteca já aparece. */
+  const finish = () => {
+    stopTimers();
+    setFlights([]);
+    pending.current.forEach(add);
+    const last = pending.current.at(-1);
+    if (last) {
+      setLanded(last);
+      setFeaturedId(last);
+    }
+    pending.current = [];
+    enter();
+  };
+
+  const fly = (games: readonly ShelfGame[], grand: boolean) => {
+    slot.current?.closest("ul")?.scrollTo({ left: 0 });
+    const to = spotOf(slot.current);
+    const list = games.slice(0, MAX_FLIGHTS).flatMap((game, index): Flight[] => {
+      const from = spotOf(grand ? tray.current : thumbs.current.get(game.id));
+      return from && to ? [{ game, from, to, delay: index * 170, grand }] : [];
+    });
+    // Sem de onde sair ou onde pousar: entra direto, sem voo.
+    if (list.length === 0) {
+      finish();
+      return;
+    }
+    playBpSound("section");
+    setStage("flying");
+    setFlights(list);
+  };
+
+  const send = (games: readonly ShelfGame[]) => {
+    const first = games[0];
+    if (busy || !first) return;
+    stopTimers();
+    pending.current = games.map((game) => game.id);
+    // Fixa quem está na mesa: senão ela trocaria a cada jogo que entra.
+    setPickedId(first.id);
+    if (games.length > 1) {
+      fly(games, false);
+      return;
+    }
+    setOpened(true);
+    setStage("opening");
+    playBpSound("select");
+    after(OPEN_MS, () => fly(games, true));
+  };
+
+  const land = (flight: Flight) => {
+    const { id } = flight.game;
+    const last = flights.length === 1;
+    // Os que passaram do limite entram antes, pra o último visto ficar na frente.
+    if (last) pending.current.filter((other) => other !== id).forEach(add);
+    add(id);
+    pending.current = last ? [] : pending.current.filter((other) => other !== id);
+    setLanded(id);
+    setFeaturedId(id);
+    setFlights((list) => list.filter((item) => item !== flight));
+    if (!last) {
+      playBpSound("move");
+      return;
+    }
+    playBpSound("launch");
+    setStage("landed");
+    after(LANDED_MS, enter);
+  };
+
+  const leave = useCallback(() => {
+    playBpSound("back");
+    setStage("room");
+    // Depois do React soltar o quarto: enquanto está inerte não aceita foco.
+    window.setTimeout(() => call.current?.focus({ preventScroll: true }), 60);
+  }, []);
+
+  useEffect(() => {
+    if (inside) play.current?.focus({ preventScroll: true });
+  }, [inside]);
+
+  // Esc volta pro quarto; no meio da cena, pula pro fim dela.
+  const skip = useRef(finish);
+  skip.current = finish;
+  useEffect(() => {
+    if (stage === "room" || stage === "entering") return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      if (stage === "inside") leave();
+      else if (stage !== "landed") skip.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [stage, leave]);
+
+  const pick = (id: string) => {
+    if (busy || id === picked?.id) return;
+    playBpSound("move");
+    setPickedId(id);
+  };
+
+  const takeOut = (id: string) => {
+    remove(id);
+    setPickedId(id);
+    if (featuredId === id) setFeaturedId(null);
+    // O botão que estava em foco saiu da tela junto com o jogo.
+    window.setTimeout(() => play.current?.focus({ preventScroll: true }), 0);
+  };
 
   return (
-    <div className="relative min-h-full overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(ellipse_at_top,_rgba(124,58,237,0.35),_transparent_65%)]"
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-6 pt-10 pb-16">
-        <header className="text-center">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/15 px-3 py-1 text-xs font-bold tracking-widest text-violet-300">
-            <Sparkles className="size-4" aria-hidden="true" /> NOVO NO VYRON
-          </span>
-          <h1 className="text-5xl font-black tracking-tight">Vyron Steam</h1>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Jogos na sua Steam com um clique. Assista, escolha um jogo de teste e veja como é
-            simples.
-          </p>
-          <p className="mt-5 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
-            <strong className="text-3xl font-black tracking-tight tabular-nums">
-              {VYRON_STEAM_PRICE}
-            </strong>
-            <span className="text-sm text-muted-foreground">Uma vez só · sem mensalidade</span>
+    <div
+      ref={room}
+      className="vs-room"
+      data-stage={stage}
+      data-pad-layer={inside ? "" : undefined}
+      onPointerMove={(event) => {
+        if (stage !== "room") return;
+        const box = event.currentTarget.getBoundingClientRect();
+        const x = ((event.clientX - box.left) / box.width) * 2 - 1;
+        const y = ((event.clientY - box.top) / box.height) * 2 - 1;
+        event.currentTarget.style.setProperty("--vs-x", x.toFixed(3));
+        event.currentTarget.style.setProperty("--vs-y", y.toFixed(3));
+      }}
+    >
+      <span className="vs-wall" aria-hidden="true">
+        {picked && <GameArt key={picked.id} art={picked.art} />}
+      </span>
+      {/* A luz do monitor na parede é a própria arte do jogo. */}
+      {featured && (
+        <span
+          key={`luz-${featured.id}`}
+          className="vs-glow"
+          data-lit={featured.fromVyron ? "" : undefined}
+          aria-hidden="true"
+        >
+          <GameArt art={featured.art} />
+        </span>
+      )}
+      <span className="vs-desk" aria-hidden="true">
+        {featured && <GameArt key={featured.id} art={featured.art} />}
+      </span>
+      <span className="vs-stand" aria-hidden="true" />
+
+      <div className="vs-monitor">
+        <SteamLibrary
+          added={added}
+          owned={OWNED}
+          featured={featured}
+          landed={landed}
+          hasSlot={missing.length > 0}
+          inside={inside}
+          slotRef={slot}
+          playRef={play}
+          onFeature={setFeaturedId}
+          onRemove={takeOut}
+          onLeave={leave}
+        />
+        {stage === "room" && (
+          <button type="button" className="vs-peek" onClick={enter} aria-label="Ver a biblioteca" />
+        )}
+      </div>
+
+      <div className="vs-set" inert={stage !== "room"}>
+        <header className="vs-copy">
+          <h1 className="text-[42px] leading-none font-extrabold tracking-[-0.03em]">
+            Vyron Steam
+          </h1>
+          <p className="mt-2.5 text-sm font-medium text-muted-foreground">
+            Um clique, e o jogo do seu Vyron aparece na sua Steam.
           </p>
         </header>
 
-        <section aria-label="Vídeo de apresentação do Vyron Steam">
-          <div className="relative mx-auto aspect-video max-w-4xl overflow-hidden rounded-3xl border border-violet-400/25 bg-black/70 shadow-2xl shadow-violet-950/50">
-            <div className="absolute inset-0 grid grid-cols-4 opacity-35" aria-hidden="true">
-              {TEST_GAMES.slice(0, 4).map((game) => (
-                <img
-                  key={game.name}
-                  src={game.src}
-                  alt=""
-                  draggable={false}
-                  className="h-full w-full object-cover"
-                />
-              ))}
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
-            <div className="relative flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-              <button
-                type="button"
-                onClick={() => setVslStarted(true)}
-                aria-label="Assistir à apresentação do Vyron Steam"
-                className="grid size-20 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-violet-600/40 transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              >
-                <Play className="ml-1 size-9 fill-current" aria-hidden="true" />
-              </button>
-              <p className="text-xl font-bold">
-                {vslStarted ? "O vídeo entra aqui" : "Veja como funciona"}
-              </p>
-              <p className="max-w-md text-sm text-white/70">
-                {vslStarted
-                  ? "A apresentação em vídeo do Vyron Steam vai tocar neste espaço."
-                  : "Um vídeo curto mostrando o jogo entrando na sua Steam."}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="vyron-steam-teste" className="mx-auto w-full max-w-2xl">
-          <div className="text-center">
-            <h2 id="vyron-steam-teste" className="text-xl font-extrabold tracking-tight">
-              Escolha um jogo dentre esses para fazer o teste
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Toque numa capa e depois em adicionar. É um teste: nada entra numa conta de verdade
-              por aqui.
-            </p>
-          </div>
-
-          <div className="mt-5 grid grid-cols-4 gap-3">
-            {TEST_GAMES.map((game) => {
-              const active = selected === game.name;
-              return (
-                <button
-                  key={game.name}
-                  type="button"
-                  onClick={() => pick(game.name)}
-                  aria-pressed={active}
-                  className={`group overflow-hidden rounded-xl border text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    active
-                      ? "border-primary ring-2 ring-primary/60"
-                      : "border-white/10 hover:border-violet-400/50"
-                  }`}
-                >
-                  <span className="relative block aspect-[2/3] overflow-hidden bg-white/5">
-                    <img
-                      src={game.src}
-                      alt={`Capa de ${game.name}`}
-                      draggable={false}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                    />
-                    {active && (
-                      <span className="absolute top-2 right-2 grid size-5 place-items-center rounded-full bg-primary text-primary-foreground">
-                        <Check className="size-3" strokeWidth={3} aria-hidden="true" />
-                      </span>
-                    )}
-                  </span>
-                  <span className="block truncate bg-card/90 px-2 py-1.5 text-xs font-semibold">
-                    {game.name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 flex flex-col items-center gap-3 text-center">
-            <button
-              type="button"
-              onClick={addTest}
-              disabled={!selected || state !== "idle"}
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 font-bold text-primary-foreground shadow-lg shadow-violet-600/30 transition enabled:hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              {state === "adding" ? (
-                <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
-              ) : state === "done" ? (
-                <Check className="size-5" strokeWidth={3} aria-hidden="true" />
-              ) : (
-                <MousePointerClick className="size-5" aria-hidden="true" />
-              )}
-              {state === "adding"
-                ? "Adicionando…"
-                : state === "done"
-                  ? "Teste concluído"
-                  : selected
-                    ? `Adicionar ${selected} com um clique`
-                    : "Escolha um jogo primeiro"}
-            </button>
-            <p aria-live="polite" className="min-h-5 text-sm text-muted-foreground">
-              {state === "done" && selected
-                ? `Pronto: no Vyron Steam, ${selected} entraria na sua Steam assim, com um clique.`
-                : ""}
-            </p>
-            <Link
-              to="/loja"
-              search={{ produto: "vyron-steam" }}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-black transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              Quero o Vyron Steam · {VYRON_STEAM_PRICE}
+        {ready && !picked && (
+          <div className="vs-none">
+            <p>Instale um jogo no Vyron e ele aparece aqui na mesa, pronto pra ir pra Steam.</p>
+            <Link to="/consoles" className="vs-button">
+              Escolher um jogo
             </Link>
           </div>
-        </section>
+        )}
+
+        {picked && (
+          <>
+            <div className="vs-stage">
+              <GameCase
+                key={picked.id}
+                game={picked}
+                open={opened}
+                empty={opened && stage !== "opening"}
+                trayRef={tray}
+              />
+            </div>
+            <div className="vs-pitch">
+              <h2>{picked.title}</h2>
+              <p>
+                {pickedAdded && <Check className="size-4" strokeWidth={3} aria-hidden="true" />}
+                {pickedAdded ? "Já está na sua Steam" : picked.console}
+              </p>
+              <button
+                ref={call}
+                type="button"
+                data-pad-first={stage === "room" ? "" : undefined}
+                className="vs-button vs-button-main"
+                onClick={() => {
+                  if (!pickedAdded) {
+                    send([picked]);
+                    return;
+                  }
+                  setFeaturedId(picked.id);
+                  enter();
+                }}
+              >
+                {pickedAdded ? "Ver na Steam" : "Colocar na Steam"}
+              </button>
+            </div>
+            <div className="vs-rack">
+              <div className="vs-rack-top">
+                <h2>Do seu Vyron</h2>
+                {missing.length > 1 && (
+                  <button type="button" onClick={() => send(missing)}>
+                    Colocar todos de uma vez
+                  </button>
+                )}
+              </div>
+              <ul>
+                {mine.map((game, index) => (
+                  <li key={game.id} style={{ "--vs-i": index } as CSSProperties}>
+                    <button
+                      ref={(node) => {
+                        if (node) thumbs.current.set(game.id, node);
+                        else thumbs.current.delete(game.id);
+                      }}
+                      type="button"
+                      aria-pressed={game.id === picked.id}
+                      aria-label={`${game.title}${isAdded(game.id) ? ", já na Steam" : ""}`}
+                      onClick={() => pick(game.id)}
+                    >
+                      <span>{game.title}</span>
+                      <Image cover src={game.cover} alt="" draggable={false} onError={hideBroken} />
+                      {isAdded(game.id) && (
+                        <i>
+                          <Check className="size-3.5" strokeWidth={3.5} aria-hidden="true" />
+                        </i>
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </>
+        )}
+        <p className="vs-note">
+          Demonstração: nada muda na sua Steam por aqui. Steam é marca da Valve, sem ligação com o
+          Vyron.
+        </p>
       </div>
+
+      {/* Solto no meio da cena: apertar A de novo não pode levar pra Loja. */}
+      <Link
+        to="/loja"
+        search={{ produto: "vyron-steam" }}
+        inert={busy}
+        className="vs-button vs-buy"
+      >
+        Quero o Vyron Steam · {VYRON_STEAM_PRICE}
+      </Link>
+
+      {flights.map((flight) => (
+        <DiscFlight key={flight.game.id} flight={flight} onLand={() => land(flight)} />
+      ))}
     </div>
   );
 }
