@@ -21,6 +21,7 @@ import { PadNavigation } from "@/components/arena/controller/pad-navigation";
 import { playConnectSound } from "@/components/arena/controller/connect-sound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { getLastTab, getSettings, recordLastTab } from "@/lib/settings";
+import { useVyronSteamOwned } from "@/lib/vyron-steam";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -172,10 +173,16 @@ function RootComponent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const bigPicture = pathname === "/big-picture";
+  // Vyron Steam comprado é outro produto: área própria em tela cheia,
+  // sem a lateral do Vyron principal. Sem comprar, a apresentação fica
+  // dentro do Vyron, com a lateral normal.
+  const { owned: ownsVyronSteam } = useVyronSteamOwned();
+  const steamApp = pathname === "/vyron-steam" && ownsVyronSteam;
+  const fullscreen = bigPicture || steamApp;
 
   return (
     <QueryClientProvider client={queryClient}>
-      {!bigPicture && (
+      {!fullscreen && (
         <a
           href="#conteudo"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-primary-foreground focus:outline-2 focus:outline-offset-2 focus:outline-primary"
@@ -184,15 +191,15 @@ function RootComponent() {
         </a>
       )}
       <Starfield />
-      {pathname !== "/controle" && !bigPicture && <GlobalControllerNotice />}
+      {pathname !== "/controle" && !fullscreen && <GlobalControllerNotice />}
       <div className="relative z-10 flex h-dvh overflow-hidden">
-        {!bigPicture && <AppSidebar />}
+        {!fullscreen && <AppSidebar />}
         <main
           id="conteudo"
           tabIndex={-1}
           data-scroll-restoration-id="vyron-main"
           className={
-            bigPicture
+            fullscreen
               ? "relative min-w-0 flex-1 overflow-hidden focus:outline-none"
               : "relative min-w-0 flex-1 overflow-y-auto overscroll-y-contain focus:outline-none"
           }
@@ -204,7 +211,7 @@ function RootComponent() {
       </div>
       <GameLaunchHost />
       {/* O Big Picture tem a navegação dele: as duas juntas andariam em dobro. */}
-      {!bigPicture && <PadNavigation />}
+      {!fullscreen && <PadNavigation />}
       <Toaster
         theme="dark"
         position="bottom-center"

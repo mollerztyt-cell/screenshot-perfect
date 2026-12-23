@@ -85,7 +85,7 @@ const PITCH: Record<StoreProductId, Pitch> = {
     hook: "Os jogos do seu Vyron, na sua Steam.",
     closing: "Um clique e ele aparece na sua biblioteca.",
     want: "Quero o Vyron Steam",
-    next: { to: "/vyron-steam", label: "Adicionar um jogo" },
+    next: { to: "/vyron-steam", label: "Entrar no Vyron Steam" },
     thumb:
       "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg",
     thumbAt: "50% 35%",

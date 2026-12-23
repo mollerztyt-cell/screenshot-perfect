@@ -10,7 +10,8 @@ import { VSL_SRC, VslLight, VslScreen, type VslHandle } from "@/components/arena
 import { OWNED, useSteamShelf, type ShelfGame } from "@/components/arena/steam/steam-shelf";
 import { playBpSound } from "@/lib/big-picture-sounds";
 import { pageHead } from "@/lib/metadata";
-import { VYRON_STEAM_PRICE } from "@/lib/vyron-steam";
+import { VYRON_STEAM_PRICE, useVyronSteamOwned } from "@/lib/vyron-steam";
+import { SteamApp } from "@/components/arena/steam/steam-app";
 import "@/components/arena/steam/steam.css";
 
 export const Route = createFileRoute("/vyron-steam")({
@@ -39,7 +40,14 @@ const OWNED_FRONT = OWNED.find((game) => game.title === "Stardew Valley") ?? OWN
 /** Discos no ar ao mesmo tempo; o que passar disso entra junto do último. */
 const MAX_FLIGHTS = 10;
 
+/** Quem comprou entra direto na área própria; quem não comprou vê a apresentação. */
 function VyronSteamPage() {
+  const { ready, owned } = useVyronSteamOwned();
+  if (!ready) return <div className="h-dvh bg-[#07090a]" aria-hidden="true" />;
+  return owned ? <SteamApp /> : <VyronSteamSales />;
+}
+
+function VyronSteamSales() {
   const { ready, mine, added, add, remove } = useSteamShelf();
   const [stage, setStage] = useState<Stage>("room");
   const [pickedId, setPickedId] = useState<string | null>(null);
