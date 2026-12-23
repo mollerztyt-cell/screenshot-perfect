@@ -13,17 +13,28 @@ export const Route = createFileRoute("/vyron-steam")({
     ),
 });
 
+const CUSTOM_COVERS = [
+  {
+    name: "Resident Evil 4 Remake",
+    src: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg",
+  },
+  {
+    name: "Hollow Knight",
+    src: "https://images.launchbox-app.com/145a5aef-9025-409b-ad53-a881b2435150.jpg",
+  },
+];
+
 const TEST_GAMES = [
   "Elden Ring",
-  "Resident Evil 4",
+  "Resident Evil 4 Remake",
   "Cyberpunk 2077",
-  "Red Dead Redemption 2",
-  "Hogwarts Legacy",
+  "Marvel's Spider-Man 2",
+  "Hollow Knight",
   "The Witcher 3: Wild Hunt",
   "God of War: Ragnarök",
   "The Last of Us Part I",
 ]
-  .map((name) => STARS_COVERS.find((cover) => cover.name === name))
+  .map((name) => [...CUSTOM_COVERS, ...STARS_COVERS].find((cover) => cover.name === name))
   .filter((cover): cover is NonNullable<typeof cover> => Boolean(cover));
 
 type TestState = "idle" | "adding" | "done";
