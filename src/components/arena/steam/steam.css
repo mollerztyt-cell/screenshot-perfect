@@ -1,0 +1,990 @@
+/* Aba Vyron Steam: um quarto escuro, o monitor aceso e a caixinha do jogo
+   na mesa. A biblioteca é uma peça só, do tamanho da página: de longe ela
+   aparece encolhida dentro do monitor, e a câmera "entra" quando esse
+   encolhimento some. Sem regra de prefers-reduced-motion de propósito. */
+
+.vs-room {
+  --vs-x: 0;
+  --vs-y: 0;
+  --vs-camera: cubic-bezier(0.62, 0, 0.12, 1);
+  container-type: size;
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a0812 0%, #0f0b1c 61cqh, #050409 100%);
+}
+.vs-room :is(button, a):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Luz e mesa ---------- */
+/* Na parede, atrás da caixinha, a cor do jogo escolhido. */
+.vs-wall {
+  position: absolute;
+  z-index: 0;
+  inset: 0 44cqw 39cqh 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.035) 0 1px,
+    transparent 1px 5cqw
+  );
+  mask-image: linear-gradient(90deg, #000 40%, transparent);
+}
+.vs-wall .mp-art {
+  filter: blur(60px) saturate(1.8);
+  opacity: 0.34;
+  animation: vs-wall-in 700ms ease-out;
+}
+@keyframes vs-wall-in {
+  from {
+    opacity: 0;
+  }
+}
+.vs-glow {
+  position: absolute;
+  z-index: 0;
+  top: -6cqh;
+  left: 26cqw;
+  width: 80cqw;
+  height: 84cqh;
+  filter: blur(70px) saturate(1.7) brightness(0.8);
+  opacity: 0.7;
+  mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  animation: vs-glow-in 900ms ease-out;
+  transition: opacity 700ms ease-out;
+}
+.vs-glow[data-lit] {
+  filter: blur(70px) saturate(2) brightness(1.25);
+  opacity: 0.95;
+}
+@keyframes vs-glow-in {
+  from {
+    opacity: 0;
+  }
+}
+:is(.vs-glow, .vs-desk, .vs-wall) .mp-art-cover {
+  display: none;
+}
+.vs-desk {
+  position: absolute;
+  z-index: 1;
+  inset: 61cqh -10cqw -10cqh;
+  overflow: hidden;
+  border-top: 1px solid rgb(190 165 255 / 0.4);
+  background: linear-gradient(180deg, #211a33, #0b0912 62%);
+}
+/* Reflexo do monitor no tampo */
+.vs-desk .mp-art {
+  inset: 0 2cqw auto auto;
+  width: 84cqw;
+  height: 36cqh;
+  scale: 1 -1;
+  filter: blur(26px) saturate(1.6);
+  opacity: 0.42;
+  mask-image: radial-gradient(50% 96% at 50% 100%, #000 20%, transparent);
+}
+.vs-stand {
+  position: absolute;
+  z-index: 2;
+  top: 66cqh;
+  left: 66cqw;
+  width: 7cqw;
+  height: 9cqh;
+  translate: -50% 0;
+  background: linear-gradient(180deg, #08070c, #23202d);
+}
+.vs-stand::after {
+  content: "";
+  position: absolute;
+  bottom: -1.2cqh;
+  left: 50%;
+  width: 21cqw;
+  height: 2.4cqh;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #393446, #15121d);
+  box-shadow: 0 14px 26px rgb(0 0 0 / 0.7);
+  translate: -50% 0;
+}
+
+/* ---------- Monitor ---------- */
+.vs-monitor {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  transform: translate(16cqw, -8.5cqh) perspective(2000px)
+    rotateY(calc(-8deg + var(--vs-x) * 1.6deg)) rotateX(calc(var(--vs-y) * -1deg)) scale(0.54);
+  transition: transform 260ms ease-out;
+}
+.vs-monitor::before {
+  content: "";
+  position: absolute;
+  inset: -20px -20px -30px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #2b2833, #0d0c11 5%, #0a090d 94%, #211e29);
+  box-shadow: 0 50px 110px rgb(0 0 0 / 0.7);
+  transition: opacity 260ms 780ms ease-out;
+}
+.vs-peek {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: 14px;
+  transition: background-color 200ms ease-out;
+}
+.vs-peek:hover {
+  background: rgb(255 255 255 / 0.05);
+}
+.vs-room .vs-peek:focus-visible {
+  outline-width: 5px;
+  outline-offset: 6px;
+}
+
+/* ---------- Biblioteca ---------- */
+.vs-library {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  border-radius: 14px;
+  background: #0d131d;
+  filter: brightness(0.78) saturate(0.9);
+  transition:
+    filter 700ms ease-out,
+    border-radius 500ms 600ms ease-out;
+}
+.vs-library[data-lit] {
+  filter: none;
+}
+.vs-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.vs-art .mp-art {
+  object-position: 50% 22%;
+  animation: vs-drift 26s ease-in-out infinite alternate;
+}
+.vs-art .mp-art-cover {
+  top: 14%;
+  right: 8%;
+  height: 38%;
+}
+.vs-art .mp-art-blur {
+  filter: blur(60px) brightness(0.8) saturate(1.3);
+}
+@keyframes vs-drift {
+  from {
+    scale: 1.02;
+  }
+  to {
+    scale: 1.1;
+  }
+}
+.vs-art-fade {
+  animation: vs-fade 480ms ease-out;
+}
+@keyframes vs-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* A arte se abre a partir do lugar onde o disco bateu. */
+.vs-art-open {
+  animation: vs-open 760ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+@keyframes vs-open {
+  from {
+    clip-path: circle(0% at 7% 82%);
+    filter: brightness(2.4);
+  }
+  to {
+    clip-path: circle(130% at 7% 82%);
+    filter: brightness(1);
+  }
+}
+.vs-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #0a0e16 4%, rgb(10 14 22 / 0.8) 30%, transparent 66%),
+    linear-gradient(90deg, rgb(10 14 22 / 0.55), transparent 55%),
+    linear-gradient(180deg, rgb(10 14 22 / 0.65), transparent 20%);
+}
+.vs-bar {
+  position: relative;
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 2.25rem 2rem 0;
+}
+.vs-back {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 13px;
+  background: rgb(10 14 22 / 0.6);
+  padding-inline: 1rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition: background-color 150ms ease-out;
+}
+.vs-back:hover {
+  background: rgb(10 14 22 / 0.85);
+}
+.vs-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.vs-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.vs-front {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: auto;
+  padding: 0 2rem 1.25rem;
+}
+.vs-info {
+  min-width: 0;
+}
+.vs-info h2 {
+  display: -webkit-box;
+  max-width: 16ch;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  font-size: clamp(2.5rem, 5.4cqw, 6rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.vs-info p {
+  margin-top: 0.875rem;
+  font-size: 1.0625rem;
+  color: rgb(255 255 255 / 0.85);
+}
+.vs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1.25rem;
+}
+.vs-friend {
+  position: relative;
+  display: flex;
+  flex: none;
+  max-width: 340px;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 16px;
+  background: rgb(10 14 22 / 0.78);
+  padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+}
+.vs-friend small {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.75);
+  white-space: nowrap;
+}
+.vs-friend-face {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #8bd450;
+  background: #7c3aed;
+  font-size: 1.125rem;
+  font-weight: 800;
+  place-items: center;
+}
+.vs-friend-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vs-friend b,
+.vs-friend b + span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vs-friend b {
+  font-size: 0.9375rem;
+}
+.vs-friend b + span {
+  font-size: 0.875rem;
+  color: #a5e26d;
+}
+.vs-shelf {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.75rem 2rem 2rem;
+}
+.vs-shelf::-webkit-scrollbar {
+  display: none;
+}
+.vs-shelf li {
+  width: clamp(96px, 16.5cqh, 190px);
+  flex: none;
+}
+.vs-slot {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border: 2px dashed rgb(255 255 255 / 0.45);
+  border-radius: 11px;
+  padding: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  color: rgb(255 255 255 / 0.8);
+  place-items: center;
+}
+.vs-cover {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #1f2a3a;
+  place-items: center;
+  transition: translate 180ms ease-out;
+}
+.vs-cover:hover {
+  translate: 0 -6px;
+}
+/* O nome fica por baixo da capa: só aparece se a imagem não vier. */
+.vs-cover > span {
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.vs-cover > img:not(.vs-mark) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vs-cover[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #0d131d,
+    0 0 0 5px #fff;
+}
+.vs-mark {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #0b0912;
+  padding: 3px;
+}
+.vs-landed .vs-cover {
+  animation: vs-land 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vs-landed .vs-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: vs-flash 700ms ease-out;
+  pointer-events: none;
+}
+@keyframes vs-land {
+  30% {
+    scale: 1.14;
+  }
+}
+@keyframes vs-flash {
+  from {
+    opacity: 0.9;
+  }
+}
+.vs-landed + li {
+  animation: vs-push 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes vs-push {
+  from {
+    transform: translateX(-50px);
+  }
+}
+
+/* ---------- O que está na mesa ---------- */
+.vs-set {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  transform-origin: 66% 42%;
+  pointer-events: none;
+  transition:
+    transform 700ms ease-out,
+    opacity 500ms 200ms ease-out;
+}
+.vs-set > * {
+  pointer-events: auto;
+}
+.vs-copy {
+  position: absolute;
+  top: 3rem;
+  left: 2rem;
+  max-width: 36cqw;
+  text-wrap: balance;
+}
+.vs-stage {
+  position: absolute;
+  top: 24cqh;
+  left: 19cqw;
+  height: min(42cqh, 25cqw);
+  aspect-ratio: 0.706;
+  transform: translate(calc(-50% + var(--vs-x) * -9px), calc(var(--vs-y) * -5px));
+  transition: transform 260ms ease-out;
+}
+/* Sombra de contato no tampo */
+.vs-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -14%;
+  bottom: -5%;
+  left: -8%;
+  height: 11%;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.85);
+  filter: blur(13px);
+}
+.vs-case {
+  display: block;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  perspective: 1300px;
+  animation: vs-drop 460ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes vs-drop {
+  from {
+    transform: translateY(-34px) rotate(-3deg);
+    opacity: 0;
+  }
+}
+.vs-case-body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotateY(24deg);
+  transform-style: preserve-3d;
+  animation: vs-sway 9s ease-in-out infinite alternate;
+}
+@keyframes vs-sway {
+  from {
+    transform: rotateY(19deg);
+  }
+  to {
+    transform: rotateY(28deg);
+  }
+}
+.vs-case-tray {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  border-radius: 3px 8px 8px 3px;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      #4a4557 0 4cqw,
+      #16141c 4.4cqw 7cqw,
+      #100e15 7.4cqw 41cqw,
+      #3a3646 41.6cqw 42.4cqw,
+      transparent 42.8cqw
+    ),
+    linear-gradient(160deg, #2c2935, #15131b);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  place-items: center;
+}
+.vs-case-disc {
+  display: block;
+}
+/* No encaixe a mídia acompanha o tamanho da caixinha. */
+.vs-case-disc .bpc-disc {
+  width: 84cqw !important;
+  height: 84cqw !important;
+}
+.vs-case-disc .bpc-cart {
+  width: 62cqw !important;
+  height: 75cqw !important;
+}
+.vs-case-disc[data-gone] {
+  visibility: hidden;
+}
+.vs-case-spine {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  bottom: 0;
+  display: flex;
+  width: 26px;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #0f0e16, #24212f);
+  padding-block: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgb(255 255 255 / 0.85);
+  transform: rotateY(-90deg);
+  transform-origin: right center;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+.vs-case-spine b {
+  color: #b79cff;
+}
+.vs-case-lid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: translateZ(1px);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+.vs-case[data-open] .vs-case-lid {
+  transform: translateZ(1px) rotateY(-132deg);
+}
+.vs-case-front,
+.vs-case-inside {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px 8px 8px 3px;
+  backface-visibility: hidden;
+}
+.vs-case-front img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Brilho do plástico */
+.vs-case-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    rgb(255 255 255 / 0.24),
+    transparent 26% 60%,
+    rgb(255 255 255 / 0.1) 76%,
+    transparent
+  );
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+.vs-case-inside {
+  background: linear-gradient(200deg, #312d3b, #18161f);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  transform: rotateY(180deg);
+}
+.vs-case-inside img {
+  position: absolute;
+  inset: 5% 9%;
+  width: 82%;
+  height: 90%;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
+  filter: brightness(0.75);
+  object-fit: cover;
+}
+/* As duas travas que seguram o manual */
+.vs-case-inside::after {
+  content: "";
+  position: absolute;
+  inset: 24% 0;
+  border-block: 10px solid #37333f;
+  mask-image: linear-gradient(90deg, #000 16%, transparent 16% 84%, #000 84%);
+}
+.vs-pitch {
+  position: absolute;
+  bottom: 4.5cqh;
+  left: 19cqw;
+  display: flex;
+  width: 33cqw;
+  max-width: 420px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  translate: -50% 0;
+  transition: opacity 220ms ease-out;
+}
+.vs-pitch h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: clamp(1.375rem, 2cqw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.vs-pitch p {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.5rem 0 1.125rem;
+  font-size: 0.9375rem;
+  color: rgb(255 255 255 / 0.72);
+}
+.vs-pitch p svg {
+  color: #5ee6a0;
+}
+.vs-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 13px;
+  background: #fff;
+  padding-inline: 1.375rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #0b0b12;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+.vs-button:hover {
+  background: rgb(255 255 255 / 0.86);
+}
+.vs-button.vs-button-soft {
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+}
+.vs-button.vs-button-soft:hover {
+  background: rgb(255 255 255 / 0.26);
+}
+.vs-button.vs-button-main {
+  min-height: 56px;
+  background: #7c3aed;
+  padding-inline: 2rem;
+  font-size: 1.0625rem;
+  color: #fff;
+}
+.vs-button.vs-button-main:hover {
+  background: #8b4bff;
+}
+.vs-buy {
+  position: absolute;
+  z-index: 6;
+  top: 2.25rem;
+  right: 2rem;
+}
+.vs-rack {
+  position: absolute;
+  right: 2rem;
+  bottom: 6.5cqh;
+  left: 40cqw;
+  transition: opacity 220ms ease-out;
+}
+.vs-rack-top {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+.vs-rack h2 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.vs-rack-top button {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #c9b6ff;
+  text-underline-offset: 4px;
+}
+.vs-rack-top button:hover {
+  text-decoration: underline;
+}
+.vs-rack ul {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: -8px;
+  padding: 10px 8px 6px;
+}
+.vs-rack ul::-webkit-scrollbar {
+  display: none;
+}
+.vs-rack li {
+  flex: none;
+}
+.vs-rack li button {
+  position: relative;
+  display: grid;
+  height: clamp(84px, 13cqh, 150px);
+  overflow: hidden;
+  border-radius: 7px;
+  background: #221d30;
+  box-shadow: 0 12px 20px rgb(0 0 0 / 0.55);
+  aspect-ratio: 0.706;
+  place-items: center;
+  transition: translate 180ms ease-out;
+}
+.vs-rack li button:hover {
+  translate: 0 -5px;
+}
+.vs-rack li button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #100c1a,
+    0 0 0 4px #fff;
+}
+.vs-rack li span {
+  overflow: hidden;
+  padding: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.vs-rack li img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vs-rack li i {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #5ee6a0;
+  color: #06130c;
+  place-items: center;
+}
+.vs-note {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.6cqh;
+  left: 40cqw;
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.55);
+}
+.vs-none {
+  position: absolute;
+  top: 34cqh;
+  left: 2rem;
+  width: 30cqw;
+}
+.vs-none p {
+  margin-bottom: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.82);
+}
+
+/* ---------- A cena ---------- */
+.vs-flight {
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  left: 0;
+  filter: drop-shadow(0 0 26px rgb(200 180 255 / 0.55));
+  pointer-events: none;
+}
+.vs-flight .bpc-disc,
+.vs-case-disc .bpc-disc {
+  animation: none;
+}
+.vs-room:is([data-stage="opening"], [data-stage="flying"], [data-stage="landed"])
+  :is(.vs-copy, .vs-pitch, .vs-rack, .vs-note, .vs-buy) {
+  opacity: 0.16;
+  transition: opacity 260ms ease-out;
+}
+/* Já na entrada da câmera, o texto da mesa não volta a acender. */
+.vs-room[data-stage="entering"] :is(.vs-copy, .vs-pitch, .vs-rack, .vs-note) {
+  opacity: 0.16;
+}
+/* O monitor sente a batida do disco. */
+.vs-room[data-stage="landed"] .vs-monitor {
+  animation: vs-hit 420ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes vs-hit {
+  25% {
+    scale: 1.022;
+    translate: 7px 3px;
+  }
+}
+/* E a parede acende em volta dele. */
+.vs-room::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(56cqw 60cqh at 66% 41%, rgb(255 246 230 / 0.75), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.vs-room[data-stage="landed"]::before {
+  animation: vs-pulse 620ms ease-out;
+}
+@keyframes vs-pulse {
+  from {
+    opacity: 1;
+  }
+}
+.vs-room:is([data-stage="entering"], [data-stage="inside"]) {
+  & .vs-monitor {
+    transform: translate(0, 0) perspective(2000px) rotateY(0deg) rotateX(0deg) scale(1);
+    transition: transform 1100ms var(--vs-camera);
+  }
+  & .vs-monitor::before {
+    opacity: 0;
+  }
+  & .vs-library {
+    border-radius: 0;
+    filter: none;
+  }
+  & .vs-set {
+    opacity: 0;
+    transform: scale(1.9);
+    transition:
+      transform 1000ms var(--vs-camera),
+      opacity 420ms 160ms ease-in;
+  }
+  & .vs-stand {
+    opacity: 0;
+    transition: opacity 200ms ease-in;
+  }
+}
+/* Volta pro quarto: a câmera recua na mesma linha. */
+.vs-room[data-stage="room"] .vs-monitor {
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vs-room[data-stage="room"] .vs-monitor::before {
+  transition: opacity 160ms ease-out;
+}
+/* O que só faz sentido de perto. */
+.vs-back,
+.vs-friend {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.vs-friend {
+  transform: translateX(40px);
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+/* De longe a marca encosta na margem, onde depois entra o "Voltar". */
+.vs-brand {
+  transform: translateX(-8.1rem);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vs-room[data-stage="inside"] :is(.vs-back, .vs-brand, .vs-friend) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms ease-out,
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vs-room[data-stage="inside"] .vs-friend {
+  transition-delay: 350ms;
+}
+
+/* ---------- Janela mais alta que larga ---------- */
+@container (max-aspect-ratio: 1 / 1) {
+  .vs-monitor {
+    bottom: 50cqh;
+    transform: translate(0, 7.5cqh) scale(0.88);
+  }
+  .vs-shelf li {
+    width: clamp(84px, 10cqh, 130px);
+  }
+  .vs-art .mp-art-cover {
+    height: 26%;
+  }
+  .vs-copy p,
+  .vs-rack h2 {
+    display: none;
+  }
+  .vs-room:is([data-stage="entering"], [data-stage="inside"]) .vs-monitor {
+    bottom: 0;
+    transition:
+      transform 1100ms var(--vs-camera),
+      bottom 1100ms var(--vs-camera);
+  }
+  .vs-stand {
+    display: none;
+  }
+  .vs-stage {
+    top: 57cqh;
+    left: 22cqw;
+    height: 21cqh;
+  }
+  .vs-pitch {
+    left: 22cqw;
+    width: 38cqw;
+  }
+  .vs-pitch .vs-button-main {
+    padding-inline: 1.25rem;
+    font-size: 0.9375rem;
+  }
+  .vs-rack,
+  .vs-note {
+    left: 45cqw;
+  }
+  .vs-buy {
+    min-height: 42px;
+    padding-inline: 0.875rem;
+    font-size: 0.8125rem;
+  }
+  .vs-copy {
+    top: 2rem;
+    max-width: 52cqw;
+  }
+  .vs-brand {
+    font-size: 0;
+  }
+  .vs-front {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .vs-friend small {
+    right: auto;
+    left: 0;
+  }
+}
