@@ -107,9 +107,9 @@ function VyronSteamPage() {
           </div>
         </section>
 
-        <section aria-labelledby="vyron-steam-teste">
+        <section aria-labelledby="vyron-steam-teste" className="mx-auto w-full max-w-2xl">
           <div className="text-center">
-            <h2 id="vyron-steam-teste" className="text-3xl font-black tracking-tight">
+            <h2 id="vyron-steam-teste" className="text-xl font-extrabold tracking-tight">
               Escolha um jogo dentre esses para fazer o teste
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -118,7 +118,7 @@ function VyronSteamPage() {
             </p>
           </div>
 
-          <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="mt-5 grid grid-cols-4 gap-3">
             {TEST_GAMES.map((game) => {
               const active = selected === game.name;
               return (
@@ -127,7 +127,7 @@ function VyronSteamPage() {
                   type="button"
                   onClick={() => pick(game.name)}
                   aria-pressed={active}
-                  className={`group overflow-hidden rounded-2xl border text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  className={`group overflow-hidden rounded-xl border text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     active
                       ? "border-primary ring-2 ring-primary/60"
                       : "border-white/10 hover:border-violet-400/50"
@@ -142,12 +142,12 @@ function VyronSteamPage() {
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                     />
                     {active && (
-                      <span className="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-primary text-primary-foreground">
-                        <Check className="size-4" strokeWidth={3} aria-hidden="true" />
+                      <span className="absolute top-2 right-2 grid size-5 place-items-center rounded-full bg-primary text-primary-foreground">
+                        <Check className="size-3" strokeWidth={3} aria-hidden="true" />
                       </span>
                     )}
                   </span>
-                  <span className="block truncate bg-card/90 px-3 py-2.5 text-sm font-bold">
+                  <span className="block truncate bg-card/90 px-2 py-1.5 text-xs font-semibold">
                     {game.name}
                   </span>
                 </button>
@@ -155,7 +155,7 @@ function VyronSteamPage() {
             })}
           </div>
 
-          <div className="mt-8 flex flex-col items-center gap-3 text-center">
+          <div className="mt-6 flex flex-col items-center gap-3 text-center">
             <button
               type="button"
               onClick={addTest}
