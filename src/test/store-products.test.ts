@@ -8,9 +8,10 @@ import {
 } from "@/lib/store-products";
 
 describe("Combo Mobile + Comfort", () => {
-  it("fica fora da lista da Loja (sem quinto cartão) e o riscado é a soma", () => {
-    expect(storeProducts).toHaveLength(4);
+  it("fica fora da lista da Loja (sem cartão próprio) e o riscado é a soma", () => {
+    expect(storeProducts).toHaveLength(5);
     expect(storeProducts.some((product) => product.title === mobileComfortCombo.title)).toBe(false);
+    expect(storeProducts.find((product) => product.id === "vyron-steam")?.price).toBe("R$ 59,90");
     expect(mobileComfortCombo.price).toBe("R$ 89,90");
     expect(mobileComfortSeparatePrice()).toBe("R$ 99,80");
   });
