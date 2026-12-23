@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { assetUrl } from "@/lib/assets";
 import type { Gameplay, PhoneButton, Take } from "./phone-gameplay";
 import { BEHIND_LAYER, THUMBS_LAYER } from "./thumb-layers";
@@ -171,6 +178,15 @@ function startReel(videos: HTMLVideoElement[], { src, speed, takes }: Gameplay):
   };
 }
 
+/** Enquadra e clareia a gravação dentro da tela. */
+function framing({ look }: Gameplay): CSSProperties {
+  return {
+    objectPosition: look?.position,
+    scale: look?.zoom,
+    filter: look?.light ? `brightness(${look.light})` : undefined,
+  };
+}
+
 /** O que os dedos fazem agora, segundo o trecho que está tocando. */
 function handsAt(take: Take, time: number) {
   const stick = take.stick.findLast((step) => step.at <= time + 0.04) ?? take.stick[0];
@@ -299,7 +315,8 @@ export function PhoneInHands({
   const canvas = useRef<HTMLCanvasElement>(null);
   const videos = useRef<HTMLDivElement>(null);
   const controls = useRef<SVGSVGElement>(null);
-  const still = useLivePhone({ gameplay: game?.gameplay, rig, canvas, videos, controls });
+  const gameplay = game?.gameplay;
+  const still = useLivePhone({ gameplay, rig, canvas, videos, controls });
 
   return (
     <div className="cl-photo">
@@ -325,10 +342,19 @@ export function PhoneInHands({
                   event.currentTarget.style.visibility = "hidden";
                 }}
               />
-              {game.gameplay && (
+              {gameplay && (
                 <div key={`${game.id}-video`} ref={videos}>
-                  <video muted playsInline preload="auto" tabIndex={-1} className="cl-video" />
-                  <video muted playsInline preload="auto" tabIndex={-1} className="cl-video" />
+                  {["a", "b"].map((player) => (
+                    <video
+                      key={player}
+                      muted
+                      playsInline
+                      preload="auto"
+                      tabIndex={-1}
+                      className="cl-video"
+                      style={framing(gameplay)}
+                    />
+                  ))}
                 </div>
               )}
               <svg ref={controls} viewBox="0 0 614 297" className="cl-touch">
