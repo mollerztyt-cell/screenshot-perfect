@@ -1,0 +1,318 @@
+/* Aba Jogar no celular. O título e o botão roxo continuam em styles.css. */
+.cl-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100dvh;
+  overflow: clip;
+  container-type: inline-size;
+}
+.cl-inner {
+  display: flex;
+  width: 100%;
+  max-width: 1440px;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 24px clamp(20px, 3.4cqw, 48px) 32px;
+}
+.cl-hero {
+  position: relative;
+  display: flex;
+  min-height: clamp(470px, 41cqw, 600px);
+  align-items: center;
+  padding-bottom: 28px;
+}
+.cl-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(48%, 620px);
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cl-copy h1 {
+  font-size: clamp(2.4rem, 4.9cqw, 4.4rem);
+}
+
+/* ---------- a foto e o jogo na tela ---------- */
+.cl-photo {
+  position: absolute;
+  top: 54%;
+  right: -4cqw;
+  width: min(86cqw, 1240px);
+  aspect-ratio: 1672 / 941;
+  translate: 0 -50%;
+}
+.cl-hands {
+  width: 100%;
+  height: 100%;
+  mask:
+    radial-gradient(37% 56% at 71% 46%, #000 62%, transparent),
+    linear-gradient(90deg, #000 91%, transparent);
+  mask-composite: intersect;
+}
+.cl-phone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cl-game {
+  animation: cl-fade 0.35s ease-out;
+}
+.cl-touch circle {
+  fill: rgb(12 10 20 / 0.34);
+  stroke: rgb(255 255 255 / 0.62);
+  stroke-width: 1.6;
+}
+.cl-touch .cl-touch-on {
+  fill: rgb(255 255 255 / 0.42);
+  stroke: #fff;
+}
+.cl-touch text {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.cl-wait-text {
+  fill: rgb(255 255 255 / 0.76);
+  font-size: 21px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.cl-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 99px;
+  background: rgb(18 13 30 / 0.86);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cl-chip svg {
+  width: 15px;
+  height: 15px;
+  color: #c39aff;
+}
+.cl-chip-download {
+  top: 12.5%;
+  left: 45%;
+}
+.cl-chip-fps {
+  top: 12.5%;
+  right: 7%;
+}
+
+/* No vão entre as mãos: os jogos da pessoa. */
+.cl-under {
+  position: absolute;
+  top: 66%;
+  left: 71.05%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% 0;
+}
+.cl-under p {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: rgb(255 255 255 / 0.76);
+  white-space: nowrap;
+}
+.cl-covers {
+  display: flex;
+  gap: 9px;
+  margin-top: 11px;
+}
+.cl-cover {
+  display: block;
+  width: clamp(38px, 3.7cqw, 52px);
+  aspect-ratio: 3 / 4;
+  overflow: clip;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.08);
+  opacity: 0.62;
+  transition: opacity 0.15s ease-out;
+}
+.cl-cover:hover {
+  opacity: 1;
+}
+.cl-cover[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #0a0812,
+    0 0 0 4px #b98cff;
+  opacity: 1;
+}
+
+/* ---------- conectar ---------- */
+.cl-pair {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 28px;
+}
+.cl-qr {
+  width: 176px;
+  height: 176px;
+  flex: none;
+  border-radius: 14px;
+  background: #fff;
+}
+.cl-pair ol {
+  display: grid;
+  gap: 13px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 0.86);
+}
+.cl-pair li,
+.cl-step h2 {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 14px 1fr;
+  gap: 9px;
+}
+.cl-number {
+  color: #b98cff;
+  font-weight: 900;
+}
+.cl-code {
+  margin-left: 3px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+.cl-quiet {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.1);
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.15s ease-out;
+}
+.cl-quiet:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+.cl-games {
+  display: grid;
+  width: min(100%, 430px);
+  gap: 8px;
+  margin-top: 24px;
+}
+.cl-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  border-radius: 14px;
+  background: rgb(18 14 28 / 0.8);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  padding: 9px 16px 9px 9px;
+  text-align: left;
+  transition: background-color 0.15s ease-out;
+}
+.cl-row:hover {
+  background: rgb(38 30 58 / 0.86);
+}
+.cl-row[aria-pressed="true"] {
+  background: rgb(76 45 138 / 0.5);
+  box-shadow: inset 0 0 0 1.5px #b98cff;
+}
+.cl-row-cover {
+  width: 42px;
+  height: 56px;
+  flex: none;
+  border-radius: 7px;
+  object-fit: cover;
+}
+.cl-row-state {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: rgb(255 255 255 / 0.62);
+  font-size: 13px;
+  font-weight: 700;
+}
+.cl-row[aria-pressed="true"] .cl-row-state {
+  color: #d9c2ff;
+}
+
+/* ---------- como funciona ---------- */
+.cl-steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  padding-top: 26px;
+}
+.cl-step h2 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.cl-step p {
+  margin-top: 5px;
+  padding-left: 23px;
+  color: rgb(255 255 255 / 0.64);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@container (max-width: 760px) {
+  .cl-hero {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cl-copy {
+    width: 100%;
+  }
+  .cl-copy h1 {
+    font-size: clamp(2.4rem, 8cqw, 4rem);
+  }
+  .cl-photo {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: 50%;
+    width: 150%;
+    margin-top: -3cqw;
+    translate: -65% 0;
+  }
+  .cl-steps {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+@container (max-width: 520px) {
+  .cl-pair {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cl-chip {
+    display: none;
+  }
+}
+@keyframes cl-fade {
+  from {
+    opacity: 0;
+  }
+}
