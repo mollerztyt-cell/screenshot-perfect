@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AppSidebar } from "@/components/arena/app-sidebar";
 import { GameLaunchHost } from "@/components/arena/moments/moments";
 import { Starfield } from "@/components/arena/starfield";
@@ -22,6 +22,8 @@ import { playConnectSound } from "@/components/arena/controller/connect-sound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { getLastTab, getSettings, recordLastTab } from "@/lib/settings";
 import { useVyronSteamOwned } from "@/lib/vyron-steam";
+import { syncEntitlementsToLocal, useAdminContent } from "@/lib/admin-content";
+import { Megaphone, X } from "lucide-react";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -149,6 +151,39 @@ function GlobalControllerNotice() {
   return null;
 }
 
+function GlobalAnnouncement() {
+  const { announcement } = useAdminContent();
+  const [dismissed, setDismissed] = useState<string | null>(() => {
+    try { return window.localStorage.getItem("vyron.announcement.dismissed"); } catch { return null; }
+  });
+  if (!announcement?.active || dismissed === announcement.id + announcement.title) return null;
+  const dismiss = () => {
+    const key = announcement.id + announcement.title;
+    setDismissed(key);
+    try { window.localStorage.setItem("vyron.announcement.dismissed", key); } catch { /* ignore */ }
+  };
+  const external = announcement.linkHref.startsWith("http");
+  return (
+    <div role="status" className="absolute inset-x-0 top-3 z-40 mx-auto flex w-[min(720px,calc(100%-2rem))] items-center gap-3 rounded-2xl border border-violet-400/30 bg-[#17122b]/95 px-4 py-3 text-sm shadow-2xl backdrop-blur">
+      <Megaphone className="size-5 shrink-0 text-violet-300" aria-hidden="true" />
+      <p className="min-w-0 flex-1">
+        <span className="font-extrabold">{announcement.title}</span>
+        {announcement.body && <span className="text-zinc-300"> — {announcement.body}</span>}
+        {announcement.linkLabel && announcement.linkHref && (
+          external ? (
+            <a href={announcement.linkHref} target="_blank" rel="noreferrer" className="ml-2 font-bold text-violet-300 underline">{announcement.linkLabel}</a>
+          ) : (
+            <Link to={announcement.linkHref as "/"} className="ml-2 font-bold text-violet-300 underline">{announcement.linkLabel}</Link>
+          )
+        )}
+      </p>
+      <button type="button" onClick={dismiss} aria-label="Fechar aviso" className="shrink-0 rounded-lg p-1 text-zinc-400 hover:bg-white/10 hover:text-white">
+        <X className="size-4" />
+      </button>
+    </div>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
@@ -172,6 +207,7 @@ function RootComponent() {
     // Só na abertura da sessão; pathname/router aqui são os iniciais.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => { void syncEntitlementsToLocal(); }, []);
   const bigPicture = pathname === "/big-picture";
   // Vyron Steam comprado é outro produto: área própria em tela cheia,
   // sem a lateral do Vyron principal. Sem comprar, a apresentação fica
@@ -193,6 +229,7 @@ function RootComponent() {
       <Starfield />
       {pathname !== "/controle" && !bigPicture && <GlobalControllerNotice />}
       <div className="relative z-10 flex h-dvh overflow-hidden">
+        {!fullscreen && <GlobalAnnouncement />}
         {!fullscreen && <AppSidebar />}
         <main
           id="conteudo"

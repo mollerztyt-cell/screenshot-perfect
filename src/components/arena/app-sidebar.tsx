@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ChevronsUpDown,
-  UserCircle, Settings, Headphones, LogOut,
+  UserCircle, Settings, Headphones, LogOut, ShieldCheck,
   Cpu,
   Download,
   Gamepad2,
@@ -33,6 +33,7 @@ import { unlockBigPictureAudio } from "@/lib/big-picture-audio";
 import { useFriendsState } from "@/lib/friends";
 import { preloadBigPictureIntro } from "@/lib/big-picture-intro";
 import { cn } from "@/lib/utils";
+import { hasAdminAccessSync } from "@/lib/supabase";
 
 type RoutePath =
   | "/"
@@ -448,6 +449,7 @@ export function AppSidebar() {
         <Link to="/perfil" onClick={() => setAccountOpen(false)} aria-current={pathname === "/perfil" ? "page" : undefined} className="mt-2 flex items-center gap-3 rounded-lg bg-violet-900/50 p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><UserCircle className="size-4"/> Meu perfil</Link>
         <Link to="/configuracoes" onClick={() => setAccountOpen(false)} aria-current={isActive("/configuracoes") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", isActive("/configuracoes") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Settings className="size-4"/> Configurações</Link>
         <Link to="/indique" onClick={() => setAccountOpen(false)} aria-current={isActive("/indique") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", isActive("/indique") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Gift className="size-4"/> Indique e ganhe</Link>
+        {hasAdminAccessSync() && <Link to="/admin" onClick={() => setAccountOpen(false)} aria-current={pathname === "/admin" ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", pathname === "/admin" ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><ShieldCheck className="size-4"/> Painel admin</Link>}
         <Link to="/suporte" onClick={() => setAccountOpen(false)} aria-current={isActive("/suporte") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", isActive("/suporte") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Headphones className="size-4"/> Suporte</Link>
         <button type="button" onClick={()=>{setAccountOpen(false);toast("Nenhuma sessão autenticada")}} className="flex w-full items-center gap-3 border-t border-white/10 p-3 text-sm text-red-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><LogOut className="size-4"/> Sair</button>
       </PopoverContent></Popover>
