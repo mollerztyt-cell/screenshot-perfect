@@ -629,6 +629,14 @@
   background: rgb(6 78 59 / 0.72);
   color: #a7f3d0;
 }
+.sg-online-badge {
+  border-color: rgb(56 189 248 / 0.55);
+  color: #7dd3fc;
+}
+.sg-online-badge:hover:not(:disabled) {
+  background: rgb(56 189 248 / 0.22);
+  color: #bae6fd;
+}
 .sg-round {
   display: grid;
   width: 48px;

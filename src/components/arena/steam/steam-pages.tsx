@@ -164,6 +164,36 @@ const APPLY_AFTER_INSTALL = new Set([
   447040,
 ]);
 
+/** Jogos online: botão "ativar online" ao lado do Adicionar. */
+const ACTIVATE_ONLINE = new Set([
+  108600,
+  739630,
+  1020790,
+  1144200,
+  1243830,
+  1245620,
+  1272080,
+  1326470,
+  1372110,
+  1374490,
+  1392860,
+  1426210,
+  2129530,
+  2424420,
+  2679100,
+  2827200,
+  2868840,
+  3097560,
+  3376250,
+  3722330,
+  3949040,
+  4001890,
+  4121170,
+  4450620,
+  4656000,
+  4704690,
+]);
+
 /** Jogo que a pessoa não tem: Adicionar põe na biblioteca local. */
 export function StoreList({
   games,
@@ -181,6 +211,8 @@ export function StoreList({
 }) {
   const [applied, setApplied] = useState<readonly number[]>([]);
   const [applying, setApplying] = useState<readonly number[]>([]);
+  const [online, setOnline] = useState<readonly number[]>([]);
+  const [activating, setActivating] = useState<readonly number[]>([]);
   // O botão muda na hora do clique; o jogo só sai da lista depois de
   // mostrar "Adicionado", senão o card some sem dar retorno nenhum.
   const [adding, setAdding] = useState<readonly string[]>([]);
@@ -207,7 +239,33 @@ export function StoreList({
         setApplied(saved.filter((app): app is number => typeof app === "number"));
       }
     } catch {}
+    try {
+      const savedOnline: unknown = JSON.parse(
+        window.localStorage.getItem("vyron.steam.online.v1") ?? "[]",
+      );
+      if (Array.isArray(savedOnline)) {
+        setOnline(savedOnline.filter((app): app is number => typeof app === "number"));
+      }
+    } catch {}
   }, []);
+  const activateOnline = (game: SteamGame) => {
+    if (activating.includes(game.app)) return;
+    if (online.includes(game.app)) {
+      const next = online.filter((app) => app !== game.app);
+      setOnline(next);
+      try { window.localStorage.setItem("vyron.steam.online.v1", JSON.stringify(next)); } catch {}
+      return;
+    }
+    setActivating((current) => [...current, game.app]);
+    window.setTimeout(() => {
+      setActivating((current) => current.filter((app) => app !== game.app));
+      setOnline((current) => {
+        const next = current.includes(game.app) ? current : [...current, game.app];
+        try { window.localStorage.setItem("vyron.steam.online.v1", JSON.stringify(next)); } catch {}
+        return next;
+      });
+    }, 900);
+  };
   const apply = (game: SteamGame) => {
     if (applying.includes(game.app)) return;
     if (applied.includes(game.app)) {
@@ -285,6 +343,28 @@ export function StoreList({
                   : applied.includes(game.app)
                     ? "Aplicado"
                     : "aplique após instalar"}
+              </button>
+            )}
+            {ACTIVATE_ONLINE.has(game.app) && (
+              <button
+                type="button"
+                className="sg-apply-badge sg-online-badge"
+                data-applied={online.includes(game.app) ? "" : undefined}
+                aria-pressed={online.includes(game.app)}
+                aria-label={
+                  online.includes(game.app)
+                    ? `${game.title}: online ativado. Aperte pra desativar`
+                    : `Ativar online de ${game.title}`
+                }
+                disabled={activating.includes(game.app)}
+                onClick={() => activateOnline(game)}
+              >
+                {online.includes(game.app) && <Check className="size-4" aria-hidden="true" />}
+                {activating.includes(game.app)
+                  ? "Ativando…"
+                  : online.includes(game.app)
+                    ? "Online ativado"
+                    : "ativar online"}
               </button>
             )}
             <button
