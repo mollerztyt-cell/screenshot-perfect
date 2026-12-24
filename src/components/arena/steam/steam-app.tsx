@@ -283,6 +283,20 @@ export function SteamApp() {
     .filter((game) => game.sessions.length > 0)
     .sort(ORDERS[0].by)
     .slice(0, 9);
+  /* Início: adicionados primeiro, depois jogados por último e, se não
+     tiver nenhum dos dois (conta ligada sem sessão, por exemplo), o
+     resto da biblioteca. Tendo jogo na biblioteca, o Início nunca fica
+     vazio — adicionado não tem sessão, então não entrava em `recent`. */
+  const addedGames = library.added.flatMap(
+    (entry) => library.games.find((game) => game.app === entry.app) ?? [],
+  );
+  const homeGames = [
+    ...addedGames,
+    ...recent,
+    ...[...library.games].sort((a, b) => b.hours - a.hours),
+  ]
+    .filter((game, index, list) => list.findIndex((item) => item.app === game.app) === index)
+    .slice(0, 9);
   const favoriteIds = [...new Set([...library.favorites, ...library.wishes])];
   const lovedById = new Map<string, SteamGame>();
   for (const game of library.games) {
@@ -311,17 +325,22 @@ export function SteamApp() {
   const inRemoved = section === "biblioteca" && filter === "removidos";
   const shown = term ? found(base) : inRemoved ? [...base] : [...base].sort(order.by);
   const ownedApps = new Set(library.games.map((game) => game.app));
+  /* No Descobrir quem já está na biblioteca continua na lista, com o
+     botão "Adicionado" — trocar de aba e voltar não volta pra
+     "Adicionar" nem faz o card sumir. Na busca da Biblioteca ele já
+     aparece na grade, então lá a seção da loja só mostra os de fora. */
   const shop = term
-    ? (storeFound ?? found(STORE_GAMES)).filter((game) => !ownedApps.has(game.app))
+    ? (storeFound ?? found(STORE_GAMES))
     : [...STORE_GAMES].sort(
         (a, b) => Number(library.wishes.includes(b.id)) - Number(library.wishes.includes(a.id)),
       );
+  const shopOutside = shop.filter((game) => !ownedApps.has(game.app));
   const outside = term && !inRemoved ? found(library.removed) : [];
   const listing = section === "biblioteca" || section === "favoritos";
-  const home = featured && recent.includes(featured) ? featured : recent[0];
+  const home = featured && homeGames.includes(featured) ? featured : homeGames[0];
   const lit =
     sheet ??
-    (section === "inicio" ? home : listing ? (featured ?? shown[0]) : (featured ?? recent[0]));
+    (section === "inicio" ? home : listing ? (featured ?? shown[0]) : (featured ?? homeGames[0]));
   /* Favoritos antigos do Descobrir guardaram só o id: busca nome/capa. */
   const missingWishApps = library.wishes
     .filter((id) => !lovedById.has(id))
@@ -435,7 +454,7 @@ export function SteamApp() {
     setClosing(true);
   };
   const step = (by: 1 | -1) => {
-    const list = section === "inicio" ? recent : shown;
+    const list = section === "inicio" ? homeGames : shown;
     const at = list.findIndex((game) => game.id === sheet?.id);
     const next = list[(at + by + list.length) % list.length];
     if (at < 0 || !next) return;
@@ -626,7 +645,7 @@ export function SteamApp() {
           text: `${library.games.length} ${library.games.length === 1 ? "jogo" : "jogos"} da sua Steam`,
         }
       : section === "descobrir"
-        ? { title: "Descobrir", text: "Jogos que você ainda não tem. Adicione com um clique." }
+        ? { title: "Descobrir", text: "Adicione com um clique. Os que já são seus ficam marcados." }
         : section === "favoritos"
           ? { title: "Favoritos", text: "Os que você marcou com o coração" }
           : { title: NAV_ACCOUNT.find((item) => item.id === section)?.label ?? "", text: "" };
@@ -793,7 +812,16 @@ export function SteamApp() {
             (home ? (
               <HomePage
                 game={home}
-                recent={recent}
+                recent={homeGames}
+                heading={
+                  addedGames.length > 0
+                    ? recent.length > 0
+                      ? "Adicionados e recentes"
+                      : "Adicionados por último"
+                    : recent.length > 0
+                      ? "Jogados por último"
+                      : "Seus jogos"
+                }
                 onFeature={(game) => {
                   if (game.id === home.id) return;
                   sound("move");
@@ -895,7 +923,7 @@ export function SteamApp() {
                             : "Nenhum jogo aqui"}
                   </h2>
                   {term ? (
-                    shop.length === 0 && (
+                    shopOutside.length === 0 && (
                       <a
                         href={storeSearchUrl(query.trim())}
                         target="_blank"
@@ -924,12 +952,13 @@ export function SteamApp() {
                   )}
                 </div>
               )}
-              {term && shop.length > 0 && !inRemoved && (
+              {term && shopOutside.length > 0 && !inRemoved && (
                 <>
                   <h2 className="sg-between">Na loja da Steam</h2>
                   <StoreList
-                    games={shop}
+                    games={shopOutside}
                     wishes={library.wishes}
+                    inLibrary={library.games.map((game) => game.id)}
                     onWish={(game) => {
                       sound("favorite");
                       library.toggleWish(game);
@@ -950,6 +979,7 @@ export function SteamApp() {
               <StoreList
                 games={shop}
                 wishes={library.wishes}
+                inLibrary={library.games.map((game) => game.id)}
                 onWish={(game) => {
                   sound("favorite");
                   library.toggleWish(game);
@@ -1105,7 +1135,7 @@ export function SteamApp() {
           onFavorite={() => favorite(sheet)}
           onRemove={(cover) => remove([sheet], cover)}
           onStep={
-            (section === "inicio" ? recent : shown).some((game) => game.id === sheet.id)
+            (section === "inicio" ? homeGames : shown).some((game) => game.id === sheet.id)
               ? step
               : null
           }

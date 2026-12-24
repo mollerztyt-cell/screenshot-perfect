@@ -528,6 +528,8 @@ export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
     games: all.filter((game) => !removed.ids.includes(game.id)),
     removed: removed.ids.flatMap((id) => all.find((game) => game.id === id) ?? []),
     removedIds: removed.ids,
+    /** Adicionados pelo Descobrir, do mais novo pro mais velho. */
+    added: added.filter((game) => !removed.ids.includes(game.id)),
     add,
     remove,
     restore,

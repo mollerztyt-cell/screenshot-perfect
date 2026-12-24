@@ -33,12 +33,15 @@ export function Backdrop({ game }: { game: SteamGame | undefined }) {
 export function HomePage({
   game,
   recent,
+  heading = "Jogados por último",
   onFeature,
   onPlay,
   onOpen,
 }: {
   game: SteamGame;
+  /** Adicionados primeiro, depois os jogados por último. */
   recent: readonly SteamGame[];
+  heading?: string;
   onFeature: (game: SteamGame) => void;
   onPlay: (game: SteamGame) => void;
   onOpen: (game: SteamGame) => void;
@@ -51,7 +54,11 @@ export function HomePage({
         <h1>{game.title}</h1>
         {game.line ? <p>{game.line}</p> : null}
         <p className="sg-home-facts">
-          Última vez {daysAgo(game.sessions[0])}, {hoursLabel(game.hours)} no total
+          {game.sessions.length > 0
+            ? `Última vez ${daysAgo(game.sessions[0])}, ${hoursLabel(game.hours)} no total`
+            : game.hours > 0
+              ? `${hoursLabel(game.hours)} no total`
+              : "Nunca aberto · pronto pra jogar"}
         </p>
       </div>
       <div className="sg-actions">
@@ -62,13 +69,13 @@ export function HomePage({
           onClick={() => onPlay(game)}
         >
           <Play className="size-5 fill-current" aria-hidden="true" />
-          Continuar
+          {game.sessions.length > 0 || game.hours > 0 ? "Continuar" : "Jogar"}
         </button>
         <button type="button" className="sg-button" onClick={() => onOpen(game)}>
           Ver o jogo
         </button>
       </div>
-      <h2>Jogados por último</h2>
+      <h2>{heading}</h2>
       <ul
         className="sg-rail"
         onKeyDown={(event) => {
@@ -160,11 +167,14 @@ const APPLY_AFTER_INSTALL = new Set([
 export function StoreList({
   games,
   wishes,
+  inLibrary = [],
   onWish,
   onAdd,
 }: {
   games: readonly SteamGame[];
   wishes: readonly string[];
+  /** Ids que já estão na biblioteca: o botão fica "Adicionado" pra sempre. */
+  inLibrary?: readonly string[];
   onWish: (game: SteamGame) => void;
   onAdd: (game: SteamGame) => void;
 }) {
@@ -173,13 +183,17 @@ export function StoreList({
   // O botão muda na hora do clique; o jogo só sai da lista depois de
   // mostrar "Adicionado", senão o card some sem dar retorno nenhum.
   const [adding, setAdding] = useState<readonly string[]>([]);
-  const [added, setAdded] = useState<readonly string[]>([]);
+  const [justAdded, setJustAdded] = useState<readonly string[]>([]);
+  // Quem já está na biblioteca continua "Adicionado" ao trocar de aba e
+  // voltar: o estado vem da biblioteca, não só deste card montado.
+  const isAdded = (game: SteamGame) =>
+    justAdded.includes(game.id) || inLibrary.includes(game.id);
   const add = (game: SteamGame) => {
-    if (adding.includes(game.id) || added.includes(game.id)) return;
+    if (adding.includes(game.id) || isAdded(game)) return;
     setAdding((current) => [...current, game.id]);
     window.setTimeout(() => {
       setAdding((current) => current.filter((id) => id !== game.id));
-      setAdded((current) => [...current, game.id]);
+      setJustAdded((current) => [...current, game.id]);
       window.setTimeout(() => onAdd(game), 900);
     }, 500);
   };
@@ -225,11 +239,11 @@ export function StoreList({
               className="sg-button sg-button-main"
               data-pad-first={index === 0 ? "" : undefined}
               data-adding={adding.includes(game.id) ? "" : undefined}
-              data-added={added.includes(game.id) ? "" : undefined}
-              disabled={adding.includes(game.id) || added.includes(game.id)}
+              data-added={isAdded(game) ? "" : undefined}
+              disabled={adding.includes(game.id) || isAdded(game)}
               aria-live="polite"
               aria-label={
-                added.includes(game.id)
+                isAdded(game)
                   ? `${game.title} adicionado à biblioteca`
                   : adding.includes(game.id)
                     ? `Adicionando ${game.title} à biblioteca`
@@ -237,14 +251,14 @@ export function StoreList({
               }
               onClick={() => add(game)}
             >
-              {added.includes(game.id) ? (
+              {isAdded(game) ? (
                 <Check className="size-4" aria-hidden="true" />
               ) : adding.includes(game.id) ? (
                 <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
               ) : (
                 <Plus className="size-4" aria-hidden="true" />
               )}
-              {added.includes(game.id)
+              {isAdded(game)
                 ? "Adicionado"
                 : adding.includes(game.id)
                   ? "Adicionando…"
