@@ -1,4 +1,5 @@
 import { featuredCovers } from "./featured-covers";
+import { getAdminContent, refreshAdminContent } from "./admin-content";
 
 export const currentUser = {
   name: "gbzin",
@@ -129,6 +130,32 @@ export const consoleLibraries: Record<string, ConsoleLibraryDef> = {
   "LIGHT GUN": { title: "Light Gun", rawg: false, load: () => import("./catalog-light-gun").then((m) => m.catalog) },
   "INTELLIVISION": { title: "Intellivision", rawg: false, load: () => import("./catalog-intellivision").then((m) => m.catalog) },
 };
+
+// Regras do painel admin: jogo que entra aparece no começo da
+// biblioteca; jogo que sai some dela (pelo nome, sem acento/caixa).
+for (const [consoleKey, def] of Object.entries(consoleLibraries)) {
+  const loadFactory = def.load;
+  def.load = async () => {
+    const [games] = await Promise.all([loadFactory(), refreshAdminContent()]);
+    const rules = getAdminContent().catalogOverrides.filter(
+      (rule) => rule.active && rule.consoleKey === consoleKey,
+    );
+    if (!rules.length) return games;
+    const norm = (value: string) =>
+      value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const hidden = new Set(rules.filter((r) => r.action === "hide").map((r) => norm(r.title)));
+    const added: Game[] = rules
+      .filter((r) => r.action === "add" && r.coverUrl)
+      .map((r) => ({
+        id: `admin-${r.id}`,
+        title: r.title,
+        cover: r.coverUrl,
+        platform: def.title,
+        badge: r.badge,
+      }));
+    return [...added, ...games.filter((game) => !hidden.has(norm(game.title)))];
+  };
+}
 
 export const newArrivals: Game[] = [
   {

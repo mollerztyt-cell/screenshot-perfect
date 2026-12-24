@@ -2,10 +2,30 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronUp, Copy } from "lucide-react";
 import Image from "@/components/arena/image";
 import { Link } from "@tanstack/react-router";
-import { heroSlides } from "@/lib/home-banners";
+import { heroSlides as factorySlides, type HeroSlide } from "@/lib/home-banners";
+import { useAdminContent } from "@/lib/admin-content";
 import { cn } from "@/lib/utils";
 
 export function HeroCarousel() {
+  const admin = useAdminContent();
+  const customSlides: HeroSlide[] = admin.banners
+    .filter((b) => b.active && b.artUrl)
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((b) => ({
+      title: b.title,
+      titleLines: [b.title],
+      subtitle: b.subtitle,
+      ...(b.cta ? { cta: b.cta } : {}),
+      art: () => Promise.resolve({ default: b.artUrl }),
+      position: b.position || "50% center",
+      href: (["/consoles", "/celular", "/big-picture", "/loja", "/multiplayer"].includes(b.href)
+        ? b.href
+        : "/consoles") as HeroSlide["href"],
+    }));
+  const heroSlides =
+    customSlides.length && admin.bannersReplace
+      ? customSlides
+      : [...customSlides, ...factorySlides];
   const [index, setIndex] = useState(0);
   const [pixStatus, setPixStatus] = useState("");
   const [pixOpen, setPixOpen] = useState(false);
@@ -70,8 +90,8 @@ export function HeroCarousel() {
       // carregamento: descartar obrigava a pedir a arte de novo e o
       // banner piscava vazio. Falha de chunk não vira erro solto no
       // console nem trava o slide: na próxima visita ele tenta de novo.
-      void heroSlides[i]!.art()
-        .then((mod) => {
+      void heroSlides[i]?.art()
+        .then((mod) => { if (!mod) return;
           const img = new window.Image();
           img.src = mod.default;
           void img.decode().catch(() => undefined);
@@ -87,7 +107,8 @@ export function HeroCarousel() {
     setCycle((c) => c + 1);
   };
 
-  const slide = heroSlides[index] ?? heroSlides[0]!;
+  const safeIndex = Math.min(index, heroSlides.length - 1);
+  const slide = heroSlides[safeIndex] ?? heroSlides[0]!;
 
   return (
     <section
