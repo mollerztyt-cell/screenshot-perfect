@@ -12,19 +12,21 @@ import {
   unfriend,
 } from "@/lib/friends";
 
-const spellsinger = EXAMPLE_PROFILES[0];
-const nozes = EXAMPLE_PROFILES[1];
+const spellsinger = { id: "spellsinger#3431", name: "SPELLSINGER", tag: "3431", online: false };
+const nozes = { id: "nozes#4666", name: "Nozes", tag: "4666", online: true };
+const real = { id: "ana#1234", name: "Ana", tag: "1234", online: true };
 
 describe("amigos (estado local)", () => {
-  it("começa com um pedido recebido de exemplo", () => {
+  it("começa vazio, sem pedido simulado", () => {
     const state = defaultFriendsState();
-    expect(state.incoming).toEqual([spellsinger]);
+    expect(EXAMPLE_PROFILES).toEqual([]);
+    expect(state.incoming).toEqual([]);
     expect(state.friends).toEqual([]);
     expect(state.selectedId).toBeNull();
   });
 
   it("aceitar move o pedido pra amigos e seleciona a conversa", () => {
-    const state = acceptRequest(defaultFriendsState(), spellsinger.id);
+    const state = acceptRequest({ ...defaultFriendsState(), incoming: [spellsinger] }, spellsinger.id);
     expect(state.incoming).toEqual([]);
     expect(state.friends).toEqual([spellsinger]);
     expect(state.selectedId).toBe(spellsinger.id);
@@ -33,7 +35,7 @@ describe("amigos (estado local)", () => {
   });
 
   it("recusar remove o pedido sem criar amizade", () => {
-    const state = declineRequest(defaultFriendsState(), spellsinger.id);
+    const state = declineRequest({ ...defaultFriendsState(), incoming: [spellsinger] }, spellsinger.id);
     expect(state.incoming).toEqual([]);
     expect(state.friends).toEqual([]);
   });
@@ -46,7 +48,7 @@ describe("amigos (estado local)", () => {
     state = cancelRequest(state, nozes.id);
     expect(state.outgoing).toEqual([]);
 
-    const withFriend = acceptRequest(defaultFriendsState(), spellsinger.id);
+    const withFriend = acceptRequest({ ...defaultFriendsState(), incoming: [spellsinger] }, spellsinger.id);
     expect(sendRequest(withFriend, spellsinger).outgoing).toEqual([]);
   });
 
@@ -61,7 +63,7 @@ describe("amigos (estado local)", () => {
   });
 
   it("mensagem só pra amigo, com texto limpo; desfazer apaga a conversa", () => {
-    let state = acceptRequest(defaultFriendsState(), spellsinger.id);
+    let state = acceptRequest({ ...defaultFriendsState(), incoming: [spellsinger] }, spellsinger.id);
     state = appendMessage(state, spellsinger.id, "  oi!  ", 123);
     expect(state.messages[spellsinger.id]).toHaveLength(1);
     expect(state.messages[spellsinger.id][0]).toMatchObject({
@@ -79,21 +81,21 @@ describe("amigos (estado local)", () => {
   });
 
   it("parse restaura o salvo e descarta o inválido", () => {
-    const saved = acceptRequest(defaultFriendsState(), spellsinger.id);
+    const saved = acceptRequest({ ...defaultFriendsState(), friends: [real] }, real.id);
     const restored = parseFriendsState(JSON.stringify(saved));
-    expect(restored.friends).toEqual([spellsinger]);
-    expect(restored.selectedId).toBe(spellsinger.id);
+    expect(restored.friends).toEqual([real]);
+    expect(restored.selectedId).toBeNull();
 
     expect(parseFriendsState("{quebrado")).toEqual(defaultFriendsState());
     const dirty = parseFriendsState(
       JSON.stringify({
-        incoming: [{ id: 1 }, spellsinger, spellsinger],
+        incoming: [{ id: 1 }, real, real, spellsinger],
         friends: "não",
         messages: { x: [{ id: "1", from: "me", text: "oi", at: 1 }, { lixo: true }] },
         selectedId: "ninguem#0000",
       }),
     );
-    expect(dirty.incoming).toEqual([spellsinger]);
+    expect(dirty.incoming).toEqual([real]);
     expect(dirty.friends).toEqual([]);
     expect(dirty.messages.x).toHaveLength(1);
     expect(dirty.selectedId).toBeNull();
@@ -101,7 +103,7 @@ describe("amigos (estado local)", () => {
 
   it("migra pedidos enviados da tela antiga", () => {
     const state = parseFriendsState(null, JSON.stringify(["Nozes#4666", "ninguem#1"]));
-    expect(state.outgoing).toEqual([nozes]);
-    expect(state.incoming).toEqual([spellsinger]);
+    expect(state.outgoing).toEqual([]);
+    expect(state.incoming).toEqual([]);
   });
 });
