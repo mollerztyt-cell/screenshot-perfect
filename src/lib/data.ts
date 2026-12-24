@@ -14,7 +14,7 @@ export type Game = {
   cover: string;
   platform: string;
   badge: "Grátis" | "Stars Pack";
-  showTitle?: boolean; cropTop?: number; wideArt?: string; weight?: "leve" | "medio" | "pesado"; sizeGb?: number; spec?: { cpu: string; gpu: string; ram: string };
+  description?: string; showTitle?: boolean; cropTop?: number; wideArt?: string; weight?: "leve" | "medio" | "pesado"; sizeGb?: number; spec?: { cpu: string; gpu: string; ram: string };
 };
 
 
@@ -145,7 +145,7 @@ for (const [consoleKey, def] of Object.entries(consoleLibraries)) {
       value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     const hidden = new Set(rules.filter((r) => r.action === "hide").map((r) => norm(r.title)));
     const added: Game[] = rules
-      .filter((r) => r.action === "add" && r.coverUrl)
+      .filter((r) => r.action === "add")
       .map((r) => ({
         id: `admin-${r.id}`,
         title: r.title,
