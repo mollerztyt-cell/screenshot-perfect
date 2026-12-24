@@ -65,6 +65,7 @@ function VyronSteamSales() {
   const [invited, setInvited] = useState(false);
   /** Só libera "Colocar na Steam" depois de ver a VSL até o fim (ou quase). */
   const [watched, setWatched] = useState(false);
+  const liberado = watched || !vslSrc;
   const watchedRef = useRef(false);
   const [controls, setControls] = useState(true);
 
@@ -411,8 +412,8 @@ function VyronSteamSales() {
                 type="button"
                 data-pad-first={stage === "room" ? "" : undefined}
                 className="vs-button vs-button-main"
-                disabled={!watched && !pickedAdded}
-                aria-describedby={!watched && !pickedAdded ? "vs-locked-note" : undefined}
+                disabled={!liberado && !pickedAdded}
+                aria-describedby={!liberado && !pickedAdded ? "vs-locked-note" : undefined}
                 onClick={() => {
                   if (!pickedAdded) {
                     send([picked]);
@@ -424,7 +425,7 @@ function VyronSteamSales() {
               >
                 {pickedAdded ? "Ver na Steam" : "Colocar na Steam"}
               </button>
-              {!watched && !pickedAdded && (
+              {!liberado && !pickedAdded && (
                 <span id="vs-locked-note" className="vs-locked-note">
                   <Lock className="size-3.5" aria-hidden="true" />
                   Assista ao vídeo no monitor pra liberar
@@ -435,7 +436,7 @@ function VyronSteamSales() {
               <div className="vs-rack-top">
                 <h2>Do seu Vyron</h2>
                 {missing.length > 1 && (
-                  <button type="button" disabled={!watched} onClick={() => send(missing)}>
+                  <button type="button" disabled={!liberado} onClick={() => send(missing)}>
                     Colocar todos de uma vez
                   </button>
                 )}

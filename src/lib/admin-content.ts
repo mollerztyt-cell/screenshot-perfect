@@ -147,7 +147,7 @@ export async function refreshAdminContent(force = false): Promise<AdminContent> 
       supabaseRest<OverrideRow[]>("catalog_overrides?select=*", { auth: false }),
       supabaseRest<VideoRow[]>("site_videos?select=*", { auth: false }),
       supabaseRest<AnnouncementRow[]>(
-        "announcements?select=*&active=eq.true&order=updated_at.desc&limit=1",
+        "announcements?select=*&order=updated_at.desc&limit=1",
         { auth: false },
       ),
       supabaseRest<Array<{ key: string; value: unknown }>>(
@@ -174,7 +174,7 @@ export async function refreshAdminContent(force = false): Promise<AdminContent> 
         ? {
             id: announcements[0].id, title: announcements[0].title, body: announcements[0].body,
             linkLabel: announcements[0].link_label, linkHref: announcements[0].link_href,
-            active: true,
+            active: announcements[0].active,
           }
         : null,
     };

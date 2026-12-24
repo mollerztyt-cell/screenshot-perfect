@@ -73,6 +73,10 @@ create policy "admin edita perfis"
   using (public.is_admin())
   with check (public.is_admin());
 
+-- Ninguém troca o próprio e-mail no perfil pra se passar por outra conta.
+revoke update on public.profiles from anon, authenticated;
+grant update (display_name, tag, avatar_url) on public.profiles to authenticated;
+
 -- Perfil nasce junto com a conta.
 create or replace function public.handle_new_user()
 returns trigger
