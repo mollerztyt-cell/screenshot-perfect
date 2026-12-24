@@ -222,10 +222,12 @@ export function AccountPage({
   me,
   games,
   removed,
+  connected = false,
 }: {
   me: ProfileIdentity;
   games: readonly SteamGame[];
   removed: number;
+  connected?: boolean;
 }) {
   const hours = games.reduce((sum, game) => sum + game.hours, 0);
   const complete = games.filter((game) => game.total > 1 && game.got === game.total).length;
@@ -259,8 +261,9 @@ export function AccountPage({
         </div>
       </dl>
       <p className="sg-fine">
-        Biblioteca de exemplo. No app de Windows, aqui entram os jogos da sua conta da Steam, com as
-        suas horas e conquistas. Steam é marca da Valve, sem ligação com o Vyron.
+        {connected
+          ? "Jogos e horas da sua conta da Steam. Steam é marca da Valve, sem ligação com o Vyron."
+          : "Biblioteca de exemplo. Cole seu SteamID na Biblioteca e aqui entram os jogos da sua conta da Steam, com as suas horas. Steam é marca da Valve, sem ligação com o Vyron."}
       </p>
     </div>
   );

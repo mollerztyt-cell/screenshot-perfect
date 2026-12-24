@@ -1027,6 +1027,53 @@
   font-size: 12px;
 }
 
+/* ---------- ligar a conta da Steam ---------- */
+.sg-steamid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  max-width: 980px;
+  margin-bottom: 28px;
+  padding: 18px;
+  border: 1px solid var(--sg-line);
+  border-radius: 16px;
+  background: rgb(9 11 15 / 0.55);
+}
+.sg-steamid label {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.sg-steamid b {
+  display: block;
+  font-size: 17px;
+}
+.sg-steamid small {
+  color: var(--sg-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.sg-steamid input {
+  flex: 2 1 300px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--sg-line);
+  border-radius: 11px;
+  background: rgb(255 255 255 / 0.08);
+  color: var(--sg-ink);
+  font-size: 15px;
+}
+.sg-steamid input::placeholder {
+  color: var(--sg-soft);
+}
+.sg-steamid-note {
+  flex-basis: 100%;
+  color: var(--sg-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 /* ---------- conta, configurações, instruções ---------- */
 .sg-page {
   max-width: 900px;
