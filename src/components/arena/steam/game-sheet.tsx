@@ -114,6 +114,7 @@ export function GameSheet({
           <Image
             key={game.id}
             cover
+            containWide
             priority
             src={game.cover}
             fallbacks={game.coverFallbacks}
