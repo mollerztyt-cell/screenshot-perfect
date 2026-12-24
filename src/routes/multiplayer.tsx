@@ -15,9 +15,8 @@ import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, Gamepad2, Gem, Globe, KeyRound, LoaderCircle, Mic, MicOff, Play, Plus, Power, Search, Send, ShieldCheck, SlidersHorizontal, Speaker, User, Users, Volume2, X } from "lucide-react";
 import { LivingRoom, Seat, roomArt, seatColor } from "@/components/arena/multiplayer/living-room";
 import { MultiplayerLobby } from "@/components/arena/multiplayer/multiplayer-lobby";
-import { RoomInvite } from "@/components/arena/multiplayer/room-invite";
 import { currentUser, rooms } from "@/lib/data";
-import { exampleResidentEvil4, loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
+import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import { readVoiceConfig, RoomVoiceClient, type VoiceStatus } from "@/lib/voice-signaling";
 import { useComfort } from "@/lib/comfort";
 import { ComfortBadge, IdentityAvatar } from "@/components/arena/identity-avatar";
@@ -90,9 +89,7 @@ function MultiplayerPage() {
   const [roomList, setRoomList] = useState<LocalRoom[]>(rooms);
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [activeRoom, setActiveRoom] = useState<ActiveRoom | null>(null);
-  const [invite, setInvite] = useState<number | null>(null);
   const enterRoom = (room: ActiveRoom) => {
-    setInvite(null);
     setActiveRoom(room);
   };
   const [joinCode, setJoinCode] = useState("");
@@ -123,26 +120,9 @@ function MultiplayerPage() {
     });
   };
 
-  // Sem servidor ainda, um código de 6 letras entra na sala simulada,
-  // do mesmo jeito que o "Simular convite". Código curto só avisa.
-  const joinByCode = () => {
-    const code = joinCode.trim().toUpperCase();
-    // Código da sala são 6 letras (o gerador não usa dígitos).
-    if (!/^[A-Z]{6}$/.test(code)) {
-      setCodeError(true);
-      return;
-    }
-    setCodeError(false);
-    enterRoom({
-      id: `codigo-${code}`,
-      name: "Sala de Nozes",
-      game: exampleResidentEvil4(),
-      code,
-      settings: { access: "code", players: 4, image: "4K", fps: 60, locked: false, fullscreen: false },
-      role: "guest",
-      host: { name: "Nozes", tag: "4666" },
-    });
-  };
+  // Sem servidor de salas ainda: código nenhum entra numa sala
+  // inventada. Quando houver servidor, o código busca a sala real.
+  const joinByCode = () => setCodeError(true);
   const [tutorialSrc, setTutorialSrc] = useState<string | null>(null);
 
   const [tutorialError, setTutorialError] = useState(false);
@@ -220,30 +200,9 @@ function MultiplayerPage() {
           }}
           onSubmitCode={joinByCode}
           onTutorial={openTutorial}
-          onSimulateInvite={() => setInvite(Date.now())}
         />
       )}
 
-      {invite !== null && !activeRoom && (
-        <RoomInvite
-          key={invite}
-          from="Nozes"
-          roomName="Sala de Nozes"
-          game={exampleResidentEvil4()}
-          onAccept={() =>
-            enterRoom({
-              id: `convite-${invite}`,
-              name: "Sala de Nozes",
-              game: exampleResidentEvil4(),
-              code: "PKKHPB",
-              settings: { access: "code", players: 4, image: "4K", fps: 60, locked: false, fullscreen: false },
-              role: "guest",
-              host: { name: "Nozes", tag: "4666" },
-            })
-          }
-          onDecline={() => setInvite(null)}
-        />
-      )}
 
       {tutorial}
 
@@ -1127,14 +1086,7 @@ function RoomScreen({
     if (occupied >= room.settings.players) return;
     invitedIdsRef.current.add(profile.id);
     setInvitedGuests((list) => [...list, { profile, status: "calling" as const }]);
-    const timer = setTimeout(() => {
-      setInvitedGuests((list) =>
-        list.map((g) => (g.profile.id === profile.id ? { ...g, status: "joined" as const } : g)),
-      );
-      playJoinSound();
-      setMessages((list) => [...list, { id: nextMessageId(), text: `${profile.name} entrou`, system: true }]);
-    }, 3000);
-    inviteTimersRef.current.push(timer);
+    // Sem simulação: o convite fica aguardando a pessoa de verdade.
   };
   const [draft, setDraft] = useState("");
   const settings = room.settings;

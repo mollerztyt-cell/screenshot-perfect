@@ -232,6 +232,9 @@ export function NowPlaying({
             : "Seus amigos e quem você pode conhecer."}
         </p>
       </div>
+      {playing.length === 0 && (
+        <p className="fr-sub">Ninguém jogando agora. Quando um amigo abrir um jogo, ele aparece aqui.</p>
+      )}
       <ul className="fr-screens">
         {playing.map((profile) => (
           <li key={profile.id}>

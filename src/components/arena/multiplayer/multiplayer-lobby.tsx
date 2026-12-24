@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Bell, Gem, Lock, Play, RefreshCw } from "lucide-react";
+import { ArrowRight, Gem, Lock, Play, RefreshCw } from "lucide-react";
 import { loadInstalledGames } from "@/lib/installed-games";
 import { cn } from "@/lib/utils";
 import { GameArt, roomArt, type RoomArt } from "./living-room";
@@ -33,7 +33,6 @@ export function MultiplayerLobby<Room extends LobbyRoom>({
   onCodeChange,
   onSubmitCode,
   onTutorial,
-  onSimulateInvite,
 }: {
   rooms: Room[];
   refreshing: boolean;
@@ -45,7 +44,6 @@ export function MultiplayerLobby<Room extends LobbyRoom>({
   onCodeChange: (code: string) => void;
   onSubmitCode: () => void;
   onTutorial: () => void;
-  onSimulateInvite: () => void;
 }) {
   // Só depois de montar: a lista de jogos mora no navegador.
   const [lastArt, setLastArt] = useState<RoomArt | null>(null);
@@ -65,10 +63,6 @@ export function MultiplayerLobby<Room extends LobbyRoom>({
           <p className="mp-lead">Seu sofá, com os amigos de qualquer lugar.</p>
         </div>
         <div className="flex items-center gap-3">
-          <button type="button" onClick={onSimulateInvite} className="mp-pill mp-pill-quiet">
-            <Bell className="size-3.5" aria-hidden="true" />
-            Simular convite
-          </button>
           <button type="button" onClick={onTutorial} className="mp-pill">
             <span className="flex size-7 items-center justify-center rounded-full bg-primary">
               <Play className="size-3 fill-current" aria-hidden="true" />
@@ -148,7 +142,7 @@ export function MultiplayerLobby<Room extends LobbyRoom>({
           </button>
           {codeError && (
             <p role="alert" className="mp-code-error">
-              O código tem 6 letras.
+              {code.length === CODE_LENGTH ? "Sala não encontrada. Confira o código." : "O código tem 6 letras."}
             </p>
           )}
         </form>
