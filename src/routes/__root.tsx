@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { Gamepad2, Check } from "lucide-react";
 import { padKindLabel, useGamepads, rumble } from "@/components/arena/controller/use-gamepads";
 import { PadNavigation } from "@/components/arena/controller/pad-navigation";
+import { useVyronPresence } from "@/lib/presence";
 import { playConnectSound } from "@/components/arena/controller/connect-sound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { getLastTab, getSettings, recordLastTab } from "@/lib/settings";
@@ -208,6 +209,8 @@ function RootComponent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { void syncEntitlementsToLocal(); }, []);
+  // Presença on-line no app inteiro: amigos te veem mesmo fora da aba Amigos.
+  useVyronPresence();
   const bigPicture = pathname === "/big-picture";
   // Vyron Steam comprado é outro produto: área própria em tela cheia,
   // sem a lateral do Vyron principal. Sem comprar, a apresentação fica

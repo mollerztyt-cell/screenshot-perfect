@@ -53,6 +53,38 @@
 .fr-avatar[data-online]::after {
   background: #34d399;
 }
+/* Pilha de quem está on-line agora (Presence). */
+.fr-stack {
+  display: flex;
+  align-items: center;
+  margin-top: 0.875rem;
+}
+.fr-stack .fr-avatar {
+  border: 2.5px solid #101015;
+}
+.fr-stack .fr-avatar + .fr-avatar,
+.fr-stack-more {
+  margin-left: -10px;
+}
+.fr-stack-more {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 2.5px solid #101015;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff;
+  place-items: center;
+}
+.fr-stack-label {
+  margin-left: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #34d399;
+}
 .fr-name {
   display: block;
   overflow: hidden;

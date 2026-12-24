@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { GameArt, hideBroken, roomArt } from "@/components/arena/multiplayer/living-room";
 import { IdentityAvatar } from "@/components/arena/identity-avatar";
 import type { FriendProfile } from "@/lib/friends";
+import type { PresencePerson } from "@/lib/presence";
 import { useProfileIdentity } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 import { loadMotto, saveMotto, showOf, statusOf } from "./friend-data";
@@ -34,6 +35,44 @@ export function FriendAvatar({ profile, size = 44 }: { profile: FriendProfile; s
     >
       {[...profile.name][0]?.toUpperCase()}
     </span>
+  );
+}
+
+/**
+ * Pilha de avatares de quem está on-line agora (Presence de verdade).
+ * Sem ninguém no canal, não aparece nada — nada de gente inventada.
+ */
+export function OnlineAvatarStack({
+  people,
+  max = 6,
+}: {
+  people: readonly PresencePerson[];
+  max?: number;
+}) {
+  if (people.length === 0) return null;
+  const shown = people.slice(0, max);
+  const extra = people.length - shown.length;
+  const label =
+    people.length === 1 ? `${people[0]!.name} on-line agora` : `${people.length} on-line agora`;
+  return (
+    <div className="fr-stack" role="img" aria-label={label} title={label}>
+      {shown.map((person) => (
+        <FriendAvatar
+          key={person.userId}
+          size={34}
+          profile={{
+            id: person.handle,
+            name: person.name,
+            tag: person.tag,
+            online: true,
+          }}
+        />
+      ))}
+      {extra > 0 && <span className="fr-stack-more">+{extra}</span>}
+      <span className="fr-stack-label">
+        {people.length === 1 ? "1 on-line" : `${people.length} on-line`}
+      </span>
+    </div>
   );
 }
 
