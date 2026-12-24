@@ -19,6 +19,16 @@ export type LobbyRoom = {
 const CODE_LENGTH = 6;
 
 /**
+ * Foto de vitrine do painel quando ainda não há jogo instalado pra mostrar.
+ * É só arte de fundo: não cria sala, amigo nem qualquer simulação.
+ */
+const FALLBACK_PANEL_ART: RoomArt = {
+  wide: "https://media.rawg.io/media/resize/1280/-/games/66f/66fcdc18586ac8c0aa17b2c83fee558d.jpg",
+  cover:
+    "https://media.rawg.io/media/resize/1280/-/games/9f3/9f3c513b301d8d7250a64dd7e73c62df.jpg",
+};
+
+/**
  * Entrada do Multiplayer: abrir a sua sala, entrar com código ou escolher
  * uma sala aberta. Os lugares e os amigos só aparecem dentro da sala.
  */
@@ -45,8 +55,9 @@ export function MultiplayerLobby<Room extends LobbyRoom>({
   onSubmitCode: () => void;
   onTutorial: () => void;
 }) {
-  // Só depois de montar: a lista de jogos mora no navegador.
-  const [lastArt, setLastArt] = useState<RoomArt | null>(null);
+  // Começa com a foto de vitrine; depois de montar, troca pela arte do
+  // último jogo da pessoa quando houver uma. A lista mora no navegador.
+  const [lastArt, setLastArt] = useState<RoomArt>(FALLBACK_PANEL_ART);
   useEffect(() => {
     const last = loadInstalledGames()
       .slice()
@@ -74,11 +85,9 @@ export function MultiplayerLobby<Room extends LobbyRoom>({
 
       <div className="mp-start">
         <section className="mp-panel">
-          {lastArt && (
-            <div className="mp-panel-art" aria-hidden="true">
-              <GameArt art={lastArt} />
-            </div>
-          )}
+          <div className="mp-panel-art" aria-hidden="true">
+            <GameArt art={lastArt} />
+          </div>
           <h2 className="mp-panel-title">Abra sua sala</h2>
           <p className="mp-panel-text">
             Até 3 amigos jogam no seu PC, cada um com o controle dele.

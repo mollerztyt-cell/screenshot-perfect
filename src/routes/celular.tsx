@@ -124,12 +124,8 @@ export const Route = createFileRoute("/celular")({
       "Jogar no celular",
       "Leve os jogos do seu PC para o celular Android com o Vyron Mobile.",
     ),
-    // Os vídeos de gameplay vêm desses dois endereços: abrir a conexão
-    // antes poupa o aperto de mão na hora de tocar.
-    links: [
-      { rel: "preconnect", href: "https://video.akamai.steamstatic.com" },
-      { rel: "preconnect", href: "https://archive.org" },
-    ],
+    // Sem preconnect: os vídeos de gameplay são recortes embutidos no
+    // próprio app (src/lib/phone-video-*), não vêm mais de fora.
   }),
 });
 
@@ -148,13 +144,51 @@ const STEPS = [
   },
 ];
 
-/** Sem jogo instalado ainda, a tela do celular mostra este. */
-const SAMPLE_GAME = {
-  id: "exemplo",
-  image: "https://media.rawg.io/media/screenshots/fd6/fd66df70879dd582c5b4c47fa5a30a82.jpeg",
-};
-
 type RecentGame = InstalledGame & { image: string; gameplay: Gameplay | undefined };
+type ShowcaseGame = Pick<RecentGame, "id" | "title" | "cover" | "image" | "gameplay">;
+
+/**
+ * Vitrine da tela de venda: os vídeos aparecem mesmo numa instalação nova,
+ * sem depender de jogo instalado/semeado. É só demonstração visual — estes
+ * jogos não entram em Meus jogos nem fingem uma conexão com o celular.
+ */
+const SHOWCASE_GAMES: ShowcaseGame[] = [
+  {
+    id: "resident-evil-4-ps2",
+    title: "Resident Evil 4",
+    cover: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg",
+    image:
+      "https://media.rawg.io/media/resize/1280/-/games/fee/fee0100afd87b52bfbd33e26689fa26c.jpg",
+    gameplay: gameplayFor("resident-evil-4-ps2"),
+  },
+  {
+    id: "god-of-war-ii-ps2",
+    title: "God of War II",
+    cover:
+      "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/God%20of%20War%20II%20%28USA%29.png",
+    image: "https://media.rawg.io/media/games/615/615e9fc0a325e0d87b84dad029b8b7b9.jpg",
+    gameplay: gameplayFor("god-of-war-ii-ps2"),
+  },
+  {
+    id: "example-the-warriors-ps2",
+    title: "The Warriors",
+    cover: "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg",
+    image:
+      "https://media.rawg.io/media/resize/1280/-/games/4db/4dbd2ee4f8be8ef3bb25583d6d02a7a3.jpg",
+    gameplay: gameplayFor("example-the-warriors-ps2"),
+  },
+];
+
+function showcaseGames(games: RecentGame[]): ShowcaseGame[] {
+  const seen = new Set<string>();
+  return [...games.filter((game) => game.gameplay), ...SHOWCASE_GAMES]
+    .filter((game) => {
+      if (seen.has(game.id)) return false;
+      seen.add(game.id);
+      return true;
+    })
+    .slice(0, 3);
+}
 
 /** Os últimos jogos da pessoa que têm arte deitada pra encher a tela. */
 function useRecentGames(): Array<RecentGame> {
@@ -196,6 +230,9 @@ function CelularPage() {
     games.find((game) => game.gameplay) ??
     games[0] ??
     null;
+  const showcase = showcaseGames(games);
+  const pickedShowcase =
+    showcase.find((game) => game.id === pickedId) ?? showcase[0] ?? null;
   const waiting = hasBoth && !connected;
   // Conectou: teclado e controle já caem no jogo que está no celular.
   const gamesRef = useRef<HTMLDivElement>(null);
@@ -425,7 +462,7 @@ function CelularPage() {
           </div>
 
           <PhoneInHands
-            game={waiting ? null : (picked ?? (connected ? null : SAMPLE_GAME))}
+            game={waiting ? null : connected ? picked : pickedShowcase}
             emptyText={connected ? "Nenhum jogo ainda" : "Esperando o código"}
             chips={
               !hasBoth && (
@@ -440,16 +477,16 @@ function CelularPage() {
               )
             }
           >
-            {!hasBoth && games.length > 1 && (
+            {!hasBoth && showcase.length > 1 && (
               <>
-                <p id="cl-covers-title">Veja com um jogo seu</p>
+                <p id="cl-covers-title">Veja jogando</p>
                 <div role="group" aria-labelledby="cl-covers-title" className="cl-covers">
-                  {games.map((game) => (
+                  {showcase.map((game) => (
                     <button
                       key={game.id}
                       type="button"
                       aria-label={game.title}
-                      aria-pressed={game.id === picked?.id}
+                      aria-pressed={game.id === pickedShowcase?.id}
                       onClick={() => setPickedId(game.id)}
                       onPointerEnter={() => warmPhoneGameplay(game.gameplay)}
                       onFocus={() => warmPhoneGameplay(game.gameplay)}
