@@ -12,7 +12,7 @@ export type HeroSlide = {
   /**
    * Arte embutida (base64) carregada sob demanda: cada banner é um
    * módulo próprio, então o Início só baixa o atual, o anterior e o
-   * próximo — nada de 9 artes pesadas competindo na entrada.
+   * próximo — nada de 10 artes pesadas competindo na entrada.
    */
   art: () => Promise<{ default: string }>;
   /** Enquadramento da arte (object-position), conferido banner a banner. */
@@ -22,13 +22,23 @@ export type HeroSlide = {
 };
 
 /**
- * Os 9 banners do Início, na ordem e com os textos do modelo.
- * As artes são as que o usuário mandou (2560px, comprimidas e
- * embutidas em src/lib/home-banners/); o Modo Mobile teve o texto
- * trocado pra Vyron ("Seu Vyron no bolso" + logo no celular) e a
- * pílula "Em breve" virou "Já disponível" — o mobile já existe.
+ * Os banners do Início: o de Natal abre (arte gerada pro Vyron,
+ * quarto com videogame ligado), depois os 9 do modelo, na ordem e
+ * com os textos dele. As artes do modelo são as que o usuário
+ * mandou (2560px, comprimidas e embutidas em
+ * src/lib/home-banners/); o Modo Mobile teve o texto trocado pra
+ * Vyron ("Seu Vyron no bolso" + logo no celular) e a pílula
+ * "Em breve" virou "Já disponível" — o mobile já existe.
  */
 export const heroSlides: HeroSlide[] = [
+  {
+    title: "Feliz Natal",
+    titleLines: ["Feliz Natal"],
+    subtitle: "De volta pro seu quarto, com o videogame ligado.",
+    art: () => import("./home-banners/banner-natal-vyron"),
+    position: "center 45%",
+    href: "/consoles",
+  },
   {
     title: "The Legend of Zelda: Ocarina of Time",
     titleLines: ["The Legend of Zelda:", "Ocarina of Time"],

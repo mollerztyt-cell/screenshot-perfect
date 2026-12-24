@@ -29,8 +29,9 @@ const game = (id: string, lastPlayedAt?: string): InstalledGame => ({
 });
 
 describe("banners do Início", () => {
-  test("os 9 banners do modelo, na ordem e com os textos dele", () => {
+  test("Natal abre, depois os 9 banners do modelo, na ordem e com os textos dele", () => {
     expect(heroSlides.map((s) => s.title)).toEqual([
+      "Feliz Natal",
       "The Legend of Zelda: Ocarina of Time",
       "Grand Theft Auto VI",
       "Phantom Blade Zero",
@@ -41,7 +42,7 @@ describe("banners do Início", () => {
       "Gears Of War: E-Day",
       "Modo Mobile",
     ]);
-    expect(new Set(heroSlides.map((s) => s.art)).size).toBe(9);
+    expect(new Set(heroSlides.map((s) => s.art)).size).toBe(10);
     // FC 27 e Onimusha têm botão no modelo; o Modo Mobile ganhou o
     // dele porque o mobile já existe (nada de "Em breve").
     expect(heroSlides.filter((s) => s.cta).map((s) => s.cta)).toEqual([
