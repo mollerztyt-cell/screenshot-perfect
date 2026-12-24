@@ -312,7 +312,9 @@
 .sg-scroll {
   flex: 1;
   min-height: 0;
-  padding: 10px 44px 120px 28px;
+  /* Respiro no topo pra capa da primeira fileira crescer no hover
+     (scale + borda de foco) sem a borda ser comida pelo overflow. */
+  padding: 22px 44px 120px 28px;
   overflow: hidden auto;
   scrollbar-color: rgb(255 255 255 / 0.24) transparent;
   scrollbar-width: thin;
