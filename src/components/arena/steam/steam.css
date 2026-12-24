@@ -178,7 +178,12 @@
   transition: opacity 700ms ease-out;
 }
 .vs-vsl-art .mp-art {
-  object-position: 50% 24%;
+  /* A arte larga (library_hero, ~3,1:1) é bem mais larga que o monitor
+     (16:9): centrada, o cover cortava quem está na direita (o Miles).
+     Enquadrando pra direita, o corte cai no fundo vazio da esquerda e
+     os personagens aparecem inteiros. */
+  object-position: 90% 50%;
+  transform-origin: 90% 50%;
   animation: vs-drift 26s ease-in-out infinite alternate;
 }
 .vs-vsl-art .mp-art-cover {
