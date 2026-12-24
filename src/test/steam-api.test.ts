@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { parseOwnedGames, parseSteamIdInput, parseStoreSearch } from "@/lib/steam-api";
+import {
+  parseOwnedGames,
+  parseSteamIdInput,
+  parseStoreDetails,
+  parseStoreSearch,
+} from "@/lib/steam-api";
 
 describe("SteamID colado", () => {
   it("aceita ID, link de perfil, link com nome e só o nome", () => {
@@ -44,6 +49,24 @@ describe("respostas da Steam", () => {
       { app: 730, title: "Counter-Strike 2", price: "", image: "" },
     ]);
     expect(parseStoreSearch(null)).toEqual([]);
+  });
+
+  it("appdetails devolve nome e miniatura dos favoritos antigos", () => {
+    expect(
+      parseStoreDetails(
+        {
+          "447040": {
+            success: true,
+            data: { name: "Watch_Dogs® 2", header_image: "https://example.com/wd2.jpg" },
+          },
+          "1": { success: false },
+        },
+        [447040, 1, 2],
+      ),
+    ).toEqual([
+      { app: 447040, title: "Watch_Dogs® 2", price: "", image: "https://example.com/wd2.jpg" },
+    ]);
+    expect(parseStoreDetails(null, [447040])).toEqual([]);
   });
 
   it("GetOwnedGames vira lista; perfil privado vem vazio e vira null", () => {

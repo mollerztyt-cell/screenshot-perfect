@@ -358,7 +358,6 @@
 }
 .sg-cover > span,
 .sg-rail button > span,
-.sg-both button > span,
 .sg-sheet-cover > span {
   position: absolute;
   inset: 0;
@@ -370,7 +369,7 @@
   line-height: 1.25;
   text-align: center;
 }
-:is(.sg-cover, .sg-rail button, .sg-both button, .sg-sheet-cover) > img {
+:is(.sg-cover, .sg-rail button, .sg-sheet-cover) > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -968,44 +967,6 @@
   pointer-events: none;
 }
 
-/* ---------- online ---------- */
-.sg-people {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr));
-  gap: 20px;
-  max-width: 1500px;
-}
-.sg-people > li {
-  position: relative;
-  min-width: 0;
-  padding: 150px 26px 26px;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #12151c;
-  isolation: isolate;
-}
-.sg-person-art {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: 300px;
-}
-.sg-person-art::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #12151c, rgb(18 21 28 / 0.5) 56%, rgb(18 21 28 / 0.1));
-  content: "";
-}
-.sg-person-art .mp-art-cover {
-  display: none;
-}
-.sg-person {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
-}
-.sg-person > i,
 .sg-me > i {
   display: grid;
   width: 60px;
@@ -1019,43 +980,13 @@
   font-style: normal;
   font-weight: 800;
 }
-.sg-person > div {
-  flex: 1;
-  min-width: 200px;
-}
-.sg-person h2,
 .sg-me h2 {
   font-size: 34px;
   line-height: 1;
 }
-.sg-person p,
 .sg-me p {
   margin-top: 4px;
   color: rgb(244 245 248 / 0.82);
-}
-.sg-people h3 {
-  margin: 26px 0 10px;
-  font-size: 22px;
-}
-.sg-both {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 10px;
-}
-.sg-both button {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border-radius: 7px;
-  background: #1f2430;
-  transition: scale 0.25s var(--sg-ease);
-}
-.sg-both button:hover {
-  scale: 1.06;
-}
-.sg-both button > span {
-  padding: 6px;
-  font-size: 12px;
 }
 
 /* ---------- ligar a conta da Steam ---------- */
