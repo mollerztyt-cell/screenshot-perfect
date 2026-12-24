@@ -581,6 +581,17 @@
 .sg-button-main:hover {
   background-color: color-mix(in srgb, var(--sg-tint) 26%, #fff);
 }
+.sg-button-main[data-adding] {
+  cursor: wait;
+  opacity: 0.75;
+}
+.sg-button-main[data-added],
+.sg-button-main[data-added]:hover {
+  background-color: #34d399;
+  color: #052e22;
+  cursor: default;
+  opacity: 1;
+}
 
 .sg-apply-badge {
   display: inline-flex;

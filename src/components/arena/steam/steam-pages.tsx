@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Heart, Play, Plus, RotateCcw } from "lucide-react";
+import { Check, Heart, LoaderCircle, Play, Plus, RotateCcw } from "lucide-react";
 import Image from "@/components/arena/image";
 import { GameArt, hideBroken } from "@/components/arena/multiplayer/living-room";
 import type { ProfileIdentity } from "@/lib/profile";
@@ -170,6 +170,19 @@ export function StoreList({
 }) {
   const [applied, setApplied] = useState<readonly number[]>([]);
   const [applying, setApplying] = useState<readonly number[]>([]);
+  // O botão muda na hora do clique; o jogo só sai da lista depois de
+  // mostrar "Adicionado", senão o card some sem dar retorno nenhum.
+  const [adding, setAdding] = useState<readonly string[]>([]);
+  const [added, setAdded] = useState<readonly string[]>([]);
+  const add = (game: SteamGame) => {
+    if (adding.includes(game.id) || added.includes(game.id)) return;
+    setAdding((current) => [...current, game.id]);
+    window.setTimeout(() => {
+      setAdding((current) => current.filter((id) => id !== game.id));
+      setAdded((current) => [...current, game.id]);
+      window.setTimeout(() => onAdd(game), 900);
+    }, 500);
+  };
   useEffect(() => {
     try {
       const saved: unknown = JSON.parse(
@@ -211,11 +224,31 @@ export function StoreList({
               type="button"
               className="sg-button sg-button-main"
               data-pad-first={index === 0 ? "" : undefined}
-              aria-label={`Adicionar ${game.title} à biblioteca`}
-              onClick={() => onAdd(game)}
+              data-adding={adding.includes(game.id) ? "" : undefined}
+              data-added={added.includes(game.id) ? "" : undefined}
+              disabled={adding.includes(game.id) || added.includes(game.id)}
+              aria-live="polite"
+              aria-label={
+                added.includes(game.id)
+                  ? `${game.title} adicionado à biblioteca`
+                  : adding.includes(game.id)
+                    ? `Adicionando ${game.title} à biblioteca`
+                    : `Adicionar ${game.title} à biblioteca`
+              }
+              onClick={() => add(game)}
             >
-              <Plus className="size-4" aria-hidden="true" />
-              Adicionar
+              {added.includes(game.id) ? (
+                <Check className="size-4" aria-hidden="true" />
+              ) : adding.includes(game.id) ? (
+                <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Plus className="size-4" aria-hidden="true" />
+              )}
+              {added.includes(game.id)
+                ? "Adicionado"
+                : adding.includes(game.id)
+                  ? "Adicionando…"
+                  : "Adicionar"}
             </button>
             {APPLY_AFTER_INSTALL.has(game.app) && (
               <button
