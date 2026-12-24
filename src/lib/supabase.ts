@@ -9,8 +9,11 @@
  * Variáveis (Lovable/deploy e .env local):
  *   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_VYRON_ADMIN_EMAIL
  */
-const SUPABASE_URL = (import.meta.env["VITE_SUPABASE_URL"] as string | undefined)?.replace(/\/$/, "");
-const SUPABASE_ANON_KEY = import.meta.env["VITE_SUPABASE_ANON_KEY"] as string | undefined;
+export const SUPABASE_URL = (import.meta.env["VITE_SUPABASE_URL"] as string | undefined)?.replace(
+  /\/$/,
+  "",
+);
+export const SUPABASE_ANON_KEY = import.meta.env["VITE_SUPABASE_ANON_KEY"] as string | undefined;
 export const ADMIN_EMAIL = (import.meta.env["VITE_VYRON_ADMIN_EMAIL"] as string | undefined)
   ?.trim()
   .toLowerCase();

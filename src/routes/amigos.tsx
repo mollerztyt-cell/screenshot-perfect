@@ -26,6 +26,7 @@ import {
   FriendRow,
   MyCard,
   NowPlaying,
+  OnlineAvatarStack,
   RelationButton,
   RequestCard,
   SentRow,
@@ -43,6 +44,7 @@ import {
   useFriendsState,
   type FriendProfile,
 } from "@/lib/friends";
+import { useVyronPresence } from "@/lib/presence";
 
 function AmigosPage() {
   const state = useFriendsState();
@@ -53,10 +55,20 @@ function AmigosPage() {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [read, setRead] = useState<Record<string, number>>({});
 
-  const { friends, incoming, outgoing } = state;
+  const presence = useVyronPresence();
+  // On-line de verdade: só quem está no canal de presença agora.
+  // O campo salvo localmente não vale como verdade (sem simulação).
+  const withPresence = (list: FriendProfile[]) =>
+    list.map((profile) => ({ ...profile, online: presence.onlineHandles.has(profile.id) }));
+  const friends = withPresence(state.friends);
+  const incoming = withPresence(state.incoming);
+  const outgoing = withPresence(state.outgoing);
   const selected = friends.find((friend) => friend.id === state.selectedId) ?? null;
   const messagesOf = (id: string) => (state.messages[id] ?? []) as readonly ChatMessage[];
   const playing = friends.filter((friend) => friend.online).length;
+  const onlineFriends = presence.people.filter((person) =>
+    friends.some((friend) => friend.id === person.handle),
+  );
   const sorted = useMemo(
     () => [...friends].sort((a, b) => Number(b.online) - Number(a.online)),
     [friends],
@@ -88,8 +100,8 @@ function AmigosPage() {
     if (!text) return [];
     return EXAMPLE_PROFILES.filter((profile) =>
       `${profile.name}#${profile.tag}`.toLowerCase().includes(text),
-    );
-  }, [query]);
+    ).map((profile) => ({ ...profile, online: presence.onlineHandles.has(profile.id) }));
+  }, [query, presence.onlineHandles]);
 
   const relationOf = (profile: FriendProfile): Relation => {
     const inside = (list: readonly FriendProfile[]) => list.some((item) => item.id === profile.id);
@@ -139,9 +151,10 @@ function AmigosPage() {
             {friends.length === 0
               ? "Passe seu nome pra galera e jogue junto."
               : playing === 0
-                ? "Ninguém jogando agora."
-                : `${playing} ${playing === 1 ? "amigo jogando" : "amigos jogando"} agora.`}
+                ? "Nenhum amigo on-line agora."
+                : `${playing} ${playing === 1 ? "amigo on-line" : "amigos on-line"} agora.`}
           </p>
+          <OnlineAvatarStack people={onlineFriends} />
         </div>
         <div
           className="fr-search"
