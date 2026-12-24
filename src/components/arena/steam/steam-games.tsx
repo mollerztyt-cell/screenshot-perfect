@@ -13,6 +13,8 @@ export type SteamGame = {
   title: string;
   line: string;
   cover: string;
+  /** Plano B da capa (miniatura da loja), pra DLC/demo sem capa de biblioteca. */
+  coverFallbacks: string[];
   art: RoomArt;
   /** A cor da capa: a tela inteira acende com ela. */
   tint: string;
@@ -57,6 +59,7 @@ const toGame = ([
     title,
     line,
     cover,
+    coverFallbacks: [],
     art: { wide: `${CDN}/${app}/library_hero.jpg`, cover },
     tint,
     hours,
@@ -339,13 +342,13 @@ const TINTS = [
 export function steamApiGame(
   app: number,
   title: string,
-  extra: { line?: string; minutes?: number; lastPlayed?: number } = {},
+  extra: { line?: string; minutes?: number; lastPlayed?: number; image?: string } = {},
 ): SteamGame {
   const days =
     extra.lastPlayed && extra.lastPlayed > 0
       ? Math.max(0, Math.floor((Date.now() / 1000 - extra.lastPlayed) / 86400))
       : undefined;
-  return toGame([
+  const game = toGame([
     app,
     title,
     TINTS[app % TINTS.length] ?? "#547b9e",
@@ -353,6 +356,14 @@ export function steamApiGame(
     Math.round((extra.minutes ?? 0) / 60),
     days === undefined ? [] : [days],
   ]);
+  // DLC/demo não têm library_600x900 nem library_hero: a miniatura da
+  // loja (tiny_image) é o plano B da capa e da arte deitada.
+  if (!extra.image) return game;
+  return {
+    ...game,
+    coverFallbacks: [extra.image],
+    art: { ...game.art, fallbacks: [extra.image] },
+  };
 }
 
 export const storeUrl = (game: SteamGame) => `https://store.steampowered.com/app/${game.app}/`;

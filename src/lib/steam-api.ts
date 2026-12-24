@@ -16,6 +16,12 @@ export type SteamStoreItem = {
   title: string;
   /** Preço já formatado em R$, ou "" quando é grátis/sem preço. */
   price: string;
+  /**
+   * A miniatura da loja (tiny_image). DLC e demo não têm capa de
+   * biblioteca (library_600x900/library_hero dão 404), mas essa sempre
+   * existe: é o plano B da capa. "" quando a loja não manda.
+   */
+  image: string;
 };
 
 export type SteamOwnedItem = {
@@ -70,7 +76,8 @@ export function parseStoreSearch(json: unknown): SteamStoreItem[] {
     const title = item["name"];
     if (typeof app !== "number" || typeof title !== "string" || !title) continue;
     const price = isRecord(item["price"]) ? reais(item["price"]["final"]) : "";
-    items.push({ app, title, price });
+    const image = typeof item["tiny_image"] === "string" ? item["tiny_image"] : "";
+    items.push({ app, title, price, image });
   }
   return items;
 }

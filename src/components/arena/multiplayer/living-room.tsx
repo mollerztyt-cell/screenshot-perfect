@@ -27,6 +27,8 @@ export type RoomArt = {
   /** Arte deitada; sem ela, a capa aparece por cima do próprio borrão. */
   wide?: string;
   cover: string;
+  /** Planos B entre a arte deitada e a capa (miniatura da loja, p.ex.). */
+  fallbacks?: string[];
 };
 
 export function roomArt(game: {
@@ -52,15 +54,23 @@ export function hideBroken(event: SyntheticEvent<HTMLImageElement>) {
 
 /** A arte do jogo preenchendo o quadro onde estiver. */
 export function GameArt({ art }: { art: RoomArt }) {
-  const [failed, setFailed] = useState(false);
-  if (art.wide && !failed) {
+  // Cascata: arte deitada, planos B, e por fim a capa (borrão + nítida).
+  // Guarda a assinatura da arte junto: arte nova recomeça do primeiro.
+  const singles = [...new Set([art.wide, ...(art.fallbacks ?? [])])].filter(
+    (src): src is string => Boolean(src) && src !== art.cover,
+  );
+  const signature = [...singles, art.cover].join("\n");
+  const [failed, setFailed] = useState({ signature, count: 0 });
+  const step = failed.signature === signature ? failed.count : 0;
+  const single = singles[step];
+  if (single) {
     return (
       <img
-        src={art.wide}
+        src={single}
         alt=""
         className="mp-art"
         draggable={false}
-        onError={() => setFailed(true)}
+        onError={() => setFailed({ signature, count: step + 1 })}
       />
     );
   }
