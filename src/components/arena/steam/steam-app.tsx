@@ -325,6 +325,7 @@ export function SteamApp() {
             items.map((item) =>
               steamApiGame(item.app, item.title, {
                 line: item.price ? `${item.price} na loja da Steam.` : "Na loja da Steam.",
+                image: item.image,
               }),
             ),
           );

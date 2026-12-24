@@ -162,7 +162,14 @@ export function GameGrid({
                 onClick={() => (selected ? onMark(game) : onOpen(game))}
               >
                 <span>{game.title}</span>
-                <Image cover src={game.cover} alt="" draggable={false} onError={hideBroken} />
+                <Image
+                  cover
+                  src={game.cover}
+                  fallbacks={game.coverFallbacks}
+                  alt=""
+                  draggable={false}
+                  onError={hideBroken}
+                />
               </button>
               {removed ? (
                 <span className="sg-return" aria-hidden="true">

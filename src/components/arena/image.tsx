@@ -8,6 +8,8 @@ type ImageProps = Omit<ComponentProps<"img">, "src"> & {
   priority?: boolean;
   /** Capa de jogo: baixa em tamanho de miniatura e tem plano B se falhar. */
   cover?: boolean;
+  /** Endereços tentados depois dos da capa, na ordem (miniatura da loja). */
+  fallbacks?: string[];
 };
 
 /** Largura da miniatura: a grade mostra ~220px, sobra pra tela com zoom. */
@@ -27,8 +29,12 @@ export function coverSources(src: string): string[] {
   const small = igdb
     ? `https://images.igdb.com/igdb/image/upload/t_cover_big_2x/${igdb[1]}.webp`
     : `https://wsrv.nl/?url=${encodeURIComponent(src)}&w=${COVER_WIDTH}&we&output=webp&q=82`;
+  // Jogo antigo da Steam pode não ter capa de biblioteca, mas tem a
+  // arte deitada da loja no mesmo CDN: entra depois do original.
+  const steam = src.match(/^(https?:\/\/[^/]+\/steam\/apps\/\d+)\/library_600x900\.jpg$/);
+  const extra = steam ? [`${steam[1]}/header.jpg`, `${steam[1]}/capsule_616x353.jpg`] : [];
   // Repetido não conta: o navegador não tenta de novo o mesmo endereço.
-  return small === src ? [src] : [small, src];
+  return [...new Set([small, src, ...extra])];
 }
 
 export default function Image({
@@ -37,6 +43,7 @@ export default function Image({
   fill = false,
   priority = false,
   cover = false,
+  fallbacks,
   loading,
   className,
   style,
@@ -47,7 +54,12 @@ export default function Image({
 }: ImageProps) {
   // Guarda qual endereço falhou junto do src: capa nova recomeça do primeiro.
   const [failed, setFailed] = useState({ src, count: 0 });
-  const sources = cover ? coverSources(src) : [assetUrl(src)];
+  const sources = [
+    ...new Set([
+      ...(cover ? coverSources(src) : [assetUrl(src)]),
+      ...(fallbacks ?? []).map(assetUrl),
+    ]),
+  ];
   const step = failed.src === src ? Math.min(failed.count, sources.length - 1) : 0;
   return (
     <img
