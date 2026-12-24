@@ -1,22 +1,15 @@
 import { useSyncExternalStore } from "react";
-import { toast } from "sonner";
 import { getBigPictureAudioContext } from "@/lib/big-picture-audio";
-import { rooms } from "@/lib/data";
 import {
-  EXAMPLE_PROFILES,
-  acceptOutgoingRequest,
-  getFriendsState,
   updateFriends,
   type FriendMessage,
   type FriendProfile,
 } from "@/lib/friends";
-import { exampleInstalledGame } from "@/lib/installed-games";
 import { getSettings } from "@/lib/settings";
 
 /**
- * O que ainda não vem de servidor: o jogo de cada perfil de exemplo, a
- * frase dele e as respostas simuladas. Com contas de verdade, este
- * arquivo é o que sai; as telas só leem as funções daqui.
+ * Presença/respostas reais vêm das contas (Supabase). Sem simulação:
+ * ninguém jogando, respondendo ou aceitando de mentira.
  */
 
 export type FriendGame = { id?: string; title: string; name: string; cover: string };
@@ -31,44 +24,9 @@ export type FriendShow = {
   replies: readonly string[];
 };
 
-const roomGame = (host: string, name: string): FriendGame => {
-  const room = rooms.find((item) => item.host === host);
-  return { title: room?.game ?? name, name, cover: room?.cover ?? "" };
-};
-
-const warriors = exampleInstalledGame();
-
-const SHOWS: Record<string, FriendShow> = {
-  "nozes#4666": {
-    game: roomGame("Nozes", "Mario Party Jamboree"),
-    when: "há 40 min",
-    motto: "só mais uma partida",
-    focus: "92%",
-    replies: [
-      "kkkkk boa",
-      "Tô numa partida aqui, já te respondo direito",
-      "Depois me passa esse jogo",
-    ],
-  },
-  "gacs#3124": {
-    game: roomGame("Gacs", "Naruto Storm Connections"),
-    when: "há 15 min",
-    motto: "treinando pro x1",
-    replies: ["Opa, de boa?", "Só mais essa luta e eu vou", "Fechou"],
-  },
-  "rafa#2048": {
-    game: roomGame("Rafa", "Smash Bros. Ultimate"),
-    when: "ontem",
-    motto: "saudade da locadora",
-    replies: [],
-  },
-  "spellsinger#3431": {
-    game: { id: warriors.id, title: warriors.title, name: warriors.title, cover: warriors.cover },
-    when: "há 2 dias",
-    motto: "zerando os clássicos",
-    replies: [],
-  },
-};
+// Sem simulação: ninguém jogando de exemplo. O jogo de cada amigo
+// vem da presença real (contas/Supabase) quando existir.
+const SHOWS: Record<string, FriendShow> = {};
 
 export function showOf(profile: FriendProfile): FriendShow | undefined {
   return SHOWS[profile.id];
@@ -161,81 +119,15 @@ export function useTyping(): ReadonlySet<string> {
 
 /* ---------- Respostas simuladas ---------- */
 
-const replyTimers = new Map<string, number[]>();
-const replyTurn = new Map<string, number>();
-
-function answerTo(profile: FriendProfile, text: string): string {
-  if (/\b(bora|jogar|joga|partida|sala)\b/i.test(text)) return "Bora! Me chama pro jogo aí";
-  if (/^(oi|opa|e a[ií]|fala|salve|eae|ol[aá])\b/i.test(text.trim())) {
-    return "Salve! Tá jogando o quê?";
-  }
-  const replies = showOf(profile)?.replies ?? [];
-  const turn = replyTurn.get(profile.id) ?? 0;
-  replyTurn.set(profile.id, turn + 1);
-  return replies[turn % replies.length] ?? "Opa!";
-}
-
-/**
- * O amigo de exemplo on-line responde. Os tempos ficam fora da tela, pra
- * sair e voltar não deixar a resposta pelo caminho.
- */
+/** Sem simulação: resposta/aceite só vêm da outra pessoa, pelo servidor. */
 export function simulateAnswer(
-  profile: FriendProfile,
-  to: { kind: "text" | "invite" | "nudge"; text: string; messageId: string },
-) {
-  if (!profile.online || typeof window === "undefined") return;
-  // Mandou outra antes da resposta: ele responde uma vez só, à última.
-  for (const timer of replyTimers.get(profile.id) ?? []) window.clearTimeout(timer);
-  const answer = () => {
-    setTyping(profile.id, false);
-    replyTimers.delete(profile.id);
-    if (!getFriendsState().friends.some((friend) => friend.id === profile.id)) return;
-    if (to.kind === "nudge") {
-      addMessage(profile.id, { from: "friend", kind: "nudge", text: "Chamou a sua atenção" });
-    } else {
-      const text =
-        to.kind === "invite" ? "Bora! Abre a sala que eu entro" : answerTo(profile, to.text);
-      if (to.kind === "invite") patchMessage(profile.id, to.messageId, { accepted: true });
-      addMessage(profile.id, { from: "friend", text });
-      friendSound("message");
-      if (window.location.pathname !== "/amigos") toast(profile.name, { description: text });
-    }
-  };
-  replyTimers.set(profile.id, [
-    window.setTimeout(() => setTyping(profile.id, to.kind !== "nudge"), 700),
-    window.setTimeout(answer, to.kind === "nudge" ? 1500 : 2600),
-  ]);
-}
+  _profile: FriendProfile,
+  _to: { kind: "text" | "invite" | "nudge"; text: string; messageId: string },
+) {}
 
-// Um timer por perfil: reenviar reinicia a contagem em vez de o timer
-// velho aceitar o pedido novo antes da hora.
-const acceptTimers = new Map<string, number>();
+export function simulateAccept(_profile: FriendProfile) {}
 
-export function simulateAccept(profile: FriendProfile) {
-  if (!profile.online || typeof window === "undefined") return;
-  window.clearTimeout(acceptTimers.get(profile.id));
-  const timer = window.setTimeout(() => {
-    acceptTimers.delete(profile.id);
-    let accepted = false;
-    updateFriends((state) => {
-      const next = acceptOutgoingRequest(state, profile.id);
-      accepted = next !== state;
-      // Não rouba a tela de ninguém: quem está em outra conversa (ou
-      // olhando quem joga) continua onde estava; o aviso conta do aceite.
-      return accepted ? { ...next, selectedId: state.selectedId } : next;
-    });
-    if (accepted) {
-      friendSound("message");
-      toast(`${profile.name} aceitou seu pedido`, { description: "Vocês já podem conversar." });
-    }
-  }, 3000);
-  acceptTimers.set(profile.id, timer);
-}
-
-/** Pedido que ficou no meio (recarregou a página) volta a contar. */
-export function resumeAccepts(outgoing: readonly FriendProfile[]) {
-  for (const profile of outgoing) if (!acceptTimers.has(profile.id)) simulateAccept(profile);
-}
+export function resumeAccepts(_outgoing: readonly FriendProfile[]) {}
 
 /* ---------- Lidas ---------- */
 
@@ -322,7 +214,5 @@ export function friendSound(sound: "nudge" | "message") {
 
 /** Todo mundo que dá pra encontrar: quem está jogando vem primeiro. */
 export function everyone(friends: readonly FriendProfile[]): FriendProfile[] {
-  const known = new Map(EXAMPLE_PROFILES.map((profile) => [profile.id, profile]));
-  for (const friend of friends) known.set(friend.id, friend);
-  return [...known.values()].sort((a, b) => Number(b.online) - Number(a.online));
+  return [...friends].sort((a, b) => Number(b.online) - Number(a.online));
 }

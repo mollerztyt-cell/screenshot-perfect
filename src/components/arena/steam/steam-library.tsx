@@ -1,4 +1,5 @@
 import { useState, type Ref } from "react";
+import { storeIcon } from "@/lib/store-icons";
 import { ArrowLeft, Play } from "lucide-react";
 import Image from "@/components/arena/image";
 import { launchGame } from "@/components/arena/moments/moments";
@@ -72,7 +73,7 @@ export function SteamLibrary({
           Voltar
         </button>
         <span className="vs-brand">
-          <Image src="/images/stores/steam.png" alt="" onError={hideBroken} />
+          <Image src={storeIcon("steam")} alt="" onError={hideBroken} />
           Sua biblioteca da Steam
         </span>
       </div>

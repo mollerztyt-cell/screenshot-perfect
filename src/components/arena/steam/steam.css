@@ -462,6 +462,8 @@
   font-weight: 700;
 }
 .vs-brand img {
+  padding: 7px;
+  background: rgb(27 140 230 / 0.85);
   width: 34px;
   height: 34px;
   border-radius: 9px;
