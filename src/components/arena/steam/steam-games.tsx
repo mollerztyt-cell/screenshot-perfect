@@ -410,6 +410,7 @@ const REMOVED_KEY = "vyron.steam.removed.v1";
 const FAVORITES_KEY = "vyron.steam.favorites.v1";
 const WISHES_KEY = "vyron.steam.wishes.v1";
 const ADDED_KEY = "vyron.steam.added.v1";
+const WISH_GAMES_KEY = "vyron.steam.wish-games.v1";
 
 function loadIds(key: string): string[] {
   try {
@@ -450,9 +451,9 @@ function useIds(key: string) {
  * `source` são os jogos da conta quando o SteamID está ligado;
  * sem ele, os de exemplo.
  */
-function loadAdded(): SteamGame[] {
+function loadGames(key: string): SteamGame[] {
   try {
-    const saved: unknown = JSON.parse(window.localStorage.getItem(ADDED_KEY) ?? "[]");
+    const saved: unknown = JSON.parse(window.localStorage.getItem(key) ?? "[]");
     if (!Array.isArray(saved)) return [];
     return saved.filter(
       (g): g is SteamGame =>
@@ -463,7 +464,11 @@ function loadAdded(): SteamGame[] {
 
 export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
   const [added, setAdded] = useState<readonly SteamGame[]>([]);
-  useEffect(() => setAdded(loadAdded()), []);
+  const [wishGames, setWishGames] = useState<readonly SteamGame[]>([]);
+  useEffect(() => {
+    setAdded(loadGames(ADDED_KEY));
+    setWishGames(loadGames(WISH_GAMES_KEY));
+  }, []);
   const removed = useIds(REMOVED_KEY);
   const favorites = useIds(FAVORITES_KEY);
   const wishes = useIds(WISHES_KEY);
@@ -486,9 +491,43 @@ export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
     });
     change((list) => list.filter((id) => id !== entry.id));
   }, [change]);
+  const saveWishGames = useCallback((games: readonly SteamGame[]) => {
+    setWishGames(games);
+    try {
+      window.localStorage.setItem(WISH_GAMES_KEY, JSON.stringify(games));
+    } catch {
+      // Sem armazenamento: vale só nesta visita.
+    }
+  }, []);
+  const rememberWishGames = useCallback((games: readonly SteamGame[]) => {
+    if (games.length === 0) return;
+    setWishGames((current) => {
+      const known = new Set(current.map((game) => game.id));
+      const next = [...current, ...games.filter((game) => !known.has(game.id))];
+      try {
+        window.localStorage.setItem(WISH_GAMES_KEY, JSON.stringify(next));
+      } catch {
+        // Sem armazenamento: vale só nesta visita.
+      }
+      return next;
+    });
+  }, []);
+  const toggleWish = useCallback(
+    (game: SteamGame) => {
+      const wished = wishes.ids.includes(game.id);
+      wishes.toggle(game.id);
+      saveWishGames(
+        wished
+          ? wishGames.filter((item) => item.id !== game.id)
+          : [game, ...wishGames.filter((item) => item.id !== game.id)],
+      );
+    },
+    [saveWishGames, wishGames, wishes],
+  );
   return {
     games: all.filter((game) => !removed.ids.includes(game.id)),
     removed: removed.ids.flatMap((id) => all.find((game) => game.id === id) ?? []),
+    removedIds: removed.ids,
     add,
     remove,
     restore,
@@ -497,6 +536,8 @@ export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
     favoriteAll: (ids: readonly string[]) =>
       favorites.change((list) => [...new Set([...ids, ...list])]),
     wishes: wishes.ids,
-    toggleWish: wishes.toggle,
+    wishGames: wishGames.filter((game) => wishes.ids.includes(game.id)),
+    toggleWish,
+    rememberWishGames,
   };
 }

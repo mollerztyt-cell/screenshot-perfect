@@ -25,7 +25,6 @@ import {
   Trash2,
   Undo2,
   UserRound,
-  Users,
   X,
 } from "lucide-react";
 import { launchGame } from "@/components/arena/moments/moments";
@@ -34,7 +33,7 @@ import { useProfileIdentity } from "@/lib/profile";
 import { GameGrid } from "./game-grid";
 import { GameSheet } from "./game-sheet";
 import { ShatterLayer, playGlass, type ShatterHandle } from "./game-shatter";
-import { getSteamOwnedGames, searchSteamStore } from "@/lib/steam-api";
+import { getSteamOwnedGames, getSteamStoreItems, searchSteamStore } from "@/lib/steam-api";
 import {
   STORE_GAMES,
   daysAgo,
@@ -51,7 +50,6 @@ import {
   Backdrop,
   HelpPage,
   HomePage,
-  OnlinePage,
   SettingsPage,
   StoreList,
   type SteamSettings,
@@ -69,7 +67,6 @@ const NAV = [
   { id: "biblioteca", label: "Biblioteca", icon: Library },
   { id: "descobrir", label: "Descobrir", icon: Compass },
   { id: "favoritos", label: "Favoritos", icon: Heart },
-  { id: "online", label: "Online", icon: Users },
 ] as const;
 const NAV_ACCOUNT = [
   { id: "conta", label: "Conta", icon: UserRound },
@@ -273,7 +270,18 @@ export function SteamApp() {
     .filter((game) => game.sessions.length > 0)
     .sort(ORDERS[0].by)
     .slice(0, 9);
-  const loved = library.games.filter((game) => library.favorites.includes(game.id));
+  const favoriteIds = [...new Set([...library.favorites, ...library.wishes])];
+  const lovedById = new Map<string, SteamGame>();
+  for (const game of library.games) {
+    if (favoriteIds.includes(game.id)) lovedById.set(game.id, game);
+  }
+  for (const game of library.wishGames) {
+    if (!lovedById.has(game.id)) lovedById.set(game.id, game);
+  }
+  for (const game of STORE_GAMES) {
+    if (library.wishes.includes(game.id) && !lovedById.has(game.id)) lovedById.set(game.id, game);
+  }
+  const loved = [...lovedById.values()].filter((game) => !library.removedIds.includes(game.id));
   const base =
     section === "favoritos"
       ? loved
@@ -301,6 +309,30 @@ export function SteamApp() {
   const lit =
     sheet ??
     (section === "inicio" ? home : listing ? (featured ?? shown[0]) : (featured ?? recent[0]));
+  /* Favoritos antigos do Descobrir guardaram só o id: busca nome/capa. */
+  const missingWishApps = library.wishes
+    .filter((id) => !lovedById.has(id))
+    .map((id) => Number(id.replace(/^steam-/, "")))
+    .filter((app) => Number.isInteger(app) && app > 0);
+  const missingWishKey = missingWishApps.join(",");
+  useEffect(() => {
+    if (!missingWishKey) return;
+    let alive = true;
+    getSteamStoreItems({ data: { apps: missingWishKey.split(",").map(Number) } })
+      .then((items) => {
+        if (alive) {
+          library.rememberWishGames(
+            items.map((item) => steamApiGame(item.app, item.title, { image: item.image })),
+          );
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [missingWishKey]);
+
   const note = (game: SteamGame) =>
     game.hours === 0
       ? "Nunca aberto"
@@ -402,7 +434,13 @@ export function SteamApp() {
     launchGame({ id: game.id, title: game.title, console: "PC", cover: game.cover });
   const favorite = (game: SteamGame) => {
     sound("favorite");
-    library.toggleFavorite(game.id);
+    const lovedAlready = library.favorites.includes(game.id) || library.wishes.includes(game.id);
+    if (!lovedAlready) {
+      library.toggleFavorite(game.id);
+      return;
+    }
+    if (library.favorites.includes(game.id)) library.toggleFavorite(game.id);
+    if (library.wishes.includes(game.id)) library.toggleWish(game);
   };
 
   /* ---------- remover e devolver ---------- */
@@ -578,9 +616,7 @@ export function SteamApp() {
         ? { title: "Descobrir", text: "Jogos que você ainda não tem. Adicione com um clique." }
         : section === "favoritos"
           ? { title: "Favoritos", text: "Os que você marcou com o coração" }
-          : section === "online"
-            ? { title: "Online", text: "Seus amigos agora (exemplo, por enquanto)" }
-            : { title: NAV_ACCOUNT.find((item) => item.id === section)?.label ?? "", text: "" };
+          : { title: NAV_ACCOUNT.find((item) => item.id === section)?.label ?? "", text: "" };
 
   return (
     <div
@@ -807,7 +843,7 @@ export function SteamApp() {
               <GameGrid
                 games={shown}
                 size={SIZES[settings.size] ?? SIZES[1]}
-                favorites={library.favorites}
+                favorites={favoriteIds}
                 joining={joining}
                 selected={selected}
                 marked={marked}
@@ -883,7 +919,7 @@ export function SteamApp() {
                     wishes={library.wishes}
                     onWish={(game) => {
                       sound("favorite");
-                      library.toggleWish(game.id);
+                      library.toggleWish(game);
                     }}
                     onAdd={(game) => { sound("select"); library.add(game); }}
                   />
@@ -903,7 +939,7 @@ export function SteamApp() {
                 wishes={library.wishes}
                 onWish={(game) => {
                   sound("favorite");
-                  library.toggleWish(game.id);
+                  library.toggleWish(game);
                 }}
                 onAdd={(game) => { sound("select"); library.add(game); }}
               />
@@ -922,7 +958,6 @@ export function SteamApp() {
               </div>
             ))}
 
-          {section === "online" && <OnlinePage games={library.games} onOpen={open} onPlay={play} />}
           {section === "conta" && (
             <AccountPage
               me={me}
@@ -1024,7 +1059,7 @@ export function SteamApp() {
             )?.getBoundingClientRect() ?? null
           }
           closing={closing}
-          favorite={library.favorites.includes(sheet.id)}
+          favorite={favoriteIds.includes(sheet.id)}
           onPlay={() => play(sheet)}
           onFavorite={() => favorite(sheet)}
           onRemove={(cover) => remove([sheet], cover)}

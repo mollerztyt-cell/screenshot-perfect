@@ -126,6 +126,41 @@ export const searchSteamStore = createServerFn({ method: "GET" })
     return parseStoreSearch(await response.json());
   });
 
+/** Resposta do appdetails → nome e miniatura de cada jogo pedido. */
+export function parseStoreDetails(json: unknown, apps: readonly number[]): SteamStoreItem[] {
+  if (!isRecord(json)) return [];
+  const items: SteamStoreItem[] = [];
+  for (const app of apps) {
+    const entry = json[String(app)];
+    if (!isRecord(entry) || entry["success"] !== true || !isRecord(entry["data"])) continue;
+    const data = entry["data"];
+    const title = data["name"];
+    if (typeof title !== "string" || !title) continue;
+    const image = typeof data["header_image"] === "string" ? data["header_image"] : "";
+    items.push({ app, title, price: "", image });
+  }
+  return items;
+}
+
+/** Favoritos antigos do Descobrir: só o appid ficou guardado, busca o nome. */
+export const getSteamStoreItems = createServerFn({ method: "GET" })
+  .validator((data: unknown): { apps: number[] } => {
+    const apps =
+      isRecord(data) && Array.isArray(data["apps"])
+        ? data["apps"].filter(
+            (app): app is number => typeof app === "number" && Number.isInteger(app) && app > 0,
+          )
+        : [];
+    return { apps: [...new Set(apps)].slice(0, 50) };
+  })
+  .handler(async ({ data }): Promise<SteamStoreItem[]> => {
+    if (data.apps.length === 0) return [];
+    const url = `https://store.steampowered.com/api/appdetails?appids=${data.apps.join(",")}&l=portuguese&cc=BR`;
+    const response = await fetch(url, { headers: { accept: "application/json" } });
+    if (!response.ok) return [];
+    return parseStoreDetails(await response.json(), data.apps);
+  });
+
 /** Biblioteca: os jogos da conta, pelo SteamID colado na tela. */
 export const getSteamOwnedGames = createServerFn({ method: "GET" })
   .validator((data: unknown): { steamId: string } => ({
