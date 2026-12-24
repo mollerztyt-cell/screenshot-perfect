@@ -22,6 +22,15 @@ export type SteamStoreItem = {
    * existe: é o plano B da capa. "" quando a loja não manda.
    */
   image: string;
+  /**
+   * A capa de biblioteca certa (library_600x900). Jogo novo não tem
+   * essa arte no CDN antigo (dá 404 e a tela caía na miniatura deitada,
+   * ampliada e cortada): o endereço certo tem um hash no meio e só a
+   * API de assets da loja devolve. "" quando não veio.
+   */
+  cover: string;
+  /** A arte deitada de biblioteca (library_hero), idem. */
+  wide: string;
 };
 
 export type SteamOwnedItem = {
@@ -31,6 +40,9 @@ export type SteamOwnedItem = {
   minutes: number;
   /** Última vez que abriu (segundos desde 1970), 0 se nunca. */
   lastPlayed: number;
+  /** Capa e arte de biblioteca certas (ver SteamStoreItem.cover). */
+  cover: string;
+  wide: string;
 };
 
 export type SteamOwnedResult =
@@ -77,7 +89,7 @@ export function parseStoreSearch(json: unknown): SteamStoreItem[] {
     if (typeof app !== "number" || typeof title !== "string" || !title) continue;
     const price = isRecord(item["price"]) ? reais(item["price"]["final"]) : "";
     const image = typeof item["tiny_image"] === "string" ? item["tiny_image"] : "";
-    items.push({ app, title, price, image });
+    items.push({ app, title, price, image, cover: "", wide: "" });
   }
   return items;
 }
@@ -102,6 +114,8 @@ export function parseOwnedGames(json: unknown): SteamOwnedItem[] | null {
       title,
       minutes: typeof game["playtime_forever"] === "number" ? game["playtime_forever"] : 0,
       lastPlayed: typeof game["rtime_last_played"] === "number" ? game["rtime_last_played"] : 0,
+      cover: "",
+      wide: "",
     });
   }
   return items;
@@ -111,6 +125,78 @@ const steamKey = (): string =>
   (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.[
     "STEAM_API_KEY"
   ] ?? "";
+
+
+/**
+ * Resposta do IStoreBrowseService/GetItems → capa e arte de cada jogo.
+ * É daqui que sai o endereço com hash da library_600x900 dos jogos
+ * novos; o caminho antigo do CDN dá 404 pra eles.
+ */
+export function parseStoreAssets(
+  json: unknown,
+): Map<number, { cover: string; wide: string }> {
+  const found = new Map<number, { cover: string; wide: string }>();
+  if (!isRecord(json) || !isRecord(json["response"])) return found;
+  const items = json["response"]["store_items"];
+  if (!Array.isArray(items)) return found;
+  for (const item of items) {
+    if (!isRecord(item) || !isRecord(item["assets"])) continue;
+    const app = item["appid"];
+    const format = item["assets"]["asset_url_format"];
+    if (typeof app !== "number" || typeof format !== "string") continue;
+    const build = (file: unknown): string =>
+      typeof file === "string" && file
+        ? `https://shared.akamai.steamstatic.com/store_item_assets/${format.replace("${FILENAME}", file)}`
+        : "";
+    const cover = build(item["assets"]["library_capsule"]);
+    const wide = build(item["assets"]["library_hero"]);
+    if (cover || wide) found.set(app, { cover, wide });
+  }
+  return found;
+}
+
+/** Capa/arte certas de uma lista de jogos, em lotes. Falha vira vazio. */
+async function fetchStoreAssets(
+  apps: readonly number[],
+): Promise<Map<number, { cover: string; wide: string }>> {
+  const unique = [...new Set(apps)];
+  const batches: number[][] = [];
+  for (let i = 0; i < unique.length; i += 100) batches.push(unique.slice(i, i + 100));
+  const results = await Promise.all(
+    batches.map(async (batch) => {
+      try {
+        const input = {
+          ids: batch.map((appid) => ({ appid })),
+          context: { language: "portuguese", country_code: "BR" },
+          data_request: { include_assets: true },
+        };
+        const response = await fetch(
+          `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`,
+          { headers: { accept: "application/json" } },
+        );
+        if (!response.ok) return new Map<number, { cover: string; wide: string }>();
+        return parseStoreAssets(await response.json());
+      } catch {
+        return new Map<number, { cover: string; wide: string }>();
+      }
+    }),
+  );
+  const merged = new Map<number, { cover: string; wide: string }>();
+  for (const result of results) for (const [app, art] of result) merged.set(app, art);
+  return merged;
+}
+
+/** Põe capa/arte certas nos itens; quem não veio fica como estava. */
+async function withStoreAssets<T extends { app: number; cover: string; wide: string }>(
+  items: T[],
+): Promise<T[]> {
+  if (items.length === 0) return items;
+  const assets = await fetchStoreAssets(items.map((item) => item.app));
+  return items.map((item) => {
+    const art = assets.get(item.app);
+    return art ? { ...item, cover: art.cover, wide: art.wide } : item;
+  });
+}
 
 /** Descobrir: busca na loja da Steam inteira, pelo nome digitado. */
 export const searchSteamStore = createServerFn({ method: "GET" })
@@ -123,7 +209,7 @@ export const searchSteamStore = createServerFn({ method: "GET" })
     const url = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(data.term)}&l=portuguese&cc=BR`;
     const response = await fetch(url, { headers: { accept: "application/json" } });
     if (!response.ok) return [];
-    return parseStoreSearch(await response.json());
+    return withStoreAssets(parseStoreSearch(await response.json()));
   });
 
 /** Resposta do appdetails → nome e miniatura de cada jogo pedido. */
@@ -137,7 +223,7 @@ export function parseStoreDetails(json: unknown, apps: readonly number[]): Steam
     const title = data["name"];
     if (typeof title !== "string" || !title) continue;
     const image = typeof data["header_image"] === "string" ? data["header_image"] : "";
-    items.push({ app, title, price: "", image });
+    items.push({ app, title, price: "", image, cover: "", wide: "" });
   }
   return items;
 }
@@ -151,14 +237,14 @@ export const getSteamStoreItems = createServerFn({ method: "GET" })
             (app): app is number => typeof app === "number" && Number.isInteger(app) && app > 0,
           )
         : [];
-    return { apps: [...new Set(apps)].slice(0, 50) };
+    return { apps: [...new Set(apps)].slice(0, 200) };
   })
   .handler(async ({ data }): Promise<SteamStoreItem[]> => {
     if (data.apps.length === 0) return [];
     const url = `https://store.steampowered.com/api/appdetails?appids=${data.apps.join(",")}&l=portuguese&cc=BR`;
     const response = await fetch(url, { headers: { accept: "application/json" } });
     if (!response.ok) return [];
-    return parseStoreDetails(await response.json(), data.apps);
+    return withStoreAssets(parseStoreDetails(await response.json(), data.apps));
   });
 
 /** Biblioteca: os jogos da conta, pelo SteamID colado na tela. */
@@ -192,5 +278,5 @@ export const getSteamOwnedGames = createServerFn({ method: "GET" })
     if (!response.ok) return { ok: false, error: "steam-down" };
     const games = parseOwnedGames(await response.json());
     if (!games) return { ok: false, error: "private" };
-    return { ok: true, steamId, games };
+    return { ok: true, steamId, games: await withStoreAssets(games) };
   });

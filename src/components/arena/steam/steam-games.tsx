@@ -342,7 +342,15 @@ const TINTS = [
 export function steamApiGame(
   app: number,
   title: string,
-  extra: { line?: string; minutes?: number; lastPlayed?: number; image?: string } = {},
+  extra: {
+    line?: string;
+    minutes?: number;
+    lastPlayed?: number;
+    image?: string;
+    /** Capa/arte certas da API de assets (jogo novo: caminho com hash). */
+    cover?: string;
+    wide?: string;
+  } = {},
 ): SteamGame {
   const days =
     extra.lastPlayed && extra.lastPlayed > 0
@@ -356,13 +364,21 @@ export function steamApiGame(
     Math.round((extra.minutes ?? 0) / 60),
     days === undefined ? [] : [days],
   ]);
-  // DLC/demo não têm library_600x900 nem library_hero: a miniatura da
-  // loja (tiny_image) é o plano B da capa e da arte deitada.
-  if (!extra.image) return game;
+  // A capa certa é a library_600x900 que a API de assets devolve (com
+  // hash no caminho). Sem ela, o endereço antigo do CDN — que em jogo
+  // novo dá 404 — e por fim a miniatura deitada da loja, que é o plano
+  // B de DLC/demo sem capa de biblioteca.
+  const cover = extra.cover || game.cover;
+  const wide = extra.wide || game.art.wide;
   return {
     ...game,
-    coverFallbacks: [extra.image],
-    art: { ...game.art, fallbacks: [extra.image] },
+    cover,
+    coverFallbacks: [...new Set([game.cover, extra.image].filter((src): src is string => Boolean(src) && src !== cover))],
+    art: {
+      wide,
+      cover,
+      fallbacks: [...new Set([game.art.wide, extra.image].filter((src): src is string => Boolean(src) && src !== wide && src !== cover))],
+    },
   };
 }
 
@@ -524,6 +540,27 @@ export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
     },
     [saveWishGames, wishGames, wishes],
   );
+  /** Troca capa/arte dos guardados pelas certas (jogo novo, caminho com hash). */
+  const refreshArt = useCallback((fresh: readonly SteamGame[]) => {
+    if (fresh.length === 0) return;
+    const byApp = new Map(fresh.map((game) => [game.app, game]));
+    const merge = (list: readonly SteamGame[]): SteamGame[] =>
+      list.map((game) => {
+        const next = byApp.get(game.app);
+        if (!next || (next.cover === game.cover && next.art.wide === game.art.wide)) return game;
+        return { ...game, cover: next.cover, coverFallbacks: next.coverFallbacks, art: next.art };
+      });
+    setAdded((current) => {
+      const list = merge(current);
+      try { window.localStorage.setItem(ADDED_KEY, JSON.stringify(list)); } catch {}
+      return list;
+    });
+    setWishGames((current) => {
+      const list = merge(current);
+      try { window.localStorage.setItem(WISH_GAMES_KEY, JSON.stringify(list)); } catch {}
+      return list;
+    });
+  }, []);
   return {
     games: all.filter((game) => !removed.ids.includes(game.id)),
     removed: removed.ids.flatMap((id) => all.find((game) => game.id === id) ?? []),
@@ -541,5 +578,6 @@ export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
     wishGames: wishGames.filter((game) => wishes.ids.includes(game.id)),
     toggleWish,
     rememberWishGames,
+    refreshArt,
   };
 }

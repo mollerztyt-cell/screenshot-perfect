@@ -208,6 +208,8 @@ export function SteamApp() {
             line: "Na sua biblioteca da Steam.",
             minutes: game.minutes,
             lastPlayed: game.lastPlayed,
+            cover: game.cover,
+            wide: game.wide,
           }),
         ),
       );
@@ -354,7 +356,7 @@ export function SteamApp() {
       .then((items) => {
         if (alive) {
           library.rememberWishGames(
-            items.map((item) => steamApiGame(item.app, item.title, { image: item.image })),
+            items.map((item) => steamApiGame(item.app, item.title, { image: item.image, cover: item.cover, wide: item.wide })),
           );
         }
       })
@@ -364,6 +366,30 @@ export function SteamApp() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [missingWishKey]);
+
+  /* Adicionados/favoritados guardados podem ter a capa antiga do CDN,
+     que em jogo novo dá 404 e caía na miniatura ampliada: troca pela
+     library_600x900 certa (caminho com hash) assim que abrir. */
+  const storedArtKey = [...library.added, ...library.wishGames].map((game) => game.app).join(",");
+  useEffect(() => {
+    if (!storedArtKey) return;
+    let alive = true;
+    getSteamStoreItems({ data: { apps: storedArtKey.split(",").map(Number) } })
+      .then((items) => {
+        if (alive) {
+          library.refreshArt(
+            items
+              .filter((item) => item.cover || item.wide)
+              .map((item) => steamApiGame(item.app, item.title, { image: item.image, cover: item.cover, wide: item.wide })),
+          );
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storedArtKey]);
 
   const note = (game: SteamGame) =>
     game.hours === 0
@@ -390,6 +416,8 @@ export function SteamApp() {
               steamApiGame(item.app, item.title, {
                 line: "",
                 image: item.image,
+                cover: item.cover,
+                wide: item.wide,
               }),
             ),
           );
