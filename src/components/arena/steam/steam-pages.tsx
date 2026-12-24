@@ -128,7 +128,6 @@ export function StoreList({
             <GameArt art={game.art} />
           </div>
           <h3>{game.title}</h3>
-          {game.line ? <p>{game.line}</p> : null}
           <div className="sg-actions">
             <button
               type="button"

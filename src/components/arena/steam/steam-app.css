@@ -645,7 +645,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
+  gap: 16px;
   min-height: 236px;
   padding: 22px;
   overflow: hidden;
@@ -674,13 +675,6 @@
   font-size: 34px;
   line-height: 1;
 }
-.sg-shop p {
-  max-width: 340px;
-  margin: 8px 0 16px;
-  color: rgb(244 245 248 / 0.82);
-  text-wrap: pretty;
-}
-
 /* ---------- início ---------- */
 .sg-home {
   display: flex;
