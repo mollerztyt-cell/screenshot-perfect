@@ -16,6 +16,7 @@ import { ArrowLeftRight, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, Gamep
 import { LivingRoom, Seat, roomArt, seatColor } from "@/components/arena/multiplayer/living-room";
 import { MultiplayerLobby } from "@/components/arena/multiplayer/multiplayer-lobby";
 import { currentUser, rooms } from "@/lib/data";
+import { useAdminContent, videoUrl } from "@/lib/admin-content";
 import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import { readVoiceConfig, RoomVoiceClient, type VoiceStatus } from "@/lib/voice-signaling";
 import { useComfort } from "@/lib/comfort";
@@ -77,6 +78,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 function MultiplayerPage() {
+  const adminTutorialSrc = videoUrl(useAdminContent(), "tutorial-multiplayer");
   const identity = useProfileIdentity();
   const { comfort } = Route.useSearch();
   // Liberado com a compra (simulada por ora) ou ?comfort=1 pra testar.
@@ -129,6 +131,11 @@ function MultiplayerPage() {
 
   const openTutorial = async () => {
     setTutorialOpen(true);
+    if (adminTutorialSrc) {
+      setTutorialSrc(adminTutorialSrc);
+      setTutorialError(false);
+      return;
+    }
     if (!tutorialSrc) {
       try {
         setTutorialError(false);

@@ -19,6 +19,7 @@ import { hideBroken, roomArt } from "@/components/arena/multiplayer/living-room"
 import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
 import { pageHead } from "@/lib/metadata";
 import { useComfort } from "@/lib/comfort";
+import { useAdminContent, videoUrl } from "@/lib/admin-content";
 import {
   celularStoreProduct,
   formatPriceCents,
@@ -29,9 +30,7 @@ import {
   storeProducts,
 } from "@/lib/store-products";
 
-// Sem vídeo ainda: o botão Tutorial fica escondido. Quando o vídeo existir,
-// basta apontar o caminho aqui que o botão e a janela voltam sozinhos.
-const TUTORIAL_VIDEO_SRC: string | null = null;
+// O vídeo do tutorial vem do painel admin; sem link lá, o botão some.
 
 const mobilePrice = storeProducts.find((product) => product.id === "mobile")!.price;
 const comfortPrice = storeProducts.find((product) => product.id === "comfort")!.price;
@@ -217,6 +216,7 @@ function BetaTag() {
 }
 
 function CelularPage() {
+  const tutorialVideoSrc = videoUrl(useAdminContent(), "tutorial-celular") || null;
   const hasComfort = useComfort();
   const hasMobile = useOwnedMobile();
   const hasBoth = hasComfort && hasMobile;
@@ -246,7 +246,7 @@ function CelularPage() {
   return (
     <section className="cl-page">
       <div className="cl-inner">
-        {TUTORIAL_VIDEO_SRC && (
+        {tutorialVideoSrc && (
           <div className="relative z-20 mb-2 flex items-center">
             <Dialog>
               <DialogTrigger asChild>
@@ -270,7 +270,7 @@ function CelularPage() {
                   Veja como conectar seu celular ao Vyron.
                 </DialogDescription>
                 <video
-                  src={TUTORIAL_VIDEO_SRC}
+                  src={tutorialVideoSrc}
                   controls
                   playsInline
                   className="aspect-video max-h-[75dvh] w-full rounded-xl bg-black"

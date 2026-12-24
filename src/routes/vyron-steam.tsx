@@ -12,6 +12,7 @@ import { unlockBigPictureAudio } from "@/lib/big-picture-audio";
 import { playBpSound } from "@/lib/big-picture-sounds";
 import { pageHead } from "@/lib/metadata";
 import { VYRON_STEAM_PRICE, useVyronSteamOwned } from "@/lib/vyron-steam";
+import { useAdminContent, videoUrl } from "@/lib/admin-content";
 import { SteamApp } from "@/components/arena/steam/steam-app";
 import "@/components/arena/steam/steam.css";
 
@@ -49,6 +50,8 @@ function VyronSteamPage() {
 }
 
 function VyronSteamSales() {
+  const adminContent = useAdminContent();
+  const vslSrc = videoUrl(adminContent, "vsl-vyron-steam") || VSL_SRC;
   const { ready, mine, added, add, remove } = useSteamShelf();
   const [stage, setStage] = useState<Stage>("room");
   const [pickedId, setPickedId] = useState<string | null>(null);
@@ -300,7 +303,7 @@ function VyronSteamSales() {
       {/* A luz do monitor na parede: as cores do vídeo, ou a arte do jogo. */}
       {screen === "vsl" ? (
         <span key="luz-vsl" className="vs-glow" data-lit="" aria-hidden="true">
-          {VSL_SRC ? <VslLight videoRef={video} /> : picked && <GameArt art={picked.art} />}
+          {vslSrc ? <VslLight videoRef={video} /> : picked && <GameArt art={picked.art} />}
         </span>
       ) : (
         featured && (
@@ -316,7 +319,7 @@ function VyronSteamSales() {
       )}
       <span className="vs-desk" aria-hidden="true">
         {screen === "vsl" ? (
-          VSL_SRC ? (
+          vslSrc ? (
             <VslLight videoRef={video} />
           ) : (
             picked && <GameArt art={picked.art} />
@@ -343,7 +346,7 @@ function VyronSteamSales() {
         />
         <VslScreen
           ref={vsl}
-          src={VSL_SRC}
+          src={vslSrc}
           videoRef={video}
           art={picked?.art ?? OWNED_FRONT?.art}
           watching={theater}
