@@ -26,6 +26,7 @@ import {
 } from "@/components/arena/moments/moments";
 import { ConsoleShowroom } from "@/components/arena/consoles/console-showroom";
 import { cn } from "@/lib/utils";
+import { getCachedMetadata, getManualMetadata, useFilledMetadata } from "@/lib/metadata-fill";
 
 const styleClass: Record<NonNullable<ConsoleLogo["style"]> | "default", string> = {
   default: "font-bold tracking-tight",
@@ -760,6 +761,7 @@ function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { tit
     if (notice) setNoticeOpen(!noticeDismissed());
   }, [libraryLoaded, libraryGames, initialGameId, notice]);
   const currentGame = libraryGames.find((game) => game.id === selectedGame);
+  const filled = useFilledMetadata(currentGame);
   // A etiqueta só ajuda quando a biblioteca mistura Grátis e Stars Pack;
   // quando é tudo igual, o selo do topo já diz.
   const mixedBadges = libraryGames.some((game) => game.badge !== "Stars Pack");
@@ -902,7 +904,7 @@ function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { tit
                   <button type="button" key={game.id} data-pad-first={index === 0 ? "" : undefined} onClick={(event) => { detailReturnRef.current = event.currentTarget; setSelectedGame(game.id); }} aria-label={game.title} className="group overflow-hidden rounded-[10px] bg-[#171421] text-left ring-1 ring-white/10 shadow-[0_14px_30px_-14px_rgba(0,0,0,.9)] transition hover:-translate-y-0.5 hover:ring-white/45 focus-visible:outline-2 focus-visible:outline-violet-400 motion-reduce:transform-none">
                     <div className="relative aspect-[2/3] overflow-hidden rounded-[10px]">
                       <CoverCase title={game.title} console={title} />
-                      <Image cover priority={index < 32} src={game.cover} alt="" fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={game.cropTop ? { transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)` } : undefined} className="object-cover transition-[filter] duration-300 group-hover:brightness-110" />
+                      {(() => { const src = getManualMetadata(game).cover || game.cover || getCachedMetadata(game).cover || ""; return src ? <Image cover priority={index < 32} src={src} alt="" fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={game.cropTop ? { transform: `scale(${1 / (1 - game.cropTop)}) translateY(${-game.cropTop * 50}%)` } : undefined} className="object-cover transition-[filter] duration-300 group-hover:brightness-110" /> : null; })()}
                       {game.showTitle && (
                         <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2.5 pb-2 pt-8 text-[12px] font-semibold leading-tight text-white">{game.title}</span>
                       )}
@@ -994,19 +996,19 @@ function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { tit
           >
             {currentGame && <>
               <aside className="relative isolate flex min-h-52 items-center justify-center overflow-hidden p-8 sm:min-h-[580px]">
-                <Image priority src={(currentGame as typeof currentGame & { background?: string }).background || currentGame.cover} alt="" className={cn("absolute inset-0 -z-20 size-full object-cover opacity-80", !(currentGame as typeof currentGame & { background?: string }).background && "scale-105 blur-[2px]")} onError={(event) => { const image = event.currentTarget; image.style.opacity = "0"; }} />
+                <Image priority src={(currentGame as typeof currentGame & { background?: string }).background || filled.cover} alt="" className={cn("absolute inset-0 -z-20 size-full object-cover opacity-80", !(currentGame as typeof currentGame & { background?: string }).background && "scale-105 blur-[2px]")} onError={(event) => { const image = event.currentTarget; image.style.opacity = "0"; }} />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-r from-transparent via-[#09080e]/15 to-[#09080e]"/>
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#09080e] via-transparent to-black/10"/>
                 {/* Mesmo corte da grade: capa com faixa de logo não volta no detalhe. */}
                 <span className="relative block aspect-[2/3] w-full max-w-[200px] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
-                  <Image cover priority src={currentGame.cover} alt={currentGame.title} fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={currentGame.cropTop ? { transform: `scale(${1 / (1 - currentGame.cropTop)}) translateY(${-currentGame.cropTop * 50}%)` } : undefined} className="object-cover"/>
+                  {filled.cover && <Image cover priority src={filled.cover} alt={currentGame.title} fill onError={(event) => { event.currentTarget.style.display = "none"; }} style={currentGame.cropTop ? { transform: `scale(${1 / (1 - currentGame.cropTop)}) translateY(${-currentGame.cropTop * 50}%)` } : undefined} className="object-cover"/>}
                 </span>
               </aside>
               <div className="flex min-w-0 flex-col p-6 sm:p-9">
                 <Dialog.Close aria-label="Fechar detalhes" className="absolute right-5 top-5 grid size-9 place-items-center rounded-lg text-white/55 hover:bg-white/10 hover:text-white"><X className="size-4" /></Dialog.Close>
                 <p className="mb-1 pr-10 text-sm text-white/50">{currentGame.platform}</p>
                 <Dialog.Title className="pr-10 text-3xl font-bold tracking-tight">{currentGame.title}</Dialog.Title>
-                <Dialog.Description className="sr-only">Informações de armazenamento, requisitos e disponibilidade do jogo.</Dialog.Description>
+                {filled.description ? <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65">{filled.description}</p> : <Dialog.Description className="sr-only">Informações de armazenamento, requisitos e disponibilidade do jogo.</Dialog.Description>}
                 <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
                   <section className="rounded-2xl bg-white/[.035] p-6">
                     <h3 className="flex items-center gap-2 text-xl font-bold text-white"><HardDrive className="size-5 text-white/60" /> Espaço estimado</h3>
