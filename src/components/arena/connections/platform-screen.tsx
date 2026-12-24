@@ -54,7 +54,7 @@ export const platforms: Record<string, PlatformInfo> = {
     id: "epic",
     name: "Epic Games",
     app: "Epic Games Launcher",
-    glow: "150 150 160",
+    glow: "0 0 0",
     state: "connect",
     downloadUrl: "https://store.epicgames.com/pt-BR/download",
     loginUrl: "https://www.epicgames.com/id/login",

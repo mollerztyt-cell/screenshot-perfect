@@ -344,7 +344,7 @@ function Copy({
 
 const PC_STORES = [
   { id: "steam", name: "Steam", color: "#12618d" },
-  { id: "epic", name: "Epic Games", color: "#29292d" },
+  { id: "epic", name: "Epic Games", color: "#000000" },
   { id: "ea", name: "EA", color: "#e83d48" },
   { id: "ubisoft", name: "Ubisoft", color: "#225bdb" },
   { id: "battle", name: "Battle.net", color: "#168bdf" },
