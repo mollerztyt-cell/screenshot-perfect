@@ -6,6 +6,7 @@ import {
   parseStoreDetails,
   parseStoreSearch,
 } from "@/lib/steam-api";
+import { steamApiGame, withKnownArt } from "@/components/arena/steam/steam-games";
 
 describe("SteamID colado", () => {
   it("aceita ID, link de perfil, link com nome e só o nome", () => {
@@ -101,10 +102,12 @@ describe("respostas da Steam", () => {
         store_items: [
           {
             appid: 3527290,
+            name: "PEAK",
             assets: {
               asset_url_format: "steam/apps/3527290/${FILENAME}?t=1797261619",
               library_capsule: "480bd879ac737921bfa2529a6fea15961267ad21/library_600x900.jpg",
               library_hero: "d75184257596a3d2b402c58db0ef28844804e952/library_hero.jpg",
+              small_capsule: "capsule_231x87.jpg",
             },
           },
           { appid: 1, assets: {} },
@@ -115,7 +118,27 @@ describe("respostas da Steam", () => {
       cover:
         "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/480bd879ac737921bfa2529a6fea15961267ad21/library_600x900.jpg?t=1797261619",
       wide: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/d75184257596a3d2b402c58db0ef28844804e952/library_hero.jpg?t=1797261619",
+      image:
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/capsule_231x87.jpg?t=1797261619",
+      title: "PEAK",
     });
     expect(parseStoreAssets(null).size).toBe(0);
+  });
+
+  it("PEAK guardado com miniatura deitada ganha a capa em pé, sem rede", () => {
+    const stored = steamApiGame(3527290, "PEAK", {
+      image: "https://example.com/capsule_231x87.jpg",
+    });
+    expect(stored.cover).toContain("/store_item_assets/");
+    expect(stored.cover).toContain("library_600x900.jpg");
+    const old = {
+      ...stored,
+      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/3527290/library_600x900.jpg",
+      coverFallbacks: ["https://example.com/capsule_231x87.jpg"],
+      art: { wide: "https://example.com/capsule_231x87.jpg", cover: stored.cover },
+    };
+    const fixed = withKnownArt(old);
+    expect(fixed.cover).toBe(stored.cover);
+    expect(fixed.art.wide).toContain("library_hero.jpg");
   });
 });

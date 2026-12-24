@@ -132,25 +132,41 @@ const steamKey = (): string =>
  * É daqui que sai o endereço com hash da library_600x900 dos jogos
  * novos; o caminho antigo do CDN dá 404 pra eles.
  */
-export function parseStoreAssets(
-  json: unknown,
-): Map<number, { cover: string; wide: string }> {
-  const found = new Map<number, { cover: string; wide: string }>();
+export type SteamStoreAssets = {
+  cover: string;
+  wide: string;
+  /** Miniatura deitada da loja (small_capsule/header): plano B da capa. */
+  image: string;
+  /** Nome do jogo: vem no próprio GetItems, sem precisar do appdetails. */
+  title: string;
+};
+
+export function parseStoreAssets(json: unknown): Map<number, SteamStoreAssets> {
+  const found = new Map<number, SteamStoreAssets>();
   if (!isRecord(json) || !isRecord(json["response"])) return found;
   const items = json["response"]["store_items"];
   if (!Array.isArray(items)) return found;
   for (const item of items) {
-    if (!isRecord(item) || !isRecord(item["assets"])) continue;
+    if (!isRecord(item)) continue;
     const app = item["appid"];
-    const format = item["assets"]["asset_url_format"];
-    if (typeof app !== "number" || typeof format !== "string") continue;
+    if (typeof app !== "number") continue;
+    const assets = isRecord(item["assets"]) ? item["assets"] : {};
+    const format = assets["asset_url_format"];
     const build = (file: unknown): string =>
-      typeof file === "string" && file
+      typeof file === "string" && file && typeof format === "string"
         ? `https://shared.akamai.steamstatic.com/store_item_assets/${format.replace("${FILENAME}", file)}`
         : "";
-    const cover = build(item["assets"]["library_capsule"]);
-    const wide = build(item["assets"]["library_hero"]);
-    if (cover || wide) found.set(app, { cover, wide });
+    const cover = build(assets["library_capsule"]);
+    const wide = build(assets["library_hero"]);
+    const image = build(assets["small_capsule"]) || build(assets["header"]);
+    const basic = isRecord(item["basic_info"]) ? item["basic_info"]["name"] : undefined;
+    const title =
+      typeof item["name"] === "string" && item["name"]
+        ? item["name"]
+        : typeof basic === "string"
+          ? basic
+          : "";
+    if (cover || wide || title) found.set(app, { cover, wide, image, title });
   }
   return found;
 }
@@ -158,7 +174,7 @@ export function parseStoreAssets(
 /** Capa/arte certas de uma lista de jogos, em lotes. Falha vira vazio. */
 async function fetchStoreAssets(
   apps: readonly number[],
-): Promise<Map<number, { cover: string; wide: string }>> {
+): Promise<Map<number, SteamStoreAssets>> {
   const unique = [...new Set(apps)];
   const batches: number[][] = [];
   for (let i = 0; i < unique.length; i += 100) batches.push(unique.slice(i, i + 100));
@@ -168,20 +184,20 @@ async function fetchStoreAssets(
         const input = {
           ids: batch.map((appid) => ({ appid })),
           context: { language: "portuguese", country_code: "BR" },
-          data_request: { include_assets: true },
+          data_request: { include_assets: true, include_basic_info: true },
         };
         const response = await fetch(
           `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`,
           { headers: { accept: "application/json" } },
         );
-        if (!response.ok) return new Map<number, { cover: string; wide: string }>();
+        if (!response.ok) return new Map<number, SteamStoreAssets>();
         return parseStoreAssets(await response.json());
       } catch {
-        return new Map<number, { cover: string; wide: string }>();
+        return new Map<number, SteamStoreAssets>();
       }
     }),
   );
-  const merged = new Map<number, { cover: string; wide: string }>();
+  const merged = new Map<number, SteamStoreAssets>();
   for (const result of results) for (const [app, art] of result) merged.set(app, art);
   return merged;
 }
@@ -241,10 +257,67 @@ export const getSteamStoreItems = createServerFn({ method: "GET" })
   })
   .handler(async ({ data }): Promise<SteamStoreItem[]> => {
     if (data.apps.length === 0) return [];
-    const url = `https://store.steampowered.com/api/appdetails?appids=${data.apps.join(",")}&l=portuguese&cc=BR`;
-    const response = await fetch(url, { headers: { accept: "application/json" } });
-    if (!response.ok) return [];
-    return withStoreAssets(parseStoreDetails(await response.json(), data.apps));
+    /* Nome e capa vêm do GetItems, em lote. Antes isso passava pelo
+       appdetails com todos os ids juntos — e o appdetails responde 400
+       pra vários ids sem filtro, então com mais de um jogo guardado a
+       resposta vinha vazia e a capa antiga (miniatura deitada) nunca
+       era trocada pela library_600x900 certa. */
+    const assets = await fetchStoreAssets(data.apps);
+    const items = new Map<number, SteamStoreItem>();
+    const missing: number[] = [];
+    for (const app of data.apps) {
+      const art = assets.get(app);
+      if (art?.title) {
+        items.set(app, {
+          app,
+          title: art.title,
+          price: "",
+          image: art.image,
+          cover: art.cover,
+          wide: art.wide,
+        });
+      } else {
+        missing.push(app);
+      }
+    }
+    /* Quem o GetItems não conhece: appdetails, um id por vez. */
+    const details = await Promise.all(
+      missing.map(async (app): Promise<SteamStoreItem[]> => {
+        try {
+          const url = `https://store.steampowered.com/api/appdetails?appids=${app}&l=portuguese&cc=BR`;
+          const response = await fetch(url, { headers: { accept: "application/json" } });
+          if (!response.ok) return [];
+          return parseStoreDetails(await response.json(), [app]);
+        } catch {
+          return [];
+        }
+      }),
+    );
+    for (const detail of details.flat()) {
+      const art = assets.get(detail.app);
+      items.set(detail.app, {
+        ...detail,
+        image: detail.image || art?.image || "",
+        cover: art?.cover ?? "",
+        wide: art?.wide ?? "",
+      });
+    }
+    /* Sem nome em lugar nenhum, mas com capa: devolve mesmo assim, pra
+       capa guardada ser trocada (o nome guardado continua valendo). */
+    for (const app of missing) {
+      const art = assets.get(app);
+      if (!items.has(app) && art && (art.cover || art.wide)) {
+        items.set(app, {
+          app,
+          title: "",
+          price: "",
+          image: art.image,
+          cover: art.cover,
+          wide: art.wide,
+        });
+      }
+    }
+    return data.apps.flatMap((app) => items.get(app) ?? []);
   });
 
 /** Biblioteca: os jogos da conta, pelo SteamID colado na tela. */

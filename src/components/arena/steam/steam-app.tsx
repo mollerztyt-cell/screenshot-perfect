@@ -356,7 +356,9 @@ export function SteamApp() {
       .then((items) => {
         if (alive) {
           library.rememberWishGames(
-            items.map((item) => steamApiGame(item.app, item.title, { image: item.image, cover: item.cover, wide: item.wide })),
+            items
+              .filter((item) => item.title)
+              .map((item) => steamApiGame(item.app, item.title, { image: item.image, cover: item.cover, wide: item.wide })),
           );
         }
       })

@@ -41,6 +41,39 @@ type Row = [
 
 const CDN = "https://cdn.cloudflare.steamstatic.com/steam/apps";
 
+/**
+ * Capa vertical certa de jogo novo que já entrou guardado com a
+ * miniatura deitada: o endereço antigo do CDN dá 404 pra ele e o
+ * refresh pela API pode demorar ou falhar, então a capa em pé entra
+ * na hora, sem rede. Se a Steam trocar o hash, o endereço novo que
+ * vier da API (store_item_assets) ganha deste.
+ */
+const KNOWN_ART: Record<number, { cover: string; wide: string }> = {
+  // PEAK
+  3527290: {
+    cover:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/480bd879ac737921bfa2529a6fea15961267ad21/library_600x900.jpg?t=1797261619",
+    wide: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/d75184257596a3d2b402c58db0ef28844804e952/library_hero.jpg?t=1797261619",
+  },
+};
+
+const hashedArt = (src: string | undefined): boolean =>
+  Boolean(src?.includes("/store_item_assets/"));
+
+/** Troca a capa guardada pela vertical certa, quando ela é conhecida. */
+export function withKnownArt(game: SteamGame): SteamGame {
+  const known = KNOWN_ART[game.app];
+  if (!known || (hashedArt(game.cover) && hashedArt(game.art.wide))) return game;
+  const cover = hashedArt(game.cover) ? game.cover : known.cover;
+  const wide = hashedArt(game.art.wide) ? game.art.wide : known.wide;
+  return {
+    ...game,
+    cover,
+    coverFallbacks: (game.coverFallbacks ?? []).filter((src) => src !== cover),
+    art: { ...game.art, cover, wide },
+  };
+}
+
 const toGame = ([
   app,
   title,
@@ -368,8 +401,9 @@ export function steamApiGame(
   // hash no caminho). Sem ela, o endereço antigo do CDN — que em jogo
   // novo dá 404 — e por fim a miniatura deitada da loja, que é o plano
   // B de DLC/demo sem capa de biblioteca.
-  const cover = extra.cover || game.cover;
-  const wide = extra.wide || game.art.wide;
+  const known = KNOWN_ART[app];
+  const cover = hashedArt(extra.cover) ? extra.cover! : known?.cover || extra.cover || game.cover;
+  const wide = hashedArt(extra.wide) ? extra.wide! : known?.wide || extra.wide || game.art.wide;
   return {
     ...game,
     cover,
@@ -471,10 +505,12 @@ function loadGames(key: string): SteamGame[] {
   try {
     const saved: unknown = JSON.parse(window.localStorage.getItem(key) ?? "[]");
     if (!Array.isArray(saved)) return [];
-    return saved.filter(
-      (g): g is SteamGame =>
-        !!g && typeof g === "object" && typeof (g as SteamGame).app === "number" && typeof (g as SteamGame).title === "string",
-    );
+    return saved
+      .filter(
+        (g): g is SteamGame =>
+          !!g && typeof g === "object" && typeof (g as SteamGame).app === "number" && typeof (g as SteamGame).title === "string",
+      )
+      .map(withKnownArt);
   } catch { return []; }
 }
 
@@ -547,8 +583,20 @@ export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
     const merge = (list: readonly SteamGame[]): SteamGame[] =>
       list.map((game) => {
         const next = byApp.get(game.app);
-        if (!next || (next.cover === game.cover && next.art.wide === game.art.wide)) return game;
-        return { ...game, cover: next.cover, coverFallbacks: next.coverFallbacks, art: next.art };
+        if (!next) return game;
+        /* Capa com hash nunca volta pro endereço antigo do CDN (404 em
+           jogo novo): refresh que só trouxe a arte deitada não apaga a
+           capa em pé que já estava certa. */
+        const cover = hashedArt(next.cover) || !hashedArt(game.cover) ? next.cover : game.cover;
+        const wide =
+          hashedArt(next.art.wide) || !hashedArt(game.art.wide) ? next.art.wide : game.art.wide;
+        if (cover === game.cover && wide === game.art.wide) return game;
+        return {
+          ...game,
+          cover,
+          coverFallbacks: cover === next.cover ? next.coverFallbacks : game.coverFallbacks,
+          art: { ...next.art, cover, wide },
+        };
       });
     setAdded((current) => {
       const list = merge(current);
