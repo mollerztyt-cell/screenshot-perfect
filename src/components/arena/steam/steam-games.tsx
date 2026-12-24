@@ -409,6 +409,7 @@ export const hoursLabel = (hours: number) =>
 const REMOVED_KEY = "vyron.steam.removed.v1";
 const FAVORITES_KEY = "vyron.steam.favorites.v1";
 const WISHES_KEY = "vyron.steam.wishes.v1";
+const ADDED_KEY = "vyron.steam.added.v1";
 
 function loadIds(key: string): string[] {
   try {
@@ -449,7 +450,20 @@ function useIds(key: string) {
  * `source` são os jogos da conta quando o SteamID está ligado;
  * sem ele, os de exemplo.
  */
+function loadAdded(): SteamGame[] {
+  try {
+    const saved: unknown = JSON.parse(window.localStorage.getItem(ADDED_KEY) ?? "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(
+      (g): g is SteamGame =>
+        !!g && typeof g === "object" && typeof (g as SteamGame).app === "number" && typeof (g as SteamGame).title === "string",
+    );
+  } catch { return []; }
+}
+
 export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
+  const [added, setAdded] = useState<readonly SteamGame[]>([]);
+  useEffect(() => setAdded(loadAdded()), []);
   const removed = useIds(REMOVED_KEY);
   const favorites = useIds(FAVORITES_KEY);
   const wishes = useIds(WISHES_KEY);
@@ -462,9 +476,20 @@ export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
     (ids: readonly string[]) => change((list) => list.filter((item) => !ids.includes(item))),
     [change],
   );
+  const all = [...added.filter((g) => !source.some((o) => o.app === g.app)), ...source];
+  const add = useCallback((game: SteamGame) => {
+    const entry: SteamGame = { ...game, line: "Na sua biblioteca.", hours: 0, sessions: [] };
+    setAdded((current) => {
+      const list = [entry, ...current.filter((g) => g.app !== entry.app)];
+      try { window.localStorage.setItem(ADDED_KEY, JSON.stringify(list)); } catch {}
+      return list;
+    });
+    change((list) => list.filter((id) => id !== entry.id));
+  }, [change]);
   return {
-    games: source.filter((game) => !removed.ids.includes(game.id)),
-    removed: removed.ids.flatMap((id) => source.find((game) => game.id === id) ?? []),
+    games: all.filter((game) => !removed.ids.includes(game.id)),
+    removed: removed.ids.flatMap((id) => all.find((game) => game.id === id) ?? []),
+    add,
     remove,
     restore,
     favorites: favorites.ids,

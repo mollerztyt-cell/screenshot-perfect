@@ -575,7 +575,7 @@ export function SteamApp() {
           text: `${library.games.length} ${library.games.length === 1 ? "jogo" : "jogos"} da sua Steam`,
         }
       : section === "descobrir"
-        ? { title: "Descobrir", text: "Jogos que você ainda não tem. A compra é na loja da Steam." }
+        ? { title: "Descobrir", text: "Jogos que você ainda não tem. Adicione com um clique." }
         : section === "favoritos"
           ? { title: "Favoritos", text: "Os que você marcou com o coração" }
           : section === "online"
@@ -885,6 +885,7 @@ export function SteamApp() {
                       sound("favorite");
                       library.toggleWish(game.id);
                     }}
+                    onAdd={(game) => { sound("select"); library.add(game); }}
                   />
                 </>
               )}
@@ -904,6 +905,7 @@ export function SteamApp() {
                   sound("favorite");
                   library.toggleWish(game.id);
                 }}
+                onAdd={(game) => { sound("select"); library.add(game); }}
               />
             ) : (
               <div className="sg-empty">

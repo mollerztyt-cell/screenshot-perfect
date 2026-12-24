@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Heart, Play, RotateCcw } from "lucide-react";
+import { Heart, Play, Plus, RotateCcw } from "lucide-react";
 import Image from "@/components/arena/image";
 import { GameArt, hideBroken } from "@/components/arena/multiplayer/living-room";
 import type { ProfileIdentity } from "@/lib/profile";
 import { VYRON_STEAM_PRICE } from "@/lib/vyron-steam";
-import { daysAgo, hoursLabel, storeUrl, type SteamGame } from "./steam-games";
+import { daysAgo, hoursLabel, type SteamGame } from "./steam-games";
 
 export type SteamSettings = { sounds: boolean; light: boolean };
 
@@ -108,15 +108,17 @@ export function HomePage({
   );
 }
 
-/** Jogo que a pessoa não tem: a compra é na loja oficial, fora do Vyron. */
+/** Jogo que a pessoa não tem: Adicionar põe na biblioteca local. */
 export function StoreList({
   games,
   wishes,
   onWish,
+  onAdd,
 }: {
   games: readonly SteamGame[];
   wishes: readonly string[];
   onWish: (game: SteamGame) => void;
+  onAdd: (game: SteamGame) => void;
 }) {
   return (
     <ul className="sg-shop">
@@ -128,17 +130,16 @@ export function StoreList({
           <h3>{game.title}</h3>
           <p>{game.line}</p>
           <div className="sg-actions">
-            <a
-              href={storeUrl(game)}
-              target="_blank"
-              rel="noreferrer"
-              className="sg-button"
+            <button
+              type="button"
+              className="sg-button sg-button-main"
               data-pad-first={index === 0 ? "" : undefined}
-              aria-label={`${game.title}: ver na loja da Steam`}
+              aria-label={`Adicionar ${game.title} à biblioteca`}
+              onClick={() => onAdd(game)}
             >
-              Ver na loja da Steam
-              <ExternalLink className="size-4" aria-hidden="true" />
-            </a>
+              <Plus className="size-4" aria-hidden="true" />
+              Adicionar
+            </button>
             <button
               type="button"
               className="sg-round sg-love"
