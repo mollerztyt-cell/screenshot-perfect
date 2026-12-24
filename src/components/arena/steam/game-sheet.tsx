@@ -116,6 +116,7 @@ export function GameSheet({
             cover
             priority
             src={game.cover}
+            fallbacks={game.coverFallbacks}
             alt=""
             draggable={false}
             onError={hideBroken}

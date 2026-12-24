@@ -95,6 +95,7 @@ export function HomePage({
                 cover
                 priority
                 src={item.cover}
+                fallbacks={item.coverFallbacks}
                 alt=""
                 draggable={false}
                 onError={hideBroken}
@@ -205,7 +206,14 @@ export function OnlinePage({
                       onClick={() => onOpen(game)}
                     >
                       <span>{game.title}</span>
-                      <Image cover src={game.cover} alt="" draggable={false} onError={hideBroken} />
+                      <Image
+                        cover
+                        src={game.cover}
+                        fallbacks={game.coverFallbacks}
+                        alt=""
+                        draggable={false}
+                        onError={hideBroken}
+                      />
                     </button>
                   ))}
                 </div>

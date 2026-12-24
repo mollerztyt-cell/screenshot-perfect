@@ -22,14 +22,26 @@ describe("respostas da Steam", () => {
       parseStoreSearch({
         total: 2,
         items: [
-          { id: 1245620, name: "Elden Ring", price: { currency: "BRL", final: 24990 } },
+          {
+            id: 1245620,
+            name: "Elden Ring",
+            price: { currency: "BRL", final: 24990 },
+            tiny_image:
+              "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_231x87.jpg",
+          },
           { id: 730, name: "Counter-Strike 2" },
           { id: "x", name: "quebrado" },
         ],
       }),
     ).toEqual([
-      { app: 1245620, title: "Elden Ring", price: "R$ 249,90" },
-      { app: 730, title: "Counter-Strike 2", price: "" },
+      {
+        app: 1245620,
+        title: "Elden Ring",
+        price: "R$ 249,90",
+        image:
+          "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_231x87.jpg",
+      },
+      { app: 730, title: "Counter-Strike 2", price: "", image: "" },
     ]);
     expect(parseStoreSearch(null)).toEqual([]);
   });
