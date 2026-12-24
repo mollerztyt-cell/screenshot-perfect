@@ -1,0 +1,293 @@
+-- Vyron Launcher — banco do painel admin (Supabase)
+-- =====================================================
+-- COMO LIGAR (uma vez só):
+-- 1. Crie o projeto no Supabase e rode este arquivo inteiro no SQL Editor.
+--    (No Lovable, peça pra ele aplicar este schema — a pasta
+--    supabase/migrations é gerenciada por ele, não edite na mão.)
+-- 2. Authentication > Users: crie a SUA conta (e-mail + senha forte).
+-- 3. Rode o INSERT comentado no fim deste arquivo com o seu e-mail:
+--    ele vincula o painel a essa conta — e a mais nenhuma (a tabela
+--    admin_accounts só aceita UMA linha, por construção).
+-- 4. No app (Lovable > Secrets / .env), ponha:
+--      VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+--      VITE_SUPABASE_ANON_KEY=<chave pública anon/publishable>
+--      VITE_VYRON_ADMIN_EMAIL=<seu e-mail>
+--    NUNCA ponha a service_role no app: ela ignora todas as travas.
+--
+-- Segurança: RLS ligado em tudo. Conteúdo ativo (banners, jogos,
+-- vídeos, aviso) é leitura pública; escrita é só da conta admin.
+-- Licenças e chats: cada pessoa vê os seus; a conta admin vê todos.
+
+create extension if not exists pgcrypto;
+
+-- ---------- Conta admin única ----------
+create table if not exists public.admin_accounts (
+  -- singleton: id só pode ser true e é a chave primária,
+  -- então o banco recusa uma segunda conta admin.
+  id boolean primary key default true check (id),
+  user_id uuid not null unique references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.admin_accounts where user_id = auth.uid()
+  );
+$$;
+
+alter table public.admin_accounts enable row level security;
+drop policy if exists "admin ve a propria linha" on public.admin_accounts;
+create policy "admin ve a propria linha"
+  on public.admin_accounts for select
+  using (user_id = auth.uid());
+-- Sem policy de insert/update/delete: só pelo SQL Editor (você).
+
+-- ---------- Perfis ----------
+create table if not exists public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  email text,
+  display_name text,
+  tag text,
+  avatar_url text,
+  created_at timestamptz not null default now()
+);
+alter table public.profiles enable row level security;
+drop policy if exists "perfil proprio ou admin" on public.profiles;
+create policy "perfil proprio ou admin"
+  on public.profiles for select
+  using (id = auth.uid() or public.is_admin());
+drop policy if exists "editar o proprio perfil" on public.profiles;
+create policy "editar o proprio perfil"
+  on public.profiles for update
+  using (id = auth.uid())
+  with check (id = auth.uid());
+drop policy if exists "admin edita perfis" on public.profiles;
+create policy "admin edita perfis"
+  on public.profiles for all
+  using (public.is_admin())
+  with check (public.is_admin());
+
+-- Perfil nasce junto com a conta.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, email, display_name)
+  values (new.id, new.email, split_part(new.email, '@', 1))
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- ---------- Licenças (o que cada conta tem direito) ----------
+create table if not exists public.entitlements (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  product_id text not null check (product_id in ('comfort', 'mobile', 'vyron-steam', 'expansoes', 'licenca')),
+  active boolean not null default true,
+  source text, -- 'compra', 'admin', 'chave', 'combo'...
+  expires_at timestamptz,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, product_id)
+);
+alter table public.entitlements enable row level security;
+drop policy if exists "licencas proprias ou admin" on public.entitlements;
+create policy "licencas proprias ou admin"
+  on public.entitlements for select
+  using (user_id = auth.uid() or public.is_admin());
+drop policy if exists "admin edita licencas" on public.entitlements;
+create policy "admin edita licencas"
+  on public.entitlements for all
+  using (public.is_admin())
+  with check (public.is_admin());
+-- Compra de verdade entra por webhook do pagamento com service_role
+-- no servidor (nunca pelo app), gravando aqui com source='compra'.
+
+create table if not exists public.license_keys (
+  key text primary key,
+  product_id text not null check (product_id in ('comfort', 'mobile', 'vyron-steam', 'expansoes', 'licenca')),
+  active boolean not null default true,
+  redeemed_by uuid references auth.users (id),
+  redeemed_at timestamptz,
+  created_at timestamptz not null default now()
+);
+alter table public.license_keys enable row level security;
+drop policy if exists "admin gerencia chaves" on public.license_keys;
+create policy "admin gerencia chaves"
+  on public.license_keys for all
+  using (public.is_admin())
+  with check (public.is_admin());
+-- Resgate de chave: função no servidor (service_role) valida e grava
+-- o entitlement; a chave nunca é legível pelo app.
+
+-- ---------- Conteúdo do painel (leitura pública do ativo) ----------
+create table if not exists public.home_banners (
+  id text primary key,
+  title text not null,
+  subtitle text not null default '',
+  cta text not null default '',
+  href text not null default '/consoles',
+  art_url text not null,
+  position text not null default '50% center',
+  sort_order int not null default 0,
+  active boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.catalog_overrides (
+  id text primary key,
+  console_key text not null,
+  action text not null check (action in ('add', 'hide')),
+  title text not null,
+  cover_url text not null default '',
+  badge text not null default 'Grátis' check (badge in ('Grátis', 'Stars Pack')),
+  active boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.site_videos (
+  key text primary key,
+  title text not null,
+  url text not null default '',
+  active boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+insert into public.site_videos (key, title) values
+  ('vsl-vyron-steam', 'VSL do Vyron Steam'),
+  ('tutorial-celular', 'Tutorial Jogar no celular'),
+  ('tutorial-multiplayer', 'Tutorial do Multiplayer')
+on conflict (key) do nothing;
+
+create table if not exists public.announcements (
+  id text primary key,
+  title text not null,
+  body text not null default '',
+  link_label text not null default '',
+  link_href text not null default '',
+  active boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.site_settings (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+-- Leitura: todo mundo vê o conteúdo (o app filtra active);
+-- escrita: só a conta admin.
+do $$
+declare t text;
+begin
+  foreach t in array array['home_banners', 'catalog_overrides', 'site_videos', 'announcements', 'site_settings']
+  loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('drop policy if exists "leitura publica" on public.%I', t);
+    execute format('create policy "leitura publica" on public.%I for select using (true)', t);
+    execute format('drop policy if exists "admin escreve" on public.%I', t);
+    execute format('create policy "admin escreve" on public.%I for all using (public.is_admin()) with check (public.is_admin())', t);
+  end loop;
+end $$;
+
+-- ---------- Chats ----------
+create table if not exists public.conversations (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now()
+);
+create table if not exists public.conversation_members (
+  conversation_id uuid not null references public.conversations (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  primary key (conversation_id, user_id)
+);
+create table if not exists public.messages (
+  id uuid primary key default gen_random_uuid(),
+  conversation_id uuid not null references public.conversations (id) on delete cascade,
+  sender_id uuid not null references auth.users (id) on delete cascade,
+  body text not null check (char_length(body) between 1 and 4000),
+  created_at timestamptz not null default now()
+);
+create index if not exists messages_conversation_idx
+  on public.messages (conversation_id, created_at);
+create index if not exists messages_created_idx
+  on public.messages (created_at desc);
+
+create or replace function public.is_conversation_member(conv uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.conversation_members
+    where conversation_id = conv and user_id = auth.uid()
+  );
+$$;
+
+alter table public.conversations enable row level security;
+alter table public.conversation_members enable row level security;
+alter table public.messages enable row level security;
+
+drop policy if exists "membros ou admin veem conversa" on public.conversations;
+create policy "membros ou admin veem conversa"
+  on public.conversations for select
+  using (public.is_conversation_member(id) or public.is_admin());
+drop policy if exists "logado cria conversa" on public.conversations;
+create policy "logado cria conversa"
+  on public.conversations for insert
+  with check (auth.uid() is not null);
+
+drop policy if exists "membros ou admin veem membros" on public.conversation_members;
+create policy "membros ou admin veem membros"
+  on public.conversation_members for select
+  using (public.is_conversation_member(conversation_id) or public.is_admin());
+drop policy if exists "admin gerencia membros" on public.conversation_members;
+create policy "admin gerencia membros"
+  on public.conversation_members for all
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "membros ou admin leem mensagens" on public.messages;
+create policy "membros ou admin leem mensagens"
+  on public.messages for select
+  using (public.is_conversation_member(conversation_id) or public.is_admin());
+drop policy if exists "membro manda mensagem" on public.messages;
+create policy "membro manda mensagem"
+  on public.messages for insert
+  with check (sender_id = auth.uid() and public.is_conversation_member(conversation_id));
+drop policy if exists "admin apaga mensagem" on public.messages;
+create policy "admin apaga mensagem"
+  on public.messages for delete
+  using (public.is_admin());
+
+-- ---------- Auditoria do painel ----------
+create table if not exists public.admin_audit (
+  id bigint generated always as identity primary key,
+  admin_id uuid not null default auth.uid(),
+  action text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.admin_audit enable row level security;
+drop policy if exists "admin registra e le auditoria" on public.admin_audit;
+create policy "admin registra e le auditoria"
+  on public.admin_audit for all
+  using (public.is_admin())
+  with check (public.is_admin() and admin_id = auth.uid());
+
+-- ---------- VINCULAR A SUA CONTA (rode uma vez, troque o e-mail) ----------
+-- insert into public.admin_accounts (user_id)
+-- select id from auth.users where email = 'SEU-EMAIL@exemplo.com';
+-- Se der erro de chave duplicada, já existe uma conta admin vinculada:
+-- pra trocar, apague a linha antiga aqui no SQL Editor antes.
