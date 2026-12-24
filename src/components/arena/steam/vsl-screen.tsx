@@ -89,6 +89,8 @@ export function VslScreen({
         if (!video) return;
         video.loop = false;
         video.currentTime = 0;
+        video.volume = 1;
+        video.removeAttribute("muted");
         video.muted = false;
         setMuted(false);
         // O botão do controle não conta como clique pro navegador: se ele
@@ -286,6 +288,10 @@ export function VslScreen({
                   const video = videoRef.current;
                   if (!video) return;
                   video.muted = !video.muted;
+                  if (!video.muted) {
+                    video.volume = 1;
+                    video.removeAttribute("muted");
+                  }
                   setMuted(video.muted);
                 }}
               >

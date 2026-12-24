@@ -8,6 +8,7 @@ import { GameCase } from "@/components/arena/steam/game-case";
 import { SteamLibrary } from "@/components/arena/steam/steam-library";
 import { VSL_SRC, VslLight, VslScreen, type VslHandle } from "@/components/arena/steam/vsl-screen";
 import { OWNED, useSteamShelf, type ShelfGame } from "@/components/arena/steam/steam-shelf";
+import { unlockBigPictureAudio } from "@/lib/big-picture-audio";
 import { playBpSound } from "@/lib/big-picture-sounds";
 import { pageHead } from "@/lib/metadata";
 import { VYRON_STEAM_PRICE, useVyronSteamOwned } from "@/lib/vyron-steam";
@@ -195,6 +196,7 @@ function VyronSteamSales() {
 
   const watch = () => {
     if (stage !== "room") return;
+    unlockBigPictureAudio();
     setScreen("vsl");
     setStage("theater");
     vsl.current?.start();

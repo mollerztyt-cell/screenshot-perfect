@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { STORE_SHOWS } from "@/components/arena/connections/store-games";
-import { roomArt, type RoomArt } from "@/components/arena/multiplayer/living-room";
-import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
+import type { RoomArt } from "@/components/arena/multiplayer/living-room";
 
 /**
  * Os jogos do Vyron que a pessoa colocou na biblioteca da Steam. A Steam
@@ -37,14 +36,31 @@ export const OWNED: readonly ShelfGame[] = (STORE_SHOWS["steam"]?.games ?? [])
     fromVyron: false,
   }));
 
-const toShelf = (game: InstalledGame): ShelfGame => ({
-  id: game.id,
-  title: game.title,
-  console: game.console,
-  cover: game.cover,
-  art: roomArt(game),
-  fromVyron: true,
-});
+/** Jogos da mesa de teste da apresentação (pedidos pelo Junior). */
+const TEST_GAMES: readonly ShelfGame[] = [
+  {
+    id: "vyron-test-spider-man-2",
+    title: "Marvel's Spider-Man 2",
+    console: "PlayStation 5",
+    cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/2651280/library_600x900.jpg",
+    art: {
+      wide: "https://cdn.cloudflare.steamstatic.com/steam/apps/2651280/library_hero.jpg",
+      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/2651280/library_600x900.jpg",
+    },
+    fromVyron: true,
+  },
+  {
+    id: "vyron-test-god-of-war-ragnarok",
+    title: "God of War Ragnarök",
+    console: "PlayStation 5",
+    cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
+    art: {
+      wide: "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_hero.jpg",
+      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
+    },
+    fromVyron: true,
+  },
+];
 
 function loadIds(): string[] {
   try {
@@ -63,7 +79,7 @@ export function useSteamShelf() {
   const [ids, setIds] = useState<string[]>([]);
 
   useEffect(() => {
-    setMine(loadInstalledGames().map(toShelf));
+    setMine([...TEST_GAMES]);
     setIds(loadIds());
     setReady(true);
   }, []);
