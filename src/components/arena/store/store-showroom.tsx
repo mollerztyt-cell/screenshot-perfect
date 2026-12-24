@@ -1,3 +1,4 @@
+import { storeIcon } from "@/lib/store-icons";
 import {
   useEffect,
   useRef,
@@ -396,7 +397,7 @@ function ComfortDetails() {
           {PC_STORES.map((store) => (
             <li key={store.id} style={{ background: store.color }}>
               <Image
-                src={`/images/stores/${store.id}.png`}
+                src={storeIcon(store.id)}
                 alt={store.name}
                 width={72}
                 height={72}

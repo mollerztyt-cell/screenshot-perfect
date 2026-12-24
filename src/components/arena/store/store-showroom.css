@@ -829,6 +829,9 @@
   flex: none;
   gap: 0.9rem;
 }
+.ls-stores img {
+  padding: 16px;
+}
 .ls-stores li {
   width: 72px;
   height: 72px;
