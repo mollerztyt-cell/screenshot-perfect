@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from "react";
+import { storeIcon } from "@/lib/store-icons";
 import { ArrowRight } from "lucide-react";
 import Image from "@/components/arena/image";
 import { hideBroken } from "@/components/arena/moments/moments";
@@ -91,7 +92,7 @@ export function StoreWall({
               />
               <span className="cx-panel-info">
                 <Image
-                  src={`/images/stores/${id}.png`}
+                  src={storeIcon(id)}
                   alt=""
                   priority
                   draggable={false}
@@ -146,7 +147,7 @@ export function StoreUpsellHeader({ platform }: { platform: PlatformInfo }) {
       style={{ "--cx": platform.glow, "--cx-focus": show?.focus } as CSSProperties}
     >
       {show && <img src={show.art} alt="" draggable={false} onError={hideBroken} />}
-      <Image src={`/images/stores/${platform.id}.png`} alt={platform.name} priority />
+      <Image src={storeIcon(platform.id)} alt={platform.name} priority />
     </div>
   );
 }

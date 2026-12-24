@@ -302,39 +302,9 @@ type Room = {
   private: boolean;
 };
 
-export const rooms: Room[] = [
-  {
-    id: "sala-nozes",
-    host: "Nozes",
-    tag: "4666",
-    game: "Super Mario Party Jamboree",
-    cover: featuredCovers["super-mario-party-jamboree"]!,
-    players: 2,
-    max: 2,
-    private: true,
-  },
-  {
-    id: "sala-gacs",
-    host: "Gacs",
-    tag: "3124",
-    game: "NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS",
-    cover:
-      "https://cdn11.bigcommerce.com/s-k0hjo2yyrq/images/stencil/1280x1280/products/3800/18575/NSC_-_Ultimate_Edition_RESIZE__13348.1723193226.jpg?c=1",
-    players: 2,
-    max: 2,
-    private: true,
-  },
-  {
-    id: "sala-rafa",
-    host: "Rafa",
-    tag: "2048",
-    game: "Super Smash Bros. Ultimate",
-    cover: featuredCovers["super-smash-bros-ultimate"]!,
-    players: 2,
-    max: 4,
-    private: false,
-  },
-];
+// Sem simulação: nenhuma sala de exemplo. Salas reais vêm do servidor;
+// a sua, ao abrir, entra na lista na hora.
+export const rooms: Room[] = [];
 
 export const tiers = [
   { roman: "", name: "Jogador", reward: "R$ 12,50 + 5%", sales: 0, note: null },

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { storeIcon } from "@/lib/store-icons";
 import { ArrowLeft, Check, Download, ExternalLink, LoaderCircle, Play } from "lucide-react";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
@@ -158,7 +159,7 @@ function Waiting({ platform, onReady }: { platform: PlatformInfo; onReady: () =>
     <>
       <div className="cx-copy">
         <Image
-          src={`/images/stores/${platform.id}.png`}
+          src={storeIcon(platform.id)}
           alt={platform.name}
           priority
           className="cx-logo"
@@ -302,7 +303,7 @@ function Library({
     <>
       <div className="cx-head">
         <Image
-          src={`/images/stores/${platform.id}.png`}
+          src={storeIcon(platform.id)}
           alt=""
           priority
           className="cx-logo cx-logo-small"
