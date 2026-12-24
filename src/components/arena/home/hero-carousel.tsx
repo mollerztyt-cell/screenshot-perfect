@@ -6,27 +6,35 @@ import { heroSlides as factorySlides, type HeroSlide } from "@/lib/home-banners"
 import { useAdminContent } from "@/lib/admin-content";
 import { cn } from "@/lib/utils";
 
+/** Banner do painel chega depois da tela abrir: a arte é guardada por banner, não pela posição na fila. */
+type Slide = HeroSlide & { artKey?: string };
+const artKeyOf = (slide: Slide) => slide.artKey ?? slide.title;
+
 export function HeroCarousel() {
   const admin = useAdminContent();
-  const customSlides: HeroSlide[] = admin.banners
+  const customSlides: Slide[] = admin.banners
     .filter((b) => b.active && b.artUrl)
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map((b) => ({
-      title: b.title,
-      titleLines: [b.title],
+      artKey: `${b.id}|${b.artUrl}`,
+      title: b.title.replace("\n", " "),
+      titleLines: b.title.split("\n").slice(0, 2),
       subtitle: b.subtitle,
       ...(b.cta ? { cta: b.cta } : {}),
       art: () => Promise.resolve({ default: b.artUrl }),
       position: b.position || "50% center",
-      href: (["/consoles", "/celular", "/big-picture", "/loja", "/multiplayer"].includes(b.href)
+      href: (["/consoles", "/celular", "/big-picture", "/loja", "/multiplayer", "/vyron-steam"].includes(b.href)
         ? b.href
         : "/consoles") as HeroSlide["href"],
     }));
-  const heroSlides =
+  const heroSlides: Slide[] =
     customSlides.length && admin.bannersReplace
       ? customSlides
       : [...customSlides, ...factorySlides];
-  const [index, setIndex] = useState(0);
+  const [position, setIndex] = useState(0);
+  // A fila pode encolher quando um banner sai do ar.
+  const index = Math.min(position, heroSlides.length - 1);
+  const slidesKey = heroSlides.map(artKeyOf).join("|");
   const [pixStatus, setPixStatus] = useState("");
   const [pixOpen, setPixOpen] = useState(false);
   const pixTimer = useRef<number | null>(null);
@@ -72,43 +80,45 @@ export function HeroCarousel() {
   useEffect(() => {
     if (hidden) return;
     const id = window.setTimeout(() => {
-      setIndex((i) => (i + 1) % heroSlides.length);
+      setIndex((index + 1) % heroSlides.length);
       setCycle((c) => c + 1);
     }, SLIDE_MS);
     return () => window.clearTimeout(id);
-  }, [index, cycle, hidden]);
+  }, [index, cycle, hidden, heroSlides.length]);
 
   // Artes embutidas sob demanda: só o banner atual, o anterior e o
   // próximo entram na memória, e o próximo já chega decodificado
   // antes da troca — o crossfade nunca espera no meio da animação.
-  const [arts, setArts] = useState<Record<number, string>>({});
+  const [arts, setArts] = useState<Record<string, string>>({});
   useEffect(() => {
     const total = heroSlides.length;
     for (const i of [index, (index + 1) % total, (index + total - 1) % total]) {
-      if (arts[i]) continue;
+      const next = heroSlides[i];
+      if (!next) continue;
+      const key = artKeyOf(next);
+      if (arts[key]) continue;
       // Sem descartar o resultado se o índice mudar no meio do
       // carregamento: descartar obrigava a pedir a arte de novo e o
       // banner piscava vazio. Falha de chunk não vira erro solto no
       // console nem trava o slide: na próxima visita ele tenta de novo.
-      void heroSlides[i]?.art()
+      void next.art()
         .then((mod) => { if (!mod) return;
           const img = new window.Image();
           img.src = mod.default;
           void img.decode().catch(() => undefined);
-          setArts((prev) => (prev[i] ? prev : { ...prev, [i]: mod.default }));
+          setArts((prev) => (prev[key] ? prev : { ...prev, [key]: mod.default }));
         })
         .catch(() => undefined);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index]);
+  }, [index, slidesKey]);
 
   const goTo = (i: number) => {
     setIndex(i);
     setCycle((c) => c + 1);
   };
 
-  const safeIndex = Math.min(index, heroSlides.length - 1);
-  const slide = heroSlides[safeIndex] ?? heroSlides[0]!;
+  const slide = heroSlides[index] ?? heroSlides[0]!;
 
   return (
     <section
@@ -129,11 +139,12 @@ export function HeroCarousel() {
         {heroSlides.map((s, i) => {
           const total = heroSlides.length;
           const mounted = i === index || i === (index + 1) % total || i === (index + total - 1) % total;
-          if (!mounted || !arts[i]) return null;
+          const art = arts[artKeyOf(s)];
+          if (!mounted || !art) return null;
           return (
             <Image
-              key={s.title}
-              src={arts[i]!}
+              key={artKeyOf(s)}
+              src={art}
               alt=""
               fill
               priority={i === index}
@@ -216,7 +227,7 @@ export function HeroCarousel() {
         <div className="flex items-center gap-2">
           {heroSlides.map((s, i) => (
             <button
-              key={s.title}
+              key={artKeyOf(s)}
               type="button"
               onClick={() => goTo(i)}
               aria-label={`Ir para o destaque ${i + 1}`}
