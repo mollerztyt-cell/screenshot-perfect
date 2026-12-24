@@ -10,6 +10,7 @@ import {
 import {
   ArrowDownUp,
   BookOpen,
+  Check,
   Compass,
   Dices,
   Heart,
@@ -168,6 +169,8 @@ export function SteamApp() {
   const [undo, setUndo] = useState<readonly SteamGame[]>([]);
   const [joining, setJoining] = useState<readonly string[]>([]);
   const [marked, setMarked] = useState<string | null>(null);
+  /** Confirmação visível ao adicionar pelo Descobrir. */
+  const [addedNotice, setAddedNotice] = useState<{ title: string; key: number } | null>(null);
 
   const search = useRef<HTMLInputElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
@@ -175,6 +178,7 @@ export function SteamApp() {
   const covers = useRef(new Map<string, HTMLElement>());
   const drawTimer = useRef(0);
   const undoTimer = useRef(0);
+  const addedTimer = useRef(0);
   /** Quem recebe o foco depois que a lista mudar. */
   const focusNext = useRef<string | null>(null);
 
@@ -183,6 +187,7 @@ export function SteamApp() {
     return () => {
       window.clearTimeout(drawTimer.current);
       window.clearTimeout(undoTimer.current);
+      window.clearTimeout(addedTimer.current);
     };
   }, []);
 
@@ -263,6 +268,14 @@ export function SteamApp() {
       }
       return all;
     });
+
+  const addGame = (game: SteamGame) => {
+    sound("select");
+    library.add(game);
+    window.clearTimeout(addedTimer.current);
+    setAddedNotice({ title: game.title, key: Date.now() });
+    addedTimer.current = window.setTimeout(() => setAddedNotice(null), 6000);
+  };
 
   /* ---------- o que aparece ---------- */
   const order = ORDERS[settings.order] ?? ORDERS[0];
@@ -921,7 +934,7 @@ export function SteamApp() {
                       sound("favorite");
                       library.toggleWish(game);
                     }}
-                    onAdd={(game) => { sound("select"); library.add(game); }}
+                    onAdd={addGame}
                   />
                 </>
               )}
@@ -941,7 +954,7 @@ export function SteamApp() {
                   sound("favorite");
                   library.toggleWish(game);
                 }}
-                onAdd={(game) => { sound("select"); library.add(game); }}
+                onAdd={addGame}
               />
             ) : (
               <div className="sg-empty">
@@ -1028,6 +1041,34 @@ export function SteamApp() {
       )}
 
       <div aria-live="polite">
+        {addedNotice && (
+          <div key={addedNotice.key} className="sg-dock sg-added" role="status">
+            <span className="sg-added-check" aria-hidden="true">
+              <Check className="size-5" />
+            </span>
+            <b>
+              <span>Adicionado à biblioteca:</span> {addedNotice.title}
+            </b>
+            <button
+              type="button"
+              className="sg-button sg-button-main"
+              onClick={() => {
+                setAddedNotice(null);
+                go("biblioteca");
+              }}
+            >
+              Ver biblioteca
+            </button>
+            <button
+              type="button"
+              className="sg-round"
+              aria-label="Fechar confirmação"
+              onClick={() => setAddedNotice(null)}
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+          </div>
+        )}
         {undo.length > 0 && listing && !selected && !sheet && (
           <div
             key={undo[0]?.id}
