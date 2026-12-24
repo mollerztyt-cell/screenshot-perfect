@@ -108,6 +108,54 @@ export function HomePage({
   );
 }
 
+/** Jogos em que o pacote só se aplica depois de instalar. */
+const APPLY_AFTER_INSTALL = new Set([
+  3768760,
+  752590,
+  33230,
+  3751950,
+  48190,
+  208480,
+  3035570,
+  812140,
+  582160,
+  201870,
+  311560,
+  3159330,
+  368500,
+  289650,
+  2208920,
+  2840770,
+  2358720,
+  42700,
+  202970,
+  311210,
+  209160,
+  3321460,
+  371660,
+  1506830,
+  12100,
+  1547000,
+  3240220,
+  1546990,
+  990080,
+  1426210,
+  2215200,
+  234140,
+  1971870,
+  1222680,
+  2638890,
+  4115450,
+  3357650,
+  1144200,
+  2668510,
+  1174180,
+  3764200,
+  3489700,
+  2172010,
+  447040,
+]);
+
 /** Jogo que a pessoa não tem: Adicionar põe na biblioteca local. */
 export function StoreList({
   games,
@@ -139,6 +187,9 @@ export function StoreList({
               <Plus className="size-4" aria-hidden="true" />
               Adicionar
             </button>
+            {APPLY_AFTER_INSTALL.has(game.app) && (
+              <span className="sg-apply-badge">aplique após instalar</span>
+            )}
             <button
               type="button"
               className="sg-round sg-love"
