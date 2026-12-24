@@ -49,7 +49,7 @@ export function HomePage({
     <div className="sg-home">
       <div key={game.id} className="sg-home-text">
         <h1>{game.title}</h1>
-        <p>{game.line}</p>
+        {game.line ? <p>{game.line}</p> : null}
         <p className="sg-home-facts">
           Última vez {daysAgo(game.sessions[0])}, {hoursLabel(game.hours)} no total
         </p>
@@ -128,7 +128,7 @@ export function StoreList({
             <GameArt art={game.art} />
           </div>
           <h3>{game.title}</h3>
-          <p>{game.line}</p>
+          {game.line ? <p>{game.line}</p> : null}
           <div className="sg-actions">
             <button
               type="button"

@@ -352,7 +352,7 @@ export function steamApiGame(
     app,
     title,
     TINTS[app % TINTS.length] ?? "#547b9e",
-    extra.line ?? "Na loja da Steam.",
+    extra.line ?? "",
     Math.round((extra.minutes ?? 0) / 60),
     days === undefined ? [] : [days],
   ]);
