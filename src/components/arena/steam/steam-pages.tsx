@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Heart, Play, Plus, RotateCcw } from "lucide-react";
+import { Check, Heart, Play, Plus, RotateCcw } from "lucide-react";
 import Image from "@/components/arena/image";
 import { GameArt, hideBroken } from "@/components/arena/multiplayer/living-room";
 import type { ProfileIdentity } from "@/lib/profile";
@@ -168,6 +168,36 @@ export function StoreList({
   onWish: (game: SteamGame) => void;
   onAdd: (game: SteamGame) => void;
 }) {
+  const [applied, setApplied] = useState<readonly number[]>([]);
+  const [applying, setApplying] = useState<readonly number[]>([]);
+  useEffect(() => {
+    try {
+      const saved: unknown = JSON.parse(
+        window.localStorage.getItem("vyron.steam.applied.v1") ?? "[]",
+      );
+      if (Array.isArray(saved)) {
+        setApplied(saved.filter((app): app is number => typeof app === "number"));
+      }
+    } catch {}
+  }, []);
+  const apply = (game: SteamGame) => {
+    if (applying.includes(game.app)) return;
+    if (applied.includes(game.app)) {
+      const next = applied.filter((app) => app !== game.app);
+      setApplied(next);
+      try { window.localStorage.setItem("vyron.steam.applied.v1", JSON.stringify(next)); } catch {}
+      return;
+    }
+    setApplying((current) => [...current, game.app]);
+    window.setTimeout(() => {
+      setApplying((current) => current.filter((app) => app !== game.app));
+      setApplied((current) => {
+        const next = current.includes(game.app) ? current : [...current, game.app];
+        try { window.localStorage.setItem("vyron.steam.applied.v1", JSON.stringify(next)); } catch {}
+        return next;
+      });
+    }, 900);
+  };
   return (
     <ul className="sg-shop">
       {games.map((game, index) => (
@@ -188,7 +218,26 @@ export function StoreList({
               Adicionar
             </button>
             {APPLY_AFTER_INSTALL.has(game.app) && (
-              <span className="sg-apply-badge">aplique após instalar</span>
+              <button
+                type="button"
+                className="sg-apply-badge"
+                data-applied={applied.includes(game.app) ? "" : undefined}
+                aria-pressed={applied.includes(game.app)}
+                aria-label={
+                  applied.includes(game.app)
+                    ? `${game.title}: aplicado. Aperte pra desfazer`
+                    : `Aplicar ${game.title} após instalar`
+                }
+                disabled={applying.includes(game.app)}
+                onClick={() => apply(game)}
+              >
+                {applied.includes(game.app) && <Check className="size-4" aria-hidden="true" />}
+                {applying.includes(game.app)
+                  ? "Aplicando…"
+                  : applied.includes(game.app)
+                    ? "Aplicado"
+                    : "aplique após instalar"}
+              </button>
             )}
             <button
               type="button"
