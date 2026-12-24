@@ -85,6 +85,9 @@ function createWindow(url) {
     show: false,
     icon: path.join(__dirname, "..", "public", "vyron-icone-512.png"),
     webPreferences: {
+      // App local: som da VSL/intro não pode ficar preso na política de
+      // autoplay do Chromium (clique sintético do controle não conta).
+      autoplayPolicy: "no-user-gesture-required",
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,
       nodeIntegration: false,

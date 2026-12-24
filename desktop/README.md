@@ -36,6 +36,27 @@ trabalho e menu Iniciar, escolhe a pasta de instalação).
 Testar sem empacotar: `npm run build:web` e depois `npm start`.
 Contra o dev server: `$env:VYRON_DEV_URL="http://localhost:8080"; npm start`.
 
+## Editar na pasta local (sem baixar ZIP toda vez)
+
+Sim: o app sai desta pasta. Baixe/clone **uma vez** e trabalhe sempre nela;
+mudança nova do GitHub entra com `git pull` na raiz (pasta baixada como ZIP
+não tem `.git` — clone uma vez pra poder puxar depois):
+
+```powershell
+git clone https://github.com/mollerztyt-cell/screenshot-perfect.git
+cd screenshot-perfect
+npm install
+cd desktop
+npm install
+```
+
+Depois, pra atualizar: `git pull` na raiz. Pra testar editando, sem gerar
+instalador: terminal 1 na raiz `npm run dev`; terminal 2 em `desktop`
+`$env:VYRON_DEV_URL="http://localhost:8080"; npm start` — salvou o arquivo,
+o app recarrega. Instalador novo só quando for entregar: em `desktop`,
+`npm run dist`. O app já instalado **não** se atualiza sozinho ainda
+(sem auto-update): mudança só entra nele reinstalando o `.exe` novo.
+
 ## Limites honestos desta versão
 
 - Instalador **sem assinatura digital**: o Windows SmartScreen vai avisar
