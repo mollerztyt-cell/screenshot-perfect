@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import type { RoomArt } from "@/components/arena/multiplayer/living-room";
 
 /**
- * Os jogos do Vyron Steam: só Steam. No app de Windows, OWNED_GAMES vem da
- * conta conectada (o que a pessoa tem, horas, últimas vezes, conquistas) e
- * STORE_GAMES vem da busca da loja oficial. Aqui os dois são exemplo.
+ * Os jogos do Vyron Steam: só Steam. OWNED_GAMES e STORE_GAMES são o
+ * exemplo de quando nada está ligado; com o SteamID colado na Biblioteca
+ * os jogos vêm da conta (GetOwnedGames) e o Descobrir busca na loja
+ * oficial (storesearch), os dois pelo servidor — ver src/lib/steam-api.ts.
  */
 export type SteamGame = {
   id: string;
@@ -322,6 +323,38 @@ const store: Row[] = [
 export const OWNED_GAMES: readonly SteamGame[] = owned.map(toGame);
 export const STORE_GAMES: readonly SteamGame[] = store.map(toGame);
 
+/** Cores pra capa acender a tela quando o jogo vem da Steam de verdade. */
+const TINTS = [
+  "#b08848",
+  "#2c6a9e",
+  "#a8462f",
+  "#357bbd",
+  "#35a566",
+  "#c04a5c",
+  "#547b9e",
+  "#bf7d36",
+] as const;
+
+/** Jogo vindo da API da Steam (loja ou biblioteca da conta). */
+export function steamApiGame(
+  app: number,
+  title: string,
+  extra: { line?: string; minutes?: number; lastPlayed?: number } = {},
+): SteamGame {
+  const days =
+    extra.lastPlayed && extra.lastPlayed > 0
+      ? Math.max(0, Math.floor((Date.now() / 1000 - extra.lastPlayed) / 86400))
+      : undefined;
+  return toGame([
+    app,
+    title,
+    TINTS[app % TINTS.length] ?? "#547b9e",
+    extra.line ?? "Na loja da Steam.",
+    Math.round((extra.minutes ?? 0) / 60),
+    days === undefined ? [] : [days],
+  ]);
+}
+
 export const storeUrl = (game: SteamGame) => `https://store.steampowered.com/app/${game.app}/`;
 export const storeSearchUrl = (term: string) =>
   `https://store.steampowered.com/search/?term=${encodeURIComponent(term)}`;
@@ -400,8 +433,12 @@ function useIds(key: string) {
   return { ids, change, toggle };
 }
 
-/** Remover tira só desta área: o jogo continua na conta da Steam. */
-export function useSteamLibrary() {
+/**
+ * Remover tira só desta área: o jogo continua na conta da Steam.
+ * `source` são os jogos da conta quando o SteamID está ligado;
+ * sem ele, os de exemplo.
+ */
+export function useSteamLibrary(source: readonly SteamGame[] = OWNED_GAMES) {
   const removed = useIds(REMOVED_KEY);
   const favorites = useIds(FAVORITES_KEY);
   const wishes = useIds(WISHES_KEY);
@@ -415,8 +452,8 @@ export function useSteamLibrary() {
     [change],
   );
   return {
-    games: OWNED_GAMES.filter((game) => !removed.ids.includes(game.id)),
-    removed: removed.ids.flatMap((id) => OWNED_GAMES.find((game) => game.id === id) ?? []),
+    games: source.filter((game) => !removed.ids.includes(game.id)),
+    removed: removed.ids.flatMap((id) => source.find((game) => game.id === id) ?? []),
     remove,
     restore,
     favorites: favorites.ids,

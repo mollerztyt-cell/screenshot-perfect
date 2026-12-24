@@ -1,0 +1,154 @@
+import { createServerFn } from "@tanstack/react-start";
+
+/**
+ * Ponte com a Steam, sempre pelo servidor.
+ *
+ * A chave da Steam Web API (STEAM_API_KEY) vive só no servidor — nos
+ * Secrets do Lovable / variável de ambiente do deploy — e nunca entra no
+ * código que vai pro navegador. Sem a chave configurada, a Biblioteca
+ * responde "missing-key" e a tela continua com os jogos de exemplo.
+ * A busca da loja (storesearch) não precisa de chave, mas também passa
+ * pelo servidor porque a loja não libera CORS pro navegador.
+ */
+
+export type SteamStoreItem = {
+  app: number;
+  title: string;
+  /** Preço já formatado em R$, ou "" quando é grátis/sem preço. */
+  price: string;
+};
+
+export type SteamOwnedItem = {
+  app: number;
+  title: string;
+  /** Minutos jogados no total. */
+  minutes: number;
+  /** Última vez que abriu (segundos desde 1970), 0 se nunca. */
+  lastPlayed: number;
+};
+
+export type SteamOwnedResult =
+  | { ok: true; steamId: string; games: SteamOwnedItem[] }
+  | {
+      ok: false;
+      error: "missing-key" | "bad-id" | "private" | "steam-down";
+    };
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+/**
+ * Aceita o que a pessoa colar: o SteamID64 (17 números), o link do
+ * perfil (steamcommunity.com/profiles/… ou /id/…) ou só o nome do
+ * perfil. Devolve o ID pronto ou o nome pra resolver na Steam.
+ */
+export function parseSteamIdInput(
+  input: string,
+): { steamId: string } | { vanity: string } | null {
+  const text = input.trim();
+  if (/^\d{17}$/.test(text)) return { steamId: text };
+  const profile = text.match(/steamcommunity\.com\/profiles\/(\d{17})/i);
+  if (profile?.[1]) return { steamId: profile[1] };
+  const named = text.match(/steamcommunity\.com\/id\/([\w-]+)/i);
+  if (named?.[1]) return { vanity: named[1] };
+  if (/^[\w-]{2,64}$/.test(text)) return { vanity: text };
+  return null;
+}
+
+const reais = (cents: unknown): string =>
+  typeof cents === "number" && cents > 0
+    ? (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+    : "";
+
+/** Resposta do storesearch → lista limpa. */
+export function parseStoreSearch(json: unknown): SteamStoreItem[] {
+  if (!isRecord(json) || !Array.isArray(json["items"])) return [];
+  const items: SteamStoreItem[] = [];
+  for (const item of json["items"]) {
+    if (!isRecord(item)) continue;
+    const app = item["id"];
+    const title = item["name"];
+    if (typeof app !== "number" || typeof title !== "string" || !title) continue;
+    const price = isRecord(item["price"]) ? reais(item["price"]["final"]) : "";
+    items.push({ app, title, price });
+  }
+  return items;
+}
+
+/**
+ * Resposta do GetOwnedGames → lista limpa, ou null quando a Steam não
+ * devolveu os jogos (perfil privado ou "detalhes dos jogos" fechados:
+ * a resposta vem vazia, sem erro).
+ */
+export function parseOwnedGames(json: unknown): SteamOwnedItem[] | null {
+  if (!isRecord(json) || !isRecord(json["response"])) return null;
+  const games = json["response"]["games"];
+  if (!Array.isArray(games)) return null;
+  const items: SteamOwnedItem[] = [];
+  for (const game of games) {
+    if (!isRecord(game)) continue;
+    const app = game["appid"];
+    const title = game["name"];
+    if (typeof app !== "number" || typeof title !== "string" || !title) continue;
+    items.push({
+      app,
+      title,
+      minutes: typeof game["playtime_forever"] === "number" ? game["playtime_forever"] : 0,
+      lastPlayed: typeof game["rtime_last_played"] === "number" ? game["rtime_last_played"] : 0,
+    });
+  }
+  return items;
+}
+
+const steamKey = (): string =>
+  (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.[
+    "STEAM_API_KEY"
+  ] ?? "";
+
+/** Descobrir: busca na loja da Steam inteira, pelo nome digitado. */
+export const searchSteamStore = createServerFn({ method: "GET" })
+  .validator((data: unknown): { term: string } => {
+    const term = isRecord(data) && typeof data["term"] === "string" ? data["term"].trim() : "";
+    return { term: term.slice(0, 80) };
+  })
+  .handler(async ({ data }): Promise<SteamStoreItem[]> => {
+    if (data.term.length < 2) return [];
+    const url = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(data.term)}&l=portuguese&cc=BR`;
+    const response = await fetch(url, { headers: { accept: "application/json" } });
+    if (!response.ok) return [];
+    return parseStoreSearch(await response.json());
+  });
+
+/** Biblioteca: os jogos da conta, pelo SteamID colado na tela. */
+export const getSteamOwnedGames = createServerFn({ method: "GET" })
+  .validator((data: unknown): { steamId: string } => ({
+    steamId:
+      isRecord(data) && typeof data["steamId"] === "string" ? data["steamId"].slice(0, 200) : "",
+  }))
+  .handler(async ({ data }): Promise<SteamOwnedResult> => {
+    const key = steamKey();
+    if (!key) return { ok: false, error: "missing-key" };
+    const parsed = parseSteamIdInput(data.steamId);
+    if (!parsed) return { ok: false, error: "bad-id" };
+
+    let steamId = "steamId" in parsed ? parsed.steamId : "";
+    if (!steamId && "vanity" in parsed) {
+      const resolve = await fetch(
+        `https://api.steampowered.com/ISteamUser/ResolveVanityURL/v1/?key=${key}&vanityurl=${encodeURIComponent(parsed.vanity)}`,
+      );
+      if (!resolve.ok) return { ok: false, error: "steam-down" };
+      const json: unknown = await resolve.json();
+      const found =
+        isRecord(json) && isRecord(json["response"]) ? json["response"]["steamid"] : undefined;
+      if (typeof found !== "string") return { ok: false, error: "bad-id" };
+      steamId = found;
+    }
+
+    const response = await fetch(
+      `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?key=${key}&steamid=${steamId}&include_appinfo=1&include_played_free_games=1&format=json`,
+    );
+    if (!response.ok) return { ok: false, error: "steam-down" };
+    const games = parseOwnedGames(await response.json());
+    if (!games) return { ok: false, error: "private" };
+    return { ok: true, steamId, games };
+  });

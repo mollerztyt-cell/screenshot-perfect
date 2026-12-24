@@ -34,12 +34,14 @@ import { useProfileIdentity } from "@/lib/profile";
 import { GameGrid } from "./game-grid";
 import { GameSheet } from "./game-sheet";
 import { ShatterLayer, playGlass, type ShatterHandle } from "./game-shatter";
+import { getSteamOwnedGames, searchSteamStore } from "@/lib/steam-api";
 import {
   STORE_GAMES,
   daysAgo,
   hoursLabel,
   matchScore,
   plain,
+  steamApiGame,
   storeSearchUrl,
   useSteamLibrary,
   type SteamGame,
@@ -106,6 +108,16 @@ const ORDERS = [
 /** Largura mínima da capa em cada tamanho, em px. */
 const SIZES = [132, 176, 236] as const;
 const SETTINGS_KEY = "vyron.steam.settings.v1";
+const STEAM_ID_KEY = "vyron.steam.id.v1";
+
+const ACCOUNT_ERRORS = {
+  "missing-key":
+    "Falta a chave da Steam no servidor (STEAM_API_KEY nos Secrets). Sem ela, a biblioteca fica no exemplo.",
+  "bad-id": "Não achei esse perfil. Cole o SteamID64 ou o link do seu perfil da Steam.",
+  private:
+    "A Steam não mostrou os jogos: deixe o perfil público e os “detalhes dos jogos” públicos nas configurações de privacidade.",
+  "steam-down": "A Steam não respondeu agora. Tente de novo daqui a pouco.",
+} as const;
 const UNDO_MS = 9000;
 /** O sorteio: quantas capas acende antes de parar. */
 const DRAW_HOPS = 18;
@@ -139,7 +151,15 @@ const isField = (target: EventTarget | null) =>
 
 export function SteamApp() {
   const me = useProfileIdentity();
-  const library = useSteamLibrary();
+  /** Jogos da conta da Steam; null = ainda no exemplo. */
+  const [account, setAccount] = useState<readonly SteamGame[] | null>(null);
+  const [steamId, setSteamId] = useState("");
+  const [accountNote, setAccountNote] = useState("");
+  const [connecting, setConnecting] = useState(false);
+  /** Resultado da busca na loja da Steam (Descobrir), pelo termo digitado. */
+  const [storeFound, setStoreFound] = useState<readonly SteamGame[] | null>(null);
+  const [searching, setSearching] = useState(false);
+  const library = useSteamLibrary(account ?? undefined);
   const [section, setSection] = useState<Section>("inicio");
   const [filter, setFilter] = useState<Filter>("todos");
   const [query, setQuery] = useState("");
@@ -168,6 +188,66 @@ export function SteamApp() {
       window.clearTimeout(undoTimer.current);
     };
   }, []);
+
+  /* ---------- conta da Steam (Biblioteca de verdade) ---------- */
+  const connect = useCallback(async (input: string) => {
+    if (!input.trim() || connecting) return;
+    setConnecting(true);
+    setAccountNote("Buscando seus jogos na Steam…");
+    try {
+      const result = await getSteamOwnedGames({ data: { steamId: input } });
+      if (!result.ok) {
+        setAccountNote(ACCOUNT_ERRORS[result.error]);
+        return;
+      }
+      setAccount(
+        result.games.map((game) =>
+          steamApiGame(game.app, game.title, {
+            line: "Na sua biblioteca da Steam.",
+            minutes: game.minutes,
+            lastPlayed: game.lastPlayed,
+          }),
+        ),
+      );
+      setSteamId(result.steamId);
+      setAccountNote("");
+      try {
+        window.localStorage.setItem(STEAM_ID_KEY, result.steamId);
+      } catch {
+        // Sem armazenamento: vale só nesta visita.
+      }
+    } catch {
+      setAccountNote(ACCOUNT_ERRORS["steam-down"]);
+    } finally {
+      setConnecting(false);
+    }
+  }, [connecting]);
+
+  useEffect(() => {
+    let saved = "";
+    try {
+      saved = window.localStorage.getItem(STEAM_ID_KEY) ?? "";
+    } catch {
+      saved = "";
+    }
+    if (saved) {
+      setSteamId(saved);
+      void connect(saved);
+    }
+    // Só na abertura: depois, quem manda é o botão de conectar.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const disconnect = () => {
+    setAccount(null);
+    setSteamId("");
+    setAccountNote("");
+    try {
+      window.localStorage.removeItem(STEAM_ID_KEY);
+    } catch {
+      // Sem armazenamento: nada pra apagar.
+    }
+  };
 
   const coverRef = useCallback((id: string, node: HTMLElement | null) => {
     if (node) covers.current.set(id, node);
@@ -209,8 +289,9 @@ export function SteamApp() {
       .map((item) => item.game);
   const inRemoved = section === "biblioteca" && filter === "removidos";
   const shown = term ? found(base) : inRemoved ? [...base] : [...base].sort(order.by);
+  const ownedApps = new Set(library.games.map((game) => game.app));
   const shop = term
-    ? found(STORE_GAMES)
+    ? (storeFound ?? found(STORE_GAMES)).filter((game) => !ownedApps.has(game.app))
     : [...STORE_GAMES].sort(
         (a, b) => Number(library.wishes.includes(b.id)) - Number(library.wishes.includes(a.id)),
       );
@@ -226,6 +307,40 @@ export function SteamApp() {
       : order.id === "recentes"
         ? daysAgo(game.sessions[0]).replace(/^./, (letter) => letter.toUpperCase())
         : hoursLabel(game.hours);
+
+  /* Descobrir (e o “na loja” da busca): a loja da Steam inteira. */
+  useEffect(() => {
+    if (term.length < 2) {
+      setStoreFound(null);
+      setSearching(false);
+      return;
+    }
+    setSearching(true);
+    let alive = true;
+    const timer = window.setTimeout(() => {
+      searchSteamStore({ data: { term: query.trim() } })
+        .then((items) => {
+          if (!alive) return;
+          setStoreFound(
+            items.map((item) =>
+              steamApiGame(item.app, item.title, {
+                line: item.price ? `${item.price} na loja da Steam.` : "Na loja da Steam.",
+              }),
+            ),
+          );
+        })
+        .catch(() => {
+          if (alive) setStoreFound(null);
+        })
+        .finally(() => {
+          if (alive) setSearching(false);
+        });
+    }, 350);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [term, query]);
 
   /* ---------- andar pela tela ---------- */
   const stopDraw = () => {
@@ -648,6 +763,46 @@ export function SteamApp() {
 
           {listing && (
             <>
+              {section === "biblioteca" && (
+                <form
+                  className="sg-steamid"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void connect(steamId);
+                  }}
+                >
+                  <label>
+                    <b>{account ? "Sua conta da Steam" : "Ligar sua conta da Steam"}</b>
+                    <small>
+                      {account
+                        ? `${account.length} jogos da sua conta.`
+                        : "Cole seu SteamID64 ou o link do perfil e a biblioteca vira a sua, de verdade. O perfil precisa estar público."}
+                    </small>
+                  </label>
+                  <input
+                    type="text"
+                    value={steamId}
+                    placeholder="SteamID64 ou steamcommunity.com/id/seunome"
+                    aria-label="Seu SteamID ou link do perfil da Steam"
+                    autoComplete="off"
+                    spellCheck={false}
+                    onChange={(event) => setSteamId(event.target.value)}
+                  />
+                  <button type="submit" className="sg-button sg-button-main" disabled={connecting}>
+                    {connecting ? "Buscando…" : account ? "Atualizar" : "Conectar"}
+                  </button>
+                  {account && (
+                    <button type="button" className="sg-button" onClick={disconnect}>
+                      Desligar
+                    </button>
+                  )}
+                  {accountNote && (
+                    <p className="sg-steamid-note" role="status">
+                      {accountNote}
+                    </p>
+                  )}
+                </form>
+              )}
               <GameGrid
                 games={shown}
                 size={SIZES[settings.size] ?? SIZES[1]}
@@ -736,7 +891,11 @@ export function SteamApp() {
           )}
 
           {section === "descobrir" &&
-            (shop.length > 0 ? (
+            (searching && term ? (
+              <div className="sg-empty">
+                <h2>Procurando “{query.trim()}” na loja da Steam…</h2>
+              </div>
+            ) : shop.length > 0 ? (
               <StoreList
                 games={shop}
                 wishes={library.wishes}
@@ -747,7 +906,7 @@ export function SteamApp() {
               />
             ) : (
               <div className="sg-empty">
-                <h2>Nenhum “{query.trim()}” por aqui</h2>
+                <h2>Nenhum “{query.trim()}” na loja da Steam</h2>
                 <a
                   href={storeSearchUrl(query.trim())}
                   target="_blank"
@@ -762,7 +921,12 @@ export function SteamApp() {
 
           {section === "online" && <OnlinePage games={library.games} onOpen={open} onPlay={play} />}
           {section === "conta" && (
-            <AccountPage me={me} games={library.games} removed={library.removed.length} />
+            <AccountPage
+              me={me}
+              games={library.games}
+              removed={library.removed.length}
+              connected={account !== null}
+            />
           )}
           {section === "configuracoes" && (
             <SettingsPage
