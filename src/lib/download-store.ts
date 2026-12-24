@@ -40,13 +40,22 @@ function seedHistory(): number[] {
   });
 }
 
+// Sem simulação: nada baixa sozinho ao abrir. O download só existe
+// depois que a pessoa manda baixar (startDownload, ligado ao botão de
+// baixar do jogo quando a fonte real entrar no app Windows).
 let state: DownloadState = {
-  active: true,
+  active: false,
   paused: false,
   completed: false,
-  downloadedMb: 192.6,
-  history: seedHistory(),
+  downloadedMb: 0,
+  history: [],
 };
+
+export function startDownload() {
+  if (state.active || state.completed) return;
+  state = { active: true, paused: false, completed: false, downloadedMb: 0, history: seedHistory() };
+  emit();
+}
 
 /** Ao chegar em 100%, o jogo entra em "Meus jogos" (uma vez só). */
 function registerInstalled() {
@@ -155,7 +164,7 @@ export function toggleDownloadPaused() {
 
 export function cancelDownload() {
   if (!state.active) return;
-  state = { ...state, active: false, paused: false };
+  state = { active: false, paused: false, completed: false, downloadedMb: 0, history: [] };
   emit();
   stopTimer();
 }

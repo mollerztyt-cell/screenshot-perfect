@@ -37,13 +37,13 @@ export type FriendsState = {
   selectedId: string | null;
 };
 
-// Perfis de exemplo enquanto não há contas de verdade (Supabase depois).
-export const EXAMPLE_PROFILES: FriendProfile[] = [
-  { id: "spellsinger#3431", name: "SPELLSINGER", tag: "3431", online: false },
-  { id: "nozes#4666", name: "Nozes", tag: "4666", online: true, activity: "On-line agora" },
-  { id: "gacs#3124", name: "Gacs", tag: "3124", online: true, activity: "On-line agora" },
-  { id: "rafa#2048", name: "Rafa", tag: "2048", online: false },
-];
+// Sem simulação: ninguém de exemplo. Perfis reais vêm das contas
+// (Supabase); até lá a busca não encontra ninguém e não há pedidos.
+export const EXAMPLE_PROFILES: FriendProfile[] = [];
+
+// IDs das pessoas simuladas antigas: saem do estado salvo de quem já
+// abriu o app, pra não sobrar pedido/amigo inventado.
+const SIMULATED_IDS = new Set(["spellsinger#3431", "nozes#4666", "gacs#3124", "rafa#2048"]);
 
 export function profileById(id: string): FriendProfile | undefined {
   return EXAMPLE_PROFILES.find((p) => p.id === id.toLowerCase());
@@ -51,16 +51,14 @@ export function profileById(id: string): FriendProfile | undefined {
 
 /** Estado inicial: um pedido recebido de exemplo, igual ao print. */
 export function defaultFriendsState(outgoing: FriendProfile[] = []): FriendsState {
-  // Migração legada pode trazer duplicados ou o próprio perfil do pedido
-  // recebido — ninguém pode estar em "recebidos" e "enviados" ao mesmo tempo.
-  const seen = new Set<string>([EXAMPLE_PROFILES[0].id]);
+  const seen = new Set<string>();
   const cleanOutgoing = outgoing.filter((p) => {
-    if (seen.has(p.id)) return false;
+    if (seen.has(p.id) || SIMULATED_IDS.has(p.id)) return false;
     seen.add(p.id);
     return true;
   });
   return {
-    incoming: [EXAMPLE_PROFILES[0]],
+    incoming: [],
     outgoing: cleanOutgoing,
     friends: [],
     messages: {},
@@ -168,15 +166,15 @@ export function parseFriendsState(
       return defaultFriendsState();
     }
     const saved = parsed as Record<string, unknown>;
-    const friends = profileList(saved.friends);
+    const friends = profileList(saved.friends).filter((p) => !SIMULATED_IDS.has(p.id));
     // Um perfil só pode estar numa lista: amigo ganha de pedido recebido,
     // que ganha de pedido enviado (senão a tela mostra aceitar/cancelar
     // pra quem já é amigo).
     const friendIds = new Set(friends.map((f) => f.id));
-    const incoming = profileList(saved.incoming).filter((p) => !friendIds.has(p.id));
+    const incoming = profileList(saved.incoming).filter((p) => !friendIds.has(p.id) && !SIMULATED_IDS.has(p.id));
     const incomingIds = new Set(incoming.map((p) => p.id));
     const outgoing = profileList(saved.outgoing).filter(
-      (p) => !friendIds.has(p.id) && !incomingIds.has(p.id),
+      (p) => !friendIds.has(p.id) && !incomingIds.has(p.id) && !SIMULATED_IDS.has(p.id),
     );
     const selectedId =
       typeof saved.selectedId === "string" &&
@@ -187,7 +185,7 @@ export function parseFriendsState(
       incoming,
       outgoing,
       friends,
-      messages: messageMap(saved.messages),
+      messages: Object.fromEntries(Object.entries(messageMap(saved.messages)).filter(([id]) => !SIMULATED_IDS.has(id))),
       selectedId,
     };
   } catch {
