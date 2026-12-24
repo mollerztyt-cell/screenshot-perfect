@@ -191,7 +191,7 @@ function RootComponent() {
         </a>
       )}
       <Starfield />
-      {pathname !== "/controle" && !fullscreen && <GlobalControllerNotice />}
+      {pathname !== "/controle" && !bigPicture && <GlobalControllerNotice />}
       <div className="relative z-10 flex h-dvh overflow-hidden">
         {!fullscreen && <AppSidebar />}
         <main
@@ -211,7 +211,7 @@ function RootComponent() {
       </div>
       <GameLaunchHost />
       {/* O Big Picture tem a navegação dele: as duas juntas andariam em dobro. */}
-      {!fullscreen && <PadNavigation />}
+      {!bigPicture && <PadNavigation />}
       <Toaster
         theme="dark"
         position="bottom-center"
