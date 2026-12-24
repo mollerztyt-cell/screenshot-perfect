@@ -1,0 +1,450 @@
+import { useCallback, useEffect, useState } from "react";
+import { Check, Copy, KeyRound, Search } from "lucide-react";
+import { toast } from "sonner";
+import { useProfileIdentity } from "@/lib/profile";
+import { supabaseRest } from "@/lib/supabase";
+import { Empty, Field, Switch, errorText, plain, when } from "./admin-shared";
+
+const PRODUCTS = [
+  { id: "comfort", title: "Comfort" },
+  { id: "mobile", title: "Mobile" },
+  { id: "vyron-steam", title: "Vyron Steam" },
+  { id: "expansoes", title: "Expansões" },
+  { id: "licenca", title: "Licença adicional" },
+] as const;
+const productTitle = (id: string) => PRODUCTS.find((item) => item.id === id)?.title ?? id;
+
+const TERMS = [
+  { days: 0, label: "Sem prazo" },
+  { days: 7, label: "7 dias" },
+  { days: 30, label: "30 dias" },
+  { days: 365, label: "1 ano" },
+] as const;
+const DAY = 86_400_000;
+
+type ProfileRow = {
+  id: string;
+  email: string | null;
+  display_name: string | null;
+  tag: string | null;
+};
+type EntitlementRow = {
+  user_id: string;
+  product_id: string;
+  active: boolean;
+  expires_at: string | null;
+  source: string | null;
+};
+type LicenseKeyRow = {
+  key: string;
+  product_id: string;
+  active: boolean;
+  redeemed_by: string | null;
+  created_at: string;
+};
+
+const valid = (row: EntitlementRow) =>
+  row.active && (!row.expires_at || new Date(row.expires_at).getTime() > Date.now());
+
+/** Sorteio seguro: chave de licença não pode ser adivinhada. */
+const makeKey = () => {
+  // Sem 0, O, 1 e I, que a pessoa confunde ao digitar. São 32 letras.
+  const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const text = Array.from(bytes, (byte) => letters[byte % letters.length]).join("");
+  return `VYRON-${text.match(/.{4}/g)?.join("-") ?? text}`;
+};
+
+export function Accounts({ remote, record }: { remote: boolean; record: (what: string) => void }) {
+  return remote ? <RemoteAccounts record={record} /> : <ThisDevice />;
+}
+
+function RemoteAccounts({ record }: { record: (what: string) => void }) {
+  const [profiles, setProfiles] = useState<ProfileRow[]>([]);
+  const [rows, setRows] = useState<EntitlementRow[]>([]);
+  const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
+  const [query, setQuery] = useState("");
+  const [picked, setPicked] = useState<string | null>(null);
+  const [days, setDays] = useState(0);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      const [people, licenses] = await Promise.all([
+        supabaseRest<ProfileRow[]>(
+          "profiles?select=id,email,display_name,tag&order=created_at.desc",
+        ),
+        supabaseRest<EntitlementRow[]>("entitlements?select=*"),
+      ]);
+      setProfiles(people);
+      setRows(licenses);
+      setState("ready");
+    } catch (error) {
+      setState((now) => (now === "ready" ? now : "failed"));
+      toast.error(errorText(error, "Não consegui ler as contas."));
+    }
+  }, []);
+  useEffect(() => void load(), [load]);
+
+  const nameOf = (person: ProfileRow) => person.display_name || person.email || "Sem nome";
+  const term = plain(query).replace(/^#/, "");
+  const visible = profiles.filter((person) =>
+    plain(`${person.display_name ?? ""} ${person.email ?? ""} ${person.tag ?? ""}`).includes(term),
+  );
+  const person = visible.find((item) => item.id === picked) ?? visible[0];
+  const of = (userId: string) => rows.filter((row) => row.user_id === userId && valid(row));
+
+  const setLicenses = async (target: ProfileRow, products: readonly string[], active: boolean) => {
+    setBusy(true);
+    try {
+      await supabaseRest("entitlements", {
+        method: "POST",
+        body: products.map((product) => ({
+          user_id: target.id,
+          product_id: product,
+          active,
+          source: "admin",
+          expires_at: active && days > 0 ? new Date(Date.now() + days * DAY).toISOString() : null,
+        })),
+        prefer: "resolution=merge-duplicates,return=minimal",
+      });
+      const what = products.length > 1 ? "Tudo" : productTitle(products[0] ?? "");
+      const text = `${what} ${active ? "liberado pra" : "tirado de"} ${nameOf(target)}`;
+      record(text);
+      toast.success(text, { id: "vyron-admin" });
+      await load();
+    } catch (error) {
+      toast.error(errorText(error, "Não consegui mudar a licença."));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (state === "loading") return <p className="ad-none">Lendo as contas…</p>;
+  if (state === "failed")
+    return (
+      <Empty title="Não consegui ler as contas">
+        <button type="button" className="ad-button" onClick={() => void load()}>
+          Tentar de novo
+        </button>
+      </Empty>
+    );
+
+  const active = person ? of(person.id) : [];
+  const missing = PRODUCTS.filter((item) => !active.some((row) => row.product_id === item.id));
+  return (
+    <>
+      <div className="ad-split">
+        <aside className="ad-list">
+          <label className="ad-search">
+            <Search className="size-5" aria-hidden="true" />
+            <input
+              value={query}
+              aria-label="Buscar conta"
+              placeholder={`Buscar em ${profiles.length} ${profiles.length === 1 ? "conta" : "contas"}`}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          <ul>
+            {visible.map((item) => {
+              const amount = of(item.id).length;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    aria-current={item.id === person?.id ? "true" : undefined}
+                    onClick={() => setPicked(item.id)}
+                  >
+                    <i aria-hidden="true">{nameOf(item).charAt(0).toUpperCase()}</i>
+                    <span>
+                      <b>{nameOf(item)}</b>
+                      <small>{amount === 0 ? "Sem licença" : `${amount} de 5`}</small>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          {visible.length === 0 && (
+            <p className="ad-none">
+              {profiles.length === 0
+                ? "Ninguém criou conta ainda."
+                : `Nenhuma conta com “${query.trim()}”.`}
+            </p>
+          )}
+        </aside>
+        {person && (
+          <section className="ad-detail">
+            <header>
+              <div>
+                <h2>
+                  {nameOf(person)}
+                  {person.tag && <small>#{person.tag}</small>}
+                </h2>
+                <p>{person.email ?? person.id}</p>
+              </div>
+              <Field label="Liberar por">
+                {(id) => (
+                  <select
+                    id={id}
+                    value={days}
+                    onChange={(event) => setDays(Number(event.target.value))}
+                  >
+                    {TERMS.map((item) => (
+                      <option key={item.days} value={item.days}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
+              <button
+                type="button"
+                className="ad-button ad-button-main"
+                disabled={busy || missing.length === 0}
+                onClick={() =>
+                  void setLicenses(
+                    person,
+                    missing.map((item) => item.id),
+                    true,
+                  )
+                }
+              >
+                Liberar tudo
+              </button>
+            </header>
+            <ul className="ad-products" aria-busy={busy}>
+              {PRODUCTS.map((product) => {
+                const row = active.find((item) => item.product_id === product.id);
+                return (
+                  <li key={product.id} data-on={row ? "" : undefined}>
+                    <Switch
+                      checked={Boolean(row)}
+                      onChange={(value) => void setLicenses(person, [product.id], value)}
+                    >
+                      <b>{product.title}</b>
+                      <small>
+                        {!row
+                          ? "Não tem"
+                          : `${row.expires_at ? `Até ${new Date(row.expires_at).toLocaleDateString("pt-BR")}` : "Sem prazo"}${
+                              row.source === "admin"
+                                ? ", liberado por você"
+                                : row.source === "compra"
+                                  ? ", comprado"
+                                  : ""
+                            }`}
+                      </small>
+                    </Switch>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+      </div>
+      <Keys record={record} />
+    </>
+  );
+}
+
+function Keys({ record }: { record: (what: string) => void }) {
+  const [keys, setKeys] = useState<LicenseKeyRow[]>([]);
+  const [product, setProduct] = useState<string>("comfort");
+  const [amount, setAmount] = useState(1);
+  const [copied, setCopied] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      setKeys(
+        await supabaseRest<LicenseKeyRow[]>(
+          "license_keys?select=*&order=created_at.desc&limit=100",
+        ),
+      );
+    } catch (error) {
+      toast.error(errorText(error, "Não consegui ler as chaves."));
+    }
+  }, []);
+  useEffect(() => void load(), [load]);
+
+  const copy = async (text: string, id: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(id);
+      window.setTimeout(() => setCopied((now) => (now === id ? "" : now)), 1800);
+    } catch {
+      toast.error("O navegador não deixou copiar. Selecione a chave e copie.");
+    }
+  };
+  const create = async () => {
+    setBusy(true);
+    try {
+      const made = Array.from({ length: amount }, makeKey);
+      await supabaseRest("license_keys", {
+        method: "POST",
+        body: made.map((key) => ({ key, product_id: product, active: true })),
+        prefer: "return=minimal",
+      });
+      record(
+        `${amount} ${amount === 1 ? "chave criada" : "chaves criadas"}: ${productTitle(product)}`,
+      );
+      await load();
+    } catch (error) {
+      toast.error(errorText(error, "Não consegui criar a chave."));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const setActive = async (item: LicenseKeyRow, active: boolean) => {
+    try {
+      await supabaseRest(`license_keys?key=eq.${encodeURIComponent(item.key)}`, {
+        method: "PATCH",
+        body: { active },
+        prefer: "return=minimal",
+      });
+      record(`Chave ${active ? "ativada" : "cancelada"}: ${item.key}`);
+      await load();
+    } catch (error) {
+      toast.error(errorText(error, "Não consegui mudar a chave."));
+    }
+  };
+  const free = keys.filter((item) => item.active && !item.redeemed_by);
+
+  return (
+    <section className="ad-keys">
+      <header>
+        <div>
+          <h2>Chaves de licença</h2>
+          <p>Ficam guardadas no banco. A tela pra pessoa resgatar ainda não existe no app.</p>
+        </div>
+        <select
+          aria-label="Produto da chave"
+          value={product}
+          onChange={(event) => setProduct(event.target.value)}
+        >
+          {PRODUCTS.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.title}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Quantas chaves"
+          value={amount}
+          onChange={(event) => setAmount(Number(event.target.value))}
+        >
+          {[1, 5, 10, 50].map((value) => (
+            <option key={value} value={value}>
+              {value} {value === 1 ? "chave" : "chaves"}
+            </option>
+          ))}
+        </select>
+        <button type="button" className="ad-button" disabled={busy} onClick={() => void create()}>
+          <KeyRound className="size-4" aria-hidden="true" />
+          Criar
+        </button>
+        {free.length > 1 && (
+          <button
+            type="button"
+            className="ad-button"
+            onClick={() => void copy(free.map((item) => item.key).join("\n"), "todas")}
+          >
+            {copied === "todas" ? <Check className="size-4" /> : <Copy className="size-4" />}
+            {copied === "todas" ? "Copiadas" : `Copiar as ${free.length} livres`}
+          </button>
+        )}
+      </header>
+      {keys.length > 0 && (
+        <ul>
+          {keys.map((item) => (
+            <li key={item.key} data-off={item.active ? undefined : ""}>
+              <code>{item.key}</code>
+              <span>{productTitle(item.product_id)}</span>
+              <span>
+                {!item.active ? "Cancelada" : item.redeemed_by ? "Resgatada" : "Livre"},{" "}
+                {when(item.created_at)}
+              </span>
+              <button
+                type="button"
+                className="ad-icon"
+                aria-label={`Copiar ${item.key}`}
+                onClick={() => void copy(item.key, item.key)}
+              >
+                {copied === item.key ? <Check className="size-4" /> : <Copy className="size-4" />}
+              </button>
+              {!item.redeemed_by && (
+                <button
+                  type="button"
+                  className="ad-link"
+                  onClick={() => void setActive(item, !item.active)}
+                >
+                  {item.active ? "Cancelar" : "Reativar"}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+const localKey = (id: string) => (id === "comfort" ? "vyron.comfortOwned" : `vyron.owned.${id}`);
+
+/** Sem banco: liga e desliga os produtos só neste aparelho, pra testar. */
+function ThisDevice() {
+  const me = useProfileIdentity();
+  const [owned, setOwned] = useState<Record<string, boolean>>({});
+  const read = useCallback(() => {
+    const next: Record<string, boolean> = {};
+    for (const { id } of PRODUCTS) {
+      try {
+        next[id] = window.localStorage.getItem(localKey(id)) === "1";
+      } catch {
+        next[id] = false;
+      }
+    }
+    setOwned(next);
+  }, []);
+  useEffect(read, [read]);
+  const change = (id: string, value: boolean) => {
+    try {
+      if (value) window.localStorage.setItem(localKey(id), "1");
+      else window.localStorage.removeItem(localKey(id));
+    } catch {
+      toast.error("O navegador não deixou guardar.");
+    }
+    window.dispatchEvent(new Event("vyron:owned-changed"));
+    window.dispatchEvent(new Event("vyron:comfort-changed"));
+    read();
+  };
+  return (
+    <section className="ad-detail ad-alone">
+      <header>
+        <div>
+          <h2>
+            {me.name}
+            <small>#{me.tag}</small>
+          </h2>
+          <p>
+            Só este aparelho, pra você testar como fica com e sem cada produto. Com o Supabase
+            ligado, aqui aparecem todas as contas.
+          </p>
+        </div>
+      </header>
+      <ul className="ad-products">
+        {PRODUCTS.map((product) => (
+          <li key={product.id} data-on={owned[product.id] ? "" : undefined}>
+            <Switch
+              checked={Boolean(owned[product.id])}
+              onChange={(value) => change(product.id, value)}
+            >
+              <b>{product.title}</b>
+              <small>{owned[product.id] ? "Liberado aqui" : "Não tem"}</small>
+            </Switch>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
