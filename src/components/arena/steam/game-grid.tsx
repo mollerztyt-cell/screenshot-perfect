@@ -164,6 +164,7 @@ export function GameGrid({
                 <span>{game.title}</span>
                 <Image
                   cover
+                  containWide
                   src={game.cover}
                   fallbacks={game.coverFallbacks}
                   alt=""

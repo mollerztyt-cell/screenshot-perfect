@@ -100,6 +100,7 @@ export function HomePage({
               <span>{item.title}</span>
               <Image
                 cover
+                containWide
                 priority
                 src={item.cover}
                 fallbacks={item.coverFallbacks}

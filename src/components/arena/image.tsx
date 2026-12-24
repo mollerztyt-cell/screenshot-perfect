@@ -10,6 +10,11 @@ type ImageProps = Omit<ComponentProps<"img">, "src"> & {
   cover?: boolean;
   /** Endereços tentados depois dos da capa, na ordem (miniatura da loja). */
   fallbacks?: string[];
+  /**
+   * Capa deitada (plano B sem library_600x900) entra inteira, sem zoom
+   * nem corte, com faixa escura em cima/embaixo em vez de ampliar.
+   */
+  containWide?: boolean;
 };
 
 /** Largura da miniatura: a grade mostra ~220px, sobra pra tela com zoom. */
@@ -44,12 +49,14 @@ export default function Image({
   priority = false,
   cover = false,
   fallbacks,
+  containWide = false,
   loading,
   className,
   style,
   width,
   height,
   onError,
+  onLoad,
   ...props
 }: ImageProps) {
   // Guarda qual endereço falhou junto do src: capa nova recomeça do primeiro.
@@ -61,6 +68,9 @@ export default function Image({
     ]),
   ];
   const step = failed.src === src ? Math.min(failed.count, sources.length - 1) : 0;
+  // Deitada ou em pé, medido na imagem que carregou de verdade.
+  const [shape, setShape] = useState({ src: "", wide: false });
+  const wide = containWide && shape.src === sources[step] && shape.wide;
   return (
     <img
       {...props}
@@ -71,13 +81,20 @@ export default function Image({
       loading={priority ? "eager" : (loading ?? "lazy")}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
+      onLoad={(event) => {
+        const img = event.currentTarget;
+        if (containWide) {
+          setShape({ src: sources[step] ?? "", wide: img.naturalWidth > img.naturalHeight });
+        }
+        onLoad?.(event);
+      }}
       onError={(event) => {
         // Quem usa só fica sabendo quando todos os endereços falharam.
         if (step < sources.length - 1) setFailed({ src, count: step + 1 });
         else onError?.(event);
       }}
       className={cn(fill && "absolute inset-0 size-full", className)}
-      style={style}
+      style={wide ? { ...style, objectFit: "contain", background: "#0b0d12" } : style}
     />
   );
 }
