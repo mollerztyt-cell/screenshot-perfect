@@ -245,7 +245,7 @@ function PadKeyboard({
     <div className="pad-keyboard" data-top={onTop ? "" : undefined} aria-hidden="true">
       <p className="pad-keyboard-text">
         <span className={cn("truncate", !value && "text-white/45")}>
-          {value || field.placeholder || label || "Digite"}
+          {(field.type === "password" ? "•".repeat(value.length) : value) || field.placeholder || label || "Digite"}
         </span>
         {value && <span className="pad-keyboard-caret" />}
       </p>
