@@ -4,6 +4,13 @@ import Image from "@/components/arena/image";
 import { ShatterLayer, playGlass, type ShatterHandle } from "@/components/arena/steam/game-shatter";
 import type { AdminContent, CatalogOverride } from "@/lib/admin-content";
 import { consoleLibraries, type Game } from "@/lib/data";
+import {
+  importGameFiles,
+  matchGameFiles,
+  normalizeTitle,
+  parseGameFiles,
+  type ParsedGameFile,
+} from "@/lib/game-files";
 import { ConfirmButton, Empty, Field, newId, plain, type Save } from "./admin-shared";
 import { CONSOLES, useCatalog, useGameList } from "./game-picker";
 
@@ -23,6 +30,7 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
   const [query, setQuery] = useState("");
   const [view, setView] = useState<View>("catalogo");
   const [form, setForm] = useState<CatalogOverride | null>(null);
+  const [importing, setImporting] = useState(false);
   const pieces = useRef<ShatterHandle>(null);
 
   const { games, ready, failed } = useCatalog(consoleKey, rules);
@@ -142,6 +150,24 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
             </label>
           )}
         </header>
+
+        <div className="pn-actions">
+          <button
+            type="button"
+            className="pn-button"
+            aria-expanded={importing}
+            onClick={() => setImporting((now) => !now)}
+          >
+            Importar arquivos dos jogos
+          </button>
+        </div>
+        {importing && (
+          <ImportGameFiles
+            consoleKey={consoleKey}
+            consoleTitle={title}
+            onClose={() => setImporting(false)}
+          />
+        )}
 
         {form && (
           <NewGame
@@ -301,6 +327,139 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
       </section>
       <ShatterLayer ref={pieces} />
     </div>
+  );
+}
+
+type ImportPreview = {
+  matched: ParsedGameFile[];
+  unmatched: ParsedGameFile[];
+  problems: { line: number; message: string }[];
+};
+
+/**
+ * Importação em massa dos arquivos: cola ou sobe CSV/lista, confere o
+ * vínculo com o catálogo e só grava os que casaram. O caminho fica na
+ * tabela game_files — quem baixa recebe URL assinada curta do servidor.
+ */
+function ImportGameFiles({
+  consoleKey,
+  consoleTitle,
+  onClose,
+}: {
+  consoleKey: string;
+  consoleTitle: string;
+  onClose: () => void;
+}) {
+  const [text, setText] = useState("");
+  const [preview, setPreview] = useState<ImportPreview | null>(null);
+  const [busy, setBusy] = useState("");
+  const [done, setDone] = useState("");
+
+  const check = async () => {
+    setBusy("Conferindo com o catálogo…");
+    setDone("");
+    try {
+      const parsed = parseGameFiles(text, consoleKey);
+      const byConsole = new Map<string, ParsedGameFile[]>();
+      const unknown: ParsedGameFile[] = [];
+      for (const row of parsed.rows) {
+        const found = CONSOLES.find(
+          (item) =>
+            normalizeTitle(item.key) === normalizeTitle(row.console) ||
+            normalizeTitle(item.title) === normalizeTitle(row.console),
+        );
+        if (!found) { unknown.push(row); continue; }
+        byConsole.set(found.key, [...(byConsole.get(found.key) ?? []), row]);
+      }
+      const matched: ParsedGameFile[] = [];
+      const unmatched: ParsedGameFile[] = [...unknown];
+      for (const [key, rows] of byConsole) {
+        const games = (await consoleLibraries[key]?.load()) ?? [];
+        const result = matchGameFiles(rows, games, key);
+        matched.push(...result.matched);
+        unmatched.push(...result.unmatched);
+      }
+      setPreview({ matched, unmatched, problems: parsed.problems });
+    } finally {
+      setBusy("");
+    }
+  };
+
+  const send = async () => {
+    if (!preview?.matched.length) return;
+    setBusy("Gravando…");
+    try {
+      const total = await importGameFiles(preview.matched);
+      setDone(`${total} arquivo(s) vinculado(s). Quem tem o plano já baixa.`);
+      setPreview(null);
+      setText("");
+    } catch (error) {
+      setDone(error instanceof Error ? error.message : "Não consegui gravar.");
+    } finally {
+      setBusy("");
+    }
+  };
+
+  return (
+    <section className="pn-import-files" aria-label="Importar arquivos dos jogos">
+      <h3>Arquivos dos jogos</h3>
+      <p>
+        Cole um CSV (<code>console,titulo,caminho,sha256,tamanho</code>) ou uma lista{" "}
+        <code>Nome do jogo | {consoleKey.toLowerCase()}/nome.zip</code>. Sem console na linha,
+        vale {consoleTitle}. O arquivo fica no seu armazenamento; o app recebe link assinado
+        curto depois de conferir o plano.
+      </p>
+      <textarea
+        value={text}
+        rows={7}
+        spellCheck={false}
+        placeholder={`console,titulo,caminho,sha256,tamanho\n${consoleKey},Nome do jogo,${consoleKey.toLowerCase()}/nome-do-jogo.zip,,4.1 GB`}
+        onChange={(event) => { setText(event.target.value); setPreview(null); }}
+      />
+      <div className="pn-actions">
+        <label className="pn-button">
+          Subir CSV
+          <input
+            type="file"
+            accept=".csv,.txt,.tsv,text/csv,text/plain"
+            hidden
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) void file.text().then((content) => { setText(content); setPreview(null); });
+            }}
+          />
+        </label>
+        <button type="button" className="pn-button" disabled={!text.trim() || Boolean(busy)} onClick={() => void check()}>
+          Conferir vínculo
+        </button>
+        <button
+          type="button"
+          className="pn-button pn-button-main"
+          disabled={!preview?.matched.length || Boolean(busy)}
+          onClick={() => void send()}
+        >
+          Importar {preview ? preview.matched.length : ""} vinculado(s)
+        </button>
+        <button type="button" className="pn-button" onClick={onClose}>Fechar</button>
+      </div>
+      {busy && <p role="status">{busy}</p>}
+      {done && <p role="status">{done}</p>}
+      {preview && (
+        <div role="status">
+          <p>
+            <b>{preview.matched.length}</b> vinculado(s) ao catálogo
+            {preview.unmatched.length > 0 && <> · <b>{preview.unmatched.length}</b> sem jogo igual no catálogo</>}
+            {preview.problems.length > 0 && <> · <b>{preview.problems.length}</b> linha(s) com problema</>}
+          </p>
+          {preview.unmatched.slice(0, 12).map((row) => (
+            <p key={`u-${row.line}`}>Linha {row.line}: {row.console} · {row.title || row.game_id} — não achei esse nome.</p>
+          ))}
+          {preview.problems.slice(0, 12).map((problem) => (
+            <p key={`p-${problem.line}`}>Linha {problem.line}: {problem.message}.</p>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 

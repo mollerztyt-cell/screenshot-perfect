@@ -1202,6 +1202,33 @@ button.pn-cover:is(:hover, :focus-visible) > em,
   border-radius: 14px;
   background: rgb(255 255 255 / 0.05);
 }
+.pn-import-files {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 26px;
+  padding: 22px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.05);
+}
+.pn-import-files h3 {
+  font-size: 20px;
+  font-weight: 800;
+}
+.pn-import-files p {
+  color: var(--ad-soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.pn-import-files textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--ad-line);
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+  font: 13px/1.5 ui-monospace, monospace;
+  resize: vertical;
+}
 .pn-new-game > .pn-cover {
   width: 190px;
   flex-shrink: 0;

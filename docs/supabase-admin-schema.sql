@@ -616,3 +616,106 @@ grant execute on function public.abrir_conversa(uuid) to authenticated;
 grant select, insert on public.conversations to authenticated;
 grant select on public.conversation_members to authenticated;
 grant select, insert, delete on public.messages to authenticated;
+
+-- ---------- Arquivos dos jogos (links próprios, assinados) ----------
+-- Fluxo: o dono importa em massa no painel (CSV/lista) pra game_files,
+-- vinculando console + game_id do catálogo. O caminho/URL de origem só
+-- o admin lê. Quem baixa pede pra Edge Function game-download
+-- (docs/supabase-edge-game-download.ts), que confere o plano e devolve
+-- URL assinada curta do bucket privado (ou do CDN próprio com HMAC).
+-- Usuário comum lê só metadados, pela função metadados_do_jogo.
+-- Planos: 'free' qualquer logado; 'legacy' entitlement vyron/infinity;
+-- 'infinity' só entitlement infinity. Admin sempre pode.
+
+-- Entitlements passam a aceitar os planos do Vyron.
+do $$
+begin
+  alter table public.entitlements drop constraint if exists entitlements_product_id_check;
+  alter table public.entitlements add constraint entitlements_product_id_check
+    check (product_id in ('vyron', 'infinity', 'comfort', 'mobile', 'vyron-steam', 'expansoes', 'licenca'));
+exception when duplicate_object then null;
+end $$;
+
+create table if not exists public.game_files (
+  id uuid primary key default gen_random_uuid(),
+  console text not null,
+  game_id text not null,
+  title text not null default '',
+  storage_bucket text not null default 'vyron-games',
+  storage_path text,
+  external_url text,
+  sha256 text check (sha256 is null or sha256 ~ '^[a-f0-9]{64}$'),
+  size_bytes bigint not null default 0 check (size_bytes >= 0),
+  format text not null default 'zip',
+  plan text not null default 'legacy' check (plan in ('free', 'legacy', 'infinity')),
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (console, game_id),
+  check (storage_path is not null or external_url is not null),
+  check (external_url is null or external_url like 'https://%'),
+  check (storage_path is null or storage_path not like '%..%')
+);
+create index if not exists game_files_console_idx on public.game_files (console, active);
+
+alter table public.game_files enable row level security;
+drop policy if exists "admin gerencia arquivos" on public.game_files;
+create policy "admin gerencia arquivos"
+  on public.game_files for all to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+-- Sem policy de leitura pra usuário: caminho/link nunca sai pela API.
+revoke all on public.game_files from anon, authenticated;
+grant select, insert, update, delete on public.game_files to authenticated;
+
+-- Bucket privado dos arquivos (criar também pelo painel Storage se
+-- preferir). Sem policy pública: só a Edge Function, com service_role
+-- no servidor, assina a URL. NUNCA ponha service_role no app.
+insert into storage.buckets (id, name, public)
+values ('vyron-games', 'vyron-games', false)
+on conflict (id) do update set public = false;
+
+create or replace function public.tem_plano(plano text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public.is_admin()
+    or plano = 'free'
+    or exists (
+      select 1 from public.entitlements e
+      where e.user_id = auth.uid()
+        and e.active
+        and (e.expires_at is null or e.expires_at > now())
+        and (
+          (plano = 'legacy' and e.product_id in ('vyron', 'infinity'))
+          or (plano = 'infinity' and e.product_id = 'infinity')
+        )
+    );
+$$;
+revoke all on function public.tem_plano(text) from public, anon;
+grant execute on function public.tem_plano(text) to authenticated;
+
+-- Metadados (sem caminho/link) pra quem tem o plano do jogo.
+create or replace function public.metadados_do_jogo(p_console text, p_game_id text, p_title text default '')
+returns table (
+  console text, game_id text, title text, sha256 text,
+  size_bytes bigint, format text, plan text
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select g.console, g.game_id, g.title, g.sha256, g.size_bytes, g.format, g.plan
+  from public.game_files g
+  where g.active
+    and g.console = p_console
+    and (g.game_id = p_game_id or (p_title <> '' and lower(g.title) = lower(p_title)))
+    and public.tem_plano(g.plan)
+  limit 1;
+$$;
+revoke all on function public.metadados_do_jogo(text, text, text) from public, anon;
+grant execute on function public.metadados_do_jogo(text, text, text) to authenticated;

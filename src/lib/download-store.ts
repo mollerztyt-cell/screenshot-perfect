@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { resolveGameDownload } from "@/lib/game-files";
 import { loadInstalledGames, saveInstalledGames } from "@/lib/installed-games";
 
 // Estado compartilhado do download ativo: a aba Downloads e a sidebar
@@ -35,9 +36,13 @@ export type DownloadGameInput = {
   title: string;
   platform?: string;
   console?: string;
+  consoleKey?: string;
   cover?: string;
   downloadUrl?: string;
   url?: string;
+  sha256?: string;
+  sizeBytes?: number;
+  format?: string;
 };
 
 type NativeProgress = {
@@ -94,17 +99,11 @@ export async function startDownload(game?: DownloadGameInput): Promise<boolean> 
     emit();
     return true;
   }
-  const downloadUrl = (game.downloadUrl || game.url || "").trim();
   const base = {
     ...idleState(), gameId: game.id, gameName: game.title,
     gameConsole: game.console || game.platform || "", cover: game.cover || DOWNLOAD_COVER,
     native: Boolean(bridge()),
   };
-  if (!downloadUrl) {
-    state = { ...base, error: "Este jogo ainda não tem link de download cadastrado." };
-    emit();
-    return false;
-  }
   const native = bridge();
   if (!native) {
     state = { ...base, error: "Download de jogo só no app Windows do Vyron." };
@@ -114,7 +113,21 @@ export async function startDownload(game?: DownloadGameInput): Promise<boolean> 
   state = { ...base, active: true };
   emit();
   try {
-    applyNative(await native.start({ ...game, downloadUrl }));
+    // Link direto só quando o painel cadastrou um (jogo do dono). O
+    // caminho normal: o servidor confere o plano e assina uma URL
+    // curta a partir da tabela game_files — o link permanente não
+    // fica no app.
+    const direct = (game.downloadUrl || game.url || "").trim();
+    const resolved = direct
+      ? { downloadUrl: direct, sha256: game.sha256, sizeBytes: game.sizeBytes, format: game.format }
+      : await resolveGameDownload(game);
+    applyNative(await native.start({
+      ...game,
+      downloadUrl: resolved.downloadUrl,
+      ...(resolved.sha256 ? { sha256: resolved.sha256 } : {}),
+      ...(resolved.sizeBytes ? { sizeBytes: resolved.sizeBytes } : {}),
+      ...(resolved.format ? { format: resolved.format } : {}),
+    }));
     return true;
   } catch (error) {
     state = { ...base, error: error instanceof Error ? error.message : "Não consegui começar o download." };

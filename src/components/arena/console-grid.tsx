@@ -1047,7 +1047,7 @@ function ConsoleLibrary({ def, consoleKey, initialGameId, openerRef, onClose }: 
                     consoleKey={consoleKey}
                     gameId={currentGame.id}
                     onAdd={() => {
-                      void startDownload(currentGame).then((ok) => {
+                      void startDownload({ ...currentGame, consoleKey }).then((ok) => {
                         if (ok) toast.success(`Baixando ${currentGame.title}`, { description: "Acompanhe em Downloads." });
                         else toast.error("Não deu pra baixar", { description: getDownloadError() });
                       });
