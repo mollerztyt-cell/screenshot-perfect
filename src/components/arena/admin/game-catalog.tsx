@@ -326,7 +326,7 @@ function NewGame({
       onSubmit={(event) => {
         event.preventDefault();
         if (draft.title.trim() && cover)
-          onSave({ ...draft, title: draft.title.trim(), coverUrl: cover });
+          onSave({ ...draft, title: draft.title.trim(), coverUrl: cover, downloadUrl: draft.downloadUrl?.trim() || undefined });
       }}
     >
       <span className="pn-cover" style={{ "--ad-cover": "150px" } as CSSProperties}>
@@ -381,6 +381,19 @@ function NewGame({
             )}
           </Field>
         </div>
+        <Field label="Link de download" hint="Arquivo direto (.zip) no armazenamento do Vyron. Sem link, o jogo não baixa.">
+          {(id, hint) => (
+            <input
+              id={id}
+              aria-describedby={hint}
+              value={draft.downloadUrl ?? ""}
+              placeholder="https://.../jogo.zip"
+              inputMode="url"
+              spellCheck={false}
+              onChange={(event) => setDraft({ ...draft, downloadUrl: event.target.value })}
+            />
+          )}
+        </Field>
         <div className="pn-actions">
           <button
             type="submit"

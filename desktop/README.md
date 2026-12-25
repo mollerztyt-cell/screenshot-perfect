@@ -62,5 +62,10 @@ o app recarrega. Instalador novo só quando for entregar: em `desktop`,
 - Instalador **sem assinatura digital**: o Windows SmartScreen vai avisar
   "editor desconhecido" na primeira instalação (normal sem certificado).
 - Sem auto-update ainda (dá pra ligar `electron-updater` + GitHub Releases).
-- Downloads/instalação reais, detecção de jogos instalados e abrir emulador
-  são a próxima camada nativa — o `preload` já é o ponto de entrada.
+- Download nativo: o botão Adicionar jogo baixa pelo processo principal
+  (HTTP Range em segmentos, pausar/continuar/cancelar), extrai `.zip` e
+  grava em `userData/games/<id>` + índice `vyron-downloads/installed.json`.
+  O jogo precisa de `downloadUrl` (catálogo) ou link de download no painel
+  admin (coluna `catalog_overrides.download_url`); sem link, o app avisa e
+  não baixa nada. Só HTTPS (HTTP só localhost, pra teste).
+- Abrir emulador com o jogo ainda é a próxima camada nativa.

@@ -7,4 +7,17 @@ contextBridge.exposeInMainWorld("vyronDesktop", {
   platform: process.platform,
   // Resumo (hash) da placa-mãe: a entrada do Vyron prende o e-mail a este PC.
   machineId: () => ipcRenderer.invoke("vyron:machine-id"),
+  downloads: {
+    start: (game) => ipcRenderer.invoke("vyron:downloads:start", game),
+    pause: (id) => ipcRenderer.invoke("vyron:downloads:pause", id),
+    resume: (id) => ipcRenderer.invoke("vyron:downloads:resume", id),
+    cancel: (id) => ipcRenderer.invoke("vyron:downloads:cancel", id),
+    list: () => ipcRenderer.invoke("vyron:downloads:list"),
+    installed: () => ipcRenderer.invoke("vyron:downloads:installed"),
+    onProgress: (listener) => {
+      const handler = (_event, progress) => listener(progress);
+      ipcRenderer.on("vyron:downloads:progress", handler);
+      return () => ipcRenderer.removeListener("vyron:downloads:progress", handler);
+    },
+  },
 });

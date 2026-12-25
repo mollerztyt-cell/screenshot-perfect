@@ -35,6 +35,8 @@ export type CatalogOverride = {
   action: "add" | "hide";
   title: string;
   coverUrl: string;
+  /** Link direto do arquivo no armazenamento do próprio Vyron. */
+  downloadUrl?: string;
   badge: "Grátis" | "Stars Pack";
   active: boolean;
 };
@@ -135,7 +137,8 @@ type BannerRow = {
 };
 type OverrideRow = {
   id: string; console_key: string; action: "add" | "hide"; title: string;
-  cover_url: string; badge: "Grátis" | "Stars Pack"; active: boolean;
+  cover_url: string; download_url?: string | null; url?: string | null;
+  badge: "Grátis" | "Stars Pack"; active: boolean;
 };
 type VideoRow = { key: string; title: string; url: string; active: boolean };
 type AnnouncementRow = {
@@ -170,7 +173,8 @@ export async function refreshAdminContent(force = false): Promise<AdminContent> 
       bannersReplace: settings[0]?.value === true,
       catalogOverrides: overrides.map((o) => ({
         id: o.id, consoleKey: o.console_key, action: o.action, title: o.title,
-        coverUrl: o.cover_url, badge: o.badge, active: o.active,
+        coverUrl: o.cover_url, downloadUrl: o.download_url || o.url || undefined,
+        badge: o.badge, active: o.active,
       })),
       videos: VIDEO_KEYS.map((v) => {
         const row = videos.find((item) => item.key === v.key);
@@ -230,6 +234,7 @@ export async function publishAdminContent(
   await upsert("catalog_overrides", next.catalogOverrides.map((o) => ({
     id: o.id, console_key: o.consoleKey, action: o.action, title: o.title,
     cover_url: o.coverUrl, badge: o.badge, active: o.active,
+    ...(o.downloadUrl ? { download_url: o.downloadUrl } : {}),
   })));
   await removeMissing(
     "catalog_overrides",

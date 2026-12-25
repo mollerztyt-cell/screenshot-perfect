@@ -159,6 +159,7 @@ create table if not exists public.catalog_overrides (
   action text not null check (action in ('add', 'hide')),
   title text not null,
   cover_url text not null default '',
+  download_url text not null default '',
   badge text not null default 'Grátis' check (badge in ('Grátis', 'Stars Pack')),
   active boolean not null default true,
   updated_at timestamptz not null default now()
@@ -465,3 +466,6 @@ where user_id in (
 -- select id from auth.users where email = 'SEU-EMAIL@exemplo.com';
 -- Se der erro de chave duplicada, já existe uma conta admin vinculada:
 -- pra trocar, apague a linha antiga aqui no SQL Editor antes.
+
+-- Download nativo: link direto do arquivo do jogo (armazenamento do Vyron).
+alter table public.catalog_overrides add column if not exists download_url text not null default '';

@@ -6,6 +6,7 @@
 const { app, BrowserWindow, shell, dialog, ipcMain } = require("electron");
 const { spawn } = require("node:child_process");
 const { machineId } = require("./machine-id.cjs");
+const { DownloadManager } = require("./download-manager.cjs");
 const { createServer } = require("node:net");
 const path = require("node:path");
 const fs = require("node:fs");
@@ -13,6 +14,7 @@ const fs = require("node:fs");
 const DEV_URL = process.env.VYRON_DEV_URL || "";
 let serverProcess = null;
 let mainWindow = null;
+let downloads = null;
 
 // Porta fixa: conta, perfil e ajustes ficam salvos por endereço. Com uma
 // porta sorteada, cada abertura do app começaria do zero.
@@ -91,6 +93,29 @@ function createWindow(url) {
     return machineId();
   });
   machineId().catch(() => undefined); // já vai lendo, pra entrada não esperar
+  if (!downloads) {
+    downloads = new DownloadManager({
+      userData: app.getPath("userData"),
+      onProgress: (progress) => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send("vyron:downloads:progress", progress);
+        }
+      },
+    });
+  }
+  const downloadHandle = (channel, action) => {
+    ipcMain.removeHandler(channel);
+    ipcMain.handle(channel, (event, payload) => {
+      if (new URL(event.senderFrame.url).origin !== origin) throw new Error("origem recusada");
+      return action(payload);
+    });
+  };
+  downloadHandle("vyron:downloads:start", (game) => downloads.start(game));
+  downloadHandle("vyron:downloads:pause", (id) => downloads.pause(id));
+  downloadHandle("vyron:downloads:resume", (id) => downloads.resume(id));
+  downloadHandle("vyron:downloads:cancel", (id) => downloads.cancel(id));
+  downloadHandle("vyron:downloads:list", () => downloads.list());
+  downloadHandle("vyron:downloads:installed", () => downloads.installed());
   mainWindow = new BrowserWindow({
     // Só tela cheia: kiosk, sem moldura/botões, não minimiza nem redimensiona.
     kiosk: true,

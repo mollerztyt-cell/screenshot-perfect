@@ -11,10 +11,6 @@ import { FolderOpen, Inbox, Pause, Play, X } from "lucide-react";
 import { EmptyState } from "@/components/arena/empty-state";
 import { BurningDisc } from "@/components/arena/moments/moments";
 import {
-  DOWNLOAD_COVER,
-  DOWNLOAD_GAME_CONSOLE,
-  DOWNLOAD_GAME_NAME,
-  DOWNLOAD_TOTAL_MB,
   cancelDownload,
   toggleDownloadPaused,
   useDownload,
@@ -34,12 +30,13 @@ function fmtEta(seconds: number) {
 }
 
 function DownloadsPage() {
-  const { active, paused, completed, downloadedMb: downloaded, history } = useDownload();
+  const download = useDownload();
+  const { active, paused, completed, downloadedMb: downloaded, history, error } = download;
   const [confirmingCancel, setConfirmingCancel] = useState(false);
 
   const speed = paused || completed ? 0 : history[history.length - 1] ?? 0;
-  const pct = Math.min(100, Math.max(0, (downloaded / DOWNLOAD_TOTAL_MB) * 100));
-  const eta = speed > 0 ? ((DOWNLOAD_TOTAL_MB - downloaded) * 8) / speed : Infinity;
+  const pct = Math.min(100, Math.max(0, (downloaded / Math.max(1, download.totalMb)) * 100));
+  const eta = speed > 0 ? ((download.totalMb - downloaded) * 8) / speed : Infinity;
   const stats = useMemo(() => {
     const vals = history.filter((v) => v > 0);
     if (vals.length === 0) return { avg: 0, min: 0, max: 0 };
@@ -75,6 +72,14 @@ function DownloadsPage() {
     return { line, area: `${line} L${w - 8},${h} L34,${h} Z`, last: pts[pts.length - 1] };
   }, [history]);
 
+  if (!active && !completed && error) {
+    return (
+      <div className="px-6 lg:px-8">
+        <h1 className="sr-only">Downloads</h1>
+        <EmptyState icon={Inbox} title="Não deu pra baixar" description={error} />
+      </div>
+    );
+  }
   if (!active && !completed) {
     return (
       <div className="px-6 lg:px-8">
@@ -101,18 +106,18 @@ function DownloadsPage() {
             />
             <div className="relative flex min-h-[430px] flex-wrap items-end gap-6 pb-10 pt-24">
               <BurningDisc
-                cover={DOWNLOAD_COVER}
-                title={DOWNLOAD_GAME_NAME}
+                cover={download.cover}
+                title={download.gameName}
                 pct={pct}
                 paused={paused}
                 done={completed}
               />
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-violet-300">
-                  {DOWNLOAD_GAME_CONSOLE}
+                  {download.gameConsole}
                 </p>
                 <h1 className="mt-1.5 text-4xl font-extrabold tracking-tight text-white lg:text-[40px] lg:leading-[1.05]">
-                  {DOWNLOAD_GAME_NAME}
+                  {download.gameName}
                 </h1>
                 <div className="mt-6 flex flex-wrap items-center gap-6">
                   {completed ? (
@@ -141,7 +146,7 @@ function DownloadsPage() {
                       </span>
                     </p>
                     <p className="mt-0.5 text-xs text-zinc-400">
-                      {fmtSize(downloaded)} de {fmtSize(DOWNLOAD_TOTAL_MB)} · {Math.floor(pct)}%
+                      {fmtSize(downloaded)} de {fmtSize(download.totalMb)} · {Math.floor(pct)}%
                     </p>
                   </div>
                 </div>
@@ -196,7 +201,7 @@ function DownloadsPage() {
           {/* Barra de progresso fina, de ponta a ponta */}
           <div
             role="progressbar"
-            aria-label={`Download de ${DOWNLOAD_GAME_NAME}`}
+            aria-label={`Download de ${download.gameName}`}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.floor(pct)}

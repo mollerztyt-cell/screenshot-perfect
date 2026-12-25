@@ -14,7 +14,7 @@ export type Game = {
   cover: string;
   platform: string;
   badge: "Grátis" | "Stars Pack";
-  description?: string; showTitle?: boolean; cropTop?: number; wideArt?: string; weight?: "leve" | "medio" | "pesado"; sizeGb?: number; spec?: { cpu: string; gpu: string; ram: string };
+  description?: string; downloadUrl?: string; url?: string; showTitle?: boolean; cropTop?: number; wideArt?: string; weight?: "leve" | "medio" | "pesado"; sizeGb?: number; spec?: { cpu: string; gpu: string; ram: string };
 };
 
 
@@ -152,6 +152,7 @@ for (const [consoleKey, def] of Object.entries(consoleLibraries)) {
         cover: r.coverUrl,
         platform: def.title,
         badge: r.badge,
+        ...(r.downloadUrl ? { downloadUrl: r.downloadUrl } : {}),
       }));
     return [...added, ...games.filter((game) => !hidden.has(norm(game.title)))];
   };

@@ -19,9 +19,44 @@ export type DownloadState = {
   paused: boolean;
   completed: boolean;
   downloadedMb: number;
+  totalMb: number;
+  gameId: string;
+  gameName: string;
+  gameConsole: string;
+  cover: string;
+  error: string;
+  native: boolean;
   /** Velocidade (Mbps) dos últimos 90 segundos, 1 ponto por segundo. */
   history: number[];
 };
+
+export type DownloadGameInput = {
+  id: string;
+  title: string;
+  platform?: string;
+  console?: string;
+  cover?: string;
+  downloadUrl?: string;
+  url?: string;
+};
+
+type NativeProgress = {
+  id: string; title: string; console: string; cover: string;
+  status: string; active: boolean; paused: boolean; completed: boolean;
+  downloadedBytes: number; totalBytes: number; speedBps: number; error?: string;
+};
+type DownloadsBridge = {
+  start: (game: DownloadGameInput & { downloadUrl: string }) => Promise<NativeProgress>;
+  pause: (id: string) => Promise<NativeProgress>;
+  resume: (id: string) => Promise<NativeProgress>;
+  cancel: (id: string) => Promise<NativeProgress>;
+  list: () => Promise<NativeProgress[]>;
+  onProgress: (listener: (progress: NativeProgress) => void) => () => void;
+};
+const bridge = (): DownloadsBridge | undefined =>
+  typeof window === "undefined"
+    ? undefined
+    : (window as { vyronDesktop?: { downloads?: DownloadsBridge } }).vyronDesktop?.downloads;
 
 function seedHistory(): number[] {
   // Curva inicial parecida com a referência: sobe, cai no meio, volta a subir,
@@ -43,30 +78,99 @@ function seedHistory(): number[] {
 // Sem simulação: nada baixa sozinho ao abrir. O download só existe
 // depois que a pessoa manda baixar (startDownload, ligado ao botão de
 // baixar do jogo quando a fonte real entrar no app Windows).
-let state: DownloadState = {
-  active: false,
-  paused: false,
-  completed: false,
-  downloadedMb: 0,
-  history: [],
-};
+const idleState = (): DownloadState => ({
+  active: false, paused: false, completed: false, downloadedMb: 0,
+  totalMb: DOWNLOAD_TOTAL_MB, gameId: DOWNLOAD_GAME_ID,
+  gameName: DOWNLOAD_GAME_NAME, gameConsole: DOWNLOAD_GAME_CONSOLE,
+  cover: DOWNLOAD_COVER, error: "", native: false, history: [],
+});
+let state: DownloadState = idleState();
 
-export function startDownload() {
-  if (state.active || state.completed) return;
-  state = { active: true, paused: false, completed: false, downloadedMb: 0, history: seedHistory() };
+export async function startDownload(game?: DownloadGameInput): Promise<boolean> {
+  if (state.active) return true;
+  if (!game) {
+    // Fallback atual (web/sem jogo): fluxo de exemplo existente.
+    state = { ...idleState(), active: true, history: seedHistory() };
+    emit();
+    return true;
+  }
+  const downloadUrl = (game.downloadUrl || game.url || "").trim();
+  const base = {
+    ...idleState(), gameId: game.id, gameName: game.title,
+    gameConsole: game.console || game.platform || "", cover: game.cover || DOWNLOAD_COVER,
+    native: Boolean(bridge()),
+  };
+  if (!downloadUrl) {
+    state = { ...base, error: "Este jogo ainda não tem link de download cadastrado." };
+    emit();
+    return false;
+  }
+  const native = bridge();
+  if (!native) {
+    state = { ...base, error: "Download de jogo só no app Windows do Vyron." };
+    emit();
+    return false;
+  }
+  state = { ...base, active: true };
   emit();
+  try {
+    applyNative(await native.start({ ...game, downloadUrl }));
+    return true;
+  } catch (error) {
+    state = { ...base, error: error instanceof Error ? error.message : "Não consegui começar o download." };
+    emit();
+    return false;
+  }
+}
+
+function applyNative(progress: NativeProgress) {
+  if (progress.status === "cancelled") {
+    state = idleState();
+    emit();
+    return;
+  }
+  const speedMbps = ((progress.speedBps || 0) * 8) / 1_000_000;
+  const completed = progress.completed || progress.status === "completed";
+  state = {
+    active: progress.active,
+    paused: progress.paused,
+    completed,
+    downloadedMb: progress.downloadedBytes / 1_000_000,
+    totalMb: progress.totalBytes ? progress.totalBytes / 1_000_000 : state.totalMb,
+    gameId: progress.id,
+    gameName: progress.title || state.gameName,
+    gameConsole: progress.console || state.gameConsole,
+    cover: progress.cover || state.cover,
+    error: progress.error || "",
+    native: true,
+    history: [...state.history.slice(-90), progress.active && !progress.paused ? speedMbps : 0],
+  };
+  if (completed) registerInstalled();
+  emit();
+}
+
+let bridgeReady = false;
+function watchBridge() {
+  const native = bridge();
+  if (!native || bridgeReady) return;
+  bridgeReady = true;
+  native.onProgress(applyNative);
+  void native.list().then((jobs) => {
+    const job = jobs.find((item) => item.active || item.paused) || jobs[jobs.length - 1];
+    if (job && !state.active) applyNative(job);
+  }).catch(() => {});
 }
 
 /** Ao chegar em 100%, o jogo entra em "Meus jogos" (uma vez só). */
 function registerInstalled() {
   const games = loadInstalledGames();
-  if (games.some((g) => g.id === DOWNLOAD_GAME_ID)) return;
+  if (games.some((g) => g.id === state.gameId)) return;
   saveInstalledGames([
     {
-      id: DOWNLOAD_GAME_ID,
-      title: DOWNLOAD_GAME_NAME,
-      console: DOWNLOAD_GAME_CONSOLE,
-      cover: DOWNLOAD_COVER,
+      id: state.gameId,
+      title: state.gameName,
+      console: state.gameConsole,
+      cover: state.cover,
       installedAt: new Date().toISOString(),
     },
     ...games,
@@ -81,6 +185,7 @@ function emit() {
 }
 
 function tick() {
+  if (state.native) return; // progresso real vem do processo principal
   if (!state.active) {
     stopTimer();
     return;
@@ -92,8 +197,8 @@ function tick() {
     27,
     Math.min(57, last + (Math.random() - 0.5) * 5.5 + (44 - last) * 0.06),
   );
-  const downloadedMb = Math.min(DOWNLOAD_TOTAL_MB, state.downloadedMb + next / 8);
-  const completed = downloadedMb >= DOWNLOAD_TOTAL_MB;
+  const downloadedMb = Math.min(state.totalMb, state.downloadedMb + next / 8);
+  const completed = downloadedMb >= state.totalMb;
   state = {
     ...state,
     active: !completed,
@@ -112,6 +217,7 @@ function stopTimer() {
 
 function subscribe(fn: () => void) {
   listeners.add(fn);
+  watchBridge();
   if (timer === null && typeof window !== "undefined") {
     timer = window.setInterval(tick, 1000);
   }
@@ -156,15 +262,30 @@ export function useDownloadActive(): boolean {
 }
 
 export function toggleDownloadPaused() {
-  // Concluído/cancelado não pausa: o estado ficava "pausado" sem download.
+  if (!state.active && !state.paused) return;
+  const native = bridge();
+  if (state.native && native) {
+    const action = state.paused ? native.resume(state.gameId) : native.pause(state.gameId);
+    void action.then(applyNative).catch((error) => {
+      state = { ...state, error: error instanceof Error ? error.message : "Não consegui pausar/continuar." };
+      emit();
+    });
+    return;
+  }
   if (!state.active) return;
   state = { ...state, paused: !state.paused };
   emit();
 }
 
 export function cancelDownload() {
-  if (!state.active) return;
-  state = { active: false, paused: false, completed: false, downloadedMb: 0, history: [] };
+  if (!state.active && !state.paused) return;
+  const native = bridge();
+  if (state.native && native) {
+    void native.cancel(state.gameId).then(applyNative).catch(() => {});
+  }
+  state = idleState();
   emit();
   stopTimer();
 }
+
+export function getDownloadError(): string { return state.error; }

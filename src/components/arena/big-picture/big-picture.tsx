@@ -1267,7 +1267,7 @@ export function BigPicture() {
   const detailLogo = detail ? consoleLogoFor(detail.console) : undefined;
   const downloadPct = Math.min(
     100,
-    Math.max(0, Math.floor((download.downloadedMb / DOWNLOAD_TOTAL_MB) * 100)),
+    Math.max(0, Math.floor((download.downloadedMb / Math.max(1, download.totalMb)) * 100)),
   );
   const padConnected = pads.length > 0;
   const input: BpInput = pads[0]?.kind ?? "keyboard";
@@ -1295,9 +1295,9 @@ export function BigPicture() {
           {
             kind: "download" as const,
             key: "download",
-            title: DOWNLOAD_GAME_NAME,
-            console: DOWNLOAD_GAME_CONSOLE,
-            cover: DOWNLOAD_COVER,
+            title: download.gameName,
+            console: download.gameConsole,
+            cover: download.cover,
             pct: downloadPct,
             paused: download.paused,
           },
@@ -1384,7 +1384,7 @@ export function BigPicture() {
       const name = names[mainFocusIndex];
       return { key: `luz-${name ?? ""}`, tint: consoleTint(name) };
     }
-    if (section === "downloads") return { key: "download", wide: wideArtFor({ title: DOWNLOAD_GAME_NAME, cover: DOWNLOAD_COVER }), cover: DOWNLOAD_COVER };
+    if (section === "downloads") return { key: "download", wide: wideArtFor({ title: download.gameName, cover: DOWNLOAD_COVER }), cover: DOWNLOAD_COVER };
     if (homeFocus?.kind === "game") return gameScenery(homeFocus.game);
     if (homeFocus?.kind === "download") return { key: "download", wide: wideArtFor({ title: homeFocus.title, cover: homeFocus.cover }), cover: homeFocus.cover };
     if (homeFocus?.kind === "library") return { key: "colecao" };

@@ -4,6 +4,7 @@ import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useSta
 import { ArrowLeft, ChevronDown, Cpu, Download, Gamepad2, GalleryHorizontalEnd, HardDrive, Heart, Info, LayoutGrid, MemoryStick, Minus, Monitor, Plus, Search, Sparkles, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { toast } from "sonner";
+import { getDownloadError, startDownload } from "@/lib/download-store";
 import Image from "@/components/arena/image";
 import { switchBanner } from "@/lib/switch-banner";
 import { filterSearchGames } from "@/lib/big-picture";
@@ -1045,7 +1046,12 @@ function ConsoleLibrary({ def, consoleKey, initialGameId, openerRef, onClose }: 
                     platform={currentGame.platform}
                     consoleKey={consoleKey}
                     gameId={currentGame.id}
-                    onAdd={() => toast.info("A instalação ainda não está integrada nesta versão.")}
+                    onAdd={() => {
+                      void startDownload(currentGame).then((ok) => {
+                        if (ok) toast.success(`Baixando ${currentGame.title}`, { description: "Acompanhe em Downloads." });
+                        else toast.error("Não deu pra baixar", { description: getDownloadError() });
+                      });
+                    }}
                   >
                     <Dialog.Close className="px-3 py-3 text-sm text-white/65 hover:text-white">Cancelar</Dialog.Close>
                   </AddGame>

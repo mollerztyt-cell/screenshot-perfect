@@ -24,9 +24,6 @@ import { leaveAccount } from "@/components/arena/login/login-gate";
 import { IdentityAvatar } from "@/components/arena/identity-avatar";
 import { useProfileIdentity } from "@/lib/profile";
 import {
-  DOWNLOAD_COVER,
-  DOWNLOAD_GAME_NAME,
-  DOWNLOAD_TOTAL_MB,
   useDownload,
 } from "@/lib/download-store";
 import { unlockBigPictureAudio } from "@/lib/big-picture-audio";
@@ -220,7 +217,7 @@ function DownloadFooter({ active }: { active: boolean }) {
 
   const pct = Math.min(
     100,
-    Math.floor((download.downloadedMb / DOWNLOAD_TOTAL_MB) * 100),
+    Math.floor((download.downloadedMb / Math.max(1, download.totalMb)) * 100),
   );
   const speedMbS = (download.history[download.history.length - 1] ?? 0) / 8;
   const speedLabel = speedMbS.toLocaleString("pt-BR", {
@@ -232,7 +229,7 @@ function DownloadFooter({ active }: { active: boolean }) {
     <Link
       to="/downloads"
       aria-current={active ? "page" : undefined}
-      aria-label={`Downloads: ${DOWNLOAD_GAME_NAME}, ${pct}%${download.paused ? ", pausado" : ""}`}
+      aria-label={`Downloads: ${download.gameName}, ${pct}%${download.paused ? ", pausado" : ""}`}
       data-pressed={pressed ? "true" : undefined}
       onClick={flashPress}
       className={cn(
@@ -241,14 +238,14 @@ function DownloadFooter({ active }: { active: boolean }) {
       )}
     >
       <img
-        src={DOWNLOAD_COVER}
+        src={download.cover}
         alt=""
         draggable={false}
         className="h-11 w-8 shrink-0 rounded bg-white/10 object-cover [@media(max-height:819px)]:h-9 [@media(max-height:819px)]:w-7"
       />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold text-white">
-          {DOWNLOAD_GAME_NAME}
+          {download.gameName}
         </span>
         <span className="block text-xs text-white/60 tabular-nums">
           {pct}% · {download.paused ? "Pausado" : `${speedLabel} MB/s`}

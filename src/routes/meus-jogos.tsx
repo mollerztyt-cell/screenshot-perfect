@@ -25,11 +25,6 @@ import {
 import { cn } from "@/lib/utils";
 import { useModalFocus } from "@/lib/use-modal-focus";
 import {
-  DOWNLOAD_COVER,
-  DOWNLOAD_GAME_CONSOLE,
-  DOWNLOAD_GAME_ID,
-  DOWNLOAD_GAME_NAME,
-  DOWNLOAD_TOTAL_MB,
   useDownload,
   useDownloadActive,
   useDownloadCompleted,
@@ -57,9 +52,9 @@ function normalizeSearch(text: string): string {
 
 /** Porcentagem do download, igual à barra lateral e à tela Downloads. */
 function useDownloadPercent(): { percent: number; paused: boolean } {
-  const { downloadedMb, paused } = useDownload();
+  const { downloadedMb, totalMb, paused } = useDownload();
   return {
-    percent: Math.min(100, Math.floor((downloadedMb / DOWNLOAD_TOTAL_MB) * 100)),
+    percent: Math.min(100, Math.floor((downloadedMb / Math.max(1, totalMb)) * 100)),
     paused,
   };
 }
@@ -454,7 +449,7 @@ function GameShelves({
     <div ref={wrapRef}>
       {shelves.map((shelf, shelfIndex) => {
         const installedCount = shelf.games.filter(
-          (g) => !(downloading && g.id === DOWNLOAD_GAME_ID),
+          (g) => !(downloading && g.id === download.gameId),
         ).length;
         const items: ShelfItem[] = shelf.games.map((game) => ({
           kind: "game" as const,
@@ -493,7 +488,7 @@ function GameShelves({
                       </li>
                     ) : (
                       <li key={item.game.id} className="shrink-0">
-                        {downloading && item.game.id === DOWNLOAD_GAME_ID ? (
+                        {downloading && item.game.id === download.gameId ? (
                           <DownloadingBox
                             game={item.game}
                             consoleLabel={shelf.label}
@@ -532,7 +527,7 @@ function GameShelves({
                       <BoxLabel
                         key={item.game.id}
                         game={item.game}
-                        downloading={downloading && item.game.id === DOWNLOAD_GAME_ID}
+                        downloading={downloading && item.game.id === download.gameId}
                       />
                     ),
                   )}
@@ -557,6 +552,7 @@ function MeusJogosPage() {
   const [loaded, setLoaded] = useState(false);
   const [justInstalledId, setJustInstalledId] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const download = useDownload();
   const downloadCompleted = useDownloadCompleted();
   const downloadActive = useDownloadActive();
 
@@ -565,16 +561,16 @@ function MeusJogosPage() {
   useEffect(() => {
     if (!downloadCompleted || demo) return;
     const fresh = loadInstalledGames();
-    if (!fresh.some((g) => g.id === DOWNLOAD_GAME_ID)) return;
+    if (!fresh.some((g) => g.id === download.gameId)) return;
     setGames(fresh);
     try {
-      const seenKey = `vyron.shelf.download-seen.${DOWNLOAD_GAME_ID}`;
+      const seenKey = `vyron.shelf.download-seen.${download.gameId}`;
       if (!window.sessionStorage.getItem(seenKey)) {
         window.sessionStorage.setItem(seenKey, "1");
-        setJustInstalledId(DOWNLOAD_GAME_ID);
+        setJustInstalledId(download.gameId);
       }
     } catch {
-      setJustInstalledId(DOWNLOAD_GAME_ID);
+      setJustInstalledId(download.gameId);
     }
   }, [downloadCompleted, demo]);
 
@@ -662,20 +658,20 @@ function MeusJogosPage() {
   // instalados, respeitando os filtros. Ao terminar ele entra de
   // verdade e o aviso "Pronto pra jogar" assume, sem duplicar.
   const downloadingGame: InstalledGame = {
-    id: DOWNLOAD_GAME_ID,
-    title: DOWNLOAD_GAME_NAME,
-    console: DOWNLOAD_GAME_CONSOLE,
-    cover: DOWNLOAD_COVER,
+    id: download.gameId,
+    title: download.gameName,
+    console: download.gameConsole,
+    cover: download.cover,
   };
   const queryText = normalizeSearch(query);
   const showDownloading =
     downloadActive &&
     !demo &&
-    !games.some((g) => g.id === DOWNLOAD_GAME_ID) &&
+    !games.some((g) => g.id === download.gameId) &&
     !favoritesOnly &&
     (effectiveConsoleFilter === "all" ||
-      effectiveConsoleFilter === shortConsoleName(DOWNLOAD_GAME_CONSOLE)) &&
-    (!queryText || normalizeSearch(DOWNLOAD_GAME_NAME).includes(queryText));
+      effectiveConsoleFilter === shortConsoleName(download.gameConsole)) &&
+    (!queryText || normalizeSearch(download.gameName).includes(queryText));
   const visibleAll = showDownloading ? [...visible, downloadingGame] : visible;
 
   // Selecionado: o do hover/foco; sem nenhum, o último jogado.
