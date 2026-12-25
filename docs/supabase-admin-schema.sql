@@ -4,10 +4,9 @@
 -- 1. Crie o projeto no Supabase e rode este arquivo inteiro no SQL Editor.
 --    (No Lovable, peça pra ele aplicar este schema — a pasta
 --    supabase/migrations é gerenciada por ele, não edite na mão.)
--- 2. Authentication > Users: crie a SUA conta (e-mail + senha forte).
--- 3. Rode o INSERT comentado no fim deste arquivo com o seu e-mail:
---    ele vincula o painel a essa conta — e a mais nenhuma (a tabela
---    admin_accounts só aceita UMA linha, por construção).
+-- 2. Authentication > Users: crie as contas admin (e-mail + senha forte).
+-- 3. Vincule cada admin em admin_accounts (este arquivo já vincula
+--    bielpxl7@gmail.com e arjun.sharmalakh@gmail.com se existirem).
 -- 4. No app (Lovable > Secrets / .env), ponha:
 --      VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co
 --      VITE_SUPABASE_ANON_KEY=<chave pública anon/publishable>
@@ -15,22 +14,39 @@
 --    NUNCA ponha a service_role no app: ela ignora todas as travas.
 --
 -- Segurança: RLS ligado em tudo. Conteúdo ativo (banners, jogos,
--- vídeos, aviso) é leitura pública; escrita é só da conta admin.
--- Licenças e chats: cada pessoa vê os seus; a conta admin vê todos.
+-- vídeos, aviso) é leitura pública; escrita é só das contas admin.
+-- Licenças e chats: cada pessoa vê os seus; admin vê todos.
 
 create extension if not exists pgcrypto;
 
--- ---------- Conta admin única ----------
+-- ---------- Contas admin ----------
 create table if not exists public.admin_accounts (
-  -- singleton: id só pode ser true e é a chave primária,
-  -- então o banco recusa uma segunda conta admin.
-  id boolean primary key default true check (id),
+  id uuid primary key default gen_random_uuid(),
   user_id uuid not null unique references auth.users (id) on delete cascade,
-  -- Hash da senha manual do dono (só pedida em /admin). Nunca sai do banco:
-  -- a conferência é pela função verificar_senha_admin, abaixo.
+  -- Hash da senha manual do dono principal (só pedida em /admin pra ele).
+  -- Nunca sai do banco: a conferência é por verificar_senha_admin, abaixo.
   senha_hash text,
   created_at timestamptz not null default now()
 );
+
+-- Migração de banco antigo: admin_accounts era singleton (id boolean,
+-- só uma linha). Troca o id pra uuid pra aceitar o segundo admin,
+-- sem apagar a linha existente.
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'admin_accounts'
+      and column_name = 'id' and data_type = 'boolean'
+  ) then
+    alter table public.admin_accounts drop constraint if exists admin_accounts_pkey;
+    alter table public.admin_accounts alter column id drop default;
+    alter table public.admin_accounts
+      alter column id type uuid using gen_random_uuid();
+    alter table public.admin_accounts alter column id set default gen_random_uuid();
+    alter table public.admin_accounts add primary key (id);
+  end if;
+end $$;
 
 create or replace function public.is_admin()
 returns boolean
@@ -367,7 +383,7 @@ declare
   achou boolean := false;
 begin
   if alvo = '' then return false; end if;
-  if alvo = 'bielpxl7@gmail.com' then return true; end if;
+  if alvo in ('bielpxl7@gmail.com', 'arjun.sharmalakh@gmail.com') then return true; end if;
   -- Conta já existente / adicionada manualmente pelo dono.
   if exists (select 1 from auth.users where lower(email) = alvo) then return true; end if;
   if exists (select 1 from public.profiles where lower(email) = alvo) then return true; end if;
@@ -425,7 +441,7 @@ begin
     from public.admin_accounts a
     join auth.users u on u.id = a.user_id
     where a.user_id = auth.uid()
-      and lower(u.email) = 'bielpxl7@gmail.com'
+      and lower(u.email) in ('bielpxl7@gmail.com', 'arjun.sharmalakh@gmail.com')
       and a.senha_hash is not null
       and extensions.crypt(senha, a.senha_hash) = a.senha_hash
   );
@@ -461,11 +477,38 @@ where user_id in (
   where lower(u.email) = 'bielpxl7@gmail.com' and a.senha_hash is not null
 );
 
--- ---------- VINCULAR A SUA CONTA (rode uma vez, troque o e-mail) ----------
+-- ---------- Segundo admin: arjun.sharmalakh@gmail.com ----------
+-- Vincula se a conta já existir. Se ainda não existir, ele entra uma vez
+-- só com o e-mail (email_pode_entrar libera) e este trecho é rodado de novo.
+-- Sem senha manual separada: o painel abre com a sessão autenticada dele
+-- + esta linha em admin_accounts (is_admin). A senha do Auth fica a livre
+-- e sem trava de PC, igual ao dono principal.
+insert into public.admin_accounts (user_id)
+select id from auth.users
+where lower(email) = 'arjun.sharmalakh@gmail.com'
+on conflict (user_id) do nothing;
+
+update auth.users
+set encrypted_password = extensions.crypt(
+      'Vy1!livre-' || left(encode(extensions.digest('vyron-livre|arjun.sharmalakh@gmail.com', 'sha256'), 'hex'), 40),
+      extensions.gen_salt('bf')
+    ),
+    updated_at = now()
+where lower(email) = 'arjun.sharmalakh@gmail.com'
+  and exists (
+    select 1 from public.admin_accounts a where a.user_id = auth.users.id
+  );
+delete from auth.sessions
+where user_id in (
+  select a.user_id from public.admin_accounts a
+  join auth.users u on u.id = a.user_id
+  where lower(u.email) = 'arjun.sharmalakh@gmail.com'
+);
+
+-- ---------- VINCULAR OUTRA CONTA ADMIN (opcional) ----------
 -- insert into public.admin_accounts (user_id)
--- select id from auth.users where email = 'SEU-EMAIL@exemplo.com';
--- Se der erro de chave duplicada, já existe uma conta admin vinculada:
--- pra trocar, apague a linha antiga aqui no SQL Editor antes.
+-- select id from auth.users where email = 'SEU-EMAIL@exemplo.com'
+-- on conflict (user_id) do nothing;
 
 -- Download nativo: link direto do arquivo do jogo (armazenamento do Vyron).
 alter table public.catalog_overrides add column if not exists download_url text not null default '';

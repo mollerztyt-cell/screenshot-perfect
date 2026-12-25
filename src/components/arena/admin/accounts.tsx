@@ -3,7 +3,7 @@ import { Check, Copy, KeyRound, Search } from "lucide-react";
 import { toast } from "sonner";
 import { useProfileIdentity } from "@/lib/profile";
 import { addManualAccount } from "@/lib/manual-account";
-import { ADMIN_EMAIL, supabaseRest } from "@/lib/supabase";
+import { isAdminEmail, supabaseRest } from "@/lib/supabase";
 import { ConfirmButton, Empty, Field, Switch, errorText, plain, when } from "./admin-shared";
 
 const PRODUCTS = [
@@ -60,8 +60,8 @@ type LicenseKeyRow = {
   created_at: string;
 };
 
-/** O dono tem tudo liberado no sync, sem linha de licença no banco. */
-const isOwner = (email: string) => email.trim().toLowerCase() === ADMIN_EMAIL;
+/** Admin tem tudo liberado no sync, sem linha de licença no banco. */
+const isOwner = (email: string) => isAdminEmail(email);
 
 const valid = (row: EntitlementRow) =>
   row.active && (!row.expires_at || new Date(row.expires_at).getTime() > Date.now());
@@ -344,7 +344,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                         <b>{product.title}</b>
                         <small>
                           {owner
-                            ? "Dono — tudo liberado"
+                            ? "Admin — tudo liberado"
                             : !row && byPurchase
                               ? "Comprado antes, liberado pelo e-mail"
                               : !row

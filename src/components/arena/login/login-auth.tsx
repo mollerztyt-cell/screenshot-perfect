@@ -6,7 +6,7 @@ import {
   PROFILE_STORAGE_KEY,
 } from "@/lib/profile";
 import {
-  ADMIN_EMAIL,
+  isAdminEmail,
   signInAdmin,
   signOutAdmin,
   storeSession,
@@ -97,9 +97,9 @@ export async function enterWithEmail(address: string): Promise<string> {
     const machine = await machineId();
     const free = await freeKey(email);
     // Admin entra igual todo mundo, só com o e-mail, e sem trava de PC:
-    // a senha dele no Auth fica sempre a livre; a manual só é pedida
-    // em /admin (verificar_senha_admin), nunca nesta tela.
-    const admin = email === ADMIN_EMAIL;
+    // a senha dele no Auth fica sempre a livre. A senha manual separada
+    // é só do dono principal e só é pedida em /admin, nunca nesta tela.
+    const admin = isAdminEmail(email);
     const mine = !admin && machine ? await boardKey(email, machine) : free;
     const session =
       (await tryKey(email, mine)) ??
@@ -186,7 +186,7 @@ async function firstTime(email: string, mine: string): Promise<SupabaseSession |
 function refusal(email: string): AuthError {
   // Admin sem a senha livre no banco (SQL de reset ainda não rodado):
   // erro comum de login, sem falar de dono nem de painel nesta tela.
-  if (email === ADMIN_EMAIL) {
+  if (isAdminEmail(email)) {
     return new AuthError("login", "Não consegui entrar com esse e-mail.");
   }
   return new AuthError(

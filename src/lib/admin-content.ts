@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  ADMIN_EMAIL,
+  isAdminEmail,
   getStoredSession,
   getValidSession,
   supabaseConfigured,
@@ -303,8 +303,8 @@ export async function syncEntitlementsToLocal(): Promise<boolean> {
   } catch {
     return false;
   }
-  // O dono nunca fica trancado do lado de fora do próprio Vyron.
-  if (email === ADMIN_EMAIL) for (const id of ACCOUNT_PRODUCTS) owned.add(id);
+  // Admin nunca fica trancado do lado de fora do próprio Vyron: tudo liberado.
+  if (isAdminEmail(email)) for (const id of ACCOUNT_PRODUCTS) owned.add(id);
   // O Infinity leva tudo do Legacy ("vyron").
   if (owned.has("infinity")) owned.add("vyron");
   // Trocou de conta enquanto conferia: esta resposta é da outra.

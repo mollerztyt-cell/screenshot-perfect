@@ -30,6 +30,7 @@ import { pageHead } from "@/lib/metadata";
 import { playBpSound } from "@/lib/big-picture-sounds";
 import {
   ADMIN_EMAIL,
+  isAdminEmail,
   devAdminEnabled,
   enableDevAdmin,
   getValidSession,
@@ -144,9 +145,15 @@ function AdminPage() {
 
   if (checking) return <p className="pn-app pn-checking">Conferindo sua conta…</p>;
   if (!isAdmin && !dev) return <AdminLogin session={session} onDone={() => void check()} />;
-  // Dono entra no Vyron só com o e-mail; a senha manual só é pedida aqui,
-  // uma vez por sessão do navegador.
-  if (isAdmin && session && !unlocked) {
+  // Dono principal entra no Vyron só com o e-mail; a senha manual
+  // separada é só dele, pedida aqui uma vez por sessão do navegador.
+  // O outro admin abre com a sessão autenticada + admin_accounts.
+  if (
+    isAdmin &&
+    session &&
+    !unlocked &&
+    session.user.email?.trim().toLowerCase() === ADMIN_EMAIL
+  ) {
     return (
       <AdminPin
         onDone={() => {
@@ -372,21 +379,24 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
     setError("");
     try {
       const alvo = email.trim().toLowerCase();
-      // A senha digitada é a manual do dono; a do Auth do admin é a livre
-      // (ele entra no Vyron só com o e-mail). A manual é conferida no banco.
-      const current =
-        alvo === ADMIN_EMAIL
-          ? await signInAdmin(
-              alvo,
-              `Vy1!livre-${(await digest(`vyron-livre|${alvo}`)).slice(0, 40)}`,
-            )
-          : await signInAdmin(email, password);
-      if (!(await verifyAdmin(current)) || (alvo === ADMIN_EMAIL && !(await verifyAdminPassword(password)))) {
+      // A senha do Auth de admin é a livre (entra no Vyron só com o
+      // e-mail). A senha digitada só é a manual separada do dono
+      // principal; pro outro admin vale a sessão + admin_accounts.
+      const current = isAdminEmail(alvo)
+        ? await signInAdmin(
+            alvo,
+            `Vy1!livre-${(await digest(`vyron-livre|${alvo}`)).slice(0, 40)}`,
+          )
+        : await signInAdmin(email, password);
+      if (
+        !(await verifyAdmin(current)) ||
+        (alvo === ADMIN_EMAIL && !(await verifyAdminPassword(password)))
+      ) {
         await signOutAdmin();
         setError(
-          current.user.email?.trim().toLowerCase() === ADMIN_EMAIL
-            ? "A senha está certa, mas esse e-mail ainda não está ligado como admin no Supabase."
-            : "Esta conta não é a admin do Vyron. O painel é de uma conta só.",
+          isAdminEmail(current.user.email)
+            ? "Esse e-mail ainda não está ligado como admin no Supabase."
+            : "Esta conta não é admin do Vyron.",
         );
         return;
       }
@@ -403,12 +413,12 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
     <div className="pn-app pn-login">
       <img src="/images/vyron-logo.svg" alt="" width={56} height={56} />
       <h1>Painel admin</h1>
-      <p>Só a conta do dono entra aqui.</p>
+      <p>Só as contas admin entram aqui.</p>
       {session && (
         <p className="pn-note">
-          {session.user.email?.trim().toLowerCase() === ADMIN_EMAIL
+          {isAdminEmail(session.user.email)
             ? `Você está conectado como ${session.user.email}, mas o banco não confirmou essa conta como admin.`
-            : `Você está conectado como ${session.user.email}, que não é a conta admin.`}
+            : `Você está conectado como ${session.user.email}, que não é uma conta admin.`}
         </p>
       )}
       {!supabaseConfigured ? (
@@ -450,13 +460,15 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
             />
           </div>
           <div className="pn-field">
-            <label htmlFor="admin-password">Senha</label>
+            <label htmlFor="admin-password">
+              Senha{email.trim().toLowerCase() === ADMIN_EMAIL ? "" : " (só o dono principal)"}
+            </label>
             <input
               id="admin-password"
               type="password"
               autoComplete="current-password"
               value={password}
-              required
+              required={email.trim().toLowerCase() === ADMIN_EMAIL}
               onChange={(event) => setPassword(event.target.value)}
             />
           </div>

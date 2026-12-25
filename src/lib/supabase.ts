@@ -3,7 +3,7 @@
  *
  * Segurança: aqui só entra a chave pública (anon/publishable). Quem
  * protege os dados é o RLS do banco (supabase/schema.sql): escrita e
- * leitura sensível só pra conta única registrada em `admin_accounts`.
+ * leitura sensível só pras contas registradas em `admin_accounts`.
  * NUNCA ponha service_role no app — ela ignora o RLS.
  *
  * Variáveis (Lovable/deploy e .env local):
@@ -16,8 +16,15 @@ export const SUPABASE_URL = (
 export const SUPABASE_ANON_KEY =
   (import.meta.env["VITE_SUPABASE_ANON_KEY"] as string | undefined) ??
   "sb_publishable_TXQS-MDwLwP0SmS70vry0A_DZ8Gvdt_";
-// Fixo de propósito: variável antiga no deploy não pode trocar o dono.
+// Fixos de propósito: variável antiga no deploy não pode trocar os admins.
+// ADMIN_EMAIL é o dono principal (único com senha manual separada em
+// /admin); ADMIN_EMAILS são todos que podem abrir o painel.
 export const ADMIN_EMAIL = "bielpxl7@gmail.com";
+export const ADMIN_EMAILS = [ADMIN_EMAIL, "arjun.sharmalakh@gmail.com"] as const;
+
+export function isAdminEmail(email: string | null | undefined): boolean {
+  return Boolean(email && (ADMIN_EMAILS as readonly string[]).includes(email.trim().toLowerCase()));
+}
 
 export const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
@@ -146,13 +153,12 @@ export async function supabaseRest<T>(
 }
 
 /**
- * A conta é a admin? Duas travas: o e-mail configurado (quando existe)
- * e a linha única em `admin_accounts` (o banco só aceita uma conta).
- * Mesmo se esta checagem fosse burlada na tela, o RLS barra a escrita.
+ * A conta é admin? Duas travas: o e-mail estar em ADMIN_EMAILS e existir
+ * a linha dela em `admin_accounts`. Mesmo se esta checagem fosse burlada
+ * na tela, o RLS barra a escrita.
  */
 export async function verifyAdmin(session: SupabaseSession): Promise<boolean> {
-  const email = session.user.email?.trim().toLowerCase();
-  if (ADMIN_EMAIL && email !== ADMIN_EMAIL) return false;
+  if (!isAdminEmail(session.user.email)) return false;
   try {
     const rows = await supabaseRest<Array<{ user_id: string }>>(
       `admin_accounts?select=user_id&user_id=eq.${session.user.id}`,
@@ -187,6 +193,5 @@ export function enableDevAdmin() {
 export function hasAdminAccessSync(): boolean {
   const session = getStoredSession();
   if (!session) return false;
-  if (!ADMIN_EMAIL) return true; // a rota confirma no banco ao abrir
-  return session.user.email?.trim().toLowerCase() === ADMIN_EMAIL;
+  return isAdminEmail(session.user.email);
 }
