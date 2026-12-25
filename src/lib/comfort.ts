@@ -25,7 +25,10 @@ export function isComfortGraphicsPreset(preset: string): boolean {
 export function hasComfort(): boolean {
   if (typeof window === "undefined") return false;
   // ?comfort=1 força o Comfort pra testar as telas (não grava nada).
-  if (new URLSearchParams(window.location.search).get("comfort") === "1") return true;
+  // Só em desenvolvimento: no Vyron publicado, seria Comfort de graça.
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get("comfort") === "1") {
+    return true;
+  }
   try {
     return window.localStorage.getItem(COMFORT_STORAGE_KEY) === "1";
   } catch {
