@@ -18,7 +18,7 @@ export const SUPABASE_ANON_KEY =
   "sb_publishable_TXQS-MDwLwP0SmS70vry0A_DZ8Gvdt_";
 export const ADMIN_EMAIL = (
   (import.meta.env["VITE_VYRON_ADMIN_EMAIL"] as string | undefined) ??
-  "contatogabrielmoller@gmail.com"
+  "bielpxl7@gmail.com"
 )
   .trim()
   .toLowerCase();
