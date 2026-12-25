@@ -6,10 +6,11 @@ import { supabaseRest } from "@/lib/supabase";
 import { ConfirmButton, Empty, Field, Switch, errorText, plain, when } from "./admin-shared";
 
 const PRODUCTS = [
+  { id: "vyron", title: "Vyron Legacy" },
+  { id: "infinity", title: "Vyron Infinity" },
   { id: "comfort", title: "Comfort" },
   { id: "mobile", title: "Mobile" },
   { id: "vyron-steam", title: "Vyron Steam" },
-  { id: "expansoes", title: "Expansões" },
   { id: "licenca", title: "Licença adicional" },
 ] as const;
 const productTitle = (id: string) => PRODUCTS.find((item) => item.id === id)?.title ?? id;
@@ -41,6 +42,7 @@ type PurchaseRow = {
   customer_email: string | null;
   customer_name: string | null;
   payment_status: string | null;
+  access_expires_at?: string | null;
 };
 type Account = {
   key: string;
@@ -59,6 +61,17 @@ type LicenseKeyRow = {
 
 const valid = (row: EntitlementRow) =>
   row.active && (!row.expires_at || new Date(row.expires_at).getTime() > Date.now());
+
+const isPaid = (row: PurchaseRow) => row.payment_status?.trim().toLowerCase() === "paid";
+/** Compra antiga que ainda vale o Vyron Steam (mensalidade vencida não vale). */
+const opensSteam = (row: PurchaseRow) =>
+  isPaid(row) && (!row.access_expires_at || new Date(row.access_expires_at).getTime() > Date.now());
+
+const BOUGHT = "payment_id,product_id,customer_email,customer_name,payment_status";
+const readPurchases = () =>
+  supabaseRest<PurchaseRow[]>(`vyron_purchases?select=${BOUGHT},access_expires_at`)
+    .catch(() => supabaseRest<PurchaseRow[]>(`vyron_purchases?select=${BOUGHT}`))
+    .catch(() => [] as PurchaseRow[]);
 
 /** Sorteio seguro: chave de licença não pode ser adivinhada. */
 const makeKey = () => {
@@ -90,9 +103,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
           "profiles?select=id,email,display_name,tag&order=created_at.desc",
         ),
         supabaseRest<EntitlementRow[]>("entitlements?select=*"),
-        supabaseRest<PurchaseRow[]>(
-          "vyron_purchases?select=payment_id,product_id,customer_email,customer_name,payment_status",
-        ).catch(() => [] as PurchaseRow[]),
+        readPurchases(),
       ]);
       setProfiles(people);
       setPurchases(bought);
@@ -184,8 +195,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
     );
 
   const active = person ? of(person.id) : [];
-  const steamByPurchase =
-    account?.purchases.some((row) => row.payment_status?.trim().toLowerCase() === "paid") ?? false;
+  const steamByPurchase = account?.purchases.some(opensSteam) ?? false;
   const missing = PRODUCTS.filter(
     (item) =>
       !active.some((row) => row.product_id === item.id) &&
@@ -206,9 +216,8 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
           </label>
           <ul>
             {visible.map((item) => {
-              const paid = item.purchases.filter(
-                (row) => row.payment_status?.trim().toLowerCase() === "paid",
-              ).length;
+              const paid = item.purchases.filter(opensSteam).length;
+              const late = paid === 0 && item.purchases.some(isPaid);
               const licenses = item.profile ? of(item.profile.id) : [];
               const amount =
                 licenses.length +
@@ -226,10 +235,11 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                       <small>
                         {item.email}
                         {paid > 0 ? ` · Vyron Steam${paid > 1 ? ` ×${paid}` : ""}` : ""}
+                        {late ? " · Vyron Steam vencido" : ""}
                         {item.profile
                           ? amount === 0
                             ? " · Sem licença"
-                            : ` · ${amount} de 5`
+                            : ` · ${amount} de ${PRODUCTS.length}`
                           : " · Sem conta no app"}
                       </small>
                     </span>
@@ -340,9 +350,11 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                       <b className="text-white">Vyron Steam</b>
                       {row.customer_name ? ` · ${row.customer_name}` : ""} ·{" "}
                       {row.payment_status ?? "sem status"}
-                      {row.payment_status?.trim().toLowerCase() === "paid"
+                      {opensSteam(row)
                         ? " · acesso liberado pelo e-mail"
-                        : ""}
+                        : isPaid(row)
+                          ? " · prazo vencido, sem acesso"
+                          : ""}
                     </li>
                   ))}
                 </ul>
