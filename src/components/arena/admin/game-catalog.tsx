@@ -260,7 +260,8 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
                   <div>
                     <b>{rule.title}</b>
                     <small>
-                      {rule.badge}, {rule.active ? "no catálogo" : "fora do catálogo"}
+                      {rule.badge === "Stars Pack" ? "Legacy ou Infinity" : rule.badge},{" "}
+                      {rule.active ? "no catálogo" : "fora do catálogo"}
                     </small>
                   </div>
                   <button
@@ -375,7 +376,7 @@ function NewGame({
                 }
               >
                 <option>Grátis</option>
-                <option>Stars Pack</option>
+                <option value="Stars Pack">Legacy ou Infinity</option>
               </select>
             )}
           </Field>
