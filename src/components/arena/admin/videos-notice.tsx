@@ -26,7 +26,7 @@ const PLACES: Record<string, { where: string; empty: string; warn?: boolean; fac
 
 export function Videos({ content, save }: { content: AdminContent; save: Save }) {
   return (
-    <div className="ad-videos">
+    <div className="pn-videos">
       {content.videos.map((video) => (
         <VideoCard key={video.key} video={video} save={save} />
       ))}
@@ -86,7 +86,7 @@ function VideoCard({ video, save }: { video: AdminVideo; save: Save }) {
             onError={() => setTest({ url: link, seconds: null })}
           />
         ) : (
-          <div className="ad-no-signal" data-warn={place?.warn && !link ? "" : undefined}>
+          <div className="pn-no-signal" data-warn={place?.warn && !link ? "" : undefined}>
             <TvMinimalPlay className="size-9" aria-hidden="true" />
             <p>{page ? "Esse link é de uma página" : place?.empty}</p>
           </div>
@@ -118,11 +118,11 @@ function VideoCard({ video, save }: { video: AdminVideo; save: Save }) {
           />
         )}
       </Field>
-      <div className="ad-actions">
+      <div className="pn-actions">
         {(dirty || (!video.active && link)) && (
           <button
             type="button"
-            className="ad-button ad-button-air"
+            className="pn-button pn-button-air"
             disabled={link !== "" && !works}
             onClick={() =>
               void write({ url: link, active: true }, link ? "Vídeo no ar" : "Vídeo sem link")
@@ -132,14 +132,14 @@ function VideoCard({ video, save }: { video: AdminVideo; save: Save }) {
           </button>
         )}
         {dirty && (
-          <button type="button" className="ad-button" onClick={() => setUrl(video.url)}>
+          <button type="button" className="pn-button" onClick={() => setUrl(video.url)}>
             Descartar
           </button>
         )}
         {live && !dirty && (
           <button
             type="button"
-            className="ad-button"
+            className="pn-button"
             onClick={() => void write({ active: false }, "Vídeo fora do ar")}
           >
             Tirar do ar
@@ -227,7 +227,7 @@ export function Notice({ content, save }: { content: AdminContent; save: Save })
     );
 
   return (
-    <div className="ad-studio">
+    <div className="pn-studio">
       <Monitor
         state={dirty || !saved ? "preview" : live ? "air" : "off"}
         label={
@@ -243,13 +243,13 @@ export function Notice({ content, save }: { content: AdminContent; save: Save })
         {slide && <VyronScreen slide={slide} notice={draft} zoom={1.9} />}
       </Monitor>
       <form
-        className="ad-form"
+        className="pn-form"
         onSubmit={(event) => {
           event.preventDefault();
           if (ready) void publish();
         }}
       >
-        <div className="ad-models" role="group" aria-label="Começar de um modelo">
+        <div className="pn-models" role="group" aria-label="Começar de um modelo">
           <span>Começar de um modelo</span>
           {MODELS.map((model, order) => (
             <button
@@ -290,7 +290,7 @@ export function Notice({ content, save }: { content: AdminContent; save: Save })
             />
           )}
         </Field>
-        <div className="ad-row">
+        <div className="pn-row">
           <Field label="Botão">
             {(id) => (
               <input
@@ -341,22 +341,22 @@ export function Notice({ content, save }: { content: AdminContent; save: Save })
             )}
           </Field>
         )}
-        <div className="ad-actions">
+        <div className="pn-actions">
           {(dirty || !live) && (
-            <button type="submit" className="ad-button ad-button-air" disabled={!ready}>
+            <button type="submit" className="pn-button pn-button-air" disabled={!ready}>
               <Megaphone className="size-4" aria-hidden="true" />
               {live ? "Atualizar no ar" : "Colocar no ar"}
             </button>
           )}
           {dirty && saved && (
-            <button type="button" className="ad-button" onClick={() => setDraft(saved)}>
+            <button type="button" className="pn-button" onClick={() => setDraft(saved)}>
               Descartar
             </button>
           )}
           {live && !dirty && saved && (
             <button
               type="button"
-              className="ad-button"
+              className="pn-button"
               onClick={() =>
                 void save(
                   (now) => ({ ...now, announcement: { ...saved, active: false } }),
@@ -369,7 +369,7 @@ export function Notice({ content, save }: { content: AdminContent; save: Save })
           )}
           {saved && (
             <ConfirmButton
-              className="ad-button ad-danger"
+              className="pn-button pn-danger"
               sure="Apagar mesmo?"
               onConfirm={() =>
                 void save(
