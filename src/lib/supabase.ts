@@ -185,7 +185,6 @@ export function enableDevAdmin() {
 
 /** Pra mostrar o atalho do painel só pra quem pode entrar. */
 export function hasAdminAccessSync(): boolean {
-  if (devAdminEnabled()) return true;
   const session = getStoredSession();
   if (!session) return false;
   if (!ADMIN_EMAIL) return true; // a rota confirma no banco ao abrir
