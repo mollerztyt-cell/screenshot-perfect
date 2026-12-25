@@ -128,7 +128,7 @@ export function Tally({
   children: ReactNode;
 }) {
   return (
-    <span className="ad-tally" data-state={state}>
+    <span className="pn-tally" data-state={state}>
       <i aria-hidden="true" />
       {children}
     </span>
@@ -145,7 +145,7 @@ export function Switch({
   children: ReactNode;
 }) {
   return (
-    <label className="ad-switch">
+    <label className="pn-switch">
       <span>{children}</span>
       <input
         type="checkbox"
@@ -168,7 +168,7 @@ export function Field({
 }) {
   const id = useId();
   return (
-    <div className="ad-field">
+    <div className="pn-field">
       <label htmlFor={id}>{label}</label>
       {children(id, hint ? `${id}-h` : undefined)}
       {hint && <small id={`${id}-h`}>{hint}</small>}
@@ -215,7 +215,7 @@ export function ConfirmButton({
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="ad-empty">
+    <div className="pn-empty">
       <h3>{title}</h3>
       {children}
     </div>
