@@ -83,7 +83,7 @@ export function OnAir({
   ];
 
   return (
-    <div className="ad-air">
+    <div className="pn-air">
       <Monitor
         state="air"
         label="O que as pessoas veem ao abrir o Vyron"
@@ -91,8 +91,8 @@ export function OnAir({
       >
         {slide && <VyronScreen slide={slide} dots={slides.length} current={at} notice={notice} />}
       </Monitor>
-      <div className="ad-air-side">
-        <ul className="ad-channels">
+      <div className="pn-air-side">
+        <ul className="pn-channels">
           {channels.map((channel, order) => (
             <li key={channel.tab}>
               <button
@@ -112,7 +112,7 @@ export function OnAir({
             </li>
           ))}
         </ul>
-        <section className="ad-log">
+        <section className="pn-log">
           <h2>Últimas mudanças</h2>
           {log.length === 0 ? (
             <p>O que você mudar aparece aqui, com a hora.</p>
@@ -128,7 +128,7 @@ export function OnAir({
           )}
         </section>
         {!remote && (
-          <details className="ad-setup">
+          <details className="pn-setup">
             <summary>Como fazer valer pra todo mundo</summary>
             <ol>
               <li>
