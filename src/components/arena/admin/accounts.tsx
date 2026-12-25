@@ -185,8 +185,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
 
   const active = person ? of(person.id) : [];
   const steamByPurchase =
-    account?.purchases.some((row) => row.payment_status?.trim().toLowerCase() === "paid") ??
-    false;
+    account?.purchases.some((row) => row.payment_status?.trim().toLowerCase() === "paid") ?? false;
   const missing = PRODUCTS.filter(
     (item) =>
       !active.some((row) => row.product_id === item.id) &&
@@ -257,40 +256,81 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                 </h2>
                 <p>{account.email || person?.id}</p>
               </div>
-              {person && (
-                <>
-                  <Field label="Liberar por">
-                {(id) => (
-                  <select
-                    id={id}
-                    value={days}
-                    onChange={(event) => setDays(Number(event.target.value))}
-                  >
-                    {TERMS.map((item) => (
-                      <option key={item.days} value={item.days}>
-                        {item.label}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </Field>
-              <button
-                type="button"
-                className="pn-button pn-button-main"
-                disabled={busy || missing.length === 0}
-                onClick={() =>
-                  void setLicenses(
-                    person,
-                    missing.map((item) => item.id),
-                    true,
-                  )
-                }
-              >
-                    Liberar tudo
-                  </button>
-                </>
-              )}
+              <>
+                <Field label="Liberar por">
+                  {(id) => (
+                    <select
+                      id={id}
+                      value={days}
+                      disabled={!person}
+                      onChange={(event) => setDays(Number(event.target.value))}
+                    >
+                      {TERMS.map((item) => (
+                        <option key={item.days} value={item.days}>
+                          {item.label}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </Field>
+                <button
+                  type="button"
+                  className="pn-button pn-button-main"
+                  disabled={!person || busy || missing.length === 0}
+                  onClick={() =>
+                    person &&
+                    void setLicenses(
+                      person,
+                      missing.map((item) => item.id),
+                      true,
+                    )
+                  }
+                >
+                  Liberar tudo
+                </button>
+              </>
             </header>
+            {!person && (
+              <p className="mt-3 text-[15px] text-white/65">
+                Cliente antigo, ainda sem conta no app: os botões liberam quando entrar com esse
+                e-mail.
+              </p>
+            )}
+            <>
+              <ul className="pn-products" aria-busy={busy}>
+                {PRODUCTS.map((product) => {
+                  const row = active.find((item) => item.product_id === product.id);
+                  const byPurchase = product.id === "vyron-steam" && steamByPurchase;
+                  return (
+                    <li key={product.id} data-on={row || byPurchase ? "" : undefined}>
+                      <Switch
+                        checked={Boolean(row) || byPurchase}
+                        disabled={!person}
+                        onChange={(value) =>
+                          person && void setLicenses(person, [product.id], value)
+                        }
+                      >
+                        <b>{product.title}</b>
+                        <small>
+                          {!row && byPurchase
+                            ? "Comprado antes, liberado pelo e-mail"
+                            : !row
+                              ? "Não tem"
+                              : `${row.expires_at ? `Até ${new Date(row.expires_at).toLocaleDateString("pt-BR")}` : "Sem prazo"}${
+                                  row.source === "admin"
+                                    ? ", liberado por você"
+                                    : row.source === "compra"
+                                      ? ", comprado"
+                                      : ""
+                                }`}
+                        </small>
+                      </Switch>
+                    </li>
+                  );
+                })}
+              </ul>
+              <FreePc key={account.key} person={person} name={account.name} record={record} />
+            </>
             {account.purchases.length > 0 && (
               <div className="mt-5 border-t border-white/10 pt-5">
                 <b className="block text-white">Compras anteriores</b>
@@ -313,40 +353,6 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                 )}
               </div>
             )}
-            {person && (
-              <>
-                <ul className="pn-products" aria-busy={busy}>
-              {PRODUCTS.map((product) => {
-                const row = active.find((item) => item.product_id === product.id);
-                const byPurchase = product.id === "vyron-steam" && steamByPurchase;
-                return (
-                  <li key={product.id} data-on={row || byPurchase ? "" : undefined}>
-                    <Switch
-                      checked={Boolean(row) || byPurchase}
-                      onChange={(value) => void setLicenses(person, [product.id], value)}
-                    >
-                      <b>{product.title}</b>
-                      <small>
-                        {!row && byPurchase
-                          ? "Comprado antes, liberado pelo e-mail"
-                          : !row
-                            ? "Não tem"
-                          : `${row.expires_at ? `Até ${new Date(row.expires_at).toLocaleDateString("pt-BR")}` : "Sem prazo"}${
-                              row.source === "admin"
-                                ? ", liberado por você"
-                                : row.source === "compra"
-                                  ? ", comprado"
-                                  : ""
-                            }`}
-                      </small>
-                    </Switch>
-                  </li>
-                );
-              })}
-                </ul>
-                <FreePc key={person.id} person={person} name={nameOf(person)} record={record} />
-              </>
-            )}
           </section>
         )}
       </div>
@@ -361,13 +367,13 @@ function FreePc({
   name,
   record,
 }: {
-  person: ProfileRow;
+  person: ProfileRow | null;
   name: string;
   record: (what: string) => void;
 }) {
   const [busy, setBusy] = useState(false);
   const free = async () => {
-    if (busy) return;
+    if (busy || !person) return;
     setBusy(true);
     try {
       await supabaseRest("rpc/liberar_pc", { method: "POST", body: { conta: person.id } });
@@ -392,13 +398,19 @@ function FreePc({
         <b className="block text-white">Trava de PC</b>
         Este e-mail só abre no PC onde entrou primeiro. Se a pessoa trocou de computador, libere.
       </p>
-      <ConfirmButton
-        className="pn-button pn-danger"
-        sure="Liberar mesmo?"
-        onConfirm={() => void free()}
-      >
-        {busy ? "Liberando…" : "Liberar PC"}
-      </ConfirmButton>
+      {person ? (
+        <ConfirmButton
+          className="pn-button pn-danger"
+          sure="Liberar mesmo?"
+          onConfirm={() => void free()}
+        >
+          {busy ? "Liberando…" : "Liberar PC"}
+        </ConfirmButton>
+      ) : (
+        <button type="button" className="pn-button pn-danger" disabled>
+          Liberar PC
+        </button>
+      )}
     </div>
   );
 }

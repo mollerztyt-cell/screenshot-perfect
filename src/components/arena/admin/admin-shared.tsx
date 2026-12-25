@@ -138,10 +138,12 @@ export function Tally({
 export function Switch({
   checked,
   onChange,
+  disabled,
   children,
 }: {
   checked: boolean;
   onChange: (value: boolean) => void;
+  disabled?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -151,6 +153,7 @@ export function Switch({
         type="checkbox"
         role="switch"
         checked={checked}
+        disabled={disabled}
         onChange={(event) => onChange(event.target.checked)}
       />
     </label>
