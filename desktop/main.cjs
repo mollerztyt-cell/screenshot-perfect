@@ -92,7 +92,13 @@ function createWindow(url) {
   });
   machineId().catch(() => undefined); // já vai lendo, pra entrada não esperar
   mainWindow = new BrowserWindow({
+    // Só tela cheia: kiosk, sem moldura/botões, não minimiza nem redimensiona.
+    kiosk: true,
     fullscreen: true,
+    frame: false,
+    minimizable: false,
+    maximizable: false,
+    resizable: false,
     autoHideMenuBar: true,
     backgroundColor: "#0a0a12",
     show: false,
@@ -128,16 +134,27 @@ function createWindow(url) {
     }
   });
 
-  // F11 / Alt+Enter toggles fullscreen; Ctrl+Q quits.
+  // F11 / Alt+Enter não saem da tela cheia; Ctrl+Q fecha.
   mainWindow.webContents.on("before-input-event", (event, input) => {
     if (input.type !== "keyDown") return;
     if (input.key === "F11" || (input.alt && input.key === "Enter")) {
-      mainWindow.setFullScreen(!mainWindow.isFullScreen());
       event.preventDefault();
     } else if (input.control && input.key.toLowerCase() === "q") {
       app.quit();
     }
   });
+
+  // Se algo tirar da tela cheia/minimizar, volta na hora.
+  const stayFullscreen = () => {
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    if (!mainWindow.isKiosk()) mainWindow.setKiosk(true);
+    if (!mainWindow.isFullScreen()) mainWindow.setFullScreen(true);
+    mainWindow.focus();
+  };
+  mainWindow.on("leave-full-screen", stayFullscreen);
+  mainWindow.on("minimize", stayFullscreen);
+  mainWindow.on("unmaximize", stayFullscreen);
 
   mainWindow.on("closed", () => {
     mainWindow = null;
