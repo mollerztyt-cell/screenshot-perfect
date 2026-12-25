@@ -349,6 +349,48 @@ begin
   end if;
 end $$;
 
+-- ---------- Trava de entrada: só compra ou conta manual ----------
+-- O login chama esta função antes de criar conta nova. Ela só devolve
+-- sim/não, sem expor compra nem dado de ninguém.
+create or replace function public.email_pode_entrar(endereco text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  alvo text := lower(btrim(coalesce(endereco, '')));
+  achou boolean := false;
+begin
+  if alvo = '' then return false; end if;
+  if alvo = 'bielpxl7@gmail.com' then return true; end if;
+  -- Conta já existente / adicionada manualmente pelo dono.
+  if exists (select 1 from auth.users where lower(email) = alvo) then return true; end if;
+  if exists (select 1 from public.profiles where lower(email) = alvo) then return true; end if;
+  -- Cliente antigo que comprou (vyron_purchases pago e no prazo).
+  if to_regclass('public.vyron_purchases') is not null then
+    execute 'select exists (
+      select 1 from public.vyron_purchases
+      where lower(btrim(customer_email)) = $1
+        and lower(btrim(payment_status)) = ''paid''
+        and coalesce(to_jsonb(vyron_purchases) ->> ''access_expires_at'', ''infinity'')::timestamptz > now()
+    )' into achou using alvo;
+    if achou then return true; end if;
+  end if;
+  -- Compra nova paga no checkout.
+  if to_regclass('public.pedidos') is not null then
+    execute 'select exists (
+      select 1 from public.pedidos
+      where lower(btrim(email)) = $1 and status = ''pago''
+    )' into achou using alvo;
+    if achou then return true; end if;
+  end if;
+  return false;
+end;
+$$;
+revoke all on function public.email_pode_entrar(text) from public;
+grant execute on function public.email_pode_entrar(text) to anon, authenticated;
+
 -- ---------- VINCULAR A SUA CONTA (rode uma vez, troque o e-mail) ----------
 -- insert into public.admin_accounts (user_id)
 -- select id from auth.users where email = 'SEU-EMAIL@exemplo.com';

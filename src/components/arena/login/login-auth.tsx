@@ -138,6 +138,24 @@ async function claim(email: string, free: string, mine: string): Promise<Supabas
 async function firstTime(email: string, mine: string): Promise<SupabaseSession | null> {
   // A conta do dono nasce no Supabase, com senha: nunca por aqui.
   if (email === ADMIN_EMAIL) return null;
+  // Só entra quem comprou ou quem o dono adicionou: e-mail novo sem
+  // compra paga (vyron_purchases/pedidos) e sem conta manual não cria conta.
+  let allowed = false;
+  try {
+    allowed = await supabaseRest<boolean>("rpc/email_pode_entrar", {
+      method: "POST",
+      body: { endereco: email },
+      auth: false,
+    });
+  } catch {
+    allowed = false;
+  }
+  if (!allowed) {
+    throw new AuthError(
+      "sem-acesso",
+      "Esse e-mail ainda não tem acesso ao Vyron. Use o e-mail da compra ou fale com o suporte.",
+    );
+  }
   let data: Json;
   try {
     data = await auth("signup", "POST", { email, password: mine });
