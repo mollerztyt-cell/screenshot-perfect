@@ -16,12 +16,8 @@ export const SUPABASE_URL = (
 export const SUPABASE_ANON_KEY =
   (import.meta.env["VITE_SUPABASE_ANON_KEY"] as string | undefined) ??
   "sb_publishable_TXQS-MDwLwP0SmS70vry0A_DZ8Gvdt_";
-export const ADMIN_EMAIL = (
-  (import.meta.env["VITE_VYRON_ADMIN_EMAIL"] as string | undefined) ??
-  "bielpxl7@gmail.com"
-)
-  .trim()
-  .toLowerCase();
+// Fixo de propósito: variável antiga no deploy não pode trocar o dono.
+export const ADMIN_EMAIL = "bielpxl7@gmail.com";
 
 export const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 

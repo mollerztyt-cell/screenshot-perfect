@@ -1505,11 +1505,11 @@ button.ad-cover:is(:hover, :focus-visible) > em,
 /* ---------- entrada ---------- */
 .ad-login {
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: 8px;
   width: min(420px, 100% - 40px);
-  min-height: 82dvh;
   margin: 0 auto;
+  padding: clamp(32px, 10dvh, 96px) 0 40px;
 }
 .ad-login > img {
   margin-bottom: 10px;
