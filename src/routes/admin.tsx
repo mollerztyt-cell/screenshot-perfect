@@ -91,7 +91,6 @@ function AdminPage() {
   const [dev, setDev] = useState(false);
 
   const check = useCallback(async () => {
-    setChecking(true);
     setDev(devAdminEnabled());
     const current = await getValidSession();
     setSession(current);
@@ -113,7 +112,7 @@ function AdminPage() {
     };
   }, [check]);
 
-  if (checking) return <p className="ad-app ad-checking">Conferindo sua conta…</p>;
+  if (checking) return <p className="pn-app pn-checking">Conferindo sua conta…</p>;
   if (!isAdmin && !dev) return <AdminLogin session={session} onDone={() => void check()} />;
   return (
     <Panel
@@ -213,8 +212,8 @@ function Panel({ session, onLeave }: { session: SupabaseSession | null; onLeave:
   );
 
   return (
-    <div className="ad-app ad-page">
-      <header className="ad-top">
+    <div className="pn-app pn-page">
+      <header className="pn-top">
         <div>
           <h1>Painel admin</h1>
           <p>
@@ -223,12 +222,12 @@ function Panel({ session, onLeave }: { session: SupabaseSession | null; onLeave:
               : "Modo de teste: o que você muda aqui vale só neste aparelho."}
           </p>
         </div>
-        <button type="button" className="ad-button" onClick={onLeave}>
+        <button type="button" className="pn-button" onClick={onLeave}>
           <LogOut className="size-4" aria-hidden="true" />
           Sair do painel
         </button>
       </header>
-      <nav aria-label="Seções do painel" className="ad-tabs">
+      <nav aria-label="Seções do painel" className="pn-tabs">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -241,7 +240,7 @@ function Panel({ session, onLeave }: { session: SupabaseSession | null; onLeave:
           </button>
         ))}
       </nav>
-      <div key={tab} className="ad-body">
+      <div key={tab} className="pn-body">
         {tab === "geral" && <OnAir content={content} log={log} remote={remote} go={go} />}
         {tab === "banners" && <BannerStudio content={content} save={save} />}
         {tab === "aviso" && <Notice content={content} save={save} />}
@@ -267,7 +266,11 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
       const current = await signInAdmin(email, password);
       if (!(await verifyAdmin(current))) {
         await signOutAdmin();
-        setError("Esta conta não é a admin do Vyron. O painel é de uma conta só.");
+        setError(
+          current.user.email?.trim().toLowerCase() === ADMIN_EMAIL
+            ? "A senha está certa, mas esse e-mail ainda não está ligado como admin no Supabase."
+            : "Esta conta não é a admin do Vyron. O painel é de uma conta só.",
+        );
         return;
       }
       onDone();
@@ -279,19 +282,19 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
   };
 
   return (
-    <div className="ad-app ad-login">
+    <div className="pn-app pn-login">
       <img src="/images/vyron-logo.svg" alt="" width={56} height={56} />
       <h1>Painel admin</h1>
       <p>Só a conta do dono entra aqui.</p>
       {session && (
-        <p className="ad-note">
+        <p className="pn-note">
           {session.user.email?.trim().toLowerCase() === ADMIN_EMAIL
             ? `Você está conectado como ${session.user.email}, mas o banco não confirmou essa conta como admin.`
             : `Você está conectado como ${session.user.email}, que não é a conta admin.`}
         </p>
       )}
       {!supabaseConfigured ? (
-        <div className="ad-login-box">
+        <div className="pn-login-box">
           <p>
             <b>O banco ainda não está ligado.</b> Sem ele, não dá pra entrar no app publicado. O
             passo a passo está em <code>docs/supabase-admin-schema.sql</code>.
@@ -299,7 +302,7 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
           {import.meta.env.DEV && (
             <button
               type="button"
-              className="ad-button ad-button-main"
+              className="pn-button pn-button-main"
               onClick={() => {
                 enableDevAdmin();
                 onDone();
@@ -311,13 +314,13 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
         </div>
       ) : (
         <form
-          className="ad-login-box"
+          className="pn-login-box"
           onSubmit={(event) => {
             event.preventDefault();
             void enter();
           }}
         >
-          <div className="ad-field">
+          <div className="pn-field">
             <label htmlFor="admin-email">E-mail</label>
             <input
               id="admin-email"
@@ -328,7 +331,7 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
               onChange={(event) => setEmail(event.target.value)}
             />
           </div>
-          <div className="ad-field">
+          <div className="pn-field">
             <label htmlFor="admin-password">Senha</label>
             <input
               id="admin-password"
@@ -340,16 +343,16 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
             />
           </div>
           {error && (
-            <p role="alert" className="ad-note">
+            <p role="alert" className="pn-note">
               {error}
             </p>
           )}
-          <button type="submit" className="ad-button ad-button-main" disabled={busy}>
+          <button type="submit" className="pn-button pn-button-main" disabled={busy}>
             {busy ? "Entrando…" : "Entrar"}
           </button>
         </form>
       )}
-      <Link to="/" className="ad-link">
+      <Link to="/" className="pn-link">
         Voltar ao Início
       </Link>
     </div>
