@@ -120,11 +120,11 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
     }
   };
 
-  if (state === "loading") return <p className="ad-none">Lendo as contas…</p>;
+  if (state === "loading") return <p className="pn-none">Lendo as contas…</p>;
   if (state === "failed")
     return (
       <Empty title="Não consegui ler as contas">
-        <button type="button" className="ad-button" onClick={() => void load()}>
+        <button type="button" className="pn-button" onClick={() => void load()}>
           Tentar de novo
         </button>
       </Empty>
@@ -134,9 +134,9 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
   const missing = PRODUCTS.filter((item) => !active.some((row) => row.product_id === item.id));
   return (
     <>
-      <div className="ad-split">
-        <aside className="ad-list">
-          <label className="ad-search">
+      <div className="pn-split">
+        <aside className="pn-list">
+          <label className="pn-search">
             <Search className="size-5" aria-hidden="true" />
             <input
               value={query}
@@ -166,7 +166,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
             })}
           </ul>
           {visible.length === 0 && (
-            <p className="ad-none">
+            <p className="pn-none">
               {profiles.length === 0
                 ? "Ninguém criou conta ainda."
                 : `Nenhuma conta com “${query.trim()}”.`}
@@ -174,7 +174,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
           )}
         </aside>
         {person && (
-          <section className="ad-detail">
+          <section className="pn-detail">
             <header>
               <div>
                 <h2>
@@ -200,7 +200,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
               </Field>
               <button
                 type="button"
-                className="ad-button ad-button-main"
+                className="pn-button pn-button-main"
                 disabled={busy || missing.length === 0}
                 onClick={() =>
                   void setLicenses(
@@ -213,7 +213,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                 Liberar tudo
               </button>
             </header>
-            <ul className="ad-products" aria-busy={busy}>
+            <ul className="pn-products" aria-busy={busy}>
               {PRODUCTS.map((product) => {
                 const row = active.find((item) => item.product_id === product.id);
                 return (
@@ -286,7 +286,7 @@ function FreePc({
         Este e-mail só abre no PC onde entrou primeiro. Se a pessoa trocou de computador, libere.
       </p>
       <ConfirmButton
-        className="ad-button ad-danger"
+        className="pn-button pn-danger"
         sure="Liberar mesmo?"
         onConfirm={() => void free()}
       >
@@ -360,7 +360,7 @@ function Keys({ record }: { record: (what: string) => void }) {
   const free = keys.filter((item) => item.active && !item.redeemed_by);
 
   return (
-    <section className="ad-keys">
+    <section className="pn-keys">
       <header>
         <div>
           <h2>Chaves de licença</h2>
@@ -388,14 +388,14 @@ function Keys({ record }: { record: (what: string) => void }) {
             </option>
           ))}
         </select>
-        <button type="button" className="ad-button" disabled={busy} onClick={() => void create()}>
+        <button type="button" className="pn-button" disabled={busy} onClick={() => void create()}>
           <KeyRound className="size-4" aria-hidden="true" />
           Criar
         </button>
         {free.length > 1 && (
           <button
             type="button"
-            className="ad-button"
+            className="pn-button"
             onClick={() => void copy(free.map((item) => item.key).join("\n"), "todas")}
           >
             {copied === "todas" ? <Check className="size-4" /> : <Copy className="size-4" />}
@@ -415,7 +415,7 @@ function Keys({ record }: { record: (what: string) => void }) {
               </span>
               <button
                 type="button"
-                className="ad-icon"
+                className="pn-icon"
                 aria-label={`Copiar ${item.key}`}
                 onClick={() => void copy(item.key, item.key)}
               >
@@ -424,7 +424,7 @@ function Keys({ record }: { record: (what: string) => void }) {
               {!item.redeemed_by && (
                 <button
                   type="button"
-                  className="ad-link"
+                  className="pn-link"
                   onClick={() => void setActive(item, !item.active)}
                 >
                   {item.active ? "Cancelar" : "Reativar"}
@@ -468,7 +468,7 @@ function ThisDevice() {
     read();
   };
   return (
-    <section className="ad-detail ad-alone">
+    <section className="pn-detail pn-alone">
       <header>
         <div>
           <h2>
@@ -481,7 +481,7 @@ function ThisDevice() {
           </p>
         </div>
       </header>
-      <ul className="ad-products">
+      <ul className="pn-products">
         {PRODUCTS.map((product) => (
           <li key={product.id} data-on={owned[product.id] ? "" : undefined}>
             <Switch
