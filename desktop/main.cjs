@@ -96,7 +96,9 @@ function createWindow(url) {
     autoHideMenuBar: true,
     backgroundColor: "#0a0a12",
     show: false,
-    icon: path.join(__dirname, "..", "public", "vyron-icone-512.png"),
+    icon: app.isPackaged
+      ? path.join(process.resourcesPath, "icon.png")
+      : path.join(__dirname, "build", "icon.png"),
     webPreferences: {
       // App local: som da VSL/intro não pode ficar preso na política de
       // autoplay do Chromium (clique sintético do controle não conta).

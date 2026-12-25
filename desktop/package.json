@@ -1,1 +1,73 @@
-{"author":"Vyron","build":{"appId":"com.vyron.launcher","asar":true,"directories":{"output":"release"},"extraResources":[{"filter":["**/*"],"from":"../.output","to":"vyron-server"}],"files":["main.cjs","preload.cjs","machine-id.cjs","package.json"],"nsis":{"allowToChangeInstallationDirectory":true,"createDesktopShortcut":true,"createStartMenuShortcut":true,"oneClick":false,"perMachine":false,"shortcutName":"Vyron Launcher","uninstallDisplayName":"Vyron Launcher"},"productName":"Vyron Launcher","win":{"artifactName":"Vyron-Setup-${version}.exe","icon":"../public/vyron-icone-512.png","target":[{"arch":["x64"],"target":"nsis"}]}},"description":"Vyron Launcher — app Windows (Electron fullscreen sobre o mesmo build web)","devDependencies":{"electron":"^38.0.0","electron-builder":"^26.0.0"},"main":"main.cjs","name":"vyron-launcher-desktop","private":true,"scripts":{"build:web":"node scripts/build-web.mjs","dev":"electron .","dist":"npm run build:web && electron-builder --win nsis","dist:only":"electron-builder --win nsis","start":"electron ."},"version":"0.1.0"}
+{
+  "author": "Vyron",
+  "build": {
+    "appId": "com.vyron.launcher",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "extraResources": [
+      {
+        "from": "../.output",
+        "to": "vyron-server",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "machine-id.cjs",
+      "icon-data.cjs",
+      "build/icon.png",
+      "package.json"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false,
+      "perMachine": false,
+      "shortcutName": "Vyron Launcher",
+      "uninstallDisplayName": "Vyron Launcher",
+      "installerIcon": "build/icon.png",
+      "uninstallerIcon": "build/icon.png",
+      "installerHeaderIcon": "build/icon.png"
+    },
+    "productName": "Vyron Launcher",
+    "win": {
+      "artifactName": "Vyron-Setup-${version}.exe",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "nsis"
+        }
+      ]
+    }
+  },
+  "description": "Vyron Launcher — app Windows (Electron fullscreen sobre o mesmo build web)",
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "main": "main.cjs",
+  "name": "vyron-launcher-desktop",
+  "private": true,
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "dev": "electron .",
+    "dist": "npm run make:icon && npm run build:web && electron-builder --win nsis",
+    "dist:only": "npm run make:icon && electron-builder --win nsis",
+    "start": "electron .",
+    "make:icon": "node scripts/make-icon.cjs"
+  },
+  "version": "0.1.0"
+}
