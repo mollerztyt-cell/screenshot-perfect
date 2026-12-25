@@ -1,0 +1,798 @@
+/* Checkout do Vyron: um campo, um botão e o recibo com o Pix. */
+.ck {
+  --ck-violet: #8b45ff;
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  background:
+    radial-gradient(60rem 38rem at 22% 30%, rgba(112, 52, 230, 0.34), transparent 70%),
+    linear-gradient(#0d0918, #07060c 70%);
+  color: #f7f4ff;
+}
+.ck-demo {
+  margin: 0;
+  padding: 8px 16px;
+  background: #f4c542;
+  color: #221600;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.ck-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 32px 0;
+}
+.ck-back {
+  margin-left: auto;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ck-back:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+.ck-top img + img {
+  width: auto;
+  height: 16px;
+}
+.ck-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: center;
+  gap: 40px 72px;
+  max-width: 1120px;
+  min-height: min(720px, calc(100dvh - 60px));
+  margin: 0 auto;
+  padding: 24px 32px 48px;
+}
+
+/* ---------- o que é e quanto custa ---------- */
+.ck-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px 24px;
+}
+.ck h1 {
+  margin: 0;
+  font-size: clamp(32px, 3.05vw, 44px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.ck-price {
+  margin: 18px 0 0;
+  font-size: 17px;
+  color: #c9bfdf;
+}
+.ck-price b {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(38px, 3.6vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.ck-points {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.ck-points li {
+  display: flex;
+  gap: 12px;
+}
+.ck-points svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: #b78bff;
+}
+
+/* O card com o nome de quem compra */
+.ck-card {
+  position: relative;
+  width: 270px;
+  aspect-ratio: 520 / 602;
+  filter: drop-shadow(0 34px 30px rgba(0, 0, 0, 0.55));
+  animation: ck-float 6s ease-in-out infinite alternate;
+}
+.ck-card > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 602px;
+  transform-origin: 0 0;
+  scale: 0.5192;
+}
+.ck-card img {
+  width: 520px;
+  max-width: none;
+  height: 602px;
+}
+@keyframes ck-float {
+  from {
+    translate: 0 6px;
+    rotate: -1.2deg;
+  }
+  to {
+    translate: 0 -8px;
+    rotate: 1deg;
+  }
+}
+.ck-card[data-done] {
+  animation: ck-gift 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  filter: drop-shadow(0 0 46px rgba(155, 92, 255, 0.75));
+}
+@keyframes ck-gift {
+  from {
+    scale: 0.82;
+    rotate: -9deg;
+  }
+}
+.ck-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 191px;
+  transform-origin: 0 0;
+  font-family: "Vyron Caneta", cursive;
+  color: #20143f;
+}
+.ck-label p {
+  margin: 14px 20px 0;
+  font-size: 74px;
+  line-height: 92px;
+  text-align: center;
+  white-space: nowrap;
+  rotate: -1.5deg;
+}
+.ck-label span {
+  display: inline-block;
+  white-space: pre;
+  animation: ck-write 0.16s ease-out both;
+}
+.ck-label [data-ghost] {
+  opacity: 0.2;
+  animation: none;
+}
+@keyframes ck-write {
+  from {
+    opacity: 0;
+    transform: translate(-5px, 7px) scale(0.86);
+  }
+}
+
+/* ---------- formulário ---------- */
+.ck-form {
+  display: grid;
+  gap: 18px;
+}
+.ck-plans p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #bdb4d3;
+}
+.ck-field label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.ck-field input {
+  width: 100%;
+  height: 60px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(196, 172, 255, 0.34);
+  border-radius: 14px;
+  background: #171026;
+  color: #fff;
+  font-size: 18px;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.ck-field input:hover {
+  border-color: rgba(196, 172, 255, 0.6);
+}
+.ck-field input:focus-visible {
+  border-color: #b48cff;
+  box-shadow: 0 0 0 4px rgba(139, 69, 255, 0.35);
+}
+.ck-field input[aria-invalid] {
+  border-color: #ff7d8f;
+}
+.ck-field input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  box-shadow: inset 0 0 0 60px #171026;
+}
+.ck-field p {
+  margin: 9px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #bdb4d3;
+}
+.ck-field .ck-error {
+  font-weight: 600;
+  color: #ff9aa8;
+}
+.ck-plans a,
+.ck-error button,
+.ck-error a,
+.ck-clock button {
+  color: #cdb2ff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ck-extra {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px 15px 56px;
+  border: 1.5px dashed rgba(196, 172, 255, 0.4);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.ck-extra:hover {
+  background: rgba(139, 69, 255, 0.1);
+}
+.ck-extra[data-on] {
+  border-style: solid;
+  border-color: #a878ff;
+  background: rgba(139, 69, 255, 0.18);
+}
+/* a caixinha ocupa o quadro todo: clique, foco e controle pegam a área inteira */
+.ck-extra input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+.ck-extra input::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(205, 178, 255, 0.7);
+  border-radius: 8px;
+  translate: 0 -50%;
+}
+.ck-extra input:checked::before {
+  border-color: var(--ck-violet);
+  background: var(--ck-violet)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+}
+.ck-extra b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+.ck-extra small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #bdb4d3;
+}
+.ck-extra strong {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ck-buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: var(--ck-violet);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition:
+    background 0.15s,
+    transform 0.1s;
+}
+.ck-buy:hover {
+  background: #9a5cff;
+}
+.ck-buy:active {
+  transform: scale(0.985);
+}
+.ck-buy[aria-disabled="true"] {
+  background: #6a35c4;
+}
+.ck-buy[data-copied] {
+  background: #15803d;
+}
+.ck-buy svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.ck :is(button, a, input:is([type="checkbox"], [type="radio"])):focus-visible {
+  outline: 3px solid #cdb2ff;
+  outline-offset: 3px;
+}
+.ck-spin {
+  animation: ck-turn 0.9s linear infinite;
+}
+@keyframes ck-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.ck-calm {
+  margin: -4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #bdb4d3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- recibo ---------- */
+.ck-pix {
+  display: grid;
+  gap: 24px;
+}
+.ck-paper-slot {
+  position: relative;
+  width: min(344px, 100%);
+  margin: 0 auto;
+  padding: 7px 14px 0;
+  overflow: hidden;
+}
+/* a boca da impressora */
+.ck-paper-slot::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(#2b2140, #120c20);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.55);
+}
+.ck-paper {
+  position: relative;
+  padding: 30px 20px 26px;
+  background: #f6f2e8;
+  color: #1c1330;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  animation: ck-print 1.25s steps(16) both;
+  mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% /
+    14px 100%;
+}
+@keyframes ck-print {
+  from {
+    translate: 0 -100%;
+  }
+}
+.ck-paper > img {
+  width: auto;
+  height: 15px;
+  margin: 0 auto 16px;
+  filter: brightness(0);
+}
+.ck-paper dl {
+  margin: 0 0 12px;
+}
+.ck-paper dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+.ck-paper dl div:last-child {
+  margin-top: 7px;
+  padding-top: 9px;
+  border-top: 1.5px dashed rgba(28, 19, 48, 0.45);
+  font-size: 17px;
+  font-weight: 700;
+}
+.ck-paper dd {
+  margin: 0;
+}
+.ck-qr {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.ck-qr svg {
+  display: block;
+  width: 100%;
+}
+.ck-mail {
+  margin: 12px 0 0;
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.ck-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 4px 18px;
+  border: 6px solid #6a1fe0;
+  border-radius: 10px;
+  color: #6a1fe0;
+  background: rgba(246, 242, 232, 0.86);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  animation: ck-thud 0.32s cubic-bezier(0.3, 0, 0.9, 0.5) both;
+}
+@keyframes ck-thud {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-4deg) scale(2.6);
+  }
+}
+.ck-pay h2 {
+  margin: 0 0 14px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+}
+.ck-pay h2 span:last-child {
+  display: none;
+}
+.ck-pay textarea {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ck-pay ol {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #ddd5ee;
+}
+.ck-pay li {
+  display: flow-root;
+  padding-left: 34px;
+  position: relative;
+  counter-increment: passo;
+}
+.ck-pay li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: rgba(139, 69, 255, 0.35);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 23px;
+  text-align: center;
+}
+.ck-pay li b {
+  color: #fff;
+}
+.ck-wait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 22px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ck-wait i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: ck-pulse 1.4s ease-out infinite;
+}
+@keyframes ck-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 13px rgba(74, 222, 128, 0);
+  }
+}
+.ck-clock {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #bdb4d3;
+  text-align: center;
+}
+.ck-clock b {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.ck-late {
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+.ck-late h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+.ck-late p {
+  margin: 0 0 12px;
+  color: #c9bfdf;
+}
+
+/* ---------- pago ---------- */
+.ck-done p {
+  margin: 18px 0 6px;
+  font-size: 17px;
+  color: #c9bfdf;
+}
+.ck-done > b {
+  display: block;
+  margin-bottom: 24px;
+  font-size: 22px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.ck[data-step="pago"] .ck-offer {
+  animation: ck-in 0.5s 0.3s ease-out both;
+}
+@keyframes ck-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+/* No computador, o recibo fica no mesmo lugar do Pix até o "pago" */
+@media (min-width: 900px) {
+  .ck:is([data-step="pix"], [data-step="pago"]) .ck-main {
+    grid-template-columns: 344px minmax(0, 420px);
+    justify-content: center;
+    gap: 40px 80px;
+    min-height: calc(100dvh - 60px);
+  }
+  .ck[data-step="pix"] .ck-offer {
+    display: none;
+  }
+  .ck[data-step="pix"] .ck-side {
+    grid-column: 1 / -1;
+  }
+  .ck[data-step="pix"] .ck-pix {
+    grid-template-columns: 344px minmax(0, 420px);
+    align-items: center;
+    gap: 80px;
+  }
+  .ck[data-step="pago"] .ck-side {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .ck[data-step="pago"] .ck-offer {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .ck[data-step="pago"] .ck-card {
+    order: -1;
+    width: 160px;
+  }
+  .ck[data-step="pago"] .ck-card > div {
+    scale: 0.3077;
+  }
+  .ck-pay h2,
+  .ck-clock {
+    text-align: left;
+  }
+  .ck-wait {
+    justify-content: flex-start;
+  }
+  .ck-pay h2 {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+}
+
+/* Monitor 1440p ou 4K: tudo maior, na mesma proporção */
+@media (min-width: 2200px) and (min-height: 1100px) {
+  .ck :is(.ck-top, .ck-main, .ck-questions) {
+    zoom: 1.35;
+  }
+  .ck:is([data-step="pix"], [data-step="pago"]) .ck-main {
+    min-height: calc(100dvh / 1.35 - 60px);
+  }
+}
+
+/* ---------- dúvidas ---------- */
+.ck-questions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 48px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 34px 32px 64px;
+  border-top: 1px solid rgba(196, 172, 255, 0.16);
+}
+.ck-questions h2 {
+  margin: 0 0 7px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.ck-questions p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #bdb4d3;
+}
+.ck-sticky {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .ck-main {
+    gap: 40px 44px;
+  }
+  .ck-card {
+    width: 200px;
+  }
+  .ck-card > div {
+    scale: 0.3846;
+  }
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 899px) {
+  .ck-top {
+    padding: 16px 20px 0;
+  }
+  .ck-main {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+    max-width: 520px;
+    min-height: 0;
+    padding: 18px 20px 32px;
+  }
+  .ck-offer {
+    display: contents;
+  }
+  .ck-main > *,
+  .ck-offer > * {
+    grid-column: 1;
+  }
+  .ck-pitch,
+  .ck-done {
+    grid-row: 1;
+  }
+  .ck-pitch {
+    padding-right: 128px;
+  }
+  .ck h1 {
+    font-size: 29px;
+  }
+  .ck-price {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  .ck-price b {
+    font-size: 34px;
+  }
+  .ck-card {
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    width: 112px;
+    pointer-events: none;
+  }
+  .ck-card > div {
+    scale: 0.2154;
+  }
+  .ck-side {
+    grid-row: 2;
+  }
+  .ck-points {
+    grid-row: 3;
+    padding-top: 6px;
+    font-size: 16px;
+  }
+  .ck-field input {
+    height: 56px;
+  }
+  /* com o Pix na tela, o que importa é o botão de copiar */
+  .ck[data-step="pix"] :is(.ck-pitch, .ck-card, .ck-points) {
+    display: none;
+  }
+  .ck-pay {
+    order: -1;
+  }
+  .ck-pay h2 span:first-child {
+    display: none;
+  }
+  .ck-pay h2 span:last-child {
+    display: inline;
+  }
+  .ck-done {
+    text-align: center;
+  }
+  /* no celular não tem Vyron pra abrir: o próximo passo é no PC */
+  .ck-done a[href="/"][data-pc] {
+    display: none;
+  }
+  .ck[data-step="pago"] .ck-card {
+    grid-row: 2;
+    justify-self: center;
+    margin: 4px 0 8px;
+  }
+  .ck[data-step="pago"] .ck-side {
+    grid-row: 3;
+  }
+  .ck-questions {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    padding: 26px 20px 110px;
+  }
+  .ck-sticky {
+    position: fixed;
+    z-index: 5;
+    inset: auto 16px max(16px, env(safe-area-inset-bottom));
+    display: block;
+    width: calc(100% - 32px);
+    min-height: 58px;
+    border-radius: 14px;
+    background: var(--ck-violet);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+    font-size: 18px;
+    font-weight: 800;
+    translate: 0 140%;
+    transition: translate 0.25s ease-out;
+  }
+  .ck-sticky[data-on] {
+    translate: 0 0;
+  }
+}
