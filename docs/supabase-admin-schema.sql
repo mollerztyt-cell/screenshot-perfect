@@ -290,6 +290,45 @@ create policy "admin registra e le auditoria"
   using (public.is_admin())
   with check (public.is_admin() and admin_id = auth.uid());
 
+-- ---------- Trava de PC (placa-mãe) ----------
+-- O app usa a placa-mãe como chave de cada e-mail: só o PC que entrou
+-- primeiro abre a conta. "Liberar PC" no painel admin chama esta função:
+-- a conta volta a ficar livre, o PC antigo cai, e o próximo PC que entrar
+-- com o e-mail vira o dono. O texto da senha livre tem que ser igual ao
+-- freeKey de src/components/arena/login/login-auth.tsx.
+create or replace function public.liberar_pc(conta uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  endereco text;
+begin
+  if not public.is_admin() then
+    raise exception 'Só a conta admin pode liberar um PC.';
+  end if;
+  -- A conta admin entra com senha própria: nunca pode ficar livre.
+  if exists (select 1 from public.admin_accounts where user_id = conta) then
+    raise exception 'A conta admin não usa trava de PC.';
+  end if;
+  select lower(email) into endereco from auth.users where id = conta;
+  if endereco is null then
+    raise exception 'Conta não encontrada.';
+  end if;
+  update auth.users
+    set encrypted_password = extensions.crypt(
+          'Vy1!livre-' || left(encode(extensions.digest('vyron-livre|' || endereco, 'sha256'), 'hex'), 40),
+          extensions.gen_salt('bf')
+        ),
+        updated_at = now()
+    where id = conta;
+  delete from auth.sessions where user_id = conta;
+end;
+$$;
+revoke all on function public.liberar_pc(uuid) from public, anon;
+grant execute on function public.liberar_pc(uuid) to authenticated;
+
 -- ---------- VINCULAR A SUA CONTA (rode uma vez, troque o e-mail) ----------
 -- insert into public.admin_accounts (user_id)
 -- select id from auth.users where email = 'SEU-EMAIL@exemplo.com';
