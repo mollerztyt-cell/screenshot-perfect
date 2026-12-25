@@ -49,7 +49,7 @@ export function getStoredSession(): SupabaseSession | null {
   }
 }
 
-function storeSession(session: SupabaseSession | null) {
+export function storeSession(session: SupabaseSession | null) {
   if (typeof window === "undefined") return;
   try {
     if (session) window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
@@ -112,8 +112,9 @@ export async function getValidSession(): Promise<SupabaseSession | null> {
     return await authRequest("token?grant_type=refresh_token", {
       refresh_token: session.refresh_token,
     });
-  } catch {
-    storeSession(null);
+  } catch (error) {
+    // Sem internet a conta continua: só sai se o servidor recusar.
+    if (!(error instanceof TypeError)) storeSession(null);
     return null;
   }
 }
