@@ -32,6 +32,15 @@ export const fallbackIdentity: ProfileIdentity = {
   console: "",
 };
 
+/** Número da conta (nome#1234), gravado ao entrar. Sem conta, o padrão. */
+export function accountTag(): string {
+  try {
+    return window.localStorage.getItem("vyron.account.tag") || currentUser.tag;
+  } catch {
+    return currentUser.tag;
+  }
+}
+
 export function initialFromName(name: string): string {
   // Primeiro caractere de verdade (code point, com acento composto):
   // charAt(0) quebrava emoji em meio surrogate e "é" decomposto
@@ -52,7 +61,7 @@ export function parseProfileIdentity(raw: string | null): ProfileIdentity {
     const resolvedName = name || fallbackIdentity.name;
     return {
       name: resolvedName,
-      tag: fallbackIdentity.tag,
+      tag: accountTag(),
       initial: initialFromName(resolvedName),
       avatar,
       console: consoleName,
@@ -78,7 +87,7 @@ let cachedIdentity: ProfileIdentity = fallbackIdentity;
 
 export function getProfileIdentity(): ProfileIdentity {
   const raw = readRawProfile();
-  if (raw !== cachedRaw) {
+  if (raw !== cachedRaw || cachedIdentity.tag !== accountTag()) {
     cachedRaw = raw;
     cachedIdentity = parseProfileIdentity(raw);
   }
