@@ -203,7 +203,7 @@ export function AddGame({
           onClick={() => (open ? onAdd() : void unlock())}
         >
           {!open && <Lock aria-hidden="true" />}
-          Adicionar jogo
+          {open ? "Instalar jogo" : "Adicionar jogo"}
           {!open && <span className="sr-only">, bloqueado. Abre a compra do {plan.name}</span>}
         </button>
       </div>
