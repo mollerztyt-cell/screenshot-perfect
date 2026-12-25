@@ -3,7 +3,7 @@ import { Check, Copy, KeyRound, Search } from "lucide-react";
 import { toast } from "sonner";
 import { useProfileIdentity } from "@/lib/profile";
 import { supabaseRest } from "@/lib/supabase";
-import { Empty, Field, Switch, errorText, plain, when } from "./admin-shared";
+import { ConfirmButton, Empty, Field, Switch, errorText, plain, when } from "./admin-shared";
 
 const PRODUCTS = [
   { id: "comfort", title: "Comfort" },
@@ -239,11 +239,60 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                 );
               })}
             </ul>
+            <FreePc key={person.id} person={person} name={nameOf(person)} record={record} />
           </section>
         )}
       </div>
       <Keys record={record} />
     </>
+  );
+}
+
+/** O e-mail fica preso à placa-mãe do primeiro PC. Trocou de PC: libera aqui. */
+function FreePc({
+  person,
+  name,
+  record,
+}: {
+  person: ProfileRow;
+  name: string;
+  record: (what: string) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const free = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await supabaseRest("rpc/liberar_pc", { method: "POST", body: { conta: person.id } });
+      record(`PC liberado pra ${name}`);
+      toast.success("PC liberado. O próximo que entrar com esse e-mail vira o dono.", {
+        id: "vyron-admin",
+      });
+    } catch (error) {
+      const missing = error instanceof Error && /could not find the function/i.test(error.message);
+      toast.error(
+        missing
+          ? "Falta rodar o SQL da trava de PC no Supabase."
+          : errorText(error, "Não consegui liberar o PC."),
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+      <p className="min-w-60 flex-1 text-[15px] leading-normal text-white/65">
+        <b className="block text-white">Trava de PC</b>
+        Este e-mail só abre no PC onde entrou primeiro. Se a pessoa trocou de computador, libere.
+      </p>
+      <ConfirmButton
+        className="ad-button ad-danger"
+        sure="Liberar mesmo?"
+        onConfirm={() => void free()}
+      >
+        {busy ? "Liberando…" : "Liberar PC"}
+      </ConfirmButton>
+    </div>
   );
 }
 
