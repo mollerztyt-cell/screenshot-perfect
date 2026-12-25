@@ -4,6 +4,7 @@ import {
   StoreShowroom,
   type StoreProductId,
 } from "@/components/arena/store/store-showroom";
+import { useAccess } from "@/components/arena/access/access";
 import { pageHead } from "@/lib/metadata";
 
 const isProduct = (value: unknown): value is StoreProductId =>
@@ -14,12 +15,16 @@ export const Route = createFileRoute("/loja")({
     isProduct(search["produto"]) ? { produto: search["produto"] } : {},
   component: LojaPage,
   head: () =>
-    pageHead("Loja", "Conheça Comfort, Vyron Steam, Mobile, Expansões e licenças adicionais do Vyron."),
+    pageHead("Loja", "Vyron Legacy e Infinity, Vyron Steam, Comfort, Mobile e licenças pra presentear."),
 });
 
 function LojaPage() {
   // O produto na tela mora no endereço: link de outra tela já abre nele.
-  const { produto = "comfort" } = Route.useSearch();
+  const { infinity } = useAccess();
+  const { produto: asked } = Route.useSearch();
+  // Sem produto no link (ou com um que saiu da Loja), quem ainda não tem o
+  // Vyron completo começa por ele.
+  const produto = isProduct(asked) ? asked : infinity ? "comfort" : "vyron";
   const navigate = useNavigate();
   return (
     <StoreShowroom
