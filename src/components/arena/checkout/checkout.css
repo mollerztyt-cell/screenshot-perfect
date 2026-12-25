@@ -2,6 +2,8 @@
 .ck {
   --ck-violet: #8b45ff;
   position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100dvh;
   overflow-y: auto;
   background:
@@ -22,7 +24,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  max-width: 1120px;
+  width: 100%;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 24px 32px 0;
 }
@@ -47,10 +50,12 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
   align-items: center;
   gap: 40px 72px;
-  max-width: 1120px;
-  min-height: min(720px, calc(100dvh - 60px));
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  min-height: 0;
   margin: 0 auto;
-  padding: 24px 32px 48px;
+  padding: 24px 32px;
 }
 
 /* ---------- o que é e quanto custa ---------- */
@@ -654,9 +659,10 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px 48px;
-  max-width: 1120px;
+  width: 100%;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 34px 32px 64px;
+  padding: 28px 32px 36px;
   border-top: 1px solid rgba(196, 172, 255, 0.16);
 }
 .ck-questions h2 {
