@@ -30,7 +30,7 @@ const today = () =>
 
 const looksLikeEmail = (value: string) => /^\S+@\S+\.\S{2,}$/.test(value);
 
-type Problem = { text: string; fix?: string; admin?: boolean };
+type Problem = { text: string; fix?: string; admin?: boolean; buy?: boolean };
 
 export default function LoginScreen({ onDone }: { onDone: () => void }) {
   const stage = useRef<StageHandle>(null);
@@ -98,13 +98,22 @@ export default function LoginScreen({ onDone }: { onDone: () => void }) {
       reason.problem === "rede"
         ? { big: "SEM SINAL", mood: "chuvisco" }
         : {
-            big: reason.problem === "outro-pc" ? "CARD DE OUTRO PC" : "MEMORY CARD RECUSADO",
+            big:
+              reason.problem === "outro-pc"
+                ? "CARD DE OUTRO PC"
+                : reason.problem === "sem-acesso"
+                  ? "MEMORY CARD VAZIO"
+                  : "MEMORY CARD RECUSADO",
             mood: "erro",
           },
     );
     await stage.current?.eject();
     setBusy(false);
-    fail({ text: reason.message, admin: reason.problem === "admin" });
+    fail({
+      text: reason.message,
+      admin: reason.problem === "admin",
+      buy: reason.problem === "sem-acesso",
+    });
   };
 
   const remember = (name: string) => {
@@ -196,6 +205,25 @@ export default function LoginScreen({ onDone }: { onDone: () => void }) {
                       {error.fix}
                     </button>
                     ?
+                  </>
+                )}
+                {error.buy && (
+                  <>
+                    {" "}
+                    <a
+                      href="/comprar"
+                      className="lg-link"
+                      onClick={() => {
+                        try {
+                          // O checkout já abre com o e-mail preenchido.
+                          window.sessionStorage.setItem("vyron.checkout.email", typed);
+                        } catch {
+                          /* sem storage: digita de novo lá */
+                        }
+                      }}
+                    >
+                      Comprar o Vyron
+                    </a>
                   </>
                 )}
                 {error.admin && (
