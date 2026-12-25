@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { planName, planTint } from "@/components/arena/access/plans";
 import Image from "@/components/arena/image";
 import { FirstConsolePicker } from "@/components/arena/home/first-console";
 import { CoverCase, hideBroken } from "@/components/arena/moments/moments";
@@ -444,7 +445,6 @@ function RailCard({
   /** Console da biblioteca onde o jogo mora: o clique abre o detalhe dele. */
   consoleName?: string;
 }) {
-  const premium = game.badge === "Stars Pack";
   const consoleName = shortConsoleName(game.platform);
   return (
     <Link
@@ -456,7 +456,7 @@ function RailCard({
             ? { console: libraryConsole, jogo: game.id }
             : undefined
       }
-      aria-label={`${game.title}, ${game.badge}, ${game.platform}`}
+      aria-label={`${game.title}, ${planName(game)}, ${game.platform}`}
       className="group rise-in w-[194px] shrink-0 snap-start rounded-xl text-left focus-visible:outline-none"
     >
       <span
@@ -495,14 +495,12 @@ function RailCard({
           {memory ? (
             <>
               <span className="text-white/60">{consoleName} · </span>
-              <span className="font-semibold text-violet-300">{game.badge}</span>
+              <span className="font-semibold text-violet-300">{planName(game)}</span>
             </>
           ) : (
             <>
-              <span
-                className={premium ? "font-semibold text-[#ff7ab0]" : "font-semibold text-emerald-400"}
-              >
-                {game.badge}
+              <span className="font-semibold" style={{ color: planTint(game) }}>
+                {planName(game)}
               </span>
               <span className="text-white/60"> · {consoleName}</span>
             </>
