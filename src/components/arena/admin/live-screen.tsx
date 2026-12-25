@@ -89,8 +89,8 @@ export function HeroView({
   const framing = Boolean(onFrame) && ready;
 
   return (
-    <div className="ad-hero">
-      <div key={slide.key} className="ad-hero-art">
+    <div className="pn-hero">
+      <div key={slide.key} className="pn-hero-art">
         {art && (
           <img
             ref={image}
@@ -112,7 +112,7 @@ export function HeroView({
       </div>
       {framing && (
         <div
-          className="ad-frame"
+          className="pn-frame"
           role="group"
           tabIndex={0}
           aria-label="Enquadrar a arte: arraste, ou use as setas do teclado"
@@ -137,7 +137,7 @@ export function HeroView({
           )}
         </div>
       )}
-      <div key={`${slide.key}-t`} className="ad-hero-text">
+      <div key={`${slide.key}-t`} className="pn-hero-text">
         <strong>
           {slide.lines.map((line, index) => (
             <span key={index}>{line || "\u00a0"}</span>
@@ -152,13 +152,13 @@ export function HeroView({
         )}
       </div>
       {!art && slide.own && (
-        <p className="ad-hero-wait">
+        <p className="pn-hero-wait">
           {slide.lines.some(Boolean) ? "Falta a arte" : "O banner aparece aqui"}
         </p>
       )}
-      {failed && <p className="ad-hero-warn">Essa imagem não abriu. Confira o link.</p>}
+      {failed && <p className="pn-hero-warn">Essa imagem não abriu. Confira o link.</p>}
       {dots !== undefined && dots > 1 && (
-        <div className="ad-hero-dots" aria-hidden="true">
+        <div className="pn-hero-dots" aria-hidden="true">
           {Array.from({ length: dots }, (_, index) => (
             <i key={index} data-on={index === current ? "" : undefined} />
           ))}
@@ -171,7 +171,7 @@ export function HeroView({
 /** A faixa de aviso, com o mesmo desenho da que aparece no app. */
 export function NoticeBar({ notice }: { notice: AdminAnnouncement }) {
   return (
-    <div className="ad-notice">
+    <div className="pn-notice">
       <Megaphone aria-hidden="true" />
       <p>
         <b>{notice.title || "Título do aviso"}</b>
@@ -200,7 +200,7 @@ export function VyronScreen({
   zoom?: number;
 }) {
   return (
-    <div className="ad-vyron" data-close={zoom > 1 ? "" : undefined} aria-hidden="true">
+    <div className="pn-vyron" data-close={zoom > 1 ? "" : undefined} aria-hidden="true">
       <div style={{ "--ad-zoom": zoom } as CSSProperties}>
         <aside>
           <img src="/images/vyron-logo.svg" alt="" draggable={false} />
@@ -214,7 +214,7 @@ export function VyronScreen({
             {...(dots === undefined ? {} : { dots })}
             {...(current === undefined ? {} : { current })}
           />
-          <div className="ad-vyron-rail">
+          <div className="pn-vyron-rail">
             {Array.from({ length: 8 }, (_, index) => (
               <i key={index} />
             ))}
@@ -252,8 +252,8 @@ export function Monitor({
     return () => window.clearTimeout(timer);
   }, [state]);
   return (
-    <figure className="ad-monitor" data-state={state} data-cut={cut ? "" : undefined}>
-      <div className="ad-glass">{children}</div>
+    <figure className="pn-monitor" data-state={state} data-cut={cut ? "" : undefined}>
+      <div className="pn-glass">{children}</div>
       <figcaption>
         <Tally state={state}>
           {state === "air" ? "NO AR" : state === "preview" ? "PRÉVIA" : offLabel}
