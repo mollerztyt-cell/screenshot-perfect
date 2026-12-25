@@ -75,9 +75,9 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
   const consoles = CONSOLES.filter((item) => plain(`${item.title} ${item.key}`).includes(term));
 
   return (
-    <div className="ad-games">
-      <aside className="ad-consoles">
-        <label className="ad-search">
+    <div className="pn-games">
+      <aside className="pn-consoles">
+        <label className="pn-search">
           <Search className="size-5" aria-hidden="true" />
           <input
             value={find}
@@ -112,10 +112,10 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
         </ul>
       </aside>
 
-      <section className="ad-shelf">
+      <section className="pn-shelf">
         <header>
           <h2>{title}</h2>
-          <div className="ad-views" role="group" aria-label="O que mostrar">
+          <div className="pn-views" role="group" aria-label="O que mostrar">
             <button
               type="button"
               aria-pressed={view === "catalogo"}
@@ -131,7 +131,7 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
             </button>
           </div>
           {view === "catalogo" && (
-            <label className="ad-search">
+            <label className="pn-search">
               <Search className="size-5" aria-hidden="true" />
               <input
                 value={query}
@@ -163,13 +163,13 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
         )}
 
         {view === "catalogo" && (
-          <ul className="ad-covers">
+          <ul className="pn-covers">
             {!query && !form && (
               <li>
                 <button
                   type="button"
                   data-pad-first=""
-                  className="ad-new"
+                  className="pn-new"
                   onClick={() =>
                     setForm({
                       id: newId(),
@@ -191,7 +191,7 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
               <li key={`${game.id}-${index}`}>
                 <button
                   type="button"
-                  className="ad-cover"
+                  className="pn-cover"
                   data-own={game.id.startsWith("admin-") ? "" : undefined}
                   aria-label={`Tirar do catálogo: ${game.title}`}
                   onClick={(event) => takeOut(game, event.currentTarget)}
@@ -221,12 +221,12 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
               <p>Em “No catálogo”, clique numa capa e o jogo some do Vyron pra todo mundo.</p>
             </Empty>
           ) : (
-            <ul className="ad-covers" data-gone="">
+            <ul className="pn-covers" data-gone="">
               {gone.map((rule) => (
                 <li key={rule.id}>
                   <button
                     type="button"
-                    className="ad-cover"
+                    className="pn-cover"
                     aria-label={`Devolver ao catálogo: ${rule.title}`}
                     onClick={() => bringBack(rule)}
                   >
@@ -251,10 +251,10 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
               <p>Os que você adicionar entram no começo da biblioteca desse console.</p>
             </Empty>
           ) : (
-            <ul className="ad-mine">
+            <ul className="pn-mine">
               {mine.map((rule) => (
                 <li key={rule.id} data-off={rule.active ? undefined : ""}>
-                  <span className="ad-cover">
+                  <span className="pn-cover">
                     <Image cover src={rule.coverUrl} alt="" draggable={false} onError={hide} />
                   </span>
                   <div>
@@ -265,7 +265,7 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
                   </div>
                   <button
                     type="button"
-                    className="ad-button"
+                    className="pn-button"
                     onClick={() =>
                       void write(
                         (all) =>
@@ -278,11 +278,11 @@ export function GameCatalog({ content, save }: { content: AdminContent; save: Sa
                   >
                     {rule.active ? "Tirar" : "Devolver"}
                   </button>
-                  <button type="button" className="ad-button" onClick={() => setForm(rule)}>
+                  <button type="button" className="pn-button" onClick={() => setForm(rule)}>
                     Editar
                   </button>
                   <ConfirmButton
-                    className="ad-button ad-danger"
+                    className="pn-button pn-danger"
                     sure="Apagar mesmo?"
                     onConfirm={() =>
                       void write(
@@ -321,14 +321,14 @@ function NewGame({
   const cover = draft.coverUrl.trim();
   return (
     <form
-      className="ad-new-game"
+      className="pn-new-game"
       onSubmit={(event) => {
         event.preventDefault();
         if (draft.title.trim() && cover)
           onSave({ ...draft, title: draft.title.trim(), coverUrl: cover });
       }}
     >
-      <span className="ad-cover" style={{ "--ad-cover": "150px" } as CSSProperties}>
+      <span className="pn-cover" style={{ "--ad-cover": "150px" } as CSSProperties}>
         <span>{draft.title || "A capa aparece aqui"}</span>
         {cover && cover !== bad && (
           <Image key={cover} cover src={cover} alt="" onError={() => setBad(cover)} />
@@ -346,7 +346,7 @@ function NewGame({
             />
           )}
         </Field>
-        <div className="ad-row">
+        <div className="pn-row">
           <Field
             label="Link da capa"
             hint={
@@ -380,15 +380,15 @@ function NewGame({
             )}
           </Field>
         </div>
-        <div className="ad-actions">
+        <div className="pn-actions">
           <button
             type="submit"
-            className="ad-button ad-button-main"
+            className="pn-button pn-button-main"
             disabled={!draft.title.trim() || !cover}
           >
             {isNew ? "Colocar no catálogo" : "Salvar"}
           </button>
-          <button type="button" className="ad-button" onClick={onCancel}>
+          <button type="button" className="pn-button" onClick={onCancel}>
             Cancelar
           </button>
         </div>
