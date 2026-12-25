@@ -35,6 +35,20 @@ type EntitlementRow = {
   expires_at: string | null;
   source: string | null;
 };
+type PurchaseRow = {
+  payment_id: string;
+  product_id: string;
+  customer_email: string | null;
+  customer_name: string | null;
+  payment_status: string | null;
+};
+type Account = {
+  key: string;
+  profile: ProfileRow | null;
+  email: string;
+  name: string;
+  purchases: PurchaseRow[];
+};
 type LicenseKeyRow = {
   key: string;
   product_id: string;
@@ -61,6 +75,7 @@ export function Accounts({ remote, record }: { remote: boolean; record: (what: s
 
 function RemoteAccounts({ record }: { record: (what: string) => void }) {
   const [profiles, setProfiles] = useState<ProfileRow[]>([]);
+  const [purchases, setPurchases] = useState<PurchaseRow[]>([]);
   const [rows, setRows] = useState<EntitlementRow[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const [query, setQuery] = useState("");
@@ -70,13 +85,17 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
 
   const load = useCallback(async () => {
     try {
-      const [people, licenses] = await Promise.all([
+      const [people, licenses, bought] = await Promise.all([
         supabaseRest<ProfileRow[]>(
           "profiles?select=id,email,display_name,tag&order=created_at.desc",
         ),
         supabaseRest<EntitlementRow[]>("entitlements?select=*"),
+        supabaseRest<PurchaseRow[]>(
+          "vyron_purchases?select=payment_id,product_id,customer_email,customer_name,payment_status",
+        ).catch(() => [] as PurchaseRow[]),
       ]);
       setProfiles(people);
+      setPurchases(bought);
       setRows(licenses);
       setState("ready");
     } catch (error) {
@@ -87,11 +106,42 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
   useEffect(() => void load(), [load]);
 
   const nameOf = (person: ProfileRow) => person.display_name || person.email || "Sem nome";
+  const byEmail = new Map<string, PurchaseRow[]>();
+  for (const row of purchases) {
+    const email = row.customer_email?.trim().toLowerCase();
+    if (!email) continue;
+    byEmail.set(email, [...(byEmail.get(email) ?? []), row]);
+  }
+  const accounts: Account[] = profiles.map((profile) => {
+    const email = profile.email?.trim().toLowerCase() ?? "";
+    return {
+      key: profile.id,
+      profile,
+      email: profile.email ?? "",
+      name: nameOf(profile),
+      purchases: byEmail.get(email) ?? [],
+    };
+  });
+  for (const [email, bought] of byEmail) {
+    if (accounts.some((item) => item.email.trim().toLowerCase() === email)) continue;
+    accounts.push({
+      key: `purchase:${email}`,
+      profile: null,
+      email,
+      name: bought.find((row) => row.customer_name)?.customer_name ?? email,
+      purchases: bought,
+    });
+  }
   const term = plain(query).replace(/^#/, "");
-  const visible = profiles.filter((person) =>
-    plain(`${person.display_name ?? ""} ${person.email ?? ""} ${person.tag ?? ""}`).includes(term),
+  const visible = accounts.filter((item) =>
+    plain(
+      `${item.name} ${item.email} ${item.profile?.tag ?? ""} ${item.purchases
+        .map((row) => `${row.customer_name ?? ""} ${row.product_id} ${row.payment_status ?? ""}`)
+        .join(" ")}`,
+    ).includes(term),
   );
-  const person = visible.find((item) => item.id === picked) ?? visible[0];
+  const account = visible.find((item) => item.key === picked) ?? visible[0];
+  const person = account?.profile ?? null;
   const of = (userId: string) => rows.filter((row) => row.user_id === userId && valid(row));
 
   const setLicenses = async (target: ProfileRow, products: readonly string[], active: boolean) => {
@@ -141,24 +191,35 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
             <input
               value={query}
               aria-label="Buscar conta"
-              placeholder={`Buscar em ${profiles.length} ${profiles.length === 1 ? "conta" : "contas"}`}
+              placeholder={`Buscar em ${accounts.length} ${accounts.length === 1 ? "conta" : "contas"}`}
               onChange={(event) => setQuery(event.target.value)}
             />
           </label>
           <ul>
             {visible.map((item) => {
-              const amount = of(item.id).length;
+              const amount = item.profile ? of(item.profile.id).length : 0;
+              const paid = item.purchases.filter(
+                (row) => row.payment_status?.toLowerCase() === "paid",
+              ).length;
               return (
-                <li key={item.id}>
+                <li key={item.key}>
                   <button
                     type="button"
-                    aria-current={item.id === person?.id ? "true" : undefined}
-                    onClick={() => setPicked(item.id)}
+                    aria-current={item.key === account?.key ? "true" : undefined}
+                    onClick={() => setPicked(item.key)}
                   >
-                    <i aria-hidden="true">{nameOf(item).charAt(0).toUpperCase()}</i>
+                    <i aria-hidden="true">{item.name.charAt(0).toUpperCase()}</i>
                     <span>
-                      <b>{nameOf(item)}</b>
-                      <small>{amount === 0 ? "Sem licença" : `${amount} de 5`}</small>
+                      <b>{item.name}</b>
+                      <small>
+                        {item.email}
+                        {paid > 0 ? ` · ${paid} paid` : ""}
+                        {item.profile
+                          ? amount === 0
+                            ? " · Sem licença"
+                            : ` · ${amount} de 5`
+                          : " · Sem conta no app"}
+                      </small>
                     </span>
                   </button>
                 </li>
@@ -167,23 +228,25 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
           </ul>
           {visible.length === 0 && (
             <p className="pn-none">
-              {profiles.length === 0
+              {accounts.length === 0
                 ? "Ninguém criou conta ainda."
                 : `Nenhuma conta com “${query.trim()}”.`}
             </p>
           )}
         </aside>
-        {person && (
+        {account && (
           <section className="pn-detail">
             <header>
               <div>
                 <h2>
-                  {nameOf(person)}
-                  {person.tag && <small>#{person.tag}</small>}
+                  {account.name}
+                  {person?.tag && <small>#{person.tag}</small>}
                 </h2>
-                <p>{person.email ?? person.id}</p>
+                <p>{account.email || person?.id}</p>
               </div>
-              <Field label="Liberar por">
+              {person && (
+                <>
+                  <Field label="Liberar por">
                 {(id) => (
                   <select
                     id={id}
@@ -210,10 +273,32 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                   )
                 }
               >
-                Liberar tudo
-              </button>
+                    Liberar tudo
+                  </button>
+                </>
+              )}
             </header>
-            <ul className="pn-products" aria-busy={busy}>
+            {account.purchases.length > 0 && (
+              <div className="mt-5 border-t border-white/10 pt-5">
+                <b className="block text-white">Compras anteriores</b>
+                <ul className="mt-3 grid gap-2 text-[15px] text-white/65">
+                  {account.purchases.map((row) => (
+                    <li key={row.payment_id}>
+                      {row.customer_name ? `${row.customer_name} · ` : ""}
+                      {row.payment_status ?? "sem status"} · <code>{row.product_id}</code>
+                    </li>
+                  ))}
+                </ul>
+                {!person && (
+                  <p className="mt-3 text-[15px] text-white/65">
+                    Ainda sem conta no app com esse e-mail.
+                  </p>
+                )}
+              </div>
+            )}
+            {person && (
+              <>
+                <ul className="pn-products" aria-busy={busy}>
               {PRODUCTS.map((product) => {
                 const row = active.find((item) => item.product_id === product.id);
                 return (
@@ -238,8 +323,10 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                   </li>
                 );
               })}
-            </ul>
-            <FreePc key={person.id} person={person} name={nameOf(person)} record={record} />
+                </ul>
+                <FreePc key={person.id} person={person} name={nameOf(person)} record={record} />
+              </>
+            )}
           </section>
         )}
       </div>
