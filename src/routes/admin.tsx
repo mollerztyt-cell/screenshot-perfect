@@ -99,6 +99,19 @@ function AdminPage() {
     setChecking(false);
   }, []);
   useEffect(() => void check(), [check]);
+  // Entrou/saiu sem trocar de tela (menu da conta, outra aba): reconfere já.
+  useEffect(() => {
+    const again = () => void check();
+    const other = (event: StorageEvent) => {
+      if (event.key === "vyron.supabase.session" || event.key === null) again();
+    };
+    window.addEventListener("vyron:auth-changed", again);
+    window.addEventListener("storage", other);
+    return () => {
+      window.removeEventListener("vyron:auth-changed", again);
+      window.removeEventListener("storage", other);
+    };
+  }, [check]);
 
   if (checking) return <p className="ad-app ad-checking">Conferindo sua conta…</p>;
   if (!isAdmin && !dev) return <AdminLogin session={session} onDone={() => void check()} />;
@@ -272,7 +285,9 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
       <p>Só a conta do dono entra aqui.</p>
       {session && (
         <p className="ad-note">
-          Você está conectado como {session.user.email}, que não é a conta admin.
+          {session.user.email?.trim().toLowerCase() === ADMIN_EMAIL
+            ? `Você está conectado como ${session.user.email}, mas o banco não confirmou essa conta como admin.`
+            : `Você está conectado como ${session.user.email}, que não é a conta admin.`}
         </p>
       )}
       {!supabaseConfigured ? (

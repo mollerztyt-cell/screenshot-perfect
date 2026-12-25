@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ChevronsUpDown,
@@ -365,6 +365,7 @@ export function AppSidebar() {
   const identity = useProfileIdentity();
   const [accountOpen, setAccountOpen] = useState(false);
   const pathname = useLocation({ select: (location) => location.pathname });
+  const navigate = useNavigate();
   const isActive = (href: RoutePath) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
@@ -451,7 +452,7 @@ export function AppSidebar() {
         <Link to="/indique" onClick={() => setAccountOpen(false)} aria-current={isActive("/indique") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", isActive("/indique") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Gift className="size-4"/> Indique e ganhe</Link>
         {hasAdminAccessSync() && <Link to="/admin" onClick={() => setAccountOpen(false)} aria-current={pathname === "/admin" ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", pathname === "/admin" ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><ShieldCheck className="size-4"/> Painel admin</Link>}
         <Link to="/suporte" onClick={() => setAccountOpen(false)} aria-current={isActive("/suporte") ? "page" : undefined} className={cn("flex w-full items-center gap-3 rounded-lg p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", isActive("/suporte") ? "bg-violet-900/50 font-bold" : "hover:bg-white/10")}><Headphones className="size-4"/> Suporte</Link>
-        <button type="button" onClick={()=>{setAccountOpen(false);leaveAccount()}} className="flex w-full items-center gap-3 border-t border-white/10 p-3 text-sm text-red-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><LogOut className="size-4"/> Sair</button>
+        <button type="button" onClick={()=>{setAccountOpen(false);leaveAccount();void navigate({to:"/"})}} className="flex w-full items-center gap-3 border-t border-white/10 p-3 text-sm text-red-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><LogOut className="size-4"/> Sair</button>
       </PopoverContent></Popover>
       </div>
     </aside>
