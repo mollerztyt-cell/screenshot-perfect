@@ -1,0 +1,237 @@
+/* Cena do Vyron na Loja: um console por vez, com o ano dele atrás. */
+.ls-plans {
+  margin-top: clamp(0.9rem, 2.6cqh, 1.5rem);
+}
+.ls-plans > p {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.72);
+}
+.ls-h2 + .pl-table {
+  max-width: 60rem;
+  margin-top: 2rem;
+}
+
+.sv {
+  background:
+    radial-gradient(
+      52% 62% at 72% 42%,
+      color-mix(in oklab, var(--sv-tint) 62%, #07070c),
+      transparent 100%
+    ),
+    #07070c;
+  transition: background 0.6s;
+}
+.sv-year {
+  position: absolute;
+  top: 2cqh;
+  right: 2cqw;
+  color: rgb(255 255 255 / 0.1);
+  font-size: min(27cqw, 52cqh);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  animation: sv-year 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sv-year {
+  from {
+    opacity: 0;
+    translate: 6cqw 0;
+  }
+}
+.sv-stage {
+  position: absolute;
+  top: 10cqh;
+  right: 4cqw;
+  bottom: calc(var(--ls-shelf) + 9.5rem);
+  left: 46cqw;
+  display: grid;
+  place-items: end center;
+  border-radius: 1.5rem;
+  transform: translate3d(calc(var(--ls-mx) * -14px), calc(var(--ls-my) * -8px), 0);
+  transition: transform 0.25s ease-out;
+}
+.sv-stage:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.7);
+  outline-offset: 0.75rem;
+}
+.sv-photo,
+.sv-name {
+  transition: scale 0.2s ease-out;
+}
+.sv-stage:hover :is(.sv-photo, .sv-name) {
+  scale: 1.025;
+}
+/* O chão que segura o aparelho. */
+.sv-stage::before {
+  content: "";
+  position: absolute;
+  bottom: -5cqh;
+  left: 4%;
+  right: 4%;
+  height: 11cqh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), transparent);
+}
+.sv-photo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  width: min(100%, calc(52cqh * var(--sv-ratio)));
+  max-width: 46cqw;
+  aspect-ratio: var(--sv-ratio);
+  animation: sv-drop 0.75s cubic-bezier(0.2, 0.85, 0.25, 1.12) both;
+}
+.sv-photo img {
+  position: absolute;
+  max-width: none;
+}
+@keyframes sv-drop {
+  from {
+    opacity: 0;
+    translate: 0 -9cqh;
+    scale: 1.06;
+  }
+}
+.sv-name {
+  align-self: center;
+  font-size: min(7cqw, 14cqh);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.sv-pick {
+  position: absolute;
+  right: 4cqw;
+  bottom: calc(var(--ls-shelf) + 1.4rem);
+  left: 46cqw;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 32rem;
+  margin-inline: auto;
+  border: 0;
+}
+.sv-pick legend {
+  width: 100%;
+  margin-bottom: 0.7rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 10px #000;
+}
+.sv-pick button {
+  min-height: 2.4rem;
+  padding: 0 0.95rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  background: rgb(10 9 16 / 0.7);
+  color: rgb(255 255 255 / 0.82);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.sv-pick button:hover {
+  border-color: rgb(255 255 255 / 0.55);
+  color: #fff;
+}
+.sv-pick button[data-on] {
+  border-color: transparent;
+  background: #fff;
+  color: #0b0a12;
+}
+.sv-pick button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.ls-panel .ls-buy {
+  text-align: center;
+}
+
+/* ---------- Janela pequena ---------- */
+@container (max-width: 1250px) {
+  .ls-shelf .ls-tab {
+    gap: 0.6rem;
+  }
+  .ls-shelf .ls-tab-price {
+    font-size: 0.875rem;
+  }
+}
+@container (min-width: 700px) and (max-width: 950px) {
+  .ls-tab {
+    padding-inline: 0.8rem;
+  }
+  .ls-tab .ls-tab-art {
+    display: none;
+  }
+}
+@container (max-height: 690px) {
+  .ls-plans {
+    margin-top: 0.6rem;
+  }
+  .ls-plans > p {
+    display: none;
+  }
+  .ls-plans .pl-card {
+    padding: 9px 12px;
+  }
+  .ls-plans .pl-card small {
+    margin: 2px 0 4px;
+    font-size: 13px;
+  }
+}
+@container (max-width: 1000px) {
+  .sv-pick {
+    right: 2cqw;
+    left: 44cqw;
+    gap: 0.35rem;
+  }
+  .sv-pick button {
+    min-height: 2.2rem;
+    padding: 0 0.65rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ---------- Tela estreita: aparelho em cima, texto embaixo ---------- */
+@media (max-width: 900px) {
+  .sv {
+    background:
+      radial-gradient(
+        90% 44% at 50% 22%,
+        color-mix(in oklab, var(--sv-tint) 62%, #07070c),
+        transparent 100%
+      ),
+      #07070c;
+  }
+  .sv-year {
+    top: 3.75rem;
+    right: 0;
+    left: 0;
+    font-size: min(42cqw, 13rem);
+    text-align: center;
+  }
+  .sv-stage {
+    inset: 4.5rem 8cqw auto;
+    height: 9.75rem;
+  }
+  .sv-photo {
+    width: min(100%, calc(9.75rem * var(--sv-ratio)));
+    max-width: 100%;
+  }
+  /* Tocar no aparelho já troca de console: a fila sai pra caber o texto. */
+  .sv-pick {
+    display: none;
+  }
+  .ls-stage:has(.sv) {
+    min-height: 844px;
+  }
+}
