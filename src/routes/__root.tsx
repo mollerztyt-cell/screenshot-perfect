@@ -12,6 +12,7 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 import { AppSidebar } from "@/components/arena/app-sidebar";
 import { GameLaunchHost } from "@/components/arena/moments/moments";
+import { LoginGate, useLoginOpen } from "@/components/arena/login/login-gate";
 import { Starfield } from "@/components/arena/starfield";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
@@ -218,6 +219,8 @@ function RootComponent() {
   const { owned: ownsVyronSteam } = useVyronSteamOwned();
   const steamApp = pathname === "/vyron-steam" && ownsVyronSteam;
   const fullscreen = bigPicture || steamApp;
+  // Tela de entrada aberta: o app fica por baixo, sem foco nem clique.
+  const loginOpen = useLoginOpen() && pathname !== "/admin";
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -231,7 +234,7 @@ function RootComponent() {
       )}
       <Starfield />
       {pathname !== "/controle" && !bigPicture && <GlobalControllerNotice />}
-      <div className="relative z-10 flex h-dvh overflow-hidden">
+      <div inert={loginOpen} className="relative z-10 flex h-dvh overflow-hidden">
         {!fullscreen && <GlobalAnnouncement />}
         {!fullscreen && <AppSidebar />}
         <main
@@ -251,7 +254,8 @@ function RootComponent() {
       </div>
       <GameLaunchHost />
       {/* O Big Picture tem a navegação dele: as duas juntas andariam em dobro. */}
-      {!bigPicture && <PadNavigation />}
+      <LoginGate off={pathname === "/admin"} />
+      {(!bigPicture || loginOpen) && <PadNavigation />}
       <Toaster
         theme="dark"
         position="bottom-center"
