@@ -24,6 +24,8 @@ import {
   CoverCase,
   consoleSinceLabel,
 } from "@/components/arena/moments/moments";
+import { AddGame } from "@/components/arena/access/access";
+import { planName } from "@/components/arena/access/plans";
 import { ConsoleShowroom } from "@/components/arena/consoles/console-showroom";
 import { cn } from "@/lib/utils";
 import { getCachedMetadata, getManualMetadata, useFilledMetadata } from "@/lib/metadata-fill";
@@ -691,6 +693,7 @@ export function ConsoleGrid({
         <ConsoleLibrary
           key={`${library.name}-${library.gameId ?? ""}`}
           def={libraryDef}
+          consoleKey={library.name}
           initialGameId={library.gameId}
           openerRef={openerRef}
           onClose={() => {
@@ -707,7 +710,7 @@ const SWITCH_NOTICE_KEY = "vyron.switch2.compatibility.dismissed.v2";
 function noticeDismissed(): boolean {
   try { return localStorage.getItem(SWITCH_NOTICE_KEY) === "1"; } catch { return false; }
 }
-function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> }; initialGameId?: string; openerRef: { current: HTMLElement | null }; onClose: () => void }) {
+function ConsoleLibrary({ def, consoleKey, initialGameId, openerRef, onClose }: { consoleKey: string; def: { title: string; notice?: boolean; rawg?: boolean; load: () => Promise<Game[]> }; initialGameId?: string; openerRef: { current: HTMLElement | null }; onClose: () => void }) {
   const { title, notice } = def;
   const [libraryGames, setLibraryGames] = useState<Game[]>([]);
   const [libraryLoaded, setLibraryLoaded] = useState(false);
@@ -1037,11 +1040,15 @@ function ConsoleLibrary({ def, initialGameId, openerRef, onClose }: { def: { tit
                   </section>
                 </div>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-12">
-                  <div><p className="text-xs text-white/45">Disponibilidade no catálogo</p><p className="mt-1 font-semibold">{currentGame.badge}</p></div>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <AddGame
+                    label={planName(currentGame)}
+                    platform={currentGame.platform}
+                    consoleKey={consoleKey}
+                    gameId={currentGame.id}
+                    onAdd={() => toast.info("A instalação ainda não está integrada nesta versão.")}
+                  >
                     <Dialog.Close className="px-3 py-3 text-sm text-white/65 hover:text-white">Cancelar</Dialog.Close>
-                    <button type="button" onClick={() => toast.info("A instalação ainda não está integrada nesta versão.")} className="rounded-xl bg-gradient-to-b from-[#ff526c] to-[#d60078] px-6 py-3.5 text-sm font-bold shadow-lg transition hover:brightness-110 active:scale-[.97]">{currentGame.badge === "Stars Pack" ? "Stars Pack · Ver disponibilidade" : "Ver disponibilidade"}</button>
-                  </div>
+                  </AddGame>
                 </div>
               </div>
             </>}
