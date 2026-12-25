@@ -1,11 +1,11 @@
 import { storeIcon } from "@/lib/store-icons";
 import {
-  useEffect,
   useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -20,26 +20,20 @@ import {
   Users,
 } from "lucide-react";
 import Image from "@/components/arena/image";
+import { useGiftCount, useOwned, type StoreProduct } from "@/components/arena/store/store-purchase";
+import { useAccess, usePrice } from "@/components/arena/access/access";
+import { PlanPicker, PlanTable } from "@/components/arena/access/plan-picker";
+import { PLANS, type PlanId } from "@/components/arena/access/plans";
+import type { OfferId } from "@/components/arena/checkout/checkout-api";
 import {
-  BuyDialog,
-  useGiftCount,
-  useOwned,
-  type StoreProduct,
-} from "@/components/arena/store/store-purchase";
-import {
-  Celebration,
   COMFORT_THUMB,
   ComfortScene,
   GiftScene,
   MobileScene,
 } from "@/components/arena/store/store-scenes";
 import { MobileDetails } from "@/components/arena/store/store-mobile";
-import {
-  CatalogCount,
-  ExpansionPacks,
-  ExpansionsScene,
-} from "@/components/arena/store/store-expansions";
 import { TubeDemo } from "@/components/arena/store/store-tube";
+import { VyronScene } from "@/components/arena/store/store-vyron";
 import { assetUrl } from "@/lib/assets";
 import { useComfort } from "@/lib/comfort";
 import { useProfileIdentity } from "@/lib/profile";
@@ -55,7 +49,7 @@ import "./store-showroom.css";
  * A Loja: um produto por vez, com a tela inteira pra pessoa mexer nele
  * antes de comprar. Embaixo, a prateleira troca de produto.
  */
-export const STORE_ORDER = ["comfort", "vyron-steam", "mobile", "licenca", "expansoes"] as const;
+export const STORE_ORDER = ["vyron", "vyron-steam", "comfort", "mobile", "licenca"] as const;
 export type StoreProductId = (typeof STORE_ORDER)[number];
 
 type Pitch = {
@@ -66,12 +60,22 @@ type Pitch = {
   closing?: string;
   want: string;
   /** Depois de comprar: o que fazer agora. */
-  next?: { to: "/emuladores" | "/celular" | "/meus-jogos" | "/vyron-steam"; label: string };
+  next?: {
+    to: "/consoles" | "/emuladores" | "/celular" | "/meus-jogos" | "/vyron-steam";
+    label: string;
+  };
   thumb: string;
   thumbAt?: string;
 };
 
 const PITCH: Record<StoreProductId, Pitch> = {
+  vyron: {
+    tint: "#8b46ff",
+    hook: "Todos os seus consoles numa tela só.",
+    want: "Quero o Vyron",
+    next: { to: "/consoles", label: "Escolher um jogo" },
+    thumb: "",
+  },
   comfort: {
     tint: "#a36aff",
     hook: "Seus jogos como você lembra deles.",
@@ -87,8 +91,7 @@ const PITCH: Record<StoreProductId, Pitch> = {
     closing: "Um clique e ele aparece na sua biblioteca.",
     want: "Quero o Vyron Steam",
     next: { to: "/vyron-steam", label: "Entrar no Vyron Steam" },
-    thumb:
-      "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg",
+    thumb: "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg",
     thumbAt: "50% 35%",
   },
   mobile: {
@@ -106,13 +109,6 @@ const PITCH: Record<StoreProductId, Pitch> = {
     want: "Quero dar de presente",
     thumb: "",
   },
-  expansoes: {
-    tint: "#e8894a",
-    want: "Quero as Expansões",
-    next: { to: "/meus-jogos", label: "Ver minha biblioteca" },
-    thumb: "/images/vyron-expansions.webp",
-    thumbAt: "100% 20%",
-  },
 };
 
 const productOf = (id: StoreProductId): StoreProduct =>
@@ -121,10 +117,22 @@ const productOf = (id: StoreProductId): StoreProduct =>
 /** Cena simples do Vyron Steam: capas famosas esperando o clique. */
 function VyronSteamScene() {
   const covers = [
-    { name: "The Warriors", src: "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg" },
-    { name: "Resident Evil 4", src: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg" },
-    { name: "Shadow of the Colossus", src: "https://images.igdb.com/igdb/image/upload/t_cover_big/co272w.jpg" },
-    { name: "Bully", src: "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/Bully%20%28USA%29.png" },
+    {
+      name: "The Warriors",
+      src: "https://images.launchbox-app.com/bb31d8db-eba5-4d54-b0d4-1b15bb6c2c44.jpg",
+    },
+    {
+      name: "Resident Evil 4",
+      src: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wki.jpg",
+    },
+    {
+      name: "Shadow of the Colossus",
+      src: "https://images.igdb.com/igdb/image/upload/t_cover_big/co272w.jpg",
+    },
+    {
+      name: "Bully",
+      src: "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/Bully%20%28USA%29.png",
+    },
   ];
   return (
     <div className="ls-scene ls-steam" aria-hidden="true">
@@ -189,63 +197,84 @@ function ShelfTab({
             <Check className="size-4" strokeWidth={3} aria-hidden="true" /> É seu
           </span>
         ) : (
-          <span className="ls-tab-price">{product.price}</span>
+          <span className="ls-tab-price">
+            {FROM.includes(id) ? startsAt(product.price) : product.price}
+          </span>
         )}
       </span>
     </button>
   );
 }
 
+/** Compra de verdade: abre o checkout do Pix já no produto certo. */
+function CheckoutLink({
+  id,
+  plan,
+  combo = false,
+  first = false,
+  children,
+}: {
+  id: StoreProductId;
+  /** Legacy ou Infinity: só vale pro Vyron. */
+  plan?: PlanId;
+  /** Mobile com o Comfort junto. */
+  combo?: boolean;
+  first?: boolean;
+  children: ReactNode;
+}) {
+  const search: { produto?: OfferId; junto?: boolean; presente?: boolean } =
+    id === "licenca"
+      ? { presente: true }
+      : { produto: id === "vyron" ? (plan ?? "legacy") : id, ...(combo ? { junto: true } : {}) };
+  return (
+    <Link to="/comprar" search={search} data-pad-first={first || undefined} className="ls-buy">
+      {children}
+    </Link>
+  );
+}
+
+/** Estes funcionam dentro do Vyron: sem ele, não adianta vender. */
+const NEEDS_VYRON: readonly StoreProductId[] = ["comfort", "mobile"];
+/** Estes têm dois preços, o do Legacy e o do Infinity. */
+const FROM: readonly StoreProductId[] = ["vyron", "licenca"];
+const startsAt = (price: string) => `Desde ${price.replace(" ", "\u00a0")}`;
+
 function Copy({
   id,
-  justBought,
+  plan,
+  onPlan,
   giftTo,
   onGiftTo,
-  onBought,
   onDetails,
   onSelect,
 }: {
   id: StoreProductId;
-  justBought: boolean;
+  plan: PlanId;
+  onPlan: (plan: PlanId) => void;
   giftTo: string;
   onGiftTo: (name: string) => void;
-  onBought: () => void;
   /** Só quando há mais coisa embaixo. */
   onDetails: (() => void) | undefined;
   onSelect: (id: StoreProductId) => void;
 }) {
   const product = productOf(id);
   const pitch = PITCH[id];
-  const [owned, buy] = useOwned(id);
+  const [owned] = useOwned(id);
   const [hasMobile] = useOwned("mobile");
   const hasComfort = useComfort();
   const gifts = useGiftCount();
-  const nextRef = useRef<HTMLElement | null>(null);
-  const setNext = (el: HTMLElement | null) => {
-    nextRef.current = el;
-  };
+  const { ready, vyron, infinity } = useAccess();
+  const upgrade = usePrice("infinity-upgrade");
+  const canUpgrade = id === "vyron" && vyron && !infinity;
+  const needsVyron = ready && !vyron && !owned && NEEDS_VYRON.includes(id);
   // O Mobile sozinho não liga: o próximo passo é o Comfort.
   const needsComfort = id === "mobile" && owned && !hasComfort;
-
-  // O botão de comprar deu lugar ao próximo passo: o foco vai junto.
-  useEffect(() => {
-    if (!justBought || !owned) return;
-    const timer = window.setTimeout(() => nextRef.current?.focus({ preventScroll: true }), 280);
-    return () => window.clearTimeout(timer);
-  }, [justBought, owned]);
 
   return (
     <div className="ls-copy">
       <h2 className="ls-name">{product.title}</h2>
       {pitch.hook && <p className="ls-hook">{pitch.hook}</p>}
       <p className="ls-text">{product.description}</p>
-      {id === "expansoes" && (
-        <>
-          <CatalogCount />
-          <ExpansionPacks />
-        </>
-      )}
-
       {id === "licenca" && (
         <label className="ls-gift-field">
           <span>Pra quem é?</span>
@@ -263,16 +292,27 @@ function Copy({
       {owned ? (
         <div className="ls-owned" role="status">
           <Check className="size-6" strokeWidth={3} aria-hidden="true" />
-          {justBought ? "Pronto, é seu!" : "Já é seu"}
+          {canUpgrade ? "Você tem o Legacy" : id === "vyron" ? "O Infinity é seu" : "Já é seu"}
+        </div>
+      ) : id === "vyron" ? (
+        <div className="ls-plans">
+          <PlanPicker name="loja-plano" plan={plan} onPick={onPlan} />
+          <p>{product.priceLabel}</p>
         </div>
       ) : (
         <div className="ls-price">
-          <strong>{product.price}</strong>
+          <strong>{FROM.includes(id) ? startsAt(product.price) : product.price}</strong>
           <span>{product.priceLabel}</span>
         </div>
       )}
+      {canUpgrade && (
+        <p className="ls-combo">
+          Com o Infinity entram Switch, Wii U, 3DS, PS4, PS5, Xbox One e PC.
+        </p>
+      )}
 
-      {id === "mobile" && !owned && (
+      {needsVyron && <p className="ls-combo">Funciona dentro do Vyron, que você ainda não tem.</p>}
+      {id === "mobile" && !owned && !needsVyron && (
         <p className="ls-combo">
           {hasComfort ? (
             "Você já tem o Comfort, é só ligar."
@@ -297,20 +337,20 @@ function Copy({
       )}
 
       <div className="ls-actions">
-        {!owned ? (
-          <BuyDialog
-            product={product}
-            onBuy={buy}
-            onBought={onBought}
-            trigger={
-              <button type="button" data-pad-first className="ls-buy">
-                {pitch.want}
-              </button>
-            }
-          />
+        {needsVyron ? (
+          <Link to="/comprar" data-pad-first className="ls-buy">
+            Quero o Vyron primeiro
+          </Link>
+        ) : canUpgrade ? (
+          <CheckoutLink id={id} plan="infinity" first>
+            Passar pro Infinity · {upgrade}
+          </CheckoutLink>
+        ) : !owned ? (
+          <CheckoutLink id={id} plan={plan} first>
+            {id === "vyron" ? `Quero o ${PLANS[plan].name}` : pitch.want}
+          </CheckoutLink>
         ) : needsComfort ? (
           <button
-            ref={setNext}
             type="button"
             data-pad-first
             onClick={() => onSelect("comfort")}
@@ -321,7 +361,7 @@ function Copy({
           </button>
         ) : (
           pitch.next && (
-            <Link ref={setNext} to={pitch.next.to} data-pad-first className="ls-buy">
+            <Link to={pitch.next.to} data-pad-first className="ls-buy">
               {pitch.next.label}
               <ArrowRight className="size-5" aria-hidden="true" />
             </Link>
@@ -329,7 +369,11 @@ function Copy({
         )}
         {onDetails && (
           <button type="button" onClick={onDetails} className="ls-more">
-            {id === "mobile" ? "Ver como funciona" : "Ver tudo que vem"}
+            {id === "mobile"
+              ? "Ver como funciona"
+              : id === "vyron"
+                ? "Comparar os dois"
+                : "Ver tudo que vem"}
             <ArrowDown className="size-4" aria-hidden="true" />
           </button>
         )}
@@ -426,11 +470,12 @@ function ComfortDetails() {
 }
 
 /** Última chance de comprar, pra quem leu até o fim. */
-function Closing({ id, onBought }: { id: StoreProductId; onBought: () => void }) {
+function Closing({ id }: { id: StoreProductId }) {
   const product = productOf(id);
-  const [owned, buy] = useOwned(id);
+  const [owned] = useOwned(id);
   const hasComfort = useComfort();
-  if (owned) return null;
+  const { ready, vyron } = useAccess();
+  if (owned || (ready && !vyron)) return null;
   // Mobile sozinho não funciona: aqui o preço já é o dos dois juntos.
   const combo = id === "mobile" && shouldOfferMobileComfortCombo(false, hasComfort);
   return (
@@ -445,17 +490,10 @@ function Closing({ id, onBought }: { id: StoreProductId; onBought: () => void })
       </div>
       <div className="ls-closing-buy">
         {combo && <s>{mobileComfortSeparatePrice()}</s>}
-        <BuyDialog
-          product={product}
-          onBuy={buy}
-          onBought={onBought}
-          trigger={
-            <button type="button" className="ls-buy">
-              {combo ? "Quero os dois" : PITCH[id].want} ·{" "}
-              {combo ? mobileComfortCombo.price : product.price}
-            </button>
-          }
-        />
+        <CheckoutLink id={id} combo={combo}>
+          {combo ? "Quero os dois" : PITCH[id].want} ·{" "}
+          {combo ? mobileComfortCombo.price : product.price}
+        </CheckoutLink>
       </div>
     </section>
   );
@@ -471,11 +509,13 @@ export function StoreShowroom({
   const rootRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
   const [giftTo, setGiftTo] = useState("");
-  const [party, setParty] = useState(0);
-  const [bought, setBought] = useState<StoreProductId | null>(null);
   const { name: from } = useProfileIdentity();
+  const { vyron, infinity } = useAccess();
+  const [picked, setPicked] = useState<PlanId>("legacy");
+  // Quem já tem um plano vê os consoles do maior.
+  const plan: PlanId = vyron ? "infinity" : picked;
   const { tint } = PITCH[selected];
-  const hasDetails = selected === "comfort" || selected === "mobile";
+  const hasDetails = selected === "vyron" || selected === "comfort" || selected === "mobile";
 
   const scrollTo = (top: number) =>
     rootRef.current?.closest("main")?.scrollTo({ top, behavior: "smooth" });
@@ -491,13 +531,8 @@ export function StoreShowroom({
     title.focus({ preventScroll: true });
   }
 
-  function pick(id: StoreProductId) {
-    setBought(null);
-    onSelect(id);
-  }
-
   function pickAndFocus(id: StoreProductId) {
-    pick(id);
+    onSelect(id);
     rootRef.current?.querySelector<HTMLElement>(`#loja-aba-${id}`)?.focus({ preventScroll: true });
   }
 
@@ -528,27 +563,20 @@ export function StoreShowroom({
     style.setProperty("--ls-my", (((event.clientY - box.top) / box.height) * 2 - 1).toFixed(3));
   }
 
-  function celebrate() {
-    setParty((n) => n + 1);
-    setBought(selected);
-    // Comprou lá embaixo: sobe pra ver o que ganhou.
-    scrollTo(0);
-  }
-
   return (
     <div ref={rootRef} className="ls-room" style={{ "--ls-tint": tint } as CSSProperties}>
       <section className="ls-stage" data-pad-top onPointerMove={onPointerMove}>
         <div key={selected} className="ls-view">
-          {selected === "comfort" ? (
+          {selected === "vyron" ? (
+            <VyronScene key={plan} plan={plan} />
+          ) : selected === "comfort" ? (
             <ComfortScene />
           ) : selected === "mobile" ? (
             <MobileScene />
           ) : selected === "vyron-steam" ? (
             <VyronSteamScene />
-          ) : selected === "licenca" ? (
-            <GiftScene image={productOf("licenca").image} from={from} to={giftTo} />
           ) : (
-            <ExpansionsScene />
+            <GiftScene image={productOf("licenca").image} from={from} to={giftTo} />
           )}
           <span aria-hidden="true" className="ls-shade" />
         </div>
@@ -563,10 +591,10 @@ export function StoreShowroom({
         >
           <Copy
             id={selected}
-            justBought={bought === selected}
+            plan={plan}
+            onPlan={setPicked}
             giftTo={giftTo}
             onGiftTo={setGiftTo}
-            onBought={celebrate}
             onSelect={pickAndFocus}
             onDetails={hasDetails ? showDetails : undefined}
           />
@@ -579,16 +607,24 @@ export function StoreShowroom({
           onKeyDown={onKeyDown}
         >
           {STORE_ORDER.map((id) => (
-            <ShelfTab key={id} id={id} selected={id === selected} onPick={pick} />
+            <ShelfTab key={id} id={id} selected={id === selected} onPick={onSelect} />
           ))}
         </div>
-        {party > 0 && <Celebration key={party} onDone={() => setParty(0)} />}
       </section>
 
       {hasDetails && (
         <div ref={detailsRef} className="ls-details">
-          {selected === "comfort" ? <ComfortDetails /> : <MobileDetails />}
-          <Closing id={selected} onBought={celebrate} />
+          {selected === "vyron" ? (
+            <section>
+              <h2 className="ls-h2">O que vem em cada Vyron</h2>
+              <PlanTable owned={infinity ? "infinity" : vyron ? "legacy" : null} />
+            </section>
+          ) : (
+            <>
+              {selected === "comfort" ? <ComfortDetails /> : <MobileDetails />}
+              <Closing id={selected} />
+            </>
+          )}
         </div>
       )}
     </div>
