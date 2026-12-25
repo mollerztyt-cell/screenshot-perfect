@@ -27,7 +27,7 @@ import {
   saveInstalledGames,
   type InstalledGame,
 } from "@/lib/installed-games";
-import { initialFromName, notifyProfileChanged, PROFILE_STORAGE_KEY } from "@/lib/profile";
+import { accountTag, initialFromName, notifyProfileChanged, PROFILE_STORAGE_KEY } from "@/lib/profile";
 import {
   favoriteKey,
   formatPlayMinutes,
@@ -564,7 +564,7 @@ function ProfilePage() {
             <h1 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-4xl font-black">
               <span>
                 {profile.name}{" "}
-                <span className="text-xl text-muted-foreground">#{currentUser.tag}</span>
+                <span className="text-xl text-muted-foreground">#{accountTag()}</span>
               </span>
               {profile.console ? (
                 <span
@@ -646,7 +646,7 @@ function ProfilePage() {
               </div>
               <div>
                 <p className="font-bold">
-                  {draft.name} <span className="text-violet-400">#{currentUser.tag}</span>
+                  {draft.name} <span className="text-violet-400">#{accountTag()}</span>
                 </p>
                 <p className="text-sm text-muted-foreground">{draft.bio || "Sem bio ainda"}</p>
               </div>
