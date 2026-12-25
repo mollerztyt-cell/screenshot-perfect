@@ -23,8 +23,9 @@ import { useVyronPresence } from "@/lib/presence";
 import { playConnectSound } from "@/components/arena/controller/connect-sound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { getLastTab, getSettings, recordLastTab } from "@/lib/settings";
+import { useAccessSync, useSteamStart } from "@/components/arena/access/access";
 import { useVyronSteamOwned } from "@/lib/vyron-steam";
-import { syncEntitlementsToLocal, useAdminContent } from "@/lib/admin-content";
+import { useAdminContent } from "@/lib/admin-content";
 import { Megaphone, X } from "lucide-react";
 import appCss from "../styles.css?url";
 
@@ -209,7 +210,9 @@ function RootComponent() {
     // Só na abertura da sessão; pathname/router aqui são os iniciais.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => { void syncEntitlementsToLocal(); }, []);
+  // O que a conta comprou: confere no banco.
+  useAccessSync();
+  useSteamStart(pathname);
   // Presença on-line no app inteiro: amigos te veem mesmo fora da aba Amigos.
   useVyronPresence();
   const bigPicture = pathname === "/big-picture";
@@ -218,9 +221,11 @@ function RootComponent() {
   // dentro do Vyron, com a lateral normal.
   const { owned: ownsVyronSteam } = useVyronSteamOwned();
   const steamApp = pathname === "/vyron-steam" && ownsVyronSteam;
-  const fullscreen = bigPicture || steamApp;
+  // Checkout: página de venda, sem a lateral e sem pedir login.
+  const buying = pathname === "/comprar";
+  const fullscreen = bigPicture || steamApp || buying;
   // Tela de entrada aberta: o app fica por baixo, sem foco nem clique.
-  const loginOpen = useLoginOpen() && pathname !== "/admin";
+  const loginOpen = useLoginOpen() && pathname !== "/admin" && !buying;
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -254,7 +259,7 @@ function RootComponent() {
       </div>
       <GameLaunchHost />
       {/* O Big Picture tem a navegação dele: as duas juntas andariam em dobro. */}
-      <LoginGate off={pathname === "/admin"} />
+      <LoginGate off={pathname === "/admin" || buying} />
       {(!bigPicture || loginOpen) && <PadNavigation />}
       <Toaster
         theme="dark"
