@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useComfort } from "@/lib/comfort";
 import { IdentityAvatar } from "@/components/arena/identity-avatar";
+import { AccountLine } from "@/components/arena/login/login-gate";
 import { useProfileIdentity } from "@/lib/profile";
 import { pageHead } from "@/lib/metadata";
 import {
@@ -190,7 +191,7 @@ function ConfiguracoesPage() {
                 <span className="font-medium text-muted-foreground">#{identity.tag}</span>
               </span>
               <span className="block text-xs text-muted-foreground">
-                Perfil local — login de verdade vem com as contas.
+                <AccountLine />
               </span>
             </span>
             <span
@@ -220,8 +221,7 @@ function ConfiguracoesPage() {
             </Link>
           </div>
           <p className="mt-3 text-xs text-muted-foreground">
-            Conta, login e pagamento ainda não estão ligados — chegam junto com o Supabase. Nada
-            aqui finge uma sessão que não existe.
+            Seu nome e suas licenças ficam na conta. Foto, amigos e jogos ainda ficam neste PC.
           </p>
         </section>
 
