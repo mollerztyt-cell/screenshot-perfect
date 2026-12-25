@@ -285,9 +285,32 @@ export async function syncEntitlementsToLocal(): Promise<void> {
       if (valid) window.localStorage.setItem(key, "1");
       else window.localStorage.removeItem(key);
     }
-    window.dispatchEvent(new Event("vyron:owned-changed"));
-    window.dispatchEvent(new Event("vyron:comfort-changed"));
   } catch {
     /* sem rede: ficam as flags locais */
   }
+  // Quem comprou antes (vyron_purchases) tinha o Vyron Steam: compra
+  // paga no e-mail da sessão libera, mesmo sem linha em entitlements.
+  // RLS deve deixar cada um ler só a própria compra (ver docs do painel);
+  // a conferência do e-mail aqui é a segunda trava.
+  const email = session.user.email?.trim().toLowerCase();
+  if (email) {
+    try {
+      const pattern = email.replace(/[\\%_]/g, "\\$&");
+      const bought = await supabaseRest<
+        Array<{ customer_email: string | null; payment_status: string | null }>
+      >(
+        `vyron_purchases?select=customer_email,payment_status&customer_email=ilike.${encodeURIComponent(pattern)}`,
+      );
+      const paid = bought.some(
+        (row) =>
+          row.customer_email?.trim().toLowerCase() === email &&
+          row.payment_status?.trim().toLowerCase() === "paid",
+      );
+      if (paid) window.localStorage.setItem("vyron.owned.vyron-steam", "1");
+    } catch {
+      /* sem leitura de compras: ficam as flags locais */
+    }
+  }
+  window.dispatchEvent(new Event("vyron:owned-changed"));
+  window.dispatchEvent(new Event("vyron:comfort-changed"));
 }

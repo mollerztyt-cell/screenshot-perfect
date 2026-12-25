@@ -136,7 +136,10 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
   const visible = accounts.filter((item) =>
     plain(
       `${item.name} ${item.email} ${item.profile?.tag ?? ""} ${item.purchases
-        .map((row) => `${row.customer_name ?? ""} ${row.product_id} ${row.payment_status ?? ""}`)
+        .map(
+          (row) =>
+            `${row.customer_name ?? ""} Vyron Steam ${row.product_id} ${row.payment_status ?? ""}`,
+        )
         .join(" ")}`,
     ).includes(term),
   );
@@ -181,7 +184,14 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
     );
 
   const active = person ? of(person.id) : [];
-  const missing = PRODUCTS.filter((item) => !active.some((row) => row.product_id === item.id));
+  const steamByPurchase =
+    account?.purchases.some((row) => row.payment_status?.trim().toLowerCase() === "paid") ??
+    false;
+  const missing = PRODUCTS.filter(
+    (item) =>
+      !active.some((row) => row.product_id === item.id) &&
+      !(item.id === "vyron-steam" && steamByPurchase),
+  );
   return (
     <>
       <div className="pn-split">
@@ -197,10 +207,13 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
           </label>
           <ul>
             {visible.map((item) => {
-              const amount = item.profile ? of(item.profile.id).length : 0;
               const paid = item.purchases.filter(
-                (row) => row.payment_status?.toLowerCase() === "paid",
+                (row) => row.payment_status?.trim().toLowerCase() === "paid",
               ).length;
+              const licenses = item.profile ? of(item.profile.id) : [];
+              const amount =
+                licenses.length +
+                (paid > 0 && !licenses.some((row) => row.product_id === "vyron-steam") ? 1 : 0);
               return (
                 <li key={item.key}>
                   <button
@@ -213,7 +226,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                       <b>{item.name}</b>
                       <small>
                         {item.email}
-                        {paid > 0 ? ` · ${paid} paid` : ""}
+                        {paid > 0 ? ` · Vyron Steam${paid > 1 ? ` ×${paid}` : ""}` : ""}
                         {item.profile
                           ? amount === 0
                             ? " · Sem licença"
@@ -284,8 +297,12 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                 <ul className="mt-3 grid gap-2 text-[15px] text-white/65">
                   {account.purchases.map((row) => (
                     <li key={row.payment_id}>
-                      {row.customer_name ? `${row.customer_name} · ` : ""}
-                      {row.payment_status ?? "sem status"} · <code>{row.product_id}</code>
+                      <b className="text-white">Vyron Steam</b>
+                      {row.customer_name ? ` · ${row.customer_name}` : ""} ·{" "}
+                      {row.payment_status ?? "sem status"}
+                      {row.payment_status?.trim().toLowerCase() === "paid"
+                        ? " · acesso liberado pelo e-mail"
+                        : ""}
                     </li>
                   ))}
                 </ul>
@@ -301,16 +318,19 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                 <ul className="pn-products" aria-busy={busy}>
               {PRODUCTS.map((product) => {
                 const row = active.find((item) => item.product_id === product.id);
+                const byPurchase = product.id === "vyron-steam" && steamByPurchase;
                 return (
-                  <li key={product.id} data-on={row ? "" : undefined}>
+                  <li key={product.id} data-on={row || byPurchase ? "" : undefined}>
                     <Switch
-                      checked={Boolean(row)}
+                      checked={Boolean(row) || byPurchase}
                       onChange={(value) => void setLicenses(person, [product.id], value)}
                     >
                       <b>{product.title}</b>
                       <small>
-                        {!row
-                          ? "Não tem"
+                        {!row && byPurchase
+                          ? "Comprado antes, liberado pelo e-mail"
+                          : !row
+                            ? "Não tem"
                           : `${row.expires_at ? `Até ${new Date(row.expires_at).toLocaleDateString("pt-BR")}` : "Sem prazo"}${
                               row.source === "admin"
                                 ? ", liberado por você"

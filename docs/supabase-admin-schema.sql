@@ -329,6 +329,26 @@ $$;
 revoke all on function public.liberar_pc(uuid) from public, anon;
 grant execute on function public.liberar_pc(uuid) to authenticated;
 
+-- ---------- Compras anteriores (vyron_purchases) ----------
+-- Tabela que já existia (clientes antigos do Vyron Steam). Cada cliente
+-- lê só a compra do próprio e-mail; o admin lê todas (aba Contas).
+-- Compra 'paid' libera o Vyron Steam no login (syncEntitlementsToLocal).
+do $$
+begin
+  if to_regclass('public.vyron_purchases') is not null then
+    execute 'alter table public.vyron_purchases enable row level security';
+    execute 'grant select on public.vyron_purchases to authenticated';
+    execute 'drop policy if exists "admin le compras" on public.vyron_purchases';
+    execute 'drop policy if exists "cliente le a propria compra" on public.vyron_purchases';
+    execute $p$create policy "cliente le a propria compra"
+      on public.vyron_purchases for select to authenticated
+      using (
+        public.is_admin()
+        or lower(customer_email) = lower(auth.jwt() ->> 'email')
+      )$p$;
+  end if;
+end $$;
+
 -- ---------- VINCULAR A SUA CONTA (rode uma vez, troque o e-mail) ----------
 -- insert into public.admin_accounts (user_id)
 -- select id from auth.users where email = 'SEU-EMAIL@exemplo.com';
