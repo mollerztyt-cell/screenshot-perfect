@@ -3,8 +3,9 @@
 // local Node server (Nitro node-server preset) on 127.0.0.1 and the window
 // loads it fullscreen. Server functions (Steam API etc.) keep working and
 // the Steam key stays server-side via the STEAM_API_KEY env var.
-const { app, BrowserWindow, shell, dialog } = require("electron");
+const { app, BrowserWindow, shell, dialog, ipcMain } = require("electron");
 const { spawn } = require("node:child_process");
+const { machineId } = require("./machine-id.cjs");
 const { createServer } = require("node:net");
 const path = require("node:path");
 const fs = require("node:fs");
@@ -13,11 +14,15 @@ const DEV_URL = process.env.VYRON_DEV_URL || "";
 let serverProcess = null;
 let mainWindow = null;
 
-function freePort() {
+// Porta fixa: conta, perfil e ajustes ficam salvos por endereço. Com uma
+// porta sorteada, cada abertura do app começaria do zero.
+const VYRON_PORT = 47813;
+
+function freePort(wanted = VYRON_PORT) {
   return new Promise((resolve, reject) => {
     const srv = createServer();
-    srv.once("error", reject);
-    srv.listen(0, "127.0.0.1", () => {
+    srv.once("error", (error) => (wanted ? resolve(freePort(0)) : reject(error)));
+    srv.listen(wanted, "127.0.0.1", () => {
       const { port } = srv.address();
       srv.close(() => resolve(port));
     });
@@ -78,6 +83,14 @@ async function startLocalServer() {
 }
 
 function createWindow(url) {
+  // Só a janela do Vyron pode perguntar a placa-mãe (já vem em resumo).
+  const origin = new URL(url).origin;
+  ipcMain.removeHandler("vyron:machine-id");
+  ipcMain.handle("vyron:machine-id", (event) => {
+    if (new URL(event.senderFrame.url).origin !== origin) throw new Error("origem recusada");
+    return machineId();
+  });
+  machineId().catch(() => undefined); // já vai lendo, pra entrada não esperar
   mainWindow = new BrowserWindow({
     fullscreen: true,
     autoHideMenuBar: true,
