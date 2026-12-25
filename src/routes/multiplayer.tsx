@@ -4,7 +4,7 @@ export const Route = createFileRoute("/multiplayer")({
   component: MultiplayerPage,
   // ?comfort=1 força o Comfort pra testar o modal de abrir sala.
   validateSearch: (search: Record<string, unknown>): { comfort?: 1 } =>
-    search.comfort === 1 || search.comfort === "1" ? { comfort: 1 } : {},
+    import.meta.env.DEV && (search.comfort === 1 || search.comfort === "1") ? { comfort: 1 } : {},
   head: () =>
     pageHead("Multiplayer", "Abra uma sala ou entre com um código para jogar com seus amigos."),
 });
