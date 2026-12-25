@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { getValidSession, supabaseConfigured, supabaseRest } from "./supabase";
+import {
+  ADMIN_EMAIL,
+  getStoredSession,
+  getValidSession,
+  supabaseConfigured,
+  supabaseRest,
+} from "./supabase";
 
 /**
  * Conteúdo que o painel admin controla: banners do Início, jogos que
@@ -267,50 +273,85 @@ export function useAdminContent(): AdminContent {
   return content;
 }
 
+/** Última conta que o banco conferiu neste PC. */
+export const ACCESS_CHECKED_KEY = "vyron.access.conta";
+const ACCOUNT_PRODUCTS = ["vyron", "infinity", "comfort", "mobile", "vyron-steam", "licenca"];
+
 /**
- * Licenças da conta logada viram as flags que o app já lê
- * (vyron.owned.* / Comfort). Roda no boot quando há sessão.
+ * O que a conta logada comprou vira as flags que o app já lê
+ * (vyron.owned.* / Comfort). O banco manda: o que não está nele sai daqui,
+ * inclusive compra de teste antiga. Devolve false, sem mexer em nada, se
+ * não deu pra conferir (sem internet, por exemplo).
  */
-export async function syncEntitlementsToLocal(): Promise<void> {
+export async function syncEntitlementsToLocal(): Promise<boolean> {
   const session = await getValidSession();
-  if (!supabaseConfigured || !session || typeof window === "undefined") return;
+  if (!supabaseConfigured || !session || typeof window === "undefined") return false;
+  const email = session.user.email?.trim().toLowerCase() ?? "";
+  const onTime = (until?: string | null) => !until || new Date(until).getTime() > Date.now();
+  const owned = new Set<string>();
   try {
-    const rows = await supabaseRest<Array<{ product_id: string; active: boolean; expires_at: string | null }>>(
-      `entitlements?select=product_id,active,expires_at&user_id=eq.${session.user.id}`,
-    );
-    const now = Date.now();
-    for (const row of rows) {
-      const valid = row.active && (!row.expires_at || new Date(row.expires_at).getTime() > now);
-      const key = row.product_id === "comfort" ? "vyron.comfortOwned" : `vyron.owned.${row.product_id}`;
-      if (valid) window.localStorage.setItem(key, "1");
+    const rows = await supabaseRest<
+      Array<{ product_id: string; active: boolean; expires_at: string | null }>
+    >(`entitlements?select=product_id,active,expires_at&user_id=eq.${session.user.id}`);
+    for (const row of rows) if (row.active && onTime(row.expires_at)) owned.add(row.product_id);
+    if (email && (await boughtSteamBefore(email, onTime))) owned.add("vyron-steam");
+  } catch {
+    return false;
+  }
+  // O dono nunca fica trancado do lado de fora do próprio Vyron.
+  if (email === ADMIN_EMAIL) owned.add("infinity");
+  // O Infinity leva tudo do Legacy ("vyron").
+  if (owned.has("infinity")) owned.add("vyron");
+  // Trocou de conta enquanto conferia: esta resposta é da outra.
+  if (getStoredSession()?.user.id !== session.user.id) return false;
+  try {
+    for (const id of ACCOUNT_PRODUCTS) {
+      const key = id === "comfort" ? "vyron.comfortOwned" : `vyron.owned.${id}`;
+      if (owned.has(id)) window.localStorage.setItem(key, "1");
       else window.localStorage.removeItem(key);
     }
+    window.localStorage.setItem(ACCESS_CHECKED_KEY, session.user.id);
   } catch {
-    /* sem rede: ficam as flags locais */
-  }
-  // Quem comprou antes (vyron_purchases) tinha o Vyron Steam: compra
-  // paga no e-mail da sessão libera, mesmo sem linha em entitlements.
-  // RLS deve deixar cada um ler só a própria compra (ver docs do painel);
-  // a conferência do e-mail aqui é a segunda trava.
-  const email = session.user.email?.trim().toLowerCase();
-  if (email) {
-    try {
-      const pattern = email.replace(/[\\%_]/g, "\\$&");
-      const bought = await supabaseRest<
-        Array<{ customer_email: string | null; payment_status: string | null }>
-      >(
-        `vyron_purchases?select=customer_email,payment_status&customer_email=ilike.${encodeURIComponent(pattern)}`,
-      );
-      const paid = bought.some(
-        (row) =>
-          row.customer_email?.trim().toLowerCase() === email &&
-          row.payment_status?.trim().toLowerCase() === "paid",
-      );
-      if (paid) window.localStorage.setItem("vyron.owned.vyron-steam", "1");
-    } catch {
-      /* sem leitura de compras: ficam as flags locais */
-    }
+    return false;
   }
   window.dispatchEvent(new Event("vyron:owned-changed"));
   window.dispatchEvent(new Event("vyron:comfort-changed"));
+  return true;
+}
+
+/**
+ * Cliente antigo (vyron_purchases): compra paga e no prazo, com o e-mail da
+ * sessão, vale o Vyron Steam. O RLS deixa cada um ler só a própria compra;
+ * a conferência do e-mail aqui é a segunda trava.
+ */
+async function boughtSteamBefore(
+  email: string,
+  onTime: (until?: string | null) => boolean,
+): Promise<boolean> {
+  const pattern = encodeURIComponent(email.replace(/[\\%_]/g, "\\$&"));
+  type Bought = {
+    customer_email: string | null;
+    payment_status: string | null;
+    access_expires_at?: string | null;
+  };
+  const read = (columns: string) =>
+    supabaseRest<Bought[]>(`vyron_purchases?select=${columns}&customer_email=ilike.${pattern}`);
+  const missing = (error: unknown) =>
+    error instanceof Error && /does not exist|schema cache|permission denied/i.test(error.message);
+  let rows: Bought[];
+  try {
+    rows = await read("customer_email,payment_status,access_expires_at").catch((error: unknown) => {
+      if (missing(error)) return read("customer_email,payment_status");
+      throw error;
+    });
+  } catch (error) {
+    if (missing(error)) return false; // banco sem a tabela de clientes antigos
+    throw error;
+  }
+  return rows.some(
+    (row) =>
+      row.customer_email?.trim().toLowerCase() === email &&
+      row.payment_status?.trim().toLowerCase() === "paid" &&
+      onTime(row.access_expires_at),
+  );
 }
