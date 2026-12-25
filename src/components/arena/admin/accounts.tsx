@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Check, Copy, KeyRound, Search } from "lucide-react";
 import { toast } from "sonner";
 import { useProfileIdentity } from "@/lib/profile";
+import { addManualAccount } from "@/lib/manual-account";
 import { ADMIN_EMAIL, supabaseRest } from "@/lib/supabase";
 import { ConfirmButton, Empty, Field, Switch, errorText, plain, when } from "./admin-shared";
 
@@ -209,6 +210,14 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
       );
   return (
     <>
+      <AddAccount
+        onDone={async (id) => {
+          await load();
+          setPicked(id);
+          setQuery("");
+        }}
+        record={record}
+      />
       <div className="pn-split">
         <aside className="pn-list">
           <label className="pn-search">
@@ -384,6 +393,111 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
       </div>
       <Keys record={record} />
     </>
+  );
+}
+
+function AddAccount({
+  onDone,
+  record,
+}: {
+  onDone: (id: string) => Promise<void>;
+  record: (what: string) => void;
+}) {
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [picked, setPicked] = useState<string[]>(["vyron"]);
+  const [term, setTerm] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const add = async () => {
+    setBusy(true);
+    try {
+      const { profile, created } = await addManualAccount({
+        email,
+        name,
+        products: picked,
+        days: term,
+      });
+      const text = created
+        ? `Conta criada pra ${email.trim().toLowerCase()}`
+        : `Produtos liberados pra ${email.trim().toLowerCase()}`;
+      record(text);
+      toast.success(`${text}. A pessoa entra só com o e-mail.`, { id: "vyron-admin" });
+      setEmail("");
+      setName("");
+      await onDone(profile.id);
+    } catch (error) {
+      toast.error(errorText(error, "Não consegui adicionar a conta."));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section className="pn-keys" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
+      <header>
+        <div>
+          <h2>Adicionar conta manualmente</h2>
+          <p>E-mail novo cria a conta. Se já existe, só libera os produtos marcados.</p>
+        </div>
+      </header>
+      <div className="mt-4 flex flex-wrap items-end gap-3">
+        <Field label="E-mail">
+          {(id) => (
+            <input
+              id={id}
+              type="email"
+              value={email}
+              placeholder="pessoa@email.com"
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          )}
+        </Field>
+        <Field label="Nome">
+          {(id) => (
+            <input id={id} value={name} placeholder="Nome" onChange={(e) => setName(e.target.value)} />
+          )}
+        </Field>
+        <Field label="Prazo">
+          {(id) => (
+            <select id={id} value={term} onChange={(e) => setTerm(Number(e.target.value))}>
+              {TERMS.map((item) => (
+                <option key={item.days} value={item.days}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          )}
+        </Field>
+        <button
+          type="button"
+          className="pn-button pn-button-main"
+          disabled={busy || !email.trim()}
+          onClick={() => void add()}
+        >
+          {busy ? "Adicionando…" : "Adicionar"}
+        </button>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {PRODUCTS.map((product) => (
+          <button
+            key={product.id}
+            type="button"
+            className="pn-button"
+            aria-pressed={picked.includes(product.id)}
+            style={{ opacity: picked.includes(product.id) ? 1 : 0.45 }}
+            onClick={() =>
+              setPicked((now) =>
+                now.includes(product.id)
+                  ? now.filter((id) => id !== product.id)
+                  : [...now, product.id],
+              )
+            }
+          >
+            {picked.includes(product.id) ? "✓ " : ""}
+            {product.title}
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }
 
