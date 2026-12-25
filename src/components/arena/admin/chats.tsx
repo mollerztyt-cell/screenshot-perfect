@@ -77,11 +77,11 @@ function RemoteChats({ record }: { record: (what: string) => void }) {
       toast.error(errorText(error, "Não consegui apagar."));
     }
   };
-  if (state === "loading") return <p className="ad-none">Lendo as conversas…</p>;
+  if (state === "loading") return <p className="pn-none">Lendo as conversas…</p>;
   if (state === "failed")
     return (
       <Empty title="Não consegui ler as conversas">
-        <button type="button" className="ad-button" onClick={() => void load()}>
+        <button type="button" className="pn-button" onClick={() => void load()}>
           Tentar de novo
         </button>
       </Empty>
@@ -142,10 +142,10 @@ function Talks({
       </Empty>
     );
   return (
-    <div className="ad-split">
-      <aside className="ad-list">
-        <div className="ad-list-top">
-          <label className="ad-search">
+    <div className="pn-split">
+      <aside className="pn-list">
+        <div className="pn-list-top">
+          <label className="pn-search">
             <Search className="size-5" aria-hidden="true" />
             <input
               value={query}
@@ -155,7 +155,7 @@ function Talks({
             />
           </label>
           {onReload && (
-            <button type="button" className="ad-icon" aria-label="Atualizar" onClick={onReload}>
+            <button type="button" className="pn-icon" aria-label="Atualizar" onClick={onReload}>
               <RefreshCw className="size-4" aria-hidden="true" />
             </button>
           )}
@@ -180,14 +180,14 @@ function Talks({
             </li>
           ))}
         </ul>
-        {visible.length === 0 && <p className="ad-none">Nada com “{query.trim()}”.</p>}
+        {visible.length === 0 && <p className="pn-none">Nada com “{query.trim()}”.</p>}
       </aside>
       {talk ? (
-        <section className="ad-detail">
+        <section className="pn-detail">
           <header>
             <h2>{talk.people}</h2>
           </header>
-          <ol className="ad-talk">
+          <ol className="pn-talk">
             {talk.lines.map((line) => (
               <li key={line.id} data-hit={term && plain(line.text).includes(term) ? "" : undefined}>
                 <div>
@@ -198,7 +198,7 @@ function Talks({
                 </div>
                 {onErase && (
                   <ConfirmButton
-                    className="ad-link ad-danger"
+                    className="pn-link pn-danger"
                     sure="Apagar mesmo?"
                     label={`Apagar mensagem de ${line.from}`}
                     onConfirm={() => void onErase(line)}
