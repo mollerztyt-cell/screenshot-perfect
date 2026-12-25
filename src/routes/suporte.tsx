@@ -95,8 +95,8 @@ const problems: Problem[] = [
     icon: Crown,
     title: "Conta e Comfort",
     steps: [
-      "Login de verdade ainda não existe: seu perfil hoje é local, neste navegador.",
-      "O Comfort comprado na Loja fica ativo neste navegador; com as contas, ele passa a valer em qualquer PC.",
+      "Pra entrar no Vyron basta o seu e-mail. Ele fica ligado ao PC onde você entrou primeiro.",
+      "Trocou de computador ou de placa-mãe? Fale com a gente que liberamos o seu e-mail no PC novo.",
       "Se o Comfort não aparecer ativo depois da compra, recarregue a página e confira em Configurações → Conta.",
     ],
     link: { to: "/configuracoes", label: "Ver minha conta" },
