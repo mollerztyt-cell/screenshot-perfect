@@ -131,7 +131,7 @@ export function BannerStudio({ content, save }: { content: AdminContent; save: S
   const at = own.findIndex((banner) => banner.id === picked);
 
   return (
-    <div className="ad-studio">
+    <div className="pn-studio">
       <Monitor
         state={
           factory
@@ -165,7 +165,7 @@ export function BannerStudio({ content, save }: { content: AdminContent; save: S
 
       {editing ? (
         <form
-          className="ad-form"
+          className="pn-form"
           onSubmit={(event) => {
             event.preventDefault();
             void publish();
@@ -174,7 +174,7 @@ export function BannerStudio({ content, save }: { content: AdminContent; save: S
           <button
             type="button"
             data-pad-first=""
-            className="ad-button ad-wide"
+            className="pn-button pn-wide"
             onClick={() => setChoosing(true)}
           >
             <Gamepad2 className="size-5" aria-hidden="true" />
@@ -211,7 +211,7 @@ export function BannerStudio({ content, save }: { content: AdminContent; save: S
               />
             )}
           </Field>
-          <div className="ad-row">
+          <div className="pn-row">
             <Field label="Botão">
               {(id) => (
                 <input
@@ -255,21 +255,21 @@ export function BannerStudio({ content, save }: { content: AdminContent; save: S
               />
             )}
           </Field>
-          <div className="ad-actions">
+          <div className="pn-actions">
             {(isNew || dirty || !saved?.active) && (
-              <button type="submit" className="ad-button ad-button-air" disabled={!complete}>
+              <button type="submit" className="pn-button pn-button-air" disabled={!complete}>
                 {saved?.active ? "Atualizar no ar" : "Colocar no ar"}
               </button>
             )}
             {dirty && saved && (
-              <button type="button" className="ad-button" onClick={() => forget(saved.id)}>
+              <button type="button" className="pn-button" onClick={() => forget(saved.id)}>
                 Descartar
               </button>
             )}
             {saved?.active && !dirty && (
               <button
                 type="button"
-                className="ad-button"
+                className="pn-button"
                 onClick={() =>
                   void write(
                     (all) =>
@@ -283,7 +283,7 @@ export function BannerStudio({ content, save }: { content: AdminContent; save: S
             )}
             {saved && (
               <ConfirmButton
-                className="ad-button ad-danger"
+                className="pn-button pn-danger"
                 sure="Apagar mesmo?"
                 onConfirm={() => {
                   forget(saved.id);
@@ -301,24 +301,24 @@ export function BannerStudio({ content, save }: { content: AdminContent; save: S
           </div>
         </form>
       ) : (
-        <div className="ad-form">
+        <div className="pn-form">
           <h2>{slide.lines.join(" ")}</h2>
           <p>
             Este já vem no Vyron, então não dá pra editar. Pra ele não girar mais, ligue “Só os
             meus” aqui embaixo.
           </p>
-          <button type="button" className="ad-button" onClick={() => setPicked("novo")}>
+          <button type="button" className="pn-button" onClick={() => setPicked("novo")}>
             <Plus className="size-4" aria-hidden="true" />
             Criar um banner
           </button>
         </div>
       )}
 
-      <section className="ad-strip-area">
+      <section className="pn-strip-area">
         <header>
           <h2>Ordem em que giram</h2>
           {at >= 0 && own.length > 1 && (
-            <div className="ad-order">
+            <div className="pn-order">
               <button
                 type="button"
                 aria-label="Mostrar antes"
@@ -350,13 +350,13 @@ export function BannerStudio({ content, save }: { content: AdminContent; save: S
           </Switch>
         </header>
         <ul
-          className="ad-strip"
+          className="pn-strip"
           data-only-own={content.bannersReplace && own.some((b) => b.active) ? "" : undefined}
         >
           <li>
             <button
               type="button"
-              className="ad-new"
+              className="pn-new"
               aria-pressed={picked === "novo"}
               onClick={() => setPicked("novo")}
             >
@@ -428,7 +428,7 @@ function Thumb({
   return (
     <button
       type="button"
-      className="ad-thumb"
+      className="pn-thumb"
       data-state={state}
       aria-pressed={pressed}
       aria-label={`${name}, ${status}`}
@@ -464,7 +464,7 @@ function GameDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="ad-dialog max-w-[980px] gap-0 rounded-2xl border-white/10 bg-[#101117] p-0">
+      <DialogContent className="pn-dialog max-w-[980px] gap-0 rounded-2xl border-white/10 bg-[#101117] p-0">
         <DialogTitle className="px-6 pt-6 text-2xl font-extrabold">
           Qual jogo vai pro banner?
         </DialogTitle>
@@ -485,9 +485,9 @@ function GameChoice({ content, onPick }: { content: AdminContent; onPick: (game:
   const { found, shown, end } = useGameList(games, query, consoleKey);
   useEffect(() => input.current?.focus(), []);
   return (
-    <div className="ad-app ad-choice" data-version={version}>
-      <div className="ad-choice-top">
-        <label className="ad-search">
+    <div className="pn-app pn-choice" data-version={version}>
+      <div className="pn-choice-top">
+        <label className="pn-search">
           <Search className="size-5" aria-hidden="true" />
           <input
             ref={input}
@@ -509,12 +509,12 @@ function GameChoice({ content, onPick }: { content: AdminContent; onPick: (game:
           ))}
         </select>
       </div>
-      <ul className="ad-covers" style={{ "--ad-cover": "116px" } as CSSProperties}>
+      <ul className="pn-covers" style={{ "--ad-cover": "116px" } as CSSProperties}>
         {shown.map((game, index) => (
           <li key={`${game.id}-${index}`}>
             <button
               type="button"
-              className="ad-cover"
+              className="pn-cover"
               data-no-art={game.wideArt ? undefined : ""}
               aria-label={game.title}
               onClick={() => onPick(game)}
@@ -527,7 +527,7 @@ function GameChoice({ content, onPick }: { content: AdminContent; onPick: (game:
       </ul>
       <div ref={end} />
       {ready && found.length === 0 && (
-        <p className="ad-none">Nenhum “{query.trim()}” nesse console. Tente outro.</p>
+        <p className="pn-none">Nenhum “{query.trim()}” nesse console. Tente outro.</p>
       )}
     </div>
   );
