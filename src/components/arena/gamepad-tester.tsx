@@ -19,7 +19,7 @@ import {
   type Brand,
 } from "./controller/pad-panels";
 import { ConsolePadPhoto, OwnPadPhoto, usePadImage } from "./controller/pad-photo";
-import { padKindLabel, rumble, useGamepads, type PadState } from "./controller/use-gamepads";
+import { padKindLabel, rumble, useGamepads, useNativeControllers, type PadState } from "./controller/use-gamepads";
 
 const ARRIVED_MS = 2600;
 const NOTICE_MS = 5000;
@@ -132,12 +132,15 @@ export function GamepadTester() {
     });
   }, [pads]);
 
+  // Detectado pelo Windows antes do primeiro botão (Gamepad API).
+  const nativePads = useNativeControllers();
+  const nativePad = nativePads[0];
   const pad = pads.find((p) => p.index === selectedIndex) ?? pads[0];
   const padKey = pad ? keyOf(pad) : null;
   const machine = CONSOLE_PADS.find((item) => item.id === view);
-  const ownPad = pad ? ownPadFor(pad) : BRAND_PAD[brand];
+  const ownPad = pad ? ownPadFor(pad) : nativePad && nativePad.kind !== "generic" ? BRAND_PAD[nativePad.kind] : BRAND_PAD[brand];
   const own = OWN_LAYOUTS[ownPad];
-  const labels = padLabels(pad?.kind ?? brand, ownPad);
+  const labels = padLabels(pad?.kind ?? nativePad?.kind ?? brand, ownPad);
 
   const open = (id: string) => {
     setHovered(null);
@@ -171,21 +174,24 @@ export function GamepadTester() {
         <ul className="pd-slots" aria-label="Controles conectados">
           {SLOTS.map((slot) => {
             const player = pads.find((item) => item.index === slot);
+            const native = !player ? nativePads[slot] : undefined;
             return (
               <li key={slot}>
                 <button
                   type="button"
                   disabled={!player}
-                  aria-pressed={player ? player.index === pad?.index : undefined}
+                  aria-pressed={player ? player.index === pad?.index : native ? true : undefined}
                   aria-label={
                     player
                       ? `Jogador ${slot + 1}: ${padTitle(player)}`
-                      : `Jogador ${slot + 1}: sem controle`
+                      : native
+                        ? `Jogador ${slot + 1}: ${native.name}, detectado no Windows`
+                        : `Jogador ${slot + 1}: sem controle`
                   }
                   onClick={() => setSelectedIndex(slot)}
                 >
                   <i aria-hidden="true" />P{slot + 1}
-                  {player && <span>{padTitle(player)}</span>}
+                  {(player || native) && <span>{player ? padTitle(player) : native?.name}</span>}
                 </button>
               </li>
             );
@@ -197,7 +203,7 @@ export function GamepadTester() {
         <section
           className="pd-stage"
           aria-label={machine ? `Controle do ${machine.name}` : "Seu controle"}
-          data-waiting={!pad && !machine ? "" : undefined}
+          data-waiting={!pad && !nativePad && !machine ? "" : undefined}
           style={{ "--pd-glow": machine?.glow ?? "150 90 255" } as CSSProperties}
         >
           <div key={machine?.id ?? own.photo} className="pd-enter">
@@ -221,8 +227,8 @@ export function GamepadTester() {
               </>
             ) : (
               <>
-                <h2>{pad ? padTitle(pad) : "Aperte um botão"}</h2>
-                <p>{pad ? "Conectado e respondendo." : "O Vyron acha o controle na hora."}</p>
+                <h2>{pad ? padTitle(pad) : nativePad ? nativePad.name : "Aperte um botão"}</h2>
+                <p>{pad ? "Conectado e respondendo." : nativePad ? "Detectado no Windows. Aperte um botão pra testar." : "O Vyron acha o controle na hora."}</p>
               </>
             )}
           </div>

@@ -116,6 +116,79 @@ function ensureDisconnectTracking() {
   });
 }
 
+/** Controle que o Windows já enxerga, antes de apertar qualquer botão. */
+export type NativeController = {
+  id: string;
+  name: string;
+  kind: PadKind;
+  connected: true;
+  source: "windows";
+};
+
+type ControllersBridge = {
+  list: () => Promise<NativeController[]>;
+  onChange: (listener: (list: NativeController[]) => void) => () => void;
+};
+
+function controllersBridge(): ControllersBridge | undefined {
+  if (typeof window === "undefined") return undefined;
+  return (window as { vyronDesktop?: { controllers?: ControllersBridge } }).vyronDesktop?.controllers;
+}
+
+// Estado único: quem monta depois não recebe de novo o "conectou" de quem
+// já estava plugado, e o aviso global não duplica com a Gamepad API.
+let nativeCache: NativeController[] = [];
+let nativeStarted = false;
+const nativeSubscribers = new Set<{
+  set: (list: NativeController[]) => void;
+  events: { current: { onConnect?: (pad: NativeController) => void; onDisconnect?: (pad: NativeController) => void } };
+}>();
+
+export function nativeControllerKinds(): ReadonlySet<PadKind> {
+  return new Set(nativeCache.map((pad) => pad.kind));
+}
+
+function applyNative(list: NativeController[]) {
+  const next = Array.isArray(list) ? list.filter((pad) => pad?.id && pad?.name) : [];
+  const known = new Map(nativeCache.map((pad) => [pad.id, pad]));
+  const present = new Map(next.map((pad) => [pad.id, pad]));
+  const connected = next.filter((pad) => !known.has(pad.id));
+  const disconnected = nativeCache.filter((pad) => !present.has(pad.id));
+  nativeCache = next;
+  for (const sub of nativeSubscribers) {
+    sub.set(next);
+    for (const pad of disconnected) sub.events.current.onDisconnect?.(pad);
+    for (const pad of connected) sub.events.current.onConnect?.(pad);
+  }
+}
+
+export function useNativeControllers(events: {
+  onConnect?: (pad: NativeController) => void;
+  onDisconnect?: (pad: NativeController) => void;
+} = {}) {
+  const [pads, setPads] = useState<NativeController[]>(nativeCache);
+  const eventsRef = useRef(events);
+  useEffect(() => {
+    eventsRef.current = events;
+  });
+  useEffect(() => {
+    const bridge = controllersBridge();
+    if (!bridge) return;
+    const sub = { set: setPads, events: eventsRef };
+    nativeSubscribers.add(sub);
+    setPads(nativeCache);
+    if (!nativeStarted) {
+      nativeStarted = true;
+      bridge.onChange(applyNative);
+      void bridge.list().then(applyNative).catch(() => undefined);
+    }
+    return () => {
+      nativeSubscribers.delete(sub);
+    };
+  }, []);
+  return pads;
+}
+
 export function useGamepads(events: PadEvents) {
   const [pads, setPads] = useState<PadState[]>([]);
   const eventsRef = useRef(events);

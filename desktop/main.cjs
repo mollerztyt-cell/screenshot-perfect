@@ -8,6 +8,7 @@ const { spawn } = require("node:child_process");
 const { machineId } = require("./machine-id.cjs");
 const { DownloadManager } = require("./download-manager.cjs");
 const { EmulatorManager } = require("./emulator-manager.cjs");
+const { ControllerDetector } = require("./controller-detector.cjs");
 const { createServer } = require("node:net");
 const path = require("node:path");
 const fs = require("node:fs");
@@ -17,6 +18,7 @@ let serverProcess = null;
 let mainWindow = null;
 let downloads = null;
 let emulators = null;
+let controllers = null;
 
 // Porta fixa: conta, perfil e ajustes ficam salvos por endereço. Com uma
 // porta sorteada, cada abertura do app começaria do zero.
@@ -137,6 +139,21 @@ function createWindow(url) {
   downloadHandle("vyron:emulators:uninstall", (id) => emulators.uninstall(id));
   downloadHandle("vyron:emulators:open", (id) => emulators.open(id));
   downloadHandle("vyron:emulators:launch-game", (game) => emulators.launchGame(game));
+  // Controle detectado pelo Windows, antes de apertar qualquer botão.
+  if (!controllers) {
+    controllers = new ControllerDetector({
+      onChange: (list) => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send("vyron:controllers:changed", list);
+        }
+      },
+    });
+    controllers.start();
+  }
+  downloadHandle("vyron:controllers:list", async () => {
+    await controllers.poll();
+    return controllers.cache;
+  });
   mainWindow = new BrowserWindow({
     // Só tela cheia: kiosk, sem moldura/botões, não minimiza nem redimensiona.
     kiosk: true,
@@ -230,6 +247,7 @@ if (!gotLock) {
 
   app.on("window-all-closed", () => app.quit());
   app.on("before-quit", () => {
+    controllers?.stop();
     if (serverProcess && !serverProcess.killed) serverProcess.kill();
   });
 }

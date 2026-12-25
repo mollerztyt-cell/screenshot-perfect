@@ -17,7 +17,7 @@ import { Starfield } from "@/components/arena/starfield";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { Gamepad2, Check } from "lucide-react";
-import { padKindLabel, useGamepads, rumble } from "@/components/arena/controller/use-gamepads";
+import { padKindLabel, useGamepads, useNativeControllers, nativeControllerKinds, rumble } from "@/components/arena/controller/use-gamepads";
 import { PadNavigation } from "@/components/arena/controller/pad-navigation";
 import { useVyronPresence } from "@/lib/presence";
 import { playConnectSound } from "@/components/arena/controller/connect-sound";
@@ -130,22 +130,31 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function GlobalControllerNotice() {
+  const show = (name: string, id: string) => {
+    const settings = getSettings();
+    if (settings.interfaceSounds) playConnectSound();
+    if (!settings.notifications) return;
+    toast.custom(() => (
+      <div role="status" className="vyron-pad-slide flex w-[min(340px,calc(100vw-32px))] items-center gap-3 rounded-2xl border border-violet-400/30 bg-[#14101f] p-4 text-white shadow-2xl">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300"><Gamepad2 className="size-7" /></span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold">Controle conectado</p>
+          <p className="mt-1 truncate text-xs text-white/60">{name}</p>
+        </div>
+        <Check className="size-5 shrink-0 text-emerald-400" />
+      </div>
+    ), { position: "bottom-right", duration: 3500, id });
+  };
+  // Windows detecta antes do primeiro botão; a Gamepad API segue valendo
+  // pros botões, sem repetir o aviso do mesmo controle.
+  useNativeControllers({
+    onConnect: (pad) => show(pad.name, "vyron-pad-" + pad.id),
+  });
   useGamepads({
     onConnect: (pad) => {
       void rumble(pad.index);
-      const settings = getSettings();
-      if (settings.interfaceSounds) playConnectSound();
-      if (!settings.notifications) return;
-      toast.custom(() => (
-        <div role="status" className="vyron-pad-slide flex w-[min(340px,calc(100vw-32px))] items-center gap-3 rounded-2xl border border-violet-400/30 bg-[#14101f] p-4 text-white shadow-2xl">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300"><Gamepad2 className="size-7" /></span>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold">Controle conectado</p>
-            <p className="mt-1 truncate text-xs text-white/60">{padKindLabel[pad.kind]}</p>
-          </div>
-          <Check className="size-5 shrink-0 text-emerald-400" />
-        </div>
-      ), { position: "bottom-right", duration: 3500, id: "vyron-pad-" + pad.index });
+      if (nativeControllerKinds().has(pad.kind)) return;
+      show(padKindLabel[pad.kind], "vyron-pad-" + pad.index);
     },
   });
   // Animação do toast mora em styles.css (.vyron-pad-slide): o hook
