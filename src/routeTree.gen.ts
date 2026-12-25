@@ -14,6 +14,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AmigosRouteImport } from './routes/amigos'
 import { Route as BigPictureRouteImport } from './routes/big-picture'
 import { Route as CelularRouteImport } from './routes/celular'
+import { Route as ComprarRouteImport } from './routes/comprar'
 import { Route as ConexoesRouteImport } from './routes/conexoes'
 import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as ConsolesRouteImport } from './routes/consoles'
@@ -51,6 +52,11 @@ const BigPictureRoute = BigPictureRouteImport.update({
 const CelularRoute = CelularRouteImport.update({
   id: '/celular',
   path: '/celular',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComprarRoute = ComprarRouteImport.update({
+  id: '/comprar',
+  path: '/comprar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConexoesRoute = ConexoesRouteImport.update({
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/amigos': typeof AmigosRoute
   '/big-picture': typeof BigPictureRoute
   '/celular': typeof CelularRoute
+  '/comprar': typeof ComprarRoute
   '/conexoes': typeof ConexoesRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/consoles': typeof ConsolesRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/amigos': typeof AmigosRoute
   '/big-picture': typeof BigPictureRoute
   '/celular': typeof CelularRoute
+  '/comprar': typeof ComprarRoute
   '/conexoes': typeof ConexoesRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/consoles': typeof ConsolesRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/amigos': typeof AmigosRoute
   '/big-picture': typeof BigPictureRoute
   '/celular': typeof CelularRoute
+  '/comprar': typeof ComprarRoute
   '/conexoes': typeof ConexoesRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/consoles': typeof ConsolesRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/amigos'
     | '/big-picture'
     | '/celular'
+    | '/comprar'
     | '/conexoes'
     | '/configuracoes'
     | '/consoles'
@@ -208,6 +218,7 @@ export interface FileRouteTypes {
     | '/amigos'
     | '/big-picture'
     | '/celular'
+    | '/comprar'
     | '/conexoes'
     | '/configuracoes'
     | '/consoles'
@@ -228,6 +239,7 @@ export interface FileRouteTypes {
     | '/amigos'
     | '/big-picture'
     | '/celular'
+    | '/comprar'
     | '/conexoes'
     | '/configuracoes'
     | '/consoles'
@@ -249,6 +261,7 @@ export interface RootRouteChildren {
   AmigosRoute: typeof AmigosRoute
   BigPictureRoute: typeof BigPictureRoute
   CelularRoute: typeof CelularRoute
+  ComprarRoute: typeof ComprarRoute
   ConexoesRoute: typeof ConexoesRoute
   ConfiguracoesRoute: typeof ConfiguracoesRoute
   ConsolesRoute: typeof ConsolesRoute
@@ -299,6 +312,13 @@ declare module '@tanstack/react-router' {
       path: '/celular'
       fullPath: '/celular'
       preLoaderRoute: typeof CelularRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comprar': {
+      id: '/comprar'
+      path: '/comprar'
+      fullPath: '/comprar'
+      preLoaderRoute: typeof ComprarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conexoes': {
@@ -401,6 +421,7 @@ const rootRouteChildren: RootRouteChildren = {
   AmigosRoute: AmigosRoute,
   BigPictureRoute: BigPictureRoute,
   CelularRoute: CelularRoute,
+  ComprarRoute: ComprarRoute,
   ConexoesRoute: ConexoesRoute,
   ConfiguracoesRoute: ConfiguracoesRoute,
   ConsolesRoute: ConsolesRoute,
