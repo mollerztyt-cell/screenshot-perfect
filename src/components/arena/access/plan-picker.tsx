@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { usePrice } from "./access";
 import { PLANS, type PlanId } from "./plans";
@@ -43,36 +42,5 @@ export function PlanPicker({
         </label>
       ))}
     </fieldset>
-  );
-}
-
-/** O que vem em cada plano, lado a lado. */
-export function PlanTable({ owned }: { owned: PlanId | null }) {
-  const prices = { legacy: usePrice("legacy"), infinity: usePrice("infinity") };
-  const upgrade = usePrice("infinity-upgrade");
-  return (
-    <div className="pl-table">
-      {ORDER.map((item) => {
-        const has = owned === "infinity" || owned === item.id;
-        return (
-          <section key={item.id} style={tintOf(item.tint)} aria-label={`Vyron ${item.name}`}>
-            <h3>{item.name}</h3>
-            <ul>
-              {item.items.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-            {has ? (
-              <p className="pl-mine">Já é seu</p>
-            ) : (
-              <Link to="/comprar" search={{ produto: item.id }} className="pl-buy">
-                {owned === "legacy" ? "Passar pro Infinity" : `Quero o ${item.name}`} ·{" "}
-                {owned === "legacy" ? upgrade : prices[item.id]}
-              </Link>
-            )}
-          </section>
-        );
-      })}
-    </div>
   );
 }

@@ -1,0 +1,457 @@
+/* A viagem pelos consoles: a página rola, o corredor anda.
+   Sem regra de prefers-reduced-motion de propósito: andar é a graça. */
+.jr {
+  position: relative;
+  /* A tela mais o tamanho do corredor: é isso que a pessoa rola. */
+  height: calc(max(100dvh, 540px) + var(--jr-road));
+  background: #07060c;
+}
+.jr-stage {
+  --jr-trip: 0;
+  --jr-start: 1;
+  --jr-flash: 0;
+  --jr-hush: 0;
+  --jr-w: 480px;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  height: 100dvh;
+  min-height: 540px;
+  color: #fff;
+}
+.jr-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- O ano no fim do corredor ---------- */
+.jr-year {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  z-index: 1;
+  /* Em pé no horizonte: os consoles do fundo passam por baixo. */
+  translate: -50% -93%;
+  font-size: min(23vh, 21vw);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.94);
+  text-shadow: 0 0 70px rgb(255 168 40 / 0.75);
+  opacity: calc(1 - var(--jr-start) * 2.5 - var(--jr-hush));
+  pointer-events: none;
+  transition: text-shadow 0.6s;
+}
+[data-beyond] .jr-year {
+  text-shadow: 0 0 70px rgb(143 104 255 / 0.9);
+}
+
+/* ---------- Consoles ---------- */
+.jr-world {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jr-world > li,
+.jr-gate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+.jr-item {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--jr-w) / -2);
+  display: grid;
+  place-items: end center;
+  width: var(--jr-w);
+  min-height: calc(var(--jr-w) * 0.5);
+  outline: none;
+}
+/* Só o aparelho e o nome pegam o clique: o vazio em volta tampa os outros. */
+.jr-item {
+  pointer-events: none;
+}
+.jr-item > :is(.jr-photo, b) {
+  pointer-events: auto;
+}
+.jr-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: calc(var(--jr-w) * var(--jr-size));
+  aspect-ratio: var(--sv-ratio);
+  margin-bottom: calc(var(--jr-w) * -0.035);
+  filter: brightness(var(--jr-lit, 0.12));
+  transform: perspective(900px) rotateY(calc(var(--jr-turn) * 13deg));
+  transition: translate 0.25s ease-out;
+}
+.jr-photo img {
+  position: absolute;
+  max-width: none;
+}
+.jr-item:is(:hover, :focus-visible) .jr-photo {
+  translate: 0 -4%;
+}
+/* O nome fica na frente da mesa. */
+.jr-item b {
+  position: absolute;
+  top: calc(100% + var(--jr-w) * 0.1);
+  left: 50%;
+  translate: -50% 0;
+  font-size: calc(var(--jr-w) * 0.088);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  opacity: var(--jr-lit, 0.12);
+}
+a.jr-item:focus-visible b {
+  outline: 3px solid #fff;
+  outline-offset: 0.3em;
+  border-radius: 0.2em;
+}
+.jr-next i {
+  width: 46%;
+  aspect-ratio: 1.25;
+  border: calc(var(--jr-w) * 0.008) dashed rgb(255 255 255 / 0.75);
+  border-bottom: 0;
+  border-radius: 8% 8% 0 0;
+  background: linear-gradient(0deg, rgb(143 104 255 / 0.4), transparent);
+  opacity: var(--jr-lit, 0.12);
+}
+
+/* ---------- O portal ---------- */
+.jr-gate {
+  text-align: center;
+  white-space: nowrap;
+}
+.jr-gate > * {
+  position: absolute;
+  left: 0;
+  translate: -50% 0;
+}
+.jr-gate b {
+  bottom: 0;
+  font-size: calc(var(--jr-w) * 0.2);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-shadow: 0 0 40px rgb(143 104 255 / 0.9);
+}
+.jr-gate span {
+  top: calc(var(--jr-w) * 0.04);
+  font-size: calc(var(--jr-w) * 0.075);
+  font-weight: 600;
+  text-shadow: 0 0 18px #07060c;
+}
+.jr-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(circle at 50% 42%, #e4daff, #8f68ff 38%, #4a1fc0);
+  opacity: calc(var(--jr-flash) * 0.92);
+  pointer-events: none;
+}
+
+/* ---------- Começo ---------- */
+.jr-open {
+  position: absolute;
+  inset: 0 0 10rem;
+  z-index: 4;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 0 1.5rem;
+  background: radial-gradient(closest-side, rgb(7 6 12 / 0.88) 30%, transparent);
+  text-align: center;
+  opacity: var(--jr-start);
+  scale: calc(1 + (1 - var(--jr-start)) * 0.5);
+  pointer-events: none;
+}
+.jr-open .ls-h2 {
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+  text-shadow: 0 4px 50px #07060c;
+}
+.jr-open p {
+  margin-top: 1.1rem;
+  font-size: 1.25rem;
+  color: rgb(255 255 255 / 0.85);
+  text-wrap: balance;
+}
+.jr-stage[data-moving] .jr-open {
+  visibility: hidden;
+}
+.jr-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.75rem;
+  margin-top: 1.9rem;
+  padding: 0.6rem 2rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #0c0a14;
+  font-size: 1.125rem;
+  font-weight: 800;
+  box-shadow: 0 14px 60px -12px rgb(255 168 40 / 0.9);
+  pointer-events: auto;
+  transition: scale 0.15s;
+}
+.jr-go:hover {
+  scale: 1.04;
+}
+.jr-go:active {
+  scale: 0.97;
+}
+.jr-go:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.jr-go svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+.jr-open .jr-roll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+.jr-roll svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  animation: jr-nudge 1.4s ease-in-out infinite;
+}
+@keyframes jr-nudge {
+  50% {
+    translate: 0 0.3rem;
+  }
+}
+
+/* ---------- Mapa e botões ---------- */
+.jr-panel {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 5;
+  display: grid;
+  gap: 1.1rem;
+  padding: 4.5rem var(--ls-side) 1.6rem;
+  background: linear-gradient(0deg, #07060c 30%, rgb(7 6 12 / 0.82) 62%, transparent);
+  pointer-events: none;
+}
+.jr-panel :is(a, button, input) {
+  pointer-events: auto;
+}
+.jr-map {
+  --jr-label: 5.5rem;
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  /* O fim da linha leva o ano escrito. */
+  padding-right: 3.25rem;
+}
+.jr-track {
+  display: grid;
+  grid-template-columns: var(--jr-label) minmax(0, 1fr);
+  align-items: center;
+  height: 1.5rem;
+  transition: opacity 0.4s;
+}
+.jr-track > b {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: color-mix(in oklab, var(--jr-tint) 80%, white);
+}
+.jr-track > span {
+  position: relative;
+  height: 4px;
+}
+.jr-track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  width: calc(var(--jr-end) * 100%);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--jr-tint) 32%, transparent);
+}
+.jr-track i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--jr-tint);
+  transform: scaleX(min(1, var(--jr-trip) / var(--jr-end)));
+  transform-origin: 0 50%;
+}
+.jr-track em {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--jr-end) * 100% + 0.7rem);
+  z-index: 1;
+  translate: 0 -50%;
+  padding-inline: 0.2rem;
+  background: #07060c;
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+[data-beyond] .jr-track[data-plan="legacy"] {
+  opacity: 0.5;
+}
+/* Passou do Legacy: o marcador segue só na linha do Infinity. */
+[data-beyond] .jr-here {
+  top: 54%;
+}
+.jr-drive {
+  position: absolute;
+  inset: -0.2rem 3.25rem -0.2rem var(--jr-label);
+}
+.jr-here {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--jr-trip) * 100%);
+  width: 3px;
+  translate: -50% 0;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 14px 2px rgb(255 255 255 / 0.65);
+}
+.jr-drive input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.jr-drive:has(input:focus-visible) .jr-here {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.jr-offers {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.jr-ride,
+.jr-offer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.4rem;
+  padding: 0.5rem 1.35rem;
+  border-radius: 0.95rem;
+  font-size: 1rem;
+  font-weight: 700;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s,
+    scale 0.15s;
+}
+.jr-ride {
+  margin-right: auto;
+  gap: 0.6rem;
+  background: rgb(255 255 255 / 0.12);
+}
+/* No começo o botão grande já faz isso. */
+.jr-stage:not([data-moving]) .jr-ride {
+  visibility: hidden;
+}
+.jr-ride:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+.jr-ride svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: currentColor;
+}
+.jr-offer {
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--jr-tint) 65%, transparent);
+  background: rgb(7 6 12 / 0.6);
+}
+.jr-offer b {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+/* O botão cheio é o do plano em que a pessoa está andando. */
+.jr-stage:not([data-beyond]) .jr-offer[data-plan="legacy"]:not([data-mine]),
+.jr-stage[data-beyond] .jr-offer[data-plan="infinity"]:not([data-mine]),
+a.jr-offer:hover {
+  background: var(--jr-tint);
+  box-shadow: 0 10px 44px -10px var(--jr-tint);
+  color: #0c0a14;
+}
+.jr-offer[data-mine] {
+  color: #6ee7b7;
+}
+:is(.jr-ride, a.jr-offer):active {
+  scale: 0.97;
+}
+:is(.jr-ride, .jr-offer):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.jr-credits {
+  padding: 0.75rem var(--ls-side);
+  background: #07060c;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 0.75rem;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 720px) {
+  .jr-panel {
+    gap: 0.9rem;
+    padding-bottom: 1.1rem;
+  }
+  .jr-map {
+    --jr-label: 4.5rem;
+  }
+  .jr-track > b {
+    font-size: 0.9375rem;
+  }
+  .jr-offers {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .jr-ride {
+    order: 3;
+    width: 100%;
+    min-height: 2.75rem;
+  }
+  .jr-offer {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem;
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+  .jr-open {
+    bottom: 14rem;
+  }
+  .jr-open p {
+    font-size: 1.0625rem;
+  }
+}

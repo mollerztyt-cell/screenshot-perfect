@@ -4,48 +4,18 @@
  */
 export type PlanId = "legacy" | "infinity";
 
-export const PLANS: Record<
-  PlanId,
-  { id: PlanId; name: string; tint: string; line: string; items: readonly string[] }
-> = {
+export const PLANS: Record<PlanId, { id: PlanId; name: string; tint: string; line: string }> = {
   legacy: {
     id: "legacy",
     name: "Legacy",
     tint: "#ffe11f",
     line: "Do Atari ao PS3 e Xbox 360",
-    items: [
-      "Atari",
-      "NES e Super Nintendo",
-      "Nintendo 64",
-      "Game Boy, Color e Advance",
-      "Nintendo DS",
-      "Master System e Mega Drive",
-      "Sega Saturn e Dreamcast",
-      "Neo Geo, PC Engine e 3DO",
-      "PlayStation 1",
-      "PlayStation 2",
-      "PlayStation 3",
-      "PSP",
-      "Xbox e Xbox 360",
-      "GameCube e Nintendo Wii",
-    ],
   },
   infinity: {
     id: "infinity",
     name: "Infinity",
     tint: "#8f74f0",
     line: "Tudo do Legacy, mais Switch, PS4, PS5 e PC",
-    items: [
-      "Tudo do Legacy",
-      "Nintendo Switch",
-      "Nintendo Wii U",
-      "Nintendo 3DS",
-      "PlayStation 4",
-      "PlayStation 5",
-      "Xbox One",
-      "PC",
-      "Consoles novos que entrarem no Vyron",
-    ],
   },
 };
 

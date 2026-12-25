@@ -124,8 +124,7 @@
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
-.pl-card b,
-.pl-table h3 {
+.pl-card b {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -134,8 +133,7 @@
   font-weight: 800;
   letter-spacing: -0.015em;
 }
-.pl-card b::after,
-.pl-table h3::after {
+.pl-card b::after {
   content: "";
   width: 12px;
   height: 12px;
@@ -159,79 +157,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- O que vem em cada um ---------- */
-.pl-table {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 clamp(1.5rem, 4vw, 4rem);
-}
-.pl-table section {
-  display: flex;
-  flex-direction: column;
-}
-.pl-table h3 {
-  padding-bottom: 14px;
-  font-size: 24px;
-}
-.pl-table ul {
-  margin: 0 0 24px;
-  padding: 0;
-  list-style: none;
-}
-.pl-table li {
-  padding: 12px 0;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
-  color: rgb(255 255 255 / 0.88);
-  font-size: 16px;
-  line-height: 1.35;
-}
-.pl-buy,
-.pl-mine {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 54px;
-  margin-top: auto;
-  padding: 10px 20px;
-  border-radius: 14px;
-  font-size: 16px;
-  font-weight: 800;
-  text-align: center;
-}
-.pl-buy {
-  background: var(--pl-tint);
-  color: #0c0a14;
-  transition:
-    filter 0.15s,
-    scale 0.15s;
-}
-.pl-buy:hover {
-  filter: brightness(1.1);
-}
-.pl-buy:active {
-  scale: 0.98;
-}
-.pl-buy:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-.pl-mine {
-  box-shadow: inset 0 0 0 1.5px rgb(110 231 183 / 0.5);
-  color: #6ee7b7;
-}
 @media (max-width: 520px) {
   .pl-card {
     padding: 12px 13px;
   }
   .pl-card strong {
     font-size: 20px;
-  }
-  .pl-table li {
-    font-size: 15px;
-  }
-  .pl-buy {
-    padding: 10px;
-    font-size: 15px;
-    text-wrap: balance;
   }
 }

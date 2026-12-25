@@ -82,7 +82,13 @@ export function VyronScene({ plan }: { plan: PlanId }) {
         onClick={() => pick((at + 1) % list.length)}
       >
         {photo && !broken.includes(now.id) ? (
-          <Photo key={now.id} photo={photo} onError={() => setBroken((ids) => [...ids, now.id])} />
+          <ConsoleCutout
+            key={now.id}
+            photo={photo}
+            src={bigUrl(photo)}
+            className="sv-photo"
+            onError={() => setBroken((ids) => [...ids, now.id])}
+          />
         ) : (
           <b key={now.id} className="sv-name">
             {now.name}
@@ -113,18 +119,31 @@ export function VyronScene({ plan }: { plan: PlanId }) {
   );
 }
 
-/** Foto recortada na borda do aparelho, com o chão refletindo a cor. */
-function Photo({ photo, onError }: { photo: ConsolePhoto; onError: () => void }) {
+/** Foto recortada na borda do aparelho: ele encosta mesmo no chão. */
+export function ConsoleCutout({
+  photo,
+  src,
+  className,
+  lazy = false,
+  onError,
+}: {
+  photo: ConsolePhoto;
+  src: string;
+  className: string;
+  lazy?: boolean;
+  onError: () => void;
+}) {
   const [l, t, r, b] = photo.trim;
   const zoomX = 100 / (100 - l - r);
   const zoomY = 100 / (100 - t - b);
   return (
     <span
-      className="sv-photo"
+      className={className}
       style={{ "--sv-ratio": photoRatio(photo).toFixed(3) } as CSSProperties}
     >
       <img
-        src={bigUrl(photo)}
+        src={src}
+        loading={lazy ? "lazy" : undefined}
         alt=""
         draggable={false}
         onError={onError}

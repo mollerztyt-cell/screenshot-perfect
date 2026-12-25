@@ -22,7 +22,7 @@ import {
 import Image from "@/components/arena/image";
 import { useGiftCount, useOwned, type StoreProduct } from "@/components/arena/store/store-purchase";
 import { useAccess, usePrice } from "@/components/arena/access/access";
-import { PlanPicker, PlanTable } from "@/components/arena/access/plan-picker";
+import { PlanPicker } from "@/components/arena/access/plan-picker";
 import { PLANS, type PlanId } from "@/components/arena/access/plans";
 import type { OfferId } from "@/components/arena/checkout/checkout-api";
 import {
@@ -32,6 +32,7 @@ import {
   MobileScene,
 } from "@/components/arena/store/store-scenes";
 import { MobileDetails } from "@/components/arena/store/store-mobile";
+import { PlanJourney } from "@/components/arena/store/store-journey";
 import { TubeDemo } from "@/components/arena/store/store-tube";
 import { VyronScene } from "@/components/arena/store/store-vyron";
 import { assetUrl } from "@/lib/assets";
@@ -372,7 +373,7 @@ function Copy({
             {id === "mobile"
               ? "Ver como funciona"
               : id === "vyron"
-                ? "Comparar os dois"
+                ? "Viajar pelos consoles"
                 : "Ver tudo que vem"}
             <ArrowDown className="size-4" aria-hidden="true" />
           </button>
@@ -613,12 +614,9 @@ export function StoreShowroom({
       </section>
 
       {hasDetails && (
-        <div ref={detailsRef} className="ls-details">
+        <div ref={detailsRef} className={selected === "vyron" ? undefined : "ls-details"}>
           {selected === "vyron" ? (
-            <section>
-              <h2 className="ls-h2">O que vem em cada Vyron</h2>
-              <PlanTable owned={infinity ? "infinity" : vyron ? "legacy" : null} />
-            </section>
+            <PlanJourney owned={infinity ? "infinity" : vyron ? "legacy" : null} />
           ) : (
             <>
               {selected === "comfort" ? <ComfortDetails /> : <MobileDetails />}

@@ -7,10 +7,6 @@
   font-size: 0.875rem;
   color: rgb(255 255 255 / 0.72);
 }
-.ls-h2 + .pl-table {
-  max-width: 60rem;
-  margin-top: 2rem;
-}
 
 .sv {
   background:
