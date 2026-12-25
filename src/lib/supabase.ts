@@ -9,13 +9,18 @@
  * Variáveis (Lovable/deploy e .env local):
  *   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_VYRON_ADMIN_EMAIL
  */
-export const SUPABASE_URL = (import.meta.env["VITE_SUPABASE_URL"] as string | undefined)?.replace(
-  /\/$/,
-  "",
-);
-export const SUPABASE_ANON_KEY = import.meta.env["VITE_SUPABASE_ANON_KEY"] as string | undefined;
-export const ADMIN_EMAIL = (import.meta.env["VITE_VYRON_ADMIN_EMAIL"] as string | undefined)
-  ?.trim()
+export const SUPABASE_URL = (
+  (import.meta.env["VITE_SUPABASE_URL"] as string | undefined) ??
+  "https://fybtwozexbzzavltmnix.supabase.co"
+).replace(/\/$/, "");
+export const SUPABASE_ANON_KEY =
+  (import.meta.env["VITE_SUPABASE_ANON_KEY"] as string | undefined) ??
+  "sb_publishable_TXQS-MDwLwP0SmS70vry0A_DZ8Gvdt_";
+export const ADMIN_EMAIL = (
+  (import.meta.env["VITE_VYRON_ADMIN_EMAIL"] as string | undefined) ??
+  "contatogabrielmoller@gmail.com"
+)
+  .trim()
   .toLowerCase();
 
 export const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
