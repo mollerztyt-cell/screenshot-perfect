@@ -50,7 +50,7 @@ import {
   useFriendsState,
   type FriendProfile,
 } from "@/lib/friends";
-import { useVyronPresence } from "@/lib/presence";
+import { isPresenceOnline, useVyronPresence } from "@/lib/presence";
 
 function AmigosPage() {
   const state = useFriendsState();
@@ -65,14 +65,8 @@ function AmigosPage() {
   const remote = isRemoteFriends();
   // On-line de verdade: só quem está no canal de presença agora.
   // O campo salvo localmente não vale como verdade (sem simulação).
-  const onlineIds = new Set(presence.people.map((person) => person.userId));
   const withPresence = (list: FriendProfile[]) =>
-    list.map((profile) => ({
-      ...profile,
-      online:
-        presence.onlineHandles.has(`${profile.name}#${profile.tag}`.toLowerCase()) ||
-        (profile.userId ? onlineIds.has(profile.userId) : false),
-    }));
+    list.map((profile) => ({ ...profile, online: isPresenceOnline(presence, profile) }));
   const friends = withPresence(state.friends);
   const incoming = withPresence(state.incoming);
   const outgoing = withPresence(state.outgoing);
@@ -80,7 +74,7 @@ function AmigosPage() {
   const messagesOf = (id: string) => (state.messages[id] ?? []) as readonly ChatMessage[];
   const playing = friends.filter((friend) => friend.online).length;
   const onlineFriends = presence.people.filter((person) =>
-    friends.some((friend) => friend.userId === person.userId || friend.id === person.handle),
+    friends.some((friend) => isPresenceOnline(presence, friend) && (friend.userId === person.userId || friend.id === person.userId || friend.id === person.handle)),
   );
   const sorted = useMemo(
     () => [...friends].sort((a, b) => Number(b.online) - Number(a.online)),

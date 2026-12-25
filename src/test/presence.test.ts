@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyPresenceDiff, peopleFromPresenceState } from "@/lib/presence";
+import { applyPresenceDiff, isPresenceOnline, peopleFromPresenceState } from "@/lib/presence";
 
 const ana = { metas: [{ name: "Ana", tag: "1234", avatar: "https://x.test/a.png" }] };
 const bob = { metas: [{ name: "Bob", tag: "9999", avatar: "data:image/png;base64,xx" }] };
@@ -30,7 +30,21 @@ describe("presença on-line (Supabase Realtime)", () => {
 
   it("lixo do canal não derruba a tela", () => {
     expect(peopleFromPresenceState(null)).toEqual([]);
-    expect(peopleFromPresenceState({ x: { metas: [{ name: "" }] } })).toEqual([]);
+    expect(peopleFromPresenceState({ x: { metas: [null] } })).toEqual([]);
     expect(applyPresenceDiff([], undefined)).toEqual([]);
+  });
+});
+
+describe("match amigo x presença", () => {
+  it("casa por userId mesmo com nome/tag diferentes", () => {
+    const people = peopleFromPresenceState({ chave: { metas: [{ user_id: "u-9", name: "Outro", tag: "1" }] } });
+    const presence = { connected: true, people, onlineHandles: new Set(people.map((p) => p.handle)), onlineUserIds: new Set(people.map((p) => p.userId)) };
+    expect(isPresenceOnline(presence, { id: "u-9", userId: "u-9", name: "Pedro", tag: "5773" })).toBe(true);
+    expect(isPresenceOnline(presence, { id: "x", name: " outro ", tag: "#1" })).toBe(true);
+  });
+  it("sair uma aba não derruba outra", () => {
+    const start = peopleFromPresenceState({ u: { metas: [{ name: "Ana", tag: "1", device_id: "a" }, { name: "Ana", tag: "1", device_id: "b" }] } });
+    const left = applyPresenceDiff(start, { joins: {}, leaves: { u: { metas: [{ name: "Ana", tag: "1", device_id: "a" }] } } });
+    expect(left).toHaveLength(1);
   });
 });

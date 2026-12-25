@@ -492,6 +492,54 @@ let remote: RemoteFriends | null = null;
 let remoteTimer: number | undefined;
 let remoteStartedFor: string | null = null;
 let refreshing = false;
+let refreshQueued = false;
+let lastRemoteFetch = 0;
+/** Mensagens minhas ainda não confirmadas pelo banco (otimistas). */
+const pendingMessages = new Map<string, FriendMessage[]>();
+
+/** Junta otimistas ao estado do banco, sem duplicar a já confirmada. */
+export function mergePendingMessages(
+  state: FriendsState,
+  pending: ReadonlyMap<string, readonly FriendMessage[]>,
+): FriendsState {
+  let messages = state.messages;
+  for (const [friendId, list] of pending) {
+    const current = messages[friendId] ?? [];
+    const extra = list.filter(
+      (item) =>
+        !current.some(
+          (saved) =>
+            saved.id === item.id ||
+            (saved.from === "me" &&
+              saved.text === item.text &&
+              saved.kind === item.kind &&
+              Math.abs(saved.at - item.at) < 120_000),
+        ),
+    );
+    if (!extra.length) continue;
+    if (messages === state.messages) messages = { ...state.messages };
+    messages[friendId] = [...current, ...extra].sort((a, b) => a.at - b.at);
+  }
+  return messages === state.messages ? state : { ...state, messages };
+}
+
+function prunePending(state: FriendsState) {
+  for (const [friendId, list] of pendingMessages) {
+    const current = state.messages[friendId] ?? [];
+    const left = list.filter(
+      (item) =>
+        !current.some(
+          (saved) =>
+            saved.from === "me" &&
+            saved.text === item.text &&
+            saved.kind === item.kind &&
+            Math.abs(saved.at - item.at) < 120_000,
+        ),
+    );
+    if (left.length) pendingMessages.set(friendId, left);
+    else pendingMessages.delete(friendId);
+  }
+}
 
 export function isRemoteFriends(): boolean {
   return Boolean(supabaseConfigured && getStoredSession());
@@ -502,27 +550,32 @@ function notifyFriends() {
 }
 
 async function fetchRemoteFriends(me: string): Promise<void> {
-  if (refreshing) return;
+  if (refreshing) {
+    refreshQueued = true;
+    return;
+  }
   refreshing = true;
+  lastRemoteFetch = Date.now();
   try {
-    const requests = await supabaseRest<RequestRow[]>(
-      `friend_requests?select=id,sender_id,receiver_id,status,created_at&or=(sender_id.eq.${me},receiver_id.eq.${me})&order=created_at.asc`,
-    );
+    const [requests, mine] = await Promise.all([
+      supabaseRest<RequestRow[]>(
+        `friend_requests?select=id,sender_id,receiver_id,status,created_at&or=(sender_id.eq.${me},receiver_id.eq.${me})&order=created_at.asc`,
+      ),
+      supabaseRest<Array<{ conversation_id: string }>>(
+        `conversation_members?select=conversation_id&user_id=eq.${me}`,
+      ),
+    ]);
     const otherIds = [
       ...new Set(
         requests.map((row) => (row.sender_id === me ? row.receiver_id : row.sender_id)),
       ),
     ];
-    const profiles = otherIds.length
-      ? await supabaseRest<ProfileRow[]>("rpc/perfis_publicos", {
+    const profilesPromise = otherIds.length
+      ? supabaseRest<ProfileRow[]>("rpc/perfis_publicos", {
           method: "POST",
           body: { ids: otherIds },
         })
-      : [];
-    // Conversas em que sou membro -> quem é o outro lado.
-    const mine = await supabaseRest<Array<{ conversation_id: string }>>(
-      `conversation_members?select=conversation_id&user_id=eq.${me}`,
-    );
+      : Promise.resolve([] as ProfileRow[]);
     const conversationFriend: Record<string, string> = {};
     const conversations = new Map<string, string>();
     let messages: MessageRow[] = [];
@@ -540,8 +593,9 @@ async function fetchRemoteFriends(me: string): Promise<void> {
         `messages?select=id,conversation_id,sender_id,body,created_at&conversation_id=in.(${convIds.join(",")})&order=created_at.asc&limit=1000`,
       );
     }
+    const profiles = await profilesPromise;
     const selectedId = remote?.userId === me ? remote.state.selectedId : null;
-    const state = stateFromRemote({
+    const fromDb = stateFromRemote({
       me,
       requests,
       profiles,
@@ -549,6 +603,8 @@ async function fetchRemoteFriends(me: string): Promise<void> {
       messages,
       selectedId,
     });
+    prunePending(fromDb);
+    const state = mergePendingMessages(fromDb, pendingMessages);
     const signature = JSON.stringify(state);
     if (remote?.userId === me && remote.signature === signature) {
       remote.conversations = conversations;
@@ -560,6 +616,10 @@ async function fetchRemoteFriends(me: string): Promise<void> {
     // Sem SQL rodado/sem internet: mantém o que tinha (ou o local).
   } finally {
     refreshing = false;
+    if (refreshQueued) {
+      refreshQueued = false;
+      void fetchRemoteFriends(me);
+    }
   }
 }
 
@@ -572,6 +632,7 @@ export function ensureRemoteFriends(): void {
   window.clearInterval(remoteTimer);
   remoteTimer = undefined;
   if (!me) {
+    pendingMessages.clear();
     if (remote) {
       remote = null;
       notifyFriends();
@@ -579,8 +640,11 @@ export function ensureRemoteFriends(): void {
     return;
   }
   void fetchRemoteFriends(me);
-  // Poll curto: pedido/mensagem do amigo aparece sem recarregar.
-  remoteTimer = window.setInterval(() => void fetchRemoteFriends(me), 4000);
+  // Chat aberto: confere a cada 1s. Fora dele, a cada 4s.
+  remoteTimer = window.setInterval(() => {
+    const chatOpen = Boolean(remote?.state.selectedId);
+    if (chatOpen || Date.now() - lastRemoteFetch >= 4000) void fetchRemoteFriends(me);
+  }, 1000);
 }
 
 if (typeof window !== "undefined") {
@@ -670,10 +734,26 @@ export function selectFriendRemote(id: string | null): void {
 export async function sendFriendMessageRemote(
   friendId: string,
   message: { text: string; kind?: "invite" | "nudge"; game?: FriendMessage["game"] },
+  clientId?: string,
 ): Promise<void> {
   const me = getStoredSession()?.user.id;
   const text = message.text.trim();
   if (!me || !text) return;
+  // Otimista: aparece na tela no clique, antes de qualquer rede.
+  const optimistic: FriendMessage = {
+    id: clientId ?? `pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    from: "me",
+    text,
+    at: Date.now(),
+    ...(message.kind ? { kind: message.kind } : {}),
+    ...(message.game ? { game: message.game } : {}),
+  };
+  pendingMessages.set(friendId, [...(pendingMessages.get(friendId) ?? []), optimistic]);
+  if (remote?.userId === me) {
+    remote = { ...remote, state: mergePendingMessages(remote.state, pendingMessages), signature: "" };
+    notifyFriends();
+  }
+  try {
   let conversationId = remote?.conversations.get(friendId);
   if (!conversationId) {
     // RPC cria (ou acha) a conversa 1x1 — só entre amigos aceitos.
@@ -692,5 +772,28 @@ export async function sendFriendMessageRemote(
     },
     prefer: "return=minimal",
   });
-  await refreshRemote();
+  } catch (error) {
+    // Não gravou: tira a otimista pra não fingir que enviou.
+    const left = (pendingMessages.get(friendId) ?? []).filter((item) => item.id !== optimistic.id);
+    if (left.length) pendingMessages.set(friendId, left);
+    else pendingMessages.delete(friendId);
+    if (remote?.userId === me) {
+      remote = {
+        ...remote,
+        state: {
+          ...remote.state,
+          messages: {
+            ...remote.state.messages,
+            [friendId]: (remote.state.messages[friendId] ?? []).filter((item) => item.id !== optimistic.id),
+          },
+        },
+        signature: "",
+      };
+      notifyFriends();
+    }
+    throw error;
+  }
+  // Confirmação em segundo plano; a otimista já está na tela e o poll
+  // de 1s do chat aberto troca ela pela linha do banco sem duplicar.
+  void refreshRemote();
 }

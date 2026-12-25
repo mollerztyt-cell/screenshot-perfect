@@ -11,6 +11,7 @@ import {
   decodeMessageBody,
   encodeMessageBody,
   sendRequest,
+  mergePendingMessages,
   stateFromRemote,
   unfriend,
 } from "@/lib/friends";
@@ -154,5 +155,15 @@ describe("amigos reais (Supabase)", () => {
     expect(decodeMessageBody(body)).toMatchObject({ kind: "invite", text: "Bora jogar RE4?" });
     expect(encodeMessageBody({ text: "oi" })).toBe("oi");
     expect(decodeMessageBody("{quebrado")).toEqual({ text: "{quebrado" });
+  });
+});
+
+describe("mensagem otimista", () => {
+  it("aparece já e não duplica quando o banco confirma", () => {
+    const base = { ...defaultFriendsState(), friends: [{ id: "ana", userId: "ana", name: "Ana", tag: "1", online: true }] };
+    const pending = new Map([["ana", [{ id: "pending-1", from: "me" as const, text: "oi", at: 1000 }]]]);
+    expect(mergePendingMessages(base, pending).messages.ana).toHaveLength(1);
+    const confirmed = { ...base, messages: { ana: [{ id: "db-1", from: "me" as const, text: "oi", at: 2000 }] } };
+    expect(mergePendingMessages(confirmed, pending).messages.ana).toHaveLength(1);
   });
 });

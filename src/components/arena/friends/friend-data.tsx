@@ -67,12 +67,17 @@ export function addMessage(
 ): string {
   // Logado: a mensagem vai pro Supabase e o poll traz de volta pra tela.
   if (isRemoteFriends() && message.from === "me") {
-    void sendFriendMessageRemote(friendId, {
-      text: message.text,
-      ...(message.kind ? { kind: message.kind } : {}),
-      ...(message.game ? { game: message.game } : {}),
-    }).catch(() => undefined);
-    return `${Date.now()}-remote`;
+    const clientId = `pending-${Date.now()}-${(++sequence).toString(36)}`;
+    void sendFriendMessageRemote(
+      friendId,
+      {
+        text: message.text,
+        ...(message.kind ? { kind: message.kind } : {}),
+        ...(message.game ? { game: message.game } : {}),
+      },
+      clientId,
+    ).catch(() => undefined);
+    return clientId;
   }
   const at = Date.now();
   const id = `${at}-${(++sequence).toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
