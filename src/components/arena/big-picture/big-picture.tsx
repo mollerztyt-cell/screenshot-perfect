@@ -10,8 +10,10 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { useAccess } from "@/components/arena/access/access";
+import { PLANS, planName, planOf } from "@/components/arena/access/plans";
 import { toast } from "sonner";
-import { Gamepad2, Menu, Star, VolumeX } from "lucide-react";
+import { Gamepad2, Lock, Menu, Star, VolumeX } from "lucide-react";
 import Image, { coverSources } from "@/components/arena/image";
 import { rumble, useGamepads } from "@/components/arena/controller/use-gamepads";
 import {
@@ -283,6 +285,9 @@ export function BigPicture() {
   const settings = useSettings();
   const identity = useProfileIdentity();
   const navigate = useNavigate();
+  const { vyron: hasLegacy, infinity: hasInfinity } = useAccess();
+  const locked = (platform: string) =>
+    !(planOf(platform) === "infinity" ? hasInfinity : hasLegacy);
   const pads = useGamepads({});
   const download = useDownload();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -2078,9 +2083,15 @@ export function BigPicture() {
                         ? ` · Última vez ${relativePlayed(detailInstalled.lastPlayedAt)}`
                         : ""
                     }`
-                  : detail.badge
-                    ? `Disponível no catálogo · ${detail.badge}`
-                    : "Disponível no catálogo."}
+                  : `Disponível no catálogo${
+                      detail.badge
+                        ? ` · ${planName({ badge: detail.badge, platform: detail.console })}`
+                        : ""
+                    }${
+                      locked(detail.console)
+                        ? `. ${detail.console} vem no ${PLANS[planOf(detail.console)].name}.`
+                        : ""
+                    }`}
               </p>
               <div className="mt-8 flex items-center gap-3">
                 <button
@@ -2091,14 +2102,19 @@ export function BigPicture() {
                   onClick={() => {
                     setOverlayFocusIndex(0);
                     if (detailInstalled) startLaunch(detailInstalled);
+                    else if (locked(detail.console)) {
+                      const produto = planOf(detail.console);
+                      void navigate({ to: "/comprar", search: { produto } });
+                    }
                     else {
                       toast(
                         "O download acontece no app Windows; nesta versão web é só o catálogo.",
                       );
                     }
                   }}
-                  className="h-[54px] rounded-md bg-white px-9 text-base font-bold text-black outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
+                  className="inline-flex h-[54px] items-center gap-2.5 rounded-md bg-white px-9 text-base font-bold text-black outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
                 >
+                  {!detailInstalled && locked(detail.console) && <Lock className="size-4" aria-hidden="true" />}
                   {detailInstalled ? "Jogar" : "Baixar"}
                 </button>
                 <button
