@@ -63,9 +63,14 @@ o app recarrega. Instalador novo só quando for entregar: em `desktop`,
   "editor desconhecido" na primeira instalação (normal sem certificado).
 - Sem auto-update ainda (dá pra ligar `electron-updater` + GitHub Releases).
 - Download nativo: o botão Adicionar jogo baixa pelo processo principal
-  (HTTP Range em segmentos, pausar/continuar/cancelar), extrai `.zip` e
-  grava em `userData/games/<id>` + índice `vyron-downloads/installed.json`.
-  O jogo precisa de `downloadUrl` (catálogo) ou link de download no painel
-  admin (coluna `catalog_overrides.download_url`); sem link, o app avisa e
-  não baixa nada. Só HTTPS (HTTP só localhost, pra teste).
+  (HTTP Range em segmentos, pausar/continuar/cancelar), extrai `.zip`
+  (próprio) e `.7z`/`.rar`/`.iso` pelo `tar.exe` do Windows quando ele
+  existe (sem ele, erro claro pedindo atualizar o Windows ou usar ZIP),
+  e grava em `userData/games/<id>` + índice
+  `vyron-downloads/installed.json`. Antes de baixar confere o espaço em
+  disco (pacote + reserva pra extrair) e, se o jogo tiver `sha256`
+  cadastrado, confere o pacote baixado antes de extrair. O jogo precisa
+  de `downloadUrl` (catálogo) ou link de download no painel admin
+  (coluna `catalog_overrides.download_url`); sem link, o app avisa e não
+  baixa nada. Só HTTPS (HTTP só localhost, pra teste).
 - Abrir emulador com o jogo ainda é a próxima camada nativa.

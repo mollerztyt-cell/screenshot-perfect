@@ -80,9 +80,17 @@ export function GameLaunchHost() {
     };
     const id = window.setTimeout(() => {
       close();
-      toast.info(`${game.title} abre pelo app Windows do Vyron`, {
-        description: "Nesta versão web o jogo ainda não inicia daqui.",
-      });
+      const bridge = (window as { vyronDesktop?: { emulators?: { launchGame: (g: { id: string; console: string }) => Promise<unknown> } } })
+        .vyronDesktop?.emulators;
+      if (!bridge) {
+        toast.info(`${game.title} abre pelo app Windows do Vyron`, {
+          description: "Nesta versão web o jogo ainda não inicia daqui.",
+        });
+        return;
+      }
+      bridge.launchGame({ id: game.id, console: game.console }).catch((error: Error) =>
+        toast.error(`Não consegui abrir ${game.title}`, { description: error.message }),
+      );
     }, BP_LAUNCH_MS);
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;

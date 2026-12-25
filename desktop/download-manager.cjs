@@ -1,5 +1,6 @@
 // Download nativo do Vyron (main process): HTTP Range em segmentos
-// paralelos, pausa/retomada/cancelamento, extração ZIP e índice de
+// paralelos, pausa/retomada/cancelamento, conferência de espaço em disco
+// e de SHA256 (quando cadastrado), extração ZIP/7z/RAR/ISO e índice de
 // instalados em userData. A URL vem do catálogo/admin do próprio Vyron;
 // nenhum hoster de terceiro é resolvido aqui.
 const fs = require("node:fs");
@@ -7,6 +8,7 @@ const fsp = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const zlib = require("node:zlib");
+const { execFile } = require("node:child_process");
 const { Readable, Transform } = require("node:stream");
 const { pipeline } = require("node:stream/promises");
 
@@ -25,6 +27,101 @@ const cleanFileName = (value, fallback = "jogo.bin") => {
   const safe = base.replace(/[<>:"/\\|?*\u0000-\u001f]/g, "_").replace(/^\.+/, "").trim();
   return safe || fallback;
 };
+
+function formatBytes(bytes) {
+  const value = Number(bytes) || 0;
+  if (value >= 1024 ** 3) return `${(value / 1024 ** 3).toFixed(1).replace(".", ",")} GB`;
+  if (value >= 1024 ** 2) return `${Math.ceil(value / 1024 ** 2)} MB`;
+  if (value >= 1024) return `${Math.ceil(value / 1024)} KB`;
+  return `${value} B`;
+}
+
+// SHA256 opcional do arquivo baixado (o pacote, antes de extrair).
+// Aceita "sha256:<hex>" ou só o hex; qualquer outra coisa é erro de
+// cadastro e aparece claro em vez de baixar à toa.
+function cleanSha256(value) {
+  const raw = String(value || "").trim().toLowerCase().replace(/^sha256:/, "");
+  if (!raw) return "";
+  if (!/^[0-9a-f]{64}$/.test(raw)) {
+    throw new Error("O SHA256 cadastrado pra este jogo está inválido. Confira no painel admin.");
+  }
+  return raw;
+}
+
+async function sha256File(file) {
+  const hash = crypto.createHash("sha256");
+  for await (const chunk of fs.createReadStream(file)) hash.update(chunk);
+  return hash.digest("hex");
+}
+
+// Formatos que o tar.exe do Windows (bsdtar/libarchive) abre além do ZIP
+// próprio: 7z, RAR e ISO são os de jogo de console; tar.* entra de quebra.
+const TAR_ARCHIVE = /\.(7z|rar|iso|tar|tgz|tar\.gz|tar\.xz|tar\.bz2)$/i;
+
+function archiveKind(fileName) {
+  if (/\.zip$/i.test(fileName)) return "zip";
+  const match = TAR_ARCHIVE.exec(fileName);
+  return match ? match[1].toLowerCase() : "";
+}
+
+function resolveTarCommand(option) {
+  if (option !== undefined) return option || null; // teste pode forçar/fora
+  if (process.platform === "win32") {
+    const systemRoot = process.env.SystemRoot || process.env.WINDIR || "C:\\Windows";
+    const candidate = path.join(systemRoot, "System32", "tar.exe");
+    return fs.existsSync(candidate) ? candidate : null;
+  }
+  return "tar";
+}
+
+function runTar(tarCommand, args) {
+  return new Promise((resolve, reject) => {
+    execFile(tarCommand, args, { windowsHide: true, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
+      if (error) {
+        error.stderr = String(stderr || "").trim();
+        reject(error);
+      } else resolve(String(stdout || ""));
+    });
+  });
+}
+
+async function extractWithTar(tarCommand, archiveFile, destination, kind) {
+  if (!tarCommand) {
+    throw new Error(
+      `Este jogo veio em .${kind} e este Windows não tem o tar.exe pra abrir. ` +
+        "Atualize o Windows ou baixe a versão em ZIP.",
+    );
+  }
+  // Lista antes de extrair: nada de caminho absoluto, ".." ou link
+  // apontando pra fora da pasta do jogo.
+  let listing;
+  let verbose;
+  try {
+    listing = await runTar(tarCommand, ["-tf", archiveFile]);
+    verbose = await runTar(tarCommand, ["-tvf", archiveFile]);
+  } catch (error) {
+    const detail = error.stderr ? ` (${error.stderr.split("\n")[0].slice(0, 200)})` : "";
+    throw new Error(`Não consegui abrir o arquivo .${kind} deste jogo${detail}. Ele pode estar corrompido.`);
+  }
+  // Link (simbólico ou duro) dentro do pacote pode apontar pra fora da
+  // pasta do jogo: recusa o pacote inteiro.
+  for (const line of verbose.split(/\r?\n/)) {
+    if (/^[lh]/.test(line)) throw new Error(`Arquivo .${kind} com link interno não é aceito.`);
+  }
+  for (const entry of listing.split(/\r?\n/)) {
+    const name = entry.trim().replace(/\\/g, "/");
+    if (!name) continue;
+    if (name.startsWith("/") || /^[a-zA-Z]:/.test(name) || name.split("/").includes("..")) {
+      throw new Error(`Arquivo .${kind} com caminho inseguro: ${name}`);
+    }
+  }
+  try {
+    await runTar(tarCommand, ["-xf", archiveFile, "-C", destination]);
+  } catch (error) {
+    const detail = error.stderr ? ` (${error.stderr.split("\n")[0].slice(0, 200)})` : "";
+    throw new Error(`Não consegui extrair o arquivo .${kind} deste jogo${detail}.`);
+  }
+}
 
 function checkedUrl(value) {
   let url;
@@ -195,7 +292,10 @@ async function extractZip(zipFile, destination) {
 /* ---------------- Download manager ---------------- */
 
 class DownloadManager {
-  constructor({ userData, onProgress = () => {}, fetchImpl = fetch, segmentBytes = SEGMENT_BYTES, parallel = PARALLEL }) {
+  constructor({
+    userData, onProgress = () => {}, fetchImpl = fetch, segmentBytes = SEGMENT_BYTES, parallel = PARALLEL,
+    tarCommand, statfsImpl,
+  }) {
     this.root = path.join(userData, "vyron-downloads");
     this.partials = path.join(this.root, "partials");
     this.gamesDir = path.join(userData, "games");
@@ -205,6 +305,8 @@ class DownloadManager {
     this.fetch = fetchImpl;
     this.segmentBytes = segmentBytes;
     this.parallel = Math.max(1, Math.min(8, parallel));
+    this.tarCommand = resolveTarCommand(tarCommand);
+    this.statfs = statfsImpl || (fsp.statfs ? (dir) => fsp.statfs(dir) : null);
     this.jobs = new Map();
     this.ready = this.load();
   }
@@ -248,6 +350,7 @@ class DownloadManager {
       speedBps: job.status === "downloading" ? job.speedBps || 0 : 0,
       error: job.error || "",
       installPath: job.installPath || "",
+      sha256: job.sha256 || "",
     };
   }
 
@@ -286,6 +389,7 @@ class DownloadManager {
       downloadedBytes: this.snapshot(job).downloadedBytes,
       completedSegments: job.completedSegments || [], supportsRange: Boolean(job.supportsRange), status: job.status,
       error: job.error || "", installPath: job.installPath || "",
+      sha256: job.sha256 || "", expectedBytes: job.expectedBytes || 0,
       updatedAt: new Date().toISOString(),
     }));
     await writeJsonAtomic(this.jobsFile, jobs);
@@ -305,6 +409,11 @@ class DownloadManager {
   async start(input = {}) {
     await this.ready;
     const url = checkedUrl(input.downloadUrl || input.url);
+    const sha256 = cleanSha256(input.sha256 || input.checksumSha256 || input.checksum);
+    const expectedBytes = Math.max(
+      0,
+      Math.floor(Number(input.expectedBytes || input.sizeBytes || input.fileSize || input.totalBytes) || 0),
+    );
     const id = cleanId(input.id || input.title);
     let job = this.jobs.get(id);
     if (job && ["downloading", "extracting"].includes(job.status)) return this.snapshot(job);
@@ -322,6 +431,8 @@ class DownloadManager {
         status: "paused",
         error: "",
         installPath: "",
+        sha256,
+        expectedBytes,
         controllers: new Set(),
         segmentProgress: new Map(),
         speedBps: 0, lastEmit: 0, lastSampleAt: 0, lastSampleBytes: 0,
@@ -331,6 +442,8 @@ class DownloadManager {
       job.title = String(input.title || job.title);
       job.console = String(input.console || input.platform || job.console);
       job.cover = String(input.cover || job.cover);
+      if (sha256) job.sha256 = sha256;
+      if (expectedBytes) job.expectedBytes = expectedBytes;
     }
     job.error = "";
     await this.persist();
@@ -372,6 +485,32 @@ class DownloadManager {
     return path.join(this.partials, `${job.id}.part`);
   }
 
+  // Antes de baixar: o que falta do pacote + uma reserva do tamanho do
+  // pacote pra extrair (o jogo extraído costuma ser maior que o pacote,
+  // então a reserva é o mínimo honesto). Sem statfs, não trava o download.
+  async checkDiskSpace(job) {
+    const total = job.totalBytes || job.expectedBytes || 0;
+    if (!total || !this.statfs) return;
+    let available;
+    try {
+      const stats = await this.statfs(this.root);
+      available = Number(stats.bavail) * Number(stats.bsize);
+    } catch {
+      return;
+    }
+    if (!Number.isFinite(available)) return;
+    const already = this.snapshot(job).downloadedBytes;
+    const remaining = Math.max(0, total - already);
+    const reserve = archiveKind(job.fileName) ? total : 0;
+    const needed = remaining + reserve;
+    if (available < needed) {
+      throw new Error(
+        `Espaço insuficiente no disco pra baixar ${job.title}: precisa de ${formatBytes(needed)} livres ` +
+          `e só tem ${formatBytes(available)}. Libere espaço e tente de novo.`,
+      );
+    }
+  }
+
   async run(job) {
     if (job.running) return;
     job.running = true;
@@ -381,7 +520,11 @@ class DownloadManager {
     job.lastSampleBytes = this.snapshot(job).downloadedBytes;
     this.emit(job, true);
     try {
+      // Com tamanho cadastrado dá pra barrar antes de qualquer byte;
+      // depois do probe confere de novo com o tamanho real do servidor.
+      await this.checkDiskSpace(job);
       if (!job.totalBytes || job.supportsRange === undefined) await this.probe(job);
+      await this.checkDiskSpace(job);
       if (job.pauseRequested) throw Object.assign(new Error("paused"), { code: "VYRON_PAUSED" });
       if (job.supportsRange && job.totalBytes > 0) await this.runSegments(job);
       else await this.runSingle(job);
@@ -412,6 +555,7 @@ class DownloadManager {
       job.running = false;
       job.pauseRequested = false;
       job.cancelRequested = false;
+      job.pendingResponse?.body?.cancel().catch(() => {});
       job.pendingResponse = null;
     }
   }
@@ -497,6 +641,12 @@ class DownloadManager {
     }
     if (!response.ok || !response.body) throw new Error(`Servidor respondeu ${response.status}.`);
     if (!job.totalBytes) job.totalBytes = Number(response.headers.get("content-length") || 0);
+    try {
+      await this.checkDiskSpace(job);
+    } catch (error) {
+      await response.body.cancel().catch(() => {});
+      throw error;
+    }
     job.downloadedBytes = 0;
     job.completedSegments = [];
     const manager = this;
@@ -522,15 +672,43 @@ class DownloadManager {
     job.status = "extracting";
     this.emit(job, true);
     const partial = this.partialPath(job);
-    const destination = path.join(this.gamesDir, job.id);
-    await fsp.rm(destination, { recursive: true, force: true });
-    await fsp.mkdir(destination, { recursive: true });
-    if (/\.zip$/i.test(job.fileName)) {
-      await extractZip(partial, destination);
-      await fsp.rm(partial, { force: true });
-    } else {
-      await fsp.rename(partial, path.join(destination, cleanFileName(job.fileName)));
+    // SHA256 cadastrado: confere o pacote baixado antes de extrair.
+    // Não bateu = pacote corrompido; apaga pra baixar de novo do zero
+    // em vez de retomar os mesmos segmentos ruins.
+    if (job.sha256) {
+      const actual = await sha256File(partial);
+      if (actual !== job.sha256) {
+        job.completedSegments = [];
+        job.downloadedBytes = 0;
+        await fsp.rm(partial, { force: true }).catch(() => {});
+        throw new Error(
+          "O arquivo baixado veio corrompido (o SHA256 não confere). Tente baixar de novo; " +
+            "se repetir, o link cadastrado pode estar errado.",
+        );
+      }
     }
+    const destination = path.join(this.gamesDir, job.id);
+    // Extrai numa pasta temporária e só troca no fim: se a extração
+    // falhar, a instalação anterior continua intacta e o pacote fica
+    // guardado pra tentar de novo sem baixar tudo outra vez.
+    const staging = path.join(this.gamesDir, `.instalando-${job.id}-${crypto.randomBytes(4).toString("hex")}`);
+    await fsp.mkdir(staging, { recursive: true });
+    try {
+      const kind = archiveKind(job.fileName);
+      if (kind === "zip") {
+        await extractZip(partial, staging);
+      } else if (kind) {
+        await extractWithTar(this.tarCommand, partial, staging, kind);
+      } else {
+        await fsp.copyFile(partial, path.join(staging, cleanFileName(job.fileName)));
+      }
+    } catch (error) {
+      await fsp.rm(staging, { recursive: true, force: true }).catch(() => {});
+      throw error;
+    }
+    await fsp.rm(destination, { recursive: true, force: true });
+    await fsp.rename(staging, destination);
+    await fsp.rm(partial, { force: true });
     job.installPath = destination;
     const installed = await this.installed();
     const entry = {
@@ -580,4 +758,7 @@ class DownloadManager {
   }
 }
 
-module.exports = { DownloadManager, extractZip, checkedUrl, cleanId, cleanFileName };
+module.exports = {
+  DownloadManager, extractZip, extractWithTar, checkedUrl, cleanId, cleanFileName,
+  cleanSha256, archiveKind, formatBytes,
+};

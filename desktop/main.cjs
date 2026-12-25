@@ -7,6 +7,7 @@ const { app, BrowserWindow, shell, dialog, ipcMain } = require("electron");
 const { spawn } = require("node:child_process");
 const { machineId } = require("./machine-id.cjs");
 const { DownloadManager } = require("./download-manager.cjs");
+const { EmulatorManager } = require("./emulator-manager.cjs");
 const { createServer } = require("node:net");
 const path = require("node:path");
 const fs = require("node:fs");
@@ -15,6 +16,7 @@ const DEV_URL = process.env.VYRON_DEV_URL || "";
 let serverProcess = null;
 let mainWindow = null;
 let downloads = null;
+let emulators = null;
 
 // Porta fixa: conta, perfil e ajustes ficam salvos por endereço. Com uma
 // porta sorteada, cada abertura do app começaria do zero.
@@ -116,6 +118,25 @@ function createWindow(url) {
   downloadHandle("vyron:downloads:cancel", (id) => downloads.cancel(id));
   downloadHandle("vyron:downloads:list", () => downloads.list());
   downloadHandle("vyron:downloads:installed", () => downloads.installed());
+  if (!emulators) {
+    emulators = new EmulatorManager({
+      userData: app.getPath("userData"),
+      installedGames: () => downloads.installed(),
+      onProgress: (progress) => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send("vyron:emulators:progress", progress);
+        }
+      },
+    });
+  }
+  downloadHandle("vyron:emulators:list", () => emulators.list());
+  downloadHandle("vyron:emulators:install", (id) => emulators.install(id));
+  downloadHandle("vyron:emulators:pause", (id) => emulators.pause(id));
+  downloadHandle("vyron:emulators:resume", (id) => emulators.resume(id));
+  downloadHandle("vyron:emulators:cancel", (id) => emulators.cancel(id));
+  downloadHandle("vyron:emulators:uninstall", (id) => emulators.uninstall(id));
+  downloadHandle("vyron:emulators:open", (id) => emulators.open(id));
+  downloadHandle("vyron:emulators:launch-game", (game) => emulators.launchGame(game));
   mainWindow = new BrowserWindow({
     // Só tela cheia: kiosk, sem moldura/botões, não minimiza nem redimensiona.
     kiosk: true,

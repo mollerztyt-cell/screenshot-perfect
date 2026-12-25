@@ -23,6 +23,7 @@
       "main.cjs",
       "preload.cjs",
       "download-manager.cjs",
+      "emulator-manager.cjs",
       "machine-id.cjs",
       "icon-data.cjs",
       "build/icon.png",

@@ -20,6 +20,17 @@ import {
 } from "@/components/arena/emulators/emulator-panels";
 import "./emulators/emulators.css";
 
+type EmulatorBridge = {
+  list: () => Promise<Array<{ id: string; installed: boolean }>>;
+  install: (id: string) => Promise<unknown>;
+  uninstall: (id: string) => Promise<unknown>;
+  onProgress: (listener: (p: { emulatorId: string; percent?: number; status: string }) => void) => () => void;
+};
+const emulatorBridge = (): EmulatorBridge | undefined =>
+  typeof window === "undefined"
+    ? undefined
+    : (window as { vyronDesktop?: { emulators?: EmulatorBridge } }).vyronDesktop?.emulators;
+
 /** Quem abre a tela sem nada instalado começa pelo PlayStation 2. */
 const FIRST = "pcsx2";
 const TICK_MS = 90;
@@ -41,6 +52,15 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
     const ids = [...new Set(demo ? demoInstalledEmulatorIds() : loadInstalledEmulatorIds())];
     setInstalledIds(ids);
     if (ids.length > 0) setSelectedId(ids[0]!);
+    // No app Windows quem manda é o disco: detecta instalado de verdade.
+    const bridge = demo ? undefined : emulatorBridge();
+    if (bridge) {
+      bridge.list().then((list) => {
+        const real = list.filter((item) => item.installed).map((item) => item.id);
+        setInstalledIds(real);
+        try { window.localStorage.setItem(INSTALLED_EMULATORS_STORAGE_KEY, JSON.stringify(real)); } catch { /* segue */ }
+      }).catch(() => { /* mantém o salvo */ });
+    }
   }, [demo]);
 
   const changeInstalled = (change: (ids: string[]) => string[]) => {
@@ -60,7 +80,7 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
   // Simulação: no app Windows, quem conta o andamento é o download de verdade.
   const busy = Object.keys(downloads).length > 0;
   useEffect(() => {
-    if (!busy) return;
+    if (!busy || emulatorBridge()) return;
     const timer = window.setInterval(() => {
       setDownloads((current) =>
         Object.fromEntries(
@@ -86,6 +106,41 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished]);
+
+  useEffect(() => {
+    const bridge = emulatorBridge();
+    if (!bridge) return;
+    return bridge.onProgress((progress) => {
+      if (progress.status === "completed") {
+        setDownloads((current) => Object.fromEntries(Object.entries(current).filter(([id]) => id !== progress.emulatorId)));
+        changeInstalled((ids) => [...new Set([...ids, progress.emulatorId])]);
+      } else if (typeof progress.percent === "number") {
+        setDownloads((current) => ({ ...current, [progress.emulatorId]: progress.percent! }));
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const installSelected = () => {
+    const bridge = emulatorBridge();
+    if (!bridge) {
+      setDownloads((others) => (selected.id in others ? others : { ...others, [selected.id]: 0 }));
+      return;
+    }
+    setDownloads((others) => ({ ...others, [selected.id]: 0 }));
+    bridge.install(selected.id).catch((error: Error) => {
+      setDownloads((current) => Object.fromEntries(Object.entries(current).filter(([id]) => id !== selected.id)));
+      toast.error(`Não consegui instalar o ${selected.name}`, { description: error.message });
+    });
+  };
+
+  const uninstallSelected = () => {
+    const bridge = emulatorBridge();
+    if (!bridge) { changeInstalled((ids) => ids.filter((id) => id !== selected.id)); return; }
+    bridge.uninstall(selected.id)
+      .then(() => changeInstalled((ids) => ids.filter((id) => id !== selected.id)))
+      .catch((error: Error) => toast.error(error.message));
+  };
 
   const installed = useMemo(() => new Set(installedIds), [installedIds]);
 
@@ -182,12 +237,8 @@ export function EmulatorBrowser({ demo = false }: { demo?: boolean }) {
           onPick={pick}
           installed={isInstalled}
           progress={downloads[selected.id]}
-          onInstall={() =>
-            setDownloads((others) =>
-              selected.id in others ? others : { ...others, [selected.id]: 0 },
-            )
-          }
-          onUninstall={() => changeInstalled((ids) => ids.filter((id) => id !== selected.id))}
+          onInstall={installSelected}
+          onUninstall={uninstallSelected}
         />
 
         <div className={selected.settings ? "em-panels" : "flex flex-col gap-4"}>
