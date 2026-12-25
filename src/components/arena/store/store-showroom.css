@@ -250,7 +250,7 @@
 .ls-tab-art {
   flex: none;
   align-self: stretch;
-  width: clamp(4.5rem, 7.5cqw, 7rem);
+  width: clamp(3.25rem, 5.4cqw, 7rem);
   overflow: hidden;
   border-radius: 0.6rem;
   background: #000;
@@ -1331,7 +1331,7 @@
   }
   .ls-shelf {
     overflow-x: auto;
-    grid-template-columns: repeat(4, 14rem);
+    grid-template-columns: repeat(5, 14rem);
   }
   .ls-side {
     top: 5rem;
