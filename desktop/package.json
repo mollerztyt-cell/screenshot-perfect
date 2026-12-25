@@ -25,6 +25,7 @@
       "download-manager.cjs",
       "emulator-manager.cjs",
       "controller-detector.cjs",
+      "vigem.cjs",
       "store-detector.cjs",
       "machine-id.cjs",
       "icon-data.cjs",
@@ -57,7 +58,7 @@
       ]
     }
   },
-  "description": "Vyron Launcher — app Windows (Electron fullscreen sobre o mesmo build web)",
+  "description": "Vyron Launcher \u2014 app Windows (Electron fullscreen sobre o mesmo build web)",
   "devDependencies": {
     "electron": "^38.0.0",
     "electron-builder": "^26.0.0"

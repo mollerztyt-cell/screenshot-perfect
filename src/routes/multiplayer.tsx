@@ -18,7 +18,7 @@ import { MultiplayerLobby } from "@/components/arena/multiplayer/multiplayer-lob
 import { currentUser, rooms } from "@/lib/data";
 import { useAdminContent, videoUrl } from "@/lib/admin-content";
 import { loadInstalledGames, type InstalledGame } from "@/lib/installed-games";
-import { readVoiceConfig, RoomVoiceClient, type VoiceStatus } from "@/lib/voice-signaling";
+import { MultiplayerRoomClient, normalizeRoomCode, probeRoom, type RoomPeer, type RoomStatus } from "@/lib/multiplayer-room";
 import { useComfort } from "@/lib/comfort";
 import { ComfortBadge, IdentityAvatar } from "@/components/arena/identity-avatar";
 import { useProfileIdentity } from "@/lib/profile";
@@ -26,6 +26,16 @@ import { useFriendsState, type FriendProfile } from "@/lib/friends";
 import { useModalFocus } from "@/lib/use-modal-focus";
 
 type LocalRoom = (typeof rooms)[number] & { name?: string };
+
+type VigemBridge = {
+  status: () => Promise<{ installed: boolean; supported: boolean }>;
+  installDriver: () => Promise<unknown>;
+  startRoom: (roomId: string) => Promise<{ token: string }>;
+  padState: (token: string, pad: unknown) => Promise<unknown>;
+  stopRoom: () => Promise<unknown>;
+};
+const vigemBridge = () =>
+  (window as unknown as { vyronDesktop?: { vigem?: VigemBridge } }).vyronDesktop?.vigem;
 
 type RoomSettings = {
   access: "code" | "public";
@@ -122,9 +132,26 @@ function MultiplayerPage() {
     });
   };
 
-  // Sem servidor de salas ainda: código nenhum entra numa sala
-  // inventada. Quando houver servidor, o código busca a sala real.
-  const joinByCode = () => setCodeError(true);
+  const [joining, setJoining] = useState(false);
+  const joinByCode = async () => {
+    const code = normalizeRoomCode(joinCode);
+    if (code.length < 4 || joining) { setCodeError(true); return; }
+    setJoining(true);
+    const hostPeer = await probeRoom(code).catch(() => null);
+    setJoining(false);
+    if (!hostPeer) { setCodeError(true); return; }
+    const [hostName, hostTag] = hostPeer.name.split("#");
+    enterRoom({
+      id: `sala-${code}`,
+      name: `Sala de ${hostName}`,
+      game: { id: "sala-jogo", title: "Jogo do dono da sala", console: "", cover: "" },
+      code,
+      settings: { access: "code", players: 4, image: "1080p", fps: 60, locked: false, fullscreen: false },
+      role: "guest",
+      host: { name: hostName, tag: hostTag ?? "" },
+      taken: 1,
+    });
+  };
   const [tutorialSrc, setTutorialSrc] = useState<string | null>(null);
 
   const [tutorialError, setTutorialError] = useState(false);
@@ -744,11 +771,49 @@ function RoomScreen({
   // de sinalização configurado (VITE_VYRON_SIGNALING_URL). Sem URL, nada
   // conecta e a tela diz isso, sem fingir que a voz chega nos outros.
   const localMicStreamRef = useRef<MediaStream | null>(null);
-  const voiceRef = useRef<RoomVoiceClient | null>(null);
+  const voiceRef = useRef<MultiplayerRoomClient | null>(null);
   const remoteAudioRef = useRef(new Map<string, HTMLAudioElement>());
-  const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("unconfigured");
+  const [voiceStatus, setVoiceStatus] = useState<RoomStatus>("connecting");
+  const [roomPeers, setRoomPeers] = useState<RoomPeer[]>([]);
+  const [remoteVideo, setRemoteVideo] = useState<MediaStream | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const screenStreamRef = useRef<MediaStream | null>(null);
+  const remoteVideoRef = useRef<HTMLVideoElement | null>(null);
   const [voicePeers, setVoicePeers] = useState(0);
   const [voiceDetail, setVoiceDetail] = useState<string | null>(null);
+  const [vigem, setVigem] = useState<{ installed: boolean; supported: boolean } | null>(null);
+  const [vigemBusy, setVigemBusy] = useState(false);
+  const vigemTokenRef = useRef<string | null>(null);
+  const vigemStartingRef = useRef<Promise<void> | null>(null);
+
+  const startVigemRoom = () => {
+    if (room.role === "guest" || vigemTokenRef.current) return Promise.resolve();
+    if (!vigemStartingRef.current) {
+      vigemStartingRef.current = (async () => {
+        const bridge = vigemBridge();
+        if (!bridge) return;
+        const status = await bridge.status().catch(() => null);
+        if (status) setVigem(status);
+        if (!status?.installed) return;
+        const started = await bridge.startRoom(room.code);
+        vigemTokenRef.current = started.token;
+      })().catch((error) => {
+        setMicError(error instanceof Error ? error.message : "Controle virtual não ligou.");
+      }).finally(() => { vigemStartingRef.current = null; });
+    }
+    return vigemStartingRef.current;
+  };
+
+  // Dono: confere driver e já sobe controle virtual ao abrir sala.
+  useEffect(() => {
+    if (room.role === "guest") return;
+    void startVigemRoom();
+    return () => {
+      vigemTokenRef.current = null;
+      void vigemBridge()?.stopRoom().catch(() => {});
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [room.code, room.role]);
   // Saída de som escolhida, já resolvida pro deviceId real ("" = padrão).
   // null = ainda não resolvida/sem suporte a setSinkId neste navegador.
   const outputSinkIdRef = useRef<string | null>(null);
@@ -785,56 +850,93 @@ function RoomScreen({
 
   useEffect(() => {
     const remoteAudios = remoteAudioRef.current;
-    const config = readVoiceConfig();
-    if (!config.signalingUrl) {
-      setVoiceStatus("unconfigured");
-      return;
-    }
-    const client = new RoomVoiceClient({
-      config,
-      room: room.code,
-      peerId: `${currentUser.name}#${currentUser.tag}-${Math.random().toString(36).slice(2, 8)}`,
+    const client = new MultiplayerRoomClient({
+      code: room.code,
       name: `${identity.name}#${identity.tag}`,
-      onStatus: (status, peerCount, detail) => {
-        setVoiceStatus(status);
-        setVoicePeers(peerCount);
-        setVoiceDetail(detail ?? null);
+      role: room.role === "guest" ? "guest" : "host",
+      onStatus: (status, detail) => { setVoiceStatus(status); setVoiceDetail(detail ?? null); },
+      onPeers: (peers) => {
+        setRoomPeers(peers); setVoicePeers(peers.length);
+        if (room.role !== "guest") client.sendRoomInfo({ name: room.name, game: room.game.title });
+      },
+      onRoomInfo: (info) => {
+        if (room.role === "guest") onUpdate({ ...room, name: info.name || room.name, game: { ...room.game, title: info.game } });
+      },
+      onChat: (_from, name, text) => setMessages((list) => [...list, { id: nextMessageId(), text, author: name }]),
+      onGamepad: (_peerId, state) => {
+        const token = vigemTokenRef.current;
+        if (token) void vigemBridge()?.padState(token, state).catch(() => {});
       },
       onRemoteStream: (peerId, stream) => {
-        const existing = remoteAudios.get(peerId);
         if (!stream) {
-          existing?.pause();
-          existing?.remove();
-          remoteAudios.delete(peerId);
+          const existing = remoteAudios.get(peerId);
+          existing?.pause(); existing?.remove(); remoteAudios.delete(peerId);
+          setRemoteVideo(null);
           return;
         }
-        const audio = existing ?? document.createElement("audio");
-        audio.autoplay = true;
-        audio.srcObject = stream;
-        applySink(audio);
-        if (!existing) {
-          audio.style.display = "none";
-          document.body.appendChild(audio);
-          remoteAudios.set(peerId, audio);
+        if (stream.getVideoTracks().length > 0) setRemoteVideo(stream);
+        if (stream.getAudioTracks().length > 0) {
+          const audio = remoteAudios.get(peerId) ?? document.createElement("audio");
+          audio.autoplay = true; audio.srcObject = stream; applySink(audio);
+          if (!remoteAudios.has(peerId)) { audio.style.display = "none"; document.body.appendChild(audio); remoteAudios.set(peerId, audio); }
+          void audio.play().catch(() => {});
         }
-        void audio.play().catch(() => {});
       },
     });
     voiceRef.current = client;
-    if (localMicStreamRef.current) client.setLocalStream(localMicStreamRef.current);
-    client.connect();
+    if (localMicStreamRef.current) client.setMicStream(localMicStreamRef.current);
+    if (screenStreamRef.current) client.setScreenStream(screenStreamRef.current);
+    void client.connect();
     return () => {
       client.close();
       if (voiceRef.current === client) voiceRef.current = null;
-      for (const audio of remoteAudios.values()) {
-        audio.pause();
-        audio.remove();
-      }
+      for (const audio of remoteAudios.values()) { audio.pause(); audio.remove(); }
       remoteAudios.clear();
     };
-    // identity entra nas deps: trocar nome/tag com a sala aberta reconecta
-    // a voz já com o nome novo, em vez de anunciar o antigo.
-  }, [room.code, identity.name, identity.tag]);
+  }, [room.code, room.role, identity.name, identity.tag]);
+
+  // Convidado manda o controle pro PC do dono (datachannel, ~30x/s).
+  useEffect(() => {
+    if (room.role !== "guest") return;
+    let last = "";
+    const timer = window.setInterval(() => {
+      const pad = Array.from(navigator.getGamepads?.() ?? []).find(Boolean);
+      if (!pad) return;
+      const state = { buttons: pad.buttons.map((b) => b.value), axes: [...pad.axes] };
+      const key = JSON.stringify(state);
+      if (key !== last) { last = key; voiceRef.current?.sendGamepad(state); }
+    }, 33);
+    return () => window.clearInterval(timer);
+  }, [room.role]);
+
+  useEffect(() => {
+    if (remoteVideoRef.current) remoteVideoRef.current.srcObject = remoteVideo;
+  }, [remoteVideo]);
+
+  const toggleShare = async () => {
+    if (sharing) {
+      screenStreamRef.current?.getTracks().forEach((t) => t.stop());
+      screenStreamRef.current = null;
+      voiceRef.current?.setScreenStream(null);
+      setSharing(false);
+      return;
+    }
+    try {
+      void startVigemRoom();
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 60 }, audio: false });
+      screenStreamRef.current = stream;
+      voiceRef.current?.setScreenStream(stream);
+      setSharing(true);
+      stream.getVideoTracks()[0]?.addEventListener("ended", () => {
+        screenStreamRef.current = null;
+        voiceRef.current?.setScreenStream(null);
+        setSharing(false);
+      });
+    } catch {
+      setMicError("Não consegui compartilhar a tela. Libere a captura de tela e tente de novo.");
+    }
+  };
+
   const micAudioCtxRef = useRef<AudioContext | null>(null);
   const micSourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
   const micRafRef = useRef<number | null>(null);
@@ -842,7 +944,7 @@ function RoomScreen({
   const micGenerationRef = useRef(0);
 
   const stopMic = () => {
-    voiceRef.current?.setLocalStream(null);
+    voiceRef.current?.setMicStream(null);
     micGenerationRef.current += 1;
     if (micRafRef.current !== null) cancelAnimationFrame(micRafRef.current);
     micRafRef.current = null;
@@ -863,7 +965,7 @@ function RoomScreen({
   // Encerra a captura ao sair da tela da sala (desmontar o componente).
   useEffect(() => {
     return () => {
-      voiceRef.current?.setLocalStream(null);
+      voiceRef.current?.setMicStream(null);
       micGenerationRef.current += 1;
       if (micRafRef.current !== null) cancelAnimationFrame(micRafRef.current);
       micSourceRef.current?.disconnect();
@@ -878,7 +980,7 @@ function RoomScreen({
       return;
     }
     const generation = ++micGenerationRef.current;
-    voiceRef.current?.setLocalStream(null);
+    voiceRef.current?.setMicStream(null);
     // Troca de dispositivo com o mic ligado: encerra a captura anterior.
     if (micRafRef.current !== null) cancelAnimationFrame(micRafRef.current);
     micRafRef.current = null;
@@ -946,7 +1048,7 @@ function RoomScreen({
         return;
       }
       localMicStreamRef.current = stream;
-      voiceRef.current?.setLocalStream(stream);
+      voiceRef.current?.setMicStream(stream);
       const track = stream.getAudioTracks()[0];
       setActiveMicLabel(track?.label || null);
       track?.addEventListener("ended", () => {
@@ -1042,7 +1144,7 @@ function RoomScreen({
     setMicDevice(name);
     if (micOn || micStarting) void startMic(name);
   };
-  const [messages, setMessages] = useState<{ id: number; text: string; system?: boolean }[]>([]);
+  const [messages, setMessages] = useState<{ id: number; text: string; system?: boolean; author?: string }[]>([]);
   // IDs por contador: Date.now() colide em mensagens no mesmo milissegundo
   // (chave duplicada no React) — ex.: sistema + usuário juntos.
   const messageIdRef = useRef(0);
@@ -1156,12 +1258,16 @@ function RoomScreen({
     const text = draft.trim();
     if (!text) return;
     setMessages((list) => [...list, { id: nextMessageId(), text }]);
+    voiceRef.current?.sendChat(text);
     setDraft("");
   };
 
   return (
     <div className="relative flex h-dvh min-h-[600px] overflow-hidden">
       <main className="relative min-w-0 flex-1">
+        {remoteVideo && (
+          <video ref={remoteVideoRef} autoPlay playsInline className="absolute inset-0 z-20 h-full w-full bg-black object-contain" />
+        )}
         <LivingRoom
           art={roomArt(room.game)}
           channel={room.game.id}
@@ -1209,7 +1315,32 @@ function RoomScreen({
                 </p>
               </div>
               <div className="flex shrink-0 gap-2.5">
-                <button
+                {room.role !== "guest" && vigem?.supported && !vigem.installed && (
+                  <button
+                    type="button"
+                    disabled={vigemBusy}
+                    onClick={async () => {
+                      setVigemBusy(true);
+                      try {
+                        await vigemBridge()?.installDriver();
+                        setMicError("Instalador do driver aberto. Instale, volte e aperte Compartilhar tela.");
+                        const status = await vigemBridge()?.status().catch(() => null);
+                        if (status) setVigem(status);
+                      } catch (error) {
+                        setMicError(error instanceof Error ? error.message : "Driver não baixou.");
+                      } finally { setVigemBusy(false); }
+                    }}
+                    className="mp-cta mp-cta-quiet"
+                  >
+                    <Gamepad2 className="size-4" aria-hidden="true" /> {vigemBusy ? "Baixando driver…" : "Instalar driver do controle"}
+                  </button>
+                )}
+                {room.role !== "guest" && (
+                <button type="button" onClick={() => void toggleShare()} className="mp-cta mp-cta-quiet">
+                  {sharing ? "Parar tela" : "Compartilhar tela"}
+                </button>
+              )}
+              <button
                   type="button"
                   disabled={room.role === "guest"}
                   title={room.role === "guest" ? "Só o dono da sala troca o jogo" : undefined}
@@ -1368,14 +1499,12 @@ function RoomScreen({
                       </div>
                     )}
                     <p className="text-[12px] font-semibold leading-snug text-white/40">
-                      {voiceStatus === "unconfigured" &&
-                        "Seu microfone já é capturado aqui. A transmissão pra sala entra quando o servidor de voz (WebRTC) estiver ligado."}
-                      {voiceStatus === "connecting" && (voiceDetail ?? "Conectando no servidor de voz…")}
+                      {voiceStatus === "connecting" && "Conectando na sala…"}
                       {voiceStatus === "connected" &&
                         (voicePeers > 0
-                          ? `Voz da sala conectada · ${voicePeers} ${voicePeers === 1 ? "pessoa" : "pessoas"} na chamada.`
-                          : "Voz da sala conectada · esperando alguém entrar.")}
-                      {voiceStatus === "error" && (voiceDetail ?? "Não consegui conectar no servidor de voz.")}
+                          ? `Sala conectada · ${voicePeers} ${voicePeers === 1 ? "pessoa" : "pessoas"} com você.`
+                          : "Sala conectada · esperando alguém entrar com o código.")}
+                      {voiceStatus === "error" && (voiceDetail ?? "Não consegui conectar na sala.")}
                       {voiceStatus === "closed" && "Voz da sala desligada."}
                     </p>
                     <DeviceSelect label="Ouvir em" icon={<Speaker className="size-5" aria-hidden="true" />} options={OUTPUT_OPTIONS} value={outputDevice} onChange={(name) => void changeOutputDevice(name)} />
@@ -1426,6 +1555,8 @@ function RoomScreen({
                     type="button"
                     onClick={() => {
                       stopMic();
+                      vigemTokenRef.current = null;
+                      void vigemBridge()?.stopRoom().catch(() => {});
                       onExit();
                     }}
                     aria-label="Encerrar sala"
@@ -1462,8 +1593,8 @@ function RoomScreen({
                 <IdentityAvatar identity={identity} className="size-8 bg-gradient-to-br from-[#2b4a9a] to-[#141b3d] text-xs font-black text-white" />
                 <div className="min-w-0">
                   <p className="text-[13px] font-extrabold text-white">
-                    {identity.name}
-                    <span className="font-medium text-white/40">#{identity.tag}</span>
+                    {message.author ? message.author.split("#")[0] : identity.name}
+                    <span className="font-medium text-white/40">#{message.author ? (message.author.split("#")[1] ?? "") : identity.tag}</span>
                   </p>
                   <p className="break-words text-sm font-medium leading-snug text-white/75">{message.text}</p>
                 </div>

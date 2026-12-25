@@ -35,6 +35,13 @@ contextBridge.exposeInMainWorld("vyronDesktop", {
       return () => ipcRenderer.removeListener("vyron:controllers:changed", handler);
     },
   },
+  vigem: {
+    status: () => ipcRenderer.invoke("vyron:vigem:status"),
+    installDriver: () => ipcRenderer.invoke("vyron:vigem:install-driver"),
+    startRoom: (roomId) => ipcRenderer.invoke("vyron:vigem:start-room", roomId),
+    padState: (token, pad) => ipcRenderer.invoke("vyron:vigem:pad-state", { token, pad }),
+    stopRoom: () => ipcRenderer.invoke("vyron:vigem:stop-room"),
+  },
   downloads: {
     start: (game) => ipcRenderer.invoke("vyron:downloads:start", game),
     pause: (id) => ipcRenderer.invoke("vyron:downloads:pause", id),

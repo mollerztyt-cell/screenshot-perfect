@@ -3,13 +3,14 @@
 // local Node server (Nitro node-server preset) on 127.0.0.1 and the window
 // loads it fullscreen. Server functions (Steam API etc.) keep working and
 // the Steam key stays server-side via the STEAM_API_KEY env var.
-const { app, BrowserWindow, shell, dialog, ipcMain } = require("electron");
+const { app, BrowserWindow, shell, dialog, ipcMain, desktopCapturer, session } = require("electron");
 const { spawn } = require("node:child_process");
 const { machineId } = require("./machine-id.cjs");
 const { DownloadManager } = require("./download-manager.cjs");
 const { EmulatorManager } = require("./emulator-manager.cjs");
 const { ControllerDetector } = require("./controller-detector.cjs");
 const { StoreDetector } = require("./store-detector.cjs");
+const { ViGEm } = require("./vigem.cjs");
 const { createServer } = require("node:net");
 const path = require("node:path");
 const fs = require("node:fs");
@@ -21,6 +22,7 @@ let downloads = null;
 let emulators = null;
 let controllers = null;
 let stores = null;
+let vigem = null;
 
 // Porta fixa: conta, perfil e ajustes ficam salvos por endereço. Com uma
 // porta sorteada, cada abertura do app começaria do zero.
@@ -158,6 +160,12 @@ function createWindow(url) {
   downloadHandle("vyron:stores:launch-game", (payload) =>
     stores.launchGame(payload?.store, payload?.game),
   );
+  if (!vigem) vigem = new ViGEm({ userData: app.getPath("userData"), openPath: (p) => shell.openPath(p) });
+  downloadHandle("vyron:vigem:status", () => vigem.status());
+  downloadHandle("vyron:vigem:install-driver", () => vigem.installDriver());
+  downloadHandle("vyron:vigem:start-room", (roomId) => vigem.startRoom(roomId));
+  downloadHandle("vyron:vigem:pad-state", (payload) => vigem.padState(payload?.token, payload?.pad));
+  downloadHandle("vyron:vigem:stop-room", () => vigem.stopRoom());
   downloadHandle("vyron:controllers:list", async () => {
     await controllers.poll();
     return controllers.cache;
@@ -187,6 +195,15 @@ function createWindow(url) {
     },
   });
 
+  // Multiplayer: compartilhar a tela sem seletor do sistema (tela principal).
+  session.defaultSession.setDisplayMediaRequestHandler(async (_request, callback) => {
+    try {
+      const sources = await desktopCapturer.getSources({ types: ["screen"] });
+      callback(sources[0] ? { video: sources[0] } : {});
+    } catch {
+      callback({});
+    }
+  });
   mainWindow.once("ready-to-show", () => mainWindow.show());
   mainWindow.loadURL(url);
 
@@ -256,6 +273,7 @@ if (!gotLock) {
   app.on("window-all-closed", () => app.quit());
   app.on("before-quit", () => {
     controllers?.stop();
+    vigem?.stopRoom();
     if (serverProcess && !serverProcess.killed) serverProcess.kill();
   });
 }
