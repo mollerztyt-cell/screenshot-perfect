@@ -31,6 +31,7 @@ import {
 import { launchGame } from "@/components/arena/moments/moments";
 import { playBpSound, type BpSoundName } from "@/lib/big-picture-sounds";
 import { useProfileIdentity } from "@/lib/profile";
+import { useAccess } from "@/components/arena/access/access";
 import { GameGrid } from "./game-grid";
 import { GameSheet } from "./game-sheet";
 import { ShatterLayer, playGlass, type ShatterHandle } from "./game-shatter";
@@ -149,6 +150,8 @@ const isField = (target: EventTarget | null) =>
 
 export function SteamApp() {
   const me = useProfileIdentity();
+  // Quem só comprou o Vyron Steam ainda não tem Vyron pra voltar.
+  const exit = useAccess().vyron ? "Voltar pro Vyron" : "Conhecer o Vyron";
   /** Jogos da conta da Steam; null = ainda no exemplo. */
   const [account, setAccount] = useState<readonly SteamGame[] | null>(null);
   const [steamId, setSteamId] = useState("");
@@ -698,9 +701,9 @@ export function SteamApp() {
         </div>
         <nav aria-label="Vyron Steam">{NAV.map(navButton)}</nav>
         <nav aria-label="Conta do Vyron Steam">{NAV_ACCOUNT.map(navButton)}</nav>
-        <Link to="/" title="Voltar pro Vyron" className="sg-exit">
+        <Link to="/" title={exit} className="sg-exit">
           <LogOut className="size-5" aria-hidden="true" />
-          <span>Voltar pro Vyron</span>
+          <span>{exit}</span>
         </Link>
       </aside>
 
