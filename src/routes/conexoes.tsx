@@ -25,7 +25,7 @@ export const Route = createFileRoute("/conexoes")({
 
 import { ComfortUpsellModal } from "@/components/arena/comfort-upsell-modal";
 import { PlatformScreen, platforms } from "@/components/arena/connections/platform-screen";
-import { STORE_SHOWS, useConnections } from "@/components/arena/connections/store-games";
+import { STORE_SHOWS, useConnections, useRealStores } from "@/components/arena/connections/store-games";
 import { StoreUpsellHeader, StoreWall } from "@/components/arena/connections/store-wall";
 import { COMFORT_PRICE, useComfort } from "@/lib/comfort";
 
@@ -38,6 +38,7 @@ function ConexoesPage() {
   const comfortOwned = useComfort();
   const hasComfort = comfort === 1 || comfortOwned;
   const { connections, connect, disconnect, install } = useConnections();
+  const realStores = useRealStores();
   const [locked, setLocked] = useState<string | null>(null);
 
   // A URL manda: voltar/avançar do navegador ou um link com outra
@@ -59,12 +60,28 @@ function ConexoesPage() {
         onConnect={() => connect(platform.id)}
         onDisconnect={() => disconnect(platform.id)}
         onInstall={(gameId) => install(platform.id, gameId)}
+        real={
+          realStores.desktop
+            ? {
+                store: realStores.stores?.[platform.id],
+                connected: realStores.connected.includes(platform.id),
+                scanning: realStores.scanning,
+                steamNote: realStores.steamNote,
+                ...realStores.gamesOf(platform.id),
+                onConnect: (steamInput) => realStores.connectReal(platform.id, steamInput),
+                onDisconnect: () => realStores.disconnectReal(platform.id),
+                onRescan: () => void realStores.scan(),
+              }
+            : undefined
+        }
       />
     );
   }
 
   const total = Object.keys(platforms).length;
-  const connected = Object.keys(connections).length;
+  const connected = realStores.desktop
+    ? realStores.connected.length
+    : Object.keys(connections).length;
   const lockedPlatform = locked ? platforms[locked] : undefined;
 
   return (
@@ -92,6 +109,11 @@ function ConexoesPage() {
         platforms={platforms}
         connections={connections}
         hasComfort={hasComfort}
+        real={
+          realStores.desktop
+            ? { stores: realStores.stores, connected: realStores.connected }
+            : undefined
+        }
         onOpen={(id) => {
           if (!hasComfort) setLocked(id);
           // Grava na URL pra recarregar/voltar do navegador baterem com a tela.

@@ -25,6 +25,7 @@
       "download-manager.cjs",
       "emulator-manager.cjs",
       "controller-detector.cjs",
+      "store-detector.cjs",
       "machine-id.cjs",
       "icon-data.cjs",
       "build/icon.png",

@@ -224,3 +224,164 @@ export function gameCount(id: string, installedIds: string[], fromAccount: boole
   if (!fromAccount) return `${installed} ${installed === 1 ? "jogo" : "jogos"} ${label}`;
   return `${total} ${total === 1 ? "jogo" : "jogos"}, ${installed} ${label}`;
 }
+
+/* ---------- Conexões de verdade (app Windows) ---------- */
+
+export type RealStoreGame = StoreGame & { path?: string; sizeBytes?: number };
+export type RealStore = {
+  id: string;
+  installed: boolean;
+  path: string;
+  exe: string;
+  games: RealStoreGame[];
+};
+
+type StoresBridge = {
+  scan: () => Promise<Record<string, RealStore>>;
+  openApp: (id: string) => Promise<unknown>;
+  launchGame: (store: string, game: string) => Promise<unknown>;
+};
+
+export const storesBridge = (): StoresBridge | undefined =>
+  typeof window === "undefined"
+    ? undefined
+    : (window as { vyronDesktop?: { stores?: StoresBridge } }).vyronDesktop?.stores;
+
+const REAL_KEY = "vyron.connections.real.v1";
+const STEAM_ID_KEY = "vyron.steam.id.v1";
+
+function loadConnected(): string[] {
+  try {
+    const stored: unknown = JSON.parse(window.localStorage.getItem(REAL_KEY) ?? "[]");
+    return Array.isArray(stored) ? stored.filter((id) => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * No desktop: scan real das lojas + quem a pessoa conectou. Steam junta
+ * os jogos locais com os da conta já ligada no Vyron Steam (mesma chave);
+ * as outras conectam escaneando a biblioteca local, sem senha.
+ * Na web devolve null e a tela segue simulada como antes.
+ */
+export function useRealStores() {
+  const [stores, setStores] = useState<Record<string, RealStore> | null>(null);
+  const [connected, setConnected] = useState<string[]>([]);
+  const [scanning, setScanning] = useState(false);
+  const [steamAccount, setSteamAccount] = useState<RealStoreGame[] | null>(null);
+  const [steamNote, setSteamNote] = useState("");
+
+  const scan = useCallback(async () => {
+    const bridge = storesBridge();
+    if (!bridge) return null;
+    setScanning(true);
+    try {
+      const found = await bridge.scan();
+      setStores(found);
+      return found;
+    } catch {
+      return null;
+    } finally {
+      setScanning(false);
+    }
+  }, []);
+
+  const loadSteamAccount = useCallback(async (input?: string) => {
+    const saved = input?.trim() || window.localStorage.getItem(STEAM_ID_KEY) || "";
+    if (!saved) {
+      setSteamNote("Cole seu SteamID64 ou link do perfil pra trazer os jogos da conta.");
+      return false;
+    }
+    try {
+      const { getSteamOwnedGames } = await import("@/lib/steam-api");
+      const result = await getSteamOwnedGames({ data: { steamId: saved } });
+      if (!result.ok) {
+        setSteamNote(
+          result.error === "missing-key"
+            ? "Conta Steam: falta a chave no servidor. Mostrando só os jogos deste PC."
+            : result.error === "private"
+              ? "Perfil Steam privado: mostrando só os jogos deste PC."
+              : "Não achei esse perfil Steam. Mostrando só os jogos deste PC.",
+        );
+        return false;
+      }
+      window.localStorage.setItem(STEAM_ID_KEY, result.steamId);
+      setSteamAccount(
+        result.games.map((game) => ({
+          id: String(game.app),
+          title: game.title,
+          cover:
+            game.cover ||
+            `https://cdn.cloudflare.steamstatic.com/steam/apps/${game.app}/library_600x900.jpg`,
+        })),
+      );
+      setSteamNote("");
+      return true;
+    } catch {
+      setSteamNote("A Steam não respondeu. Mostrando só os jogos deste PC.");
+      return false;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!storesBridge()) return;
+    setConnected(loadConnected());
+    void scan();
+  }, [scan]);
+
+  useEffect(() => {
+    if (connected.includes("steam") && steamAccount === null) void loadSteamAccount();
+  }, [connected, steamAccount, loadSteamAccount]);
+
+  const setConnectedSaved = useCallback((next: string[]) => {
+    setConnected(next);
+    try {
+      window.localStorage.setItem(REAL_KEY, JSON.stringify(next));
+    } catch {
+      /* vale só até fechar */
+    }
+  }, []);
+
+  const connectReal = useCallback(
+    async (id: string, steamInput?: string) => {
+      const found = await scan();
+      if (!found?.[id]?.installed) return false;
+      if (id === "steam") await loadSteamAccount(steamInput);
+      setConnectedSaved([...new Set([...loadConnected(), id])]);
+      return true;
+    },
+    [scan, loadSteamAccount, setConnectedSaved],
+  );
+
+  const disconnectReal = useCallback(
+    (id: string) => setConnectedSaved(loadConnected().filter((item) => item !== id)),
+    [setConnectedSaved],
+  );
+
+  /** Jogos pra mostrar: locais instalados + conta Steam (sem duplicar). */
+  const gamesOf = useCallback(
+    (id: string): { installed: RealStoreGame[]; account: RealStoreGame[] } => {
+      const local = stores?.[id]?.games ?? [];
+      if (id !== "steam" || !steamAccount) return { installed: local, account: [] };
+      const localIds = new Set(local.map((game) => game.id));
+      return {
+        installed: local,
+        account: steamAccount.filter((game) => !localIds.has(game.id)),
+      };
+    },
+    [stores, steamAccount],
+  );
+
+  return {
+    desktop: stores !== null || Boolean(storesBridge()),
+    stores,
+    connected,
+    scanning,
+    steamNote,
+    scan,
+    connectReal,
+    disconnectReal,
+    gamesOf,
+  };
+}

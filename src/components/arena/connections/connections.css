@@ -684,3 +684,15 @@
     height: 84px;
   }
 }
+
+.cx-input {
+  width: min(520px, 100%);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.06);
+  color: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.cx-input:focus { border-color: rgb(167 139 250 / 0.8); }

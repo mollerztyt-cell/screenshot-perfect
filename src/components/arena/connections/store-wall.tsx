@@ -8,6 +8,7 @@ import {
   STORE_SHOWS,
   gameCount,
   type Connections,
+  type RealStore,
 } from "@/components/arena/connections/store-games";
 import "./connections.css";
 
@@ -37,11 +38,14 @@ export function StoreWall({
   connections,
   hasComfort,
   onOpen,
+  real,
 }: {
   platforms: Record<string, PlatformInfo>;
   connections: Connections;
   hasComfort: boolean;
   onOpen: (id: string) => void;
+  /** Desktop: lojas reais detectadas + conectadas. */
+  real?: { stores: Record<string, RealStore> | null; connected: string[] } | undefined;
 }) {
   const [open, setOpen] = useState(ORDER[0]);
   return (
@@ -50,17 +54,34 @@ export function StoreWall({
         const platform = platforms[id];
         const show = STORE_SHOWS[id];
         if (!platform || !show) return null;
-        const installed = hasComfort ? connections[id] : undefined;
+        const realStore = real?.stores?.[id];
+        const installed = real
+          ? real.connected.includes(id)
+            ? (realStore?.games.map((game) => game.id) ?? [])
+            : undefined
+          : hasComfort
+            ? connections[id]
+            : undefined;
         const connected = installed !== undefined;
         const active = open === id;
-        const count = installed && gameCount(id, installed, platform.state === "connect");
+        const count = real
+          ? connected
+            ? `${realStore?.games.length ?? 0} jogos neste PC`
+            : realStore?.installed
+              ? "Instalado neste PC"
+              : real.stores
+                ? "Não instalado"
+                : undefined
+          : installed && gameCount(id, installed, platform.state === "connect");
         // Instalados primeiro: são os que abrem com um clique.
-        const mine = [
-          ...show.games.filter((item) => installed?.includes(item.id)),
-          ...show.games.filter(
-            (item) => platform.state === "connect" && !installed?.includes(item.id),
-          ),
-        ];
+        const mine = real
+          ? (realStore?.games ?? [])
+          : [
+              ...show.games.filter((item) => installed?.includes(item.id)),
+              ...show.games.filter(
+                (item) => platform.state === "connect" && !installed?.includes(item.id),
+              ),
+            ];
         return (
           <li
             key={id}
@@ -72,7 +93,7 @@ export function StoreWall({
             <button
               type="button"
               data-pad-first={active ? "" : undefined}
-              aria-label={`${platform.name}: ${connected ? `conectada, ${count}` : ACTION[platform.state]}`}
+              aria-label={`${platform.name}: ${connected ? `conectada, ${count}` : (count ?? ACTION[platform.state])}`}
               onPointerEnter={(event) => event.pointerType !== "touch" && setOpen(id)}
               onFocus={(event) => event.currentTarget.matches(":focus-visible") && setOpen(id)}
               onClick={(event) => {
@@ -112,7 +133,7 @@ export function StoreWall({
                             alt=""
                             draggable={false}
                             onError={hideBroken}
-                            className={installed.includes(item.id) ? undefined : "cx-peek-off"}
+                            className={installed?.includes(item.id) ? undefined : "cx-peek-off"}
                           />
                         ))}
                       </span>
@@ -124,7 +145,11 @@ export function StoreWall({
                         ? "Liberar com o Comfort"
                         : connected
                           ? "Ver jogos"
-                          : ACTION[platform.state]}
+                          : real
+                            ? realStore?.installed
+                              ? "Conectar"
+                              : "Instalar o app"
+                            : ACTION[platform.state]}
                       <ArrowRight aria-hidden="true" className="size-4" />
                     </span>
                   </span>

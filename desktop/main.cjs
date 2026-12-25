@@ -9,6 +9,7 @@ const { machineId } = require("./machine-id.cjs");
 const { DownloadManager } = require("./download-manager.cjs");
 const { EmulatorManager } = require("./emulator-manager.cjs");
 const { ControllerDetector } = require("./controller-detector.cjs");
+const { StoreDetector } = require("./store-detector.cjs");
 const { createServer } = require("node:net");
 const path = require("node:path");
 const fs = require("node:fs");
@@ -19,6 +20,7 @@ let mainWindow = null;
 let downloads = null;
 let emulators = null;
 let controllers = null;
+let stores = null;
 
 // Porta fixa: conta, perfil e ajustes ficam salvos por endereço. Com uma
 // porta sorteada, cada abertura do app começaria do zero.
@@ -150,6 +152,12 @@ function createWindow(url) {
     });
     controllers.start();
   }
+  if (!stores) stores = new StoreDetector({ openExternal: (url) => shell.openExternal(url) });
+  downloadHandle("vyron:stores:scan", () => stores.scan());
+  downloadHandle("vyron:stores:open-app", (id) => stores.openApp(id));
+  downloadHandle("vyron:stores:launch-game", (payload) =>
+    stores.launchGame(payload?.store, payload?.game),
+  );
   downloadHandle("vyron:controllers:list", async () => {
     await controllers.poll();
     return controllers.cache;

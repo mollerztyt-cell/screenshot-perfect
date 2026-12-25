@@ -3,7 +3,7 @@ import { storeIcon } from "@/lib/store-icons";
 import { ArrowLeft, Check, Download, ExternalLink, LoaderCircle, Play } from "lucide-react";
 import { toast } from "sonner";
 import Image from "@/components/arena/image";
-import { STORE_SHOWS, gameCount, type StoreGame } from "@/components/arena/connections/store-games";
+import { STORE_SHOWS, gameCount, storesBridge, type RealStore, type RealStoreGame, type StoreGame } from "@/components/arena/connections/store-games";
 import { CoverCase, hideBroken, launchGame } from "@/components/arena/moments/moments";
 import { ToastButton } from "@/components/arena/toast-button";
 import { cn } from "@/lib/utils";
@@ -355,6 +355,180 @@ function Library({
   );
 }
 
+
+/** Dados reais do PC (desktop). Sem isto, a tela é a simulada de antes. */
+export type RealPlatform = {
+  store: RealStore | undefined;
+  connected: boolean;
+  scanning: boolean;
+  steamNote: string;
+  installed: RealStoreGame[];
+  account: RealStoreGame[];
+  onConnect: (steamInput?: string) => Promise<boolean>;
+  onDisconnect: () => void;
+  onRescan: () => void;
+};
+
+function WaitingReal({ platform, real }: { platform: PlatformInfo; real: RealPlatform }) {
+  const [busy, setBusy] = useState(false);
+  const [steamInput, setSteamInput] = useState("");
+  const show = STORE_SHOWS[platform.id];
+  const installed = real.store?.installed;
+  const connect = async () => {
+    setBusy(true);
+    const ok = await real.onConnect(steamInput || undefined);
+    setBusy(false);
+    if (!ok) toast(`${platform.app} não encontrado neste PC`, {
+      description: "Instale pelo site oficial e toque em Já instalei.",
+    });
+  };
+  return (
+    <>
+      <div className="cx-copy">
+        <Image src={storeIcon(platform.id)} alt={platform.name} priority className="cx-logo" />
+        <h1 className="cx-title">
+          {installed
+            ? platform.id === "steam"
+              ? "Conecte sua conta da Steam"
+              : `${platform.app} instalado neste PC`
+            : `Instale o ${platform.app} para jogar aqui`}
+        </h1>
+        <p className="cx-text">
+          {installed
+            ? platform.id === "steam"
+              ? "Os jogos instalados e os da sua conta aparecem aqui, com capa, pra jogar com um clique."
+              : "Conectar escaneia os jogos já instalados neste PC. Sem senha: sua conta continua no app oficial."
+            : "Não achei esse app neste PC. Baixe do site oficial, entre na sua conta e volte pra cá."}
+        </p>
+        {installed && platform.id === "steam" && (
+          <input
+            value={steamInput}
+            onChange={(event) => setSteamInput(event.target.value)}
+            placeholder="SteamID64 ou link do perfil (se já ligou no Vyron Steam, deixe vazio)"
+            aria-label="SteamID64 ou link do perfil Steam"
+            className="cx-input"
+          />
+        )}
+        <div className="cx-actions">
+          {!installed && (
+            <a href={platform.downloadUrl} target="_blank" rel="noreferrer" data-pad-first className="cx-button cx-button-main">
+              Baixar o {platform.app}
+              <ExternalLink className="size-4" aria-hidden="true" />
+            </a>
+          )}
+          <button
+            type="button"
+            data-pad-first={installed ? "" : undefined}
+            aria-disabled={busy || real.scanning || undefined}
+            onClick={() => void (installed ? connect() : (real.onRescan(), connect()))}
+            className={cn("cx-button", installed ? "cx-button-main" : "cx-button-soft")}
+          >
+            {(busy || real.scanning) && <LoaderCircle className="cx-spin size-4" aria-hidden="true" />}
+            <span>{busy || real.scanning ? "Procurando neste PC…" : installed ? `Conectar ${platform.name}` : "Já instalei"}</span>
+          </button>
+        </div>
+        {real.steamNote && platform.id === "steam" && <p className="cx-note">{real.steamNote}</p>}
+      </div>
+      <ul className="cx-shelf" data-busy={busy ? "" : undefined} aria-hidden="true">
+        {show?.games.slice(0, 7).map((item, index) => (
+          <li key={item.id} style={{ "--cx-i": index } as CSSProperties}>
+            {busy && <Image cover src={item.cover} alt="" draggable={false} onError={hideBroken} />}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function LibraryReal({ platform, real }: { platform: PlatformInfo; real: RealPlatform }) {
+  const play = async (item: RealStoreGame, installed: boolean) => {
+    if (!installed) {
+      window.open(`https://store.steampowered.com/app/${item.id}`, "_blank", "noreferrer");
+      return;
+    }
+    try {
+      await storesBridge()?.launchGame(platform.id, item.id);
+      toast(`Abrindo ${item.title}`);
+    } catch (error) {
+      toast(`Não consegui abrir ${item.title}`, {
+        description: error instanceof Error ? error.message : "Tente pelo app oficial.",
+      });
+    }
+  };
+  const shelves = [
+    { title: "Prontos para jogar", games: real.installed, installed: true },
+    { title: "Na sua conta", games: real.account, installed: false },
+  ].filter((shelf) => shelf.games.length > 0);
+  const total = real.installed.length + real.account.length;
+  return (
+    <>
+      <div className="cx-head">
+        <Image src={storeIcon(platform.id)} alt="" priority className="cx-logo cx-logo-small" />
+        <div className="min-w-0 flex-1">
+          <h1 className="cx-title cx-title-small">{platform.name}</h1>
+          <p className="cx-count">
+            <Check className="size-4 text-emerald-400" strokeWidth={3} aria-hidden="true" />
+            {total} {total === 1 ? "jogo" : "jogos"}, {real.installed.length} instalados neste PC
+          </p>
+        </div>
+        <div className="cx-actions">
+          <button type="button" onClick={real.onRescan} className="cx-button cx-button-soft">
+            {real.scanning ? "Procurando…" : "Atualizar"}
+          </button>
+          <button
+            type="button"
+            onClick={async () => {
+              try { await storesBridge()?.openApp(platform.id); }
+              catch (error) { toast(error instanceof Error ? error.message : "Não consegui abrir o app."); }
+            }}
+            className="cx-button cx-button-soft"
+          >
+            Abrir o app
+          </button>
+          <button type="button" onClick={real.onDisconnect} className="cx-button cx-button-plain">
+            Desconectar
+          </button>
+        </div>
+      </div>
+      <div className="cx-library">
+        {shelves.length === 0 && (
+          <p className="cx-note">{platform.emptyText}</p>
+        )}
+        {shelves.map((shelf) => (
+          <section key={shelf.title} aria-label={shelf.title}>
+            <h2 className="cx-shelf-title">{shelf.title}</h2>
+            <ul className="cx-games">
+              {shelf.games.map((item, index) => (
+                <li key={item.id} className="cx-game" style={{ "--cx-i": index } as CSSProperties}>
+                  <button
+                    type="button"
+                    data-pad-first={index === 0 ? "" : undefined}
+                    aria-label={`${shelf.installed ? "Jogar" : "Instalar"} ${item.title}`}
+                    onClick={() => void play(item, shelf.installed)}
+                    data-installed={shelf.installed ? "" : undefined}
+                    className="cx-cover"
+                  >
+                    <CoverCase title={item.title} console="PC" />
+                    {item.cover && <Image cover fill src={item.cover} alt="" draggable={false} onError={hideBroken} />}
+                    <span className="cx-cover-action">
+                      {shelf.installed
+                        ? <Play className="size-4 fill-current" strokeWidth={0} aria-hidden="true" />
+                        : <Download className="size-4" strokeWidth={2.5} aria-hidden="true" />}
+                      {shelf.installed ? "Jogar" : "Instalar"}
+                    </span>
+                  </button>
+                  <p className="cx-game-title" title={item.title}>{item.title}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        {real.steamNote && platform.id === "steam" && <p className="cx-note">{real.steamNote}</p>}
+      </div>
+    </>
+  );
+}
+
 export function PlatformScreen({
   platform,
   installedIds,
@@ -362,8 +536,11 @@ export function PlatformScreen({
   onConnect,
   onDisconnect,
   onInstall,
+  real,
 }: {
   platform: PlatformInfo;
+  /** Desktop: dados reais do PC. Ausente na web (simulação). */
+  real?: RealPlatform | undefined;
   /** Jogos instalados; sem a loja conectada, undefined. */
   installedIds: string[] | undefined;
   onBack: () => void;
@@ -372,7 +549,7 @@ export function PlatformScreen({
   onInstall: (gameId: string) => void;
 }) {
   const show = STORE_SHOWS[platform.id];
-  const connected = installedIds !== undefined;
+  const connected = real ? real.connected : installedIds !== undefined;
 
   const ready = () => {
     onConnect();
@@ -397,10 +574,16 @@ export function PlatformScreen({
         <ArrowLeft className="size-4" aria-hidden="true" />
         Conexões
       </button>
-      {connected ? (
+      {real ? (
+        real.connected ? (
+          <LibraryReal platform={platform} real={real} />
+        ) : (
+          <WaitingReal platform={platform} real={real} />
+        )
+      ) : connected ? (
         <Library
           platform={platform}
-          installedIds={installedIds}
+          installedIds={installedIds ?? []}
           onInstall={(gameId) => {
             onInstall(gameId);
             const title = show?.games.find((item) => item.id === gameId)?.title;

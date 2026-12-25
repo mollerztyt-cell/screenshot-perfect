@@ -22,6 +22,11 @@ contextBridge.exposeInMainWorld("vyronDesktop", {
       return () => ipcRenderer.removeListener("vyron:emulators:progress", handler);
     },
   },
+  stores: {
+    scan: () => ipcRenderer.invoke("vyron:stores:scan"),
+    openApp: (id) => ipcRenderer.invoke("vyron:stores:open-app", id),
+    launchGame: (store, game) => ipcRenderer.invoke("vyron:stores:launch-game", { store, game }),
+  },
   controllers: {
     list: () => ipcRenderer.invoke("vyron:controllers:list"),
     onChange: (listener) => {
