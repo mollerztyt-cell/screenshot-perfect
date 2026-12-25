@@ -1,0 +1,237 @@
+/* Rodapé do detalhe do jogo. */
+.ac-pack {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.ac-pack small {
+  display: block;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 13px;
+}
+.ac-pack b {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.ac-pack small:empty {
+  display: none;
+}
+.ac-do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.ac-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ff526c, #d60078);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    filter 0.15s,
+    scale 0.15s,
+    background 0.15s;
+}
+.ac-add:hover {
+  filter: brightness(1.12);
+}
+.ac-add:active {
+  scale: 0.97;
+}
+.ac-add:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+/* Sem o Vyron: apagado e com cadeado, mas ainda é o caminho pra liberar. */
+.ac-add[data-locked] {
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  color: rgb(255 255 255 / 0.86);
+}
+.ac-add[data-locked]:hover {
+  background: #8b46ff;
+  box-shadow: none;
+  color: #fff;
+  filter: none;
+}
+.ac-add svg {
+  width: 17px;
+  height: 17px;
+}
+.ac-add[data-locked]:hover svg {
+  animation: ac-shake 0.35s ease;
+}
+@keyframes ac-shake {
+  25% {
+    rotate: -14deg;
+  }
+  75% {
+    rotate: 12deg;
+  }
+}
+
+/* ---------- Legacy ou Infinity ---------- */
+.pl-pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px 13px;
+  border-radius: 16px;
+  background: rgb(14 12 22 / 0.78);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.16);
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    box-shadow 0.18s;
+}
+.pl-card:hover {
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.4);
+}
+.pl-card[data-on] {
+  background: color-mix(in oklab, var(--pl-tint) 17%, rgb(14 12 22 / 0.94));
+  box-shadow: inset 0 0 0 2px var(--pl-tint);
+}
+/* O botão ocupa o cartão todo: clique, foco e controle pegam a área inteira. */
+.pl-card input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+.pl-card input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.pl-card b,
+.pl-table h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.pl-card b::after,
+.pl-table h3::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pl-tint);
+}
+.pl-card small {
+  margin: 4px 0 10px;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 14px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.pl-card strong {
+  margin-top: auto;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- O que vem em cada um ---------- */
+.pl-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+}
+.pl-table section {
+  display: flex;
+  flex-direction: column;
+}
+.pl-table h3 {
+  padding-bottom: 14px;
+  font-size: 24px;
+}
+.pl-table ul {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.pl-table li {
+  padding: 12px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  color: rgb(255 255 255 / 0.88);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.pl-buy,
+.pl-mine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin-top: auto;
+  padding: 10px 20px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+.pl-buy {
+  background: var(--pl-tint);
+  color: #0c0a14;
+  transition:
+    filter 0.15s,
+    scale 0.15s;
+}
+.pl-buy:hover {
+  filter: brightness(1.1);
+}
+.pl-buy:active {
+  scale: 0.98;
+}
+.pl-buy:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.pl-mine {
+  box-shadow: inset 0 0 0 1.5px rgb(110 231 183 / 0.5);
+  color: #6ee7b7;
+}
+@media (max-width: 520px) {
+  .pl-card {
+    padding: 12px 13px;
+  }
+  .pl-card strong {
+    font-size: 20px;
+  }
+  .pl-table li {
+    font-size: 15px;
+  }
+  .pl-buy {
+    padding: 10px;
+    font-size: 15px;
+    text-wrap: balance;
+  }
+}
