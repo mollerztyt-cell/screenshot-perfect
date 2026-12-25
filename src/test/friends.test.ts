@@ -8,7 +8,10 @@ import {
   declineRequest,
   defaultFriendsState,
   parseFriendsState,
+  decodeMessageBody,
+  encodeMessageBody,
   sendRequest,
+  stateFromRemote,
   unfriend,
 } from "@/lib/friends";
 
@@ -105,5 +108,51 @@ describe("amigos (estado local)", () => {
     const state = parseFriendsState(null, JSON.stringify(["Nozes#4666", "ninguem#1"]));
     expect(state.outgoing).toEqual([]);
     expect(state.incoming).toEqual([]);
+  });
+});
+
+describe("amigos reais (Supabase)", () => {
+  const me = "11111111-1111-1111-1111-111111111111";
+  const ana = "22222222-2222-2222-2222-222222222222";
+  const bob = "33333333-3333-3333-3333-333333333333";
+  const profiles = [
+    { id: ana, display_name: "Ana", tag: "1234", avatar_url: null },
+    { id: bob, display_name: "Bob", tag: "9876", avatar_url: null },
+  ];
+
+  it("separa amigo, pedido recebido e enviado; mensagem só de amigo", () => {
+    const state = stateFromRemote({
+      me,
+      requests: [
+        { id: "r1", sender_id: ana, receiver_id: me, status: "accepted", created_at: "" },
+        { id: "r2", sender_id: bob, receiver_id: me, status: "pending", created_at: "" },
+      ],
+      profiles,
+      conversationFriend: { c1: ana, c2: bob },
+      messages: [
+        { id: "m1", conversation_id: "c1", sender_id: ana, body: "oi", created_at: "2026-12-25T10:00:00Z" },
+        { id: "m2", conversation_id: "c2", sender_id: bob, body: "spam", created_at: "2026-12-25T10:01:00Z" },
+      ],
+      selectedId: ana,
+    });
+    expect(state.friends.map((f) => f.name)).toEqual(["Ana"]);
+    expect(state.friends[0]?.userId).toBe(ana);
+    expect(state.incoming.map((f) => f.name)).toEqual(["Bob"]);
+    expect(state.outgoing).toEqual([]);
+    expect(state.messages[ana]).toHaveLength(1);
+    expect(state.messages[ana]?.[0]?.from).toBe("friend");
+    expect(state.messages[bob]).toBeUndefined();
+    expect(state.selectedId).toBe(ana);
+  });
+
+  it("convite viaja como JSON e volta; texto comum fica puro", () => {
+    const body = encodeMessageBody({
+      text: "Bora jogar RE4?",
+      kind: "invite",
+      game: { id: "re4", title: "Resident Evil 4", console: "PS2", cover: "x.jpg" },
+    });
+    expect(decodeMessageBody(body)).toMatchObject({ kind: "invite", text: "Bora jogar RE4?" });
+    expect(encodeMessageBody({ text: "oi" })).toBe("oi");
+    expect(decodeMessageBody("{quebrado")).toEqual({ text: "{quebrado" });
   });
 });

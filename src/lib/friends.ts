@@ -1,18 +1,21 @@
 import { useSyncExternalStore } from "react";
+import { getStoredSession, supabaseConfigured, supabaseRest } from "@/lib/supabase";
 
 /**
- * Amigos nesta fase (site, sem contas): pedidos, amizades, conversa
- * selecionada e mensagens ficam no localStorage deste navegador.
- * Quando as contas chegarem (Supabase), este módulo é o ponto de troca:
- * a tela só lê `useFriendsState()` e chama as ações abaixo.
+ * Amigos: logado, tudo vem do Supabase (friend_requests + conversations/
+ * messages, atualização por poll curto). Sem sessão, cai no estado local
+ * do navegador (fallback). A tela só lê `useFriendsState()` e chama as
+ * ações abaixo; as remotas têm sufixo Remote e devolvem Promise.
  */
 export const FRIENDS_STORAGE_KEY = "vyron.friends.v1";
 const LEGACY_REQUESTS_KEY = "vyron.friendRequests";
 const FRIENDS_EVENT = "vyron:friends-changed";
 
 export type FriendProfile = {
-  /** nome#tag em minúsculas — chave estável do perfil. */
+  /** Local: nome#tag em minúsculas. Remoto: uuid da conta (handle pode repetir). */
   id: string;
+  /** Uuid da conta no Supabase, quando o perfil é real. */
+  userId?: string;
   name: string;
   tag: string;
   online: boolean;
@@ -25,6 +28,9 @@ export type FriendMessage = {
   from: "me" | "friend";
   text: string;
   at: number;
+  kind?: "invite" | "nudge";
+  game?: { id: string; title: string; console: string; cover: string };
+  accepted?: boolean;
 };
 
 export type FriendsState = {
@@ -311,6 +317,8 @@ function storageSnapshot(): { raw: string | null; legacy: string | null; key: st
 }
 
 export function getFriendsState(): FriendsState {
+  // Logado e já carregado do Supabase: o banco manda, não o local.
+  if (remote && remote.userId === getStoredSession()?.user.id) return remote.state;
   const { raw, legacy, key } = storageSnapshot();
   if (key !== cachedKey) {
     cachedKey = key;
@@ -348,6 +356,7 @@ export function updateFriends(mutator: (state: FriendsState) => FriendsState): v
 function subscribeFriends(onChange: () => void): () => void {
   window.addEventListener(FRIENDS_EVENT, onChange);
   window.addEventListener("storage", onChange);
+  ensureRemoteFriends();
   return () => {
     window.removeEventListener(FRIENDS_EVENT, onChange);
     window.removeEventListener("storage", onChange);
@@ -358,4 +367,330 @@ const serverState = defaultFriendsState();
 
 export function useFriendsState(): FriendsState {
   return useSyncExternalStore(subscribeFriends, getFriendsState, () => serverState);
+}
+
+/* ---------- Amigos reais (Supabase) ---------- */
+
+type ProfileRow = {
+  id: string;
+  display_name: string | null;
+  tag: string | null;
+  avatar_url: string | null;
+};
+type RequestRow = {
+  id: string;
+  sender_id: string;
+  receiver_id: string;
+  status: "pending" | "accepted";
+  created_at: string;
+};
+type MessageRow = {
+  id: string;
+  conversation_id: string;
+  sender_id: string;
+  body: string;
+  created_at: string;
+};
+
+export function profileFromRow(row: ProfileRow): FriendProfile {
+  const name = row.display_name?.trim() || "Jogador";
+  const tag = row.tag?.trim() || "0000";
+  return { id: row.id, userId: row.id, name, tag, online: false };
+}
+
+/** Convite/nudge viajam como JSON no body; texto comum vai puro. */
+export function encodeMessageBody(message: {
+  text: string;
+  kind?: "invite" | "nudge";
+  game?: FriendMessage["game"];
+}): string {
+  if (!message.kind) return message.text;
+  return JSON.stringify({ vyron: 1, kind: message.kind, text: message.text, game: message.game });
+}
+
+export function decodeMessageBody(body: string): {
+  text: string;
+  kind?: "invite" | "nudge";
+  game?: FriendMessage["game"];
+} {
+  if (!body.startsWith("{")) return { text: body };
+  try {
+    const parsed = JSON.parse(body) as Record<string, unknown>;
+    if (parsed["vyron"] !== 1 || typeof parsed["text"] !== "string") return { text: body };
+    const kind = parsed["kind"] === "invite" || parsed["kind"] === "nudge" ? parsed["kind"] : undefined;
+    const game = parsed["game"] as FriendMessage["game"] | undefined;
+    return {
+      text: parsed["text"],
+      ...(kind ? { kind } : {}),
+      ...(kind === "invite" && game && typeof game.title === "string" && typeof game.cover === "string"
+        ? { game }
+        : {}),
+    };
+  } catch {
+    return { text: body };
+  }
+}
+
+/** Monta o estado da tela a partir das linhas do banco (puro, testável). */
+export function stateFromRemote(input: {
+  me: string;
+  requests: RequestRow[];
+  profiles: ProfileRow[];
+  /** conversation_id -> outro membro (o amigo). */
+  conversationFriend: Record<string, string>;
+  messages: MessageRow[];
+  selectedId: string | null;
+}): FriendsState {
+  const byId = new Map(input.profiles.map((row) => [row.id, profileFromRow(row)]));
+  const incoming: FriendProfile[] = [];
+  const outgoing: FriendProfile[] = [];
+  const friends: FriendProfile[] = [];
+  for (const row of input.requests) {
+    const otherId = row.sender_id === input.me ? row.receiver_id : row.sender_id;
+    const profile = byId.get(otherId);
+    if (!profile) continue;
+    if (row.status === "accepted") friends.push(profile);
+    else if (row.receiver_id === input.me) incoming.push(profile);
+    else outgoing.push(profile);
+  }
+  const friendIds = new Set(friends.map((f) => f.id));
+  const messages: Record<string, FriendMessage[]> = {};
+  for (const row of input.messages) {
+    const friendId = input.conversationFriend[row.conversation_id];
+    if (!friendId || !friendIds.has(friendId)) continue;
+    const decoded = decodeMessageBody(row.body);
+    (messages[friendId] ??= []).push({
+      id: row.id,
+      from: row.sender_id === input.me ? "me" : "friend",
+      text: decoded.text,
+      at: Date.parse(row.created_at) || 0,
+      ...(decoded.kind ? { kind: decoded.kind } : {}),
+      ...(decoded.game ? { game: decoded.game } : {}),
+    });
+  }
+  for (const list of Object.values(messages)) list.sort((a, b) => a.at - b.at);
+  const byName = (a: FriendProfile, b: FriendProfile) => a.name.localeCompare(b.name);
+  return {
+    incoming: incoming.sort(byName),
+    outgoing: outgoing.sort(byName),
+    friends: friends.sort(byName),
+    messages,
+    selectedId:
+      input.selectedId && friendIds.has(input.selectedId) ? input.selectedId : null,
+  };
+}
+
+type RemoteFriends = {
+  userId: string;
+  state: FriendsState;
+  /** friend userId -> conversation_id já aberta. */
+  conversations: Map<string, string>;
+  signature: string;
+};
+
+let remote: RemoteFriends | null = null;
+let remoteTimer: number | undefined;
+let remoteStartedFor: string | null = null;
+let refreshing = false;
+
+export function isRemoteFriends(): boolean {
+  return Boolean(supabaseConfigured && getStoredSession());
+}
+
+function notifyFriends() {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(FRIENDS_EVENT));
+}
+
+async function fetchRemoteFriends(me: string): Promise<void> {
+  if (refreshing) return;
+  refreshing = true;
+  try {
+    const requests = await supabaseRest<RequestRow[]>(
+      `friend_requests?select=id,sender_id,receiver_id,status,created_at&or=(sender_id.eq.${me},receiver_id.eq.${me})&order=created_at.asc`,
+    );
+    const otherIds = [
+      ...new Set(
+        requests.map((row) => (row.sender_id === me ? row.receiver_id : row.sender_id)),
+      ),
+    ];
+    const profiles = otherIds.length
+      ? await supabaseRest<ProfileRow[]>("rpc/perfis_publicos", {
+          method: "POST",
+          body: { ids: otherIds },
+        })
+      : [];
+    // Conversas em que sou membro -> quem é o outro lado.
+    const mine = await supabaseRest<Array<{ conversation_id: string }>>(
+      `conversation_members?select=conversation_id&user_id=eq.${me}`,
+    );
+    const conversationFriend: Record<string, string> = {};
+    const conversations = new Map<string, string>();
+    let messages: MessageRow[] = [];
+    if (mine.length) {
+      const convIds = mine.map((row) => row.conversation_id);
+      const members = await supabaseRest<Array<{ conversation_id: string; user_id: string }>>(
+        `conversation_members?select=conversation_id,user_id&conversation_id=in.(${convIds.join(",")})`,
+      );
+      for (const member of members) {
+        if (member.user_id === me) continue;
+        conversationFriend[member.conversation_id] = member.user_id;
+        conversations.set(member.user_id, member.conversation_id);
+      }
+      messages = await supabaseRest<MessageRow[]>(
+        `messages?select=id,conversation_id,sender_id,body,created_at&conversation_id=in.(${convIds.join(",")})&order=created_at.asc&limit=1000`,
+      );
+    }
+    const selectedId = remote?.userId === me ? remote.state.selectedId : null;
+    const state = stateFromRemote({
+      me,
+      requests,
+      profiles,
+      conversationFriend,
+      messages,
+      selectedId,
+    });
+    const signature = JSON.stringify(state);
+    if (remote?.userId === me && remote.signature === signature) {
+      remote.conversations = conversations;
+      return;
+    }
+    remote = { userId: me, state, conversations, signature };
+    notifyFriends();
+  } catch {
+    // Sem SQL rodado/sem internet: mantém o que tinha (ou o local).
+  } finally {
+    refreshing = false;
+  }
+}
+
+/** Liga o poll quando há sessão; desliga e limpa ao sair da conta. */
+export function ensureRemoteFriends(): void {
+  if (typeof window === "undefined" || !supabaseConfigured) return;
+  const me = getStoredSession()?.user.id ?? null;
+  if (remoteStartedFor === me) return;
+  remoteStartedFor = me;
+  window.clearInterval(remoteTimer);
+  remoteTimer = undefined;
+  if (!me) {
+    if (remote) {
+      remote = null;
+      notifyFriends();
+    }
+    return;
+  }
+  void fetchRemoteFriends(me);
+  // Poll curto: pedido/mensagem do amigo aparece sem recarregar.
+  remoteTimer = window.setInterval(() => void fetchRemoteFriends(me), 4000);
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("vyron:auth-changed", () => {
+    remoteStartedFor = null;
+    ensureRemoteFriends();
+  });
+}
+
+async function refreshRemote(): Promise<void> {
+  const me = getStoredSession()?.user.id;
+  if (me) await fetchRemoteFriends(me);
+}
+
+/** Busca pessoas do Vyron por nome ou nome#tag (RPC, sem expor e-mail). */
+export async function searchFriendProfiles(query: string): Promise<FriendProfile[]> {
+  const term = query.trim();
+  if (!term || !isRemoteFriends()) return [];
+  const rows = await supabaseRest<ProfileRow[]>("rpc/buscar_perfis", {
+    method: "POST",
+    body: { termo: term },
+  });
+  return rows.map(profileFromRow);
+}
+
+function requestRowWith(friendId: string): Promise<RequestRow[]> {
+  const me = getStoredSession()?.user.id ?? "";
+  return supabaseRest<RequestRow[]>(
+    `friend_requests?select=id,sender_id,receiver_id,status,created_at&or=(and(sender_id.eq.${me},receiver_id.eq.${friendId}),and(sender_id.eq.${friendId},receiver_id.eq.${me}))`,
+  );
+}
+
+export async function sendFriendRequestRemote(profile: FriendProfile): Promise<void> {
+  const me = getStoredSession()?.user.id;
+  const other = profile.userId ?? profile.id;
+  if (!me || other === me) return;
+  const existing = await requestRowWith(other);
+  const reverse = existing.find((row) => row.sender_id === other && row.status === "pending");
+  if (reverse) {
+    // A pessoa já tinha te pedido: enviar de volta = aceitar.
+    await acceptFriendRequestRemote(other);
+    return;
+  }
+  if (existing.length) return;
+  await supabaseRest("friend_requests", {
+    method: "POST",
+    body: { sender_id: me, receiver_id: other },
+    prefer: "return=minimal",
+  });
+  await refreshRemote();
+}
+
+export async function acceptFriendRequestRemote(friendId: string): Promise<void> {
+  const me = getStoredSession()?.user.id;
+  if (!me) return;
+  await supabaseRest(
+    `friend_requests?sender_id=eq.${friendId}&receiver_id=eq.${me}&status=eq.pending`,
+    { method: "PATCH", body: { status: "accepted" }, prefer: "return=minimal" },
+  );
+  if (remote) {
+    remote = {
+      ...remote,
+      state: { ...remote.state, selectedId: friendId },
+      signature: "",
+    };
+  }
+  await refreshRemote();
+}
+
+/** Recusar, cancelar e desfazer apagam a linha (dá pra pedir de novo depois). */
+export async function removeFriendRelationRemote(friendId: string): Promise<void> {
+  const me = getStoredSession()?.user.id;
+  if (!me) return;
+  await supabaseRest(
+    `friend_requests?or=(and(sender_id.eq.${me},receiver_id.eq.${friendId}),and(sender_id.eq.${friendId},receiver_id.eq.${me}))`,
+    { method: "DELETE", prefer: "return=minimal" },
+  );
+  await refreshRemote();
+}
+
+export function selectFriendRemote(id: string | null): void {
+  if (!remote || remote.state.selectedId === id) return;
+  remote = { ...remote, state: { ...remote.state, selectedId: id }, signature: "" };
+  notifyFriends();
+}
+
+export async function sendFriendMessageRemote(
+  friendId: string,
+  message: { text: string; kind?: "invite" | "nudge"; game?: FriendMessage["game"] },
+): Promise<void> {
+  const me = getStoredSession()?.user.id;
+  const text = message.text.trim();
+  if (!me || !text) return;
+  let conversationId = remote?.conversations.get(friendId);
+  if (!conversationId) {
+    // RPC cria (ou acha) a conversa 1x1 — só entre amigos aceitos.
+    conversationId = await supabaseRest<string>("rpc/abrir_conversa", {
+      method: "POST",
+      body: { outro: friendId },
+    });
+    remote?.conversations.set(friendId, conversationId);
+  }
+  await supabaseRest("messages", {
+    method: "POST",
+    body: {
+      conversation_id: conversationId,
+      sender_id: me,
+      body: encodeMessageBody({ ...message, text }),
+    },
+    prefer: "return=minimal",
+  });
+  await refreshRemote();
 }

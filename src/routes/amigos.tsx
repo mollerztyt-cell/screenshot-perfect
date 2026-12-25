@@ -35,9 +35,15 @@ import {
 } from "@/components/arena/friends/friend-parts";
 import {
   EXAMPLE_PROFILES,
+  acceptFriendRequestRemote,
   acceptRequest,
   cancelRequest,
   declineRequest,
+  isRemoteFriends,
+  removeFriendRelationRemote,
+  searchFriendProfiles,
+  selectFriendRemote,
+  sendFriendRequestRemote,
   sendRequest,
   unfriend,
   updateFriends,
@@ -56,10 +62,17 @@ function AmigosPage() {
   const [read, setRead] = useState<Record<string, number>>({});
 
   const presence = useVyronPresence();
+  const remote = isRemoteFriends();
   // On-line de verdade: só quem está no canal de presença agora.
   // O campo salvo localmente não vale como verdade (sem simulação).
+  const onlineIds = new Set(presence.people.map((person) => person.userId));
   const withPresence = (list: FriendProfile[]) =>
-    list.map((profile) => ({ ...profile, online: presence.onlineHandles.has(profile.id) }));
+    list.map((profile) => ({
+      ...profile,
+      online:
+        presence.onlineHandles.has(`${profile.name}#${profile.tag}`.toLowerCase()) ||
+        (profile.userId ? onlineIds.has(profile.userId) : false),
+    }));
   const friends = withPresence(state.friends);
   const incoming = withPresence(state.incoming);
   const outgoing = withPresence(state.outgoing);
@@ -67,7 +80,7 @@ function AmigosPage() {
   const messagesOf = (id: string) => (state.messages[id] ?? []) as readonly ChatMessage[];
   const playing = friends.filter((friend) => friend.online).length;
   const onlineFriends = presence.people.filter((person) =>
-    friends.some((friend) => friend.id === person.handle),
+    friends.some((friend) => friend.userId === person.userId || friend.id === person.handle),
   );
   const sorted = useMemo(
     () => [...friends].sort((a, b) => Number(b.online) - Number(a.online)),
@@ -95,13 +108,36 @@ function AmigosPage() {
       ? 0
       : messagesOf(id).filter((item) => item.from === "friend" && item.at > (read[id] ?? 0)).length;
 
+  const [remoteResults, setRemoteResults] = useState<FriendProfile[]>([]);
+  const [searching, setSearching] = useState(false);
+  useEffect(() => {
+    const text = query.trim();
+    if (!remote || !text) {
+      setRemoteResults([]);
+      setSearching(false);
+      return;
+    }
+    setSearching(true);
+    const timer = window.setTimeout(() => {
+      searchFriendProfiles(text)
+        .then(setRemoteResults)
+        .catch(() => setRemoteResults([]))
+        .finally(() => setSearching(false));
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [query, remote]);
+
   const results = useMemo(() => {
     const text = query.trim().toLowerCase();
     if (!text) return [];
-    return EXAMPLE_PROFILES.filter((profile) =>
-      `${profile.name}#${profile.tag}`.toLowerCase().includes(text),
-    ).map((profile) => ({ ...profile, online: presence.onlineHandles.has(profile.id) }));
-  }, [query, presence.onlineHandles]);
+    const found = remote
+      ? remoteResults
+      : EXAMPLE_PROFILES.filter((profile) =>
+          `${profile.name}#${profile.tag}`.toLowerCase().includes(text),
+        );
+    return withPresence(found);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, remote, remoteResults, presence]);
 
   const relationOf = (profile: FriendProfile): Relation => {
     const inside = (list: readonly FriendProfile[]) => list.some((item) => item.id === profile.id);
@@ -110,10 +146,13 @@ function AmigosPage() {
     return inside(outgoing) ? "outgoing" : "none";
   };
 
-  const open = (id: string | null) =>
+  const open = (id: string | null) => {
+    if (remote) return selectFriendRemote(id);
     updateFriends((current) =>
       current.selectedId === id ? current : { ...current, selectedId: id },
     );
+  };
+  const fail = () => toast("Não deu agora. Tenta de novo.");
   const closeSearch = () => {
     setQuery("");
     setSearchOpen(false);
@@ -125,6 +164,12 @@ function AmigosPage() {
       closeSearch();
     },
     onAdd: (profile) => {
+      if (remote) {
+        void sendFriendRequestRemote(profile)
+          .then(() => toast(`Pedido enviado pra ${profile.name}`))
+          .catch(fail);
+        return;
+      }
       let sent = false;
       updateFriends((current) => {
         const next = sendRequest(current, profile);
@@ -137,7 +182,8 @@ function AmigosPage() {
       simulateAccept(profile);
     },
     onAccept: (profile) => {
-      updateFriends((current) => acceptRequest(current, profile.id));
+      if (remote) void acceptFriendRequestRemote(profile.id).catch(fail);
+      else updateFriends((current) => acceptRequest(current, profile.id));
       closeSearch();
     },
   };
@@ -182,7 +228,7 @@ function AmigosPage() {
           {searchOpen && query.trim() && (
             <section aria-label="Resultados da busca" className="fr-results">
               {results.length === 0 ? (
-                <p>Ninguém com “{query.trim()}”. Confira o nome e a tag.</p>
+                <p>{searching ? "Procurando…" : `Ninguém com “${query.trim()}”. Confira o nome e a tag.`}</p>
               ) : (
                 <ul>
                   {results.map((profile) => (
@@ -222,7 +268,9 @@ function AmigosPage() {
                     profile={profile}
                     onAccept={() => actions.onAccept(profile)}
                     onDecline={() =>
-                      updateFriends((current) => declineRequest(current, profile.id))
+                      remote
+                        ? void removeFriendRelationRemote(profile.id).catch(fail)
+                        : updateFriends((current) => declineRequest(current, profile.id))
                     }
                   />
                 ))}
@@ -257,7 +305,11 @@ function AmigosPage() {
                   <SentRow
                     key={profile.id}
                     profile={profile}
-                    onCancel={() => updateFriends((current) => cancelRequest(current, profile.id))}
+                    onCancel={() =>
+                      remote
+                        ? void removeFriendRelationRemote(profile.id).catch(fail)
+                        : updateFriends((current) => cancelRequest(current, profile.id))
+                    }
                   />
                 ))}
               </ul>
@@ -275,7 +327,8 @@ function AmigosPage() {
             onDraft={(text) => setDrafts((current) => ({ ...current, [selected.id]: text }))}
             onClose={() => open(null)}
             onUnfriend={() => {
-              updateFriends((current) => unfriend(current, selected.id));
+              if (remote) void removeFriendRelationRemote(selected.id).catch(fail);
+              else updateFriends((current) => unfriend(current, selected.id));
               setDrafts((current) => ({ ...current, [selected.id]: "" }));
               toast(`Amizade com ${selected.name} desfeita`);
             }}

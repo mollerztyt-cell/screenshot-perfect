@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { RefreshCw, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { useFriendsState } from "@/lib/friends";
+import { decodeMessageBody, useFriendsState } from "@/lib/friends";
 import { supabaseRest } from "@/lib/supabase";
 import { ConfirmButton, Empty, errorText, plain, when } from "./admin-shared";
 
@@ -42,7 +42,7 @@ function RemoteChats({ record }: { record: (what: string) => void }) {
         lines.unshift({
           id: row.id,
           from: name(row.sender_id),
-          text: row.body,
+          text: decodeMessageBody(row.body).text,
           at: new Date(row.created_at).getTime(),
         });
         groups.set(row.conversation_id, lines);

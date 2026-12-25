@@ -469,3 +469,150 @@ where user_id in (
 
 -- Download nativo: link direto do arquivo do jogo (armazenamento do Vyron).
 alter table public.catalog_overrides add column if not exists download_url text not null default '';
+
+-- ---------- Amigos de verdade (pedidos + chat) ----------
+-- friend_requests: pending = pedido, accepted = amizade (uma linha pros
+-- dois sentidos). Recusar/cancelar/desfazer apaga a linha.
+create table if not exists public.friend_requests (
+  id uuid primary key default gen_random_uuid(),
+  sender_id uuid not null references auth.users (id) on delete cascade,
+  receiver_id uuid not null references auth.users (id) on delete cascade,
+  status text not null default 'pending' check (status in ('pending', 'accepted')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (sender_id <> receiver_id),
+  unique (sender_id, receiver_id)
+);
+create index if not exists friend_requests_receiver_idx
+  on public.friend_requests (receiver_id, status);
+create index if not exists friend_requests_sender_idx
+  on public.friend_requests (sender_id, status);
+
+-- Ninguém troca os ids nem aceita o próprio pedido: update só de
+-- pending pra accepted, feito por quem recebeu.
+create or replace function public.friend_requests_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.sender_id <> old.sender_id or new.receiver_id <> old.receiver_id then
+    raise exception 'Pedido de amizade não muda de dono.';
+  end if;
+  if not (old.status = 'pending' and new.status = 'accepted' and auth.uid() = old.receiver_id) then
+    raise exception 'Só quem recebeu pode aceitar o pedido.';
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+drop trigger if exists friend_requests_guard on public.friend_requests;
+create trigger friend_requests_guard
+  before update on public.friend_requests
+  for each row execute function public.friend_requests_guard();
+
+alter table public.friend_requests enable row level security;
+drop policy if exists "pedidos meus ou admin" on public.friend_requests;
+create policy "pedidos meus ou admin"
+  on public.friend_requests for select to authenticated
+  using (sender_id = auth.uid() or receiver_id = auth.uid() or public.is_admin());
+drop policy if exists "mando meu pedido" on public.friend_requests;
+create policy "mando meu pedido"
+  on public.friend_requests for insert to authenticated
+  with check (sender_id = auth.uid() and status = 'pending');
+drop policy if exists "aceito pedido recebido" on public.friend_requests;
+create policy "aceito pedido recebido"
+  on public.friend_requests for update to authenticated
+  using (receiver_id = auth.uid() and status = 'pending')
+  with check (receiver_id = auth.uid() and status = 'accepted');
+drop policy if exists "apago relacao minha" on public.friend_requests;
+create policy "apago relacao minha"
+  on public.friend_requests for delete to authenticated
+  using (sender_id = auth.uid() or receiver_id = auth.uid() or public.is_admin());
+grant select, insert, update, delete on public.friend_requests to authenticated;
+
+-- Busca de pessoas por nome ou nome#tag, sem expor e-mail de ninguém.
+create or replace function public.buscar_perfis(termo text)
+returns table (id uuid, display_name text, tag text, avatar_url text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p.id, p.display_name, p.tag, p.avatar_url
+  from public.profiles p
+  where auth.uid() is not null
+    and p.id <> auth.uid()
+    and (
+      p.display_name ilike '%' || btrim(termo) || '%'
+      or (p.display_name || '#' || coalesce(p.tag, '')) ilike '%' || btrim(termo) || '%'
+    )
+  order by p.display_name
+  limit 20;
+$$;
+revoke all on function public.buscar_perfis(text) from public, anon;
+grant execute on function public.buscar_perfis(text) to authenticated;
+
+-- Nome/tag/foto públicos de uma lista de contas (amigos e pedidos).
+create or replace function public.perfis_publicos(ids uuid[])
+returns table (id uuid, display_name text, tag text, avatar_url text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p.id, p.display_name, p.tag, p.avatar_url
+  from public.profiles p
+  where auth.uid() is not null and p.id = any (ids);
+$$;
+revoke all on function public.perfis_publicos(uuid[]) from public, anon;
+grant execute on function public.perfis_publicos(uuid[]) to authenticated;
+
+-- Abre (ou acha) a conversa 1x1 com um amigo aceito. Sem amizade, recusa.
+create or replace function public.abrir_conversa(outro uuid)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  eu uuid := auth.uid();
+  conversa uuid;
+begin
+  if eu is null or outro is null or outro = eu then
+    raise exception 'Conversa inválida.';
+  end if;
+  if not exists (
+    select 1 from public.friend_requests
+    where status = 'accepted'
+      and ((sender_id = eu and receiver_id = outro)
+        or (sender_id = outro and receiver_id = eu))
+  ) then
+    raise exception 'Só dá pra conversar com amigo aceito.';
+  end if;
+  select cm.conversation_id into conversa
+  from public.conversation_members cm
+  where cm.user_id = eu
+    and exists (
+      select 1 from public.conversation_members o
+      where o.conversation_id = cm.conversation_id and o.user_id = outro
+    )
+    and (select count(*) from public.conversation_members t
+         where t.conversation_id = cm.conversation_id) = 2
+  limit 1;
+  if conversa is null then
+    insert into public.conversations default values returning id into conversa;
+    insert into public.conversation_members (conversation_id, user_id)
+    values (conversa, eu), (conversa, outro);
+  end if;
+  return conversa;
+end;
+$$;
+revoke all on function public.abrir_conversa(uuid) from public, anon;
+grant execute on function public.abrir_conversa(uuid) to authenticated;
+
+-- Grants do chat (o RLS acima continua sendo a trava de verdade).
+grant select, insert on public.conversations to authenticated;
+grant select on public.conversation_members to authenticated;
+grant select, insert, delete on public.messages to authenticated;
