@@ -4,9 +4,10 @@
 // oficial), build portátil Windows x64 estável quando o projeto publica
 // estável. Nada de endpoint/host de terceiro, nada de BIOS/ROM/keys:
 // o Vyron baixa só o emulador; BIOS e jogo são do usuário.
-// Ryujinx e Sudachi entram só pra detectar/abrir cópia já instalada: os
-// projetos encerraram e não têm download oficial atual (fork/reupload não
-// é fonte oficial). Instalar devolve erro claro.
+// Ryujinx baixa pela continuação Ryubing no Forgejo oficial do projeto
+// (git.ryujinx.app). Sudachi entra só pra detectar/abrir cópia já instalada:
+// encerrou em 2025, a página no SourceForge é só catálogo (sem projeto nem
+// arquivos) e o restante é reupload — instalar devolve erro claro.
 const fs = require("node:fs");
 const fsp = require("node:fs/promises");
 const path = require("node:path");
@@ -14,8 +15,8 @@ const { spawn, execFile } = require("node:child_process");
 const { DownloadManager } = require("./download-manager.cjs");
 
 /**
- * source: { github|forgejo: "owner/repo", asset, exclude?, tag?,
- *           prerelease?: true, pinned?: {version,url} }
+ * source: { github|forgejo: "owner/repo", forgejoHost?, asset, exclude?,
+ *           tag?, prerelease?: true, pinned?: {version,url} }
  * core: core libretro oficial (buildbot) rodando dentro do RetroArch.
  * unavailable: sem download oficial; só detecta/abre cópia manual.
  * args(gameFile): argumentos pra abrir direto no jogo, tela cheia quando
@@ -150,18 +151,23 @@ const REGISTRY = [
   {
     id: "ryujinx", name: "Ryujinx", consoles: ["SWITCH"], exe: ["Ryujinx.exe"],
     homepage: "https://ryujinx.app",
-    unavailable: "Ryujinx encerrou em 2024 e não tem download oficial. Se já estiver instalado neste PC, o Vyron detecta e abre; pra baixar, use o Eden.",
+    // Continuação Ryubing, Forgejo oficial do projeto; só tag estável.
+    source: {
+      forgejo: "projects/Ryubing", forgejoHost: "https://git.ryujinx.app",
+      tag: /^\d+\.\d+\.\d+$/, asset: /^ryujinx-.*-win_x64\.zip$/i,
+      exclude: /arm64|canary/i,
+    },
     extensions: [".nsp", ".xci", ".nca", ".nro"],
     args: (game) => ["--fullscreen", game],
-    note: "Sem download oficial atual.",
+    note: "Continuação Ryubing. Precisa das suas keys/firmware do Switch.",
   },
   {
     id: "sudachi", name: "Sudachi", consoles: ["SWITCH"], exe: ["sudachi.exe", "Sudachi.exe"],
     homepage: "",
-    unavailable: "Sudachi encerrou em 2025 e não tem download oficial. Se já estiver instalado neste PC, o Vyron detecta e abre; pra baixar, use o Eden.",
+    unavailable: "Sudachi encerrou em 2025 (última versão em 02/07/2025) e não restou download oficial confiável — o SourceForge só tem página de catálogo, sem arquivos. Se já estiver instalado neste PC, o Vyron detecta e abre; pra baixar, use o Eden.",
     extensions: [".nsp", ".xci", ".nca", ".nro"],
     args: (game) => ["-f", "-g", game],
-    note: "Sem download oficial atual.",
+    note: "Encerrado em 2025, sem download oficial confiável.",
   },
   {
     id: "mesen", name: "Mesen", consoles: ["NES"], exe: ["Mesen.exe"],
@@ -471,9 +477,10 @@ class EmulatorManager {
     if (entry.unavailable) throw new Error(entry.unavailable);
     const { source } = entry;
     if (source.pinned) return { version: source.pinned.version, url: source.pinned.url, fileName: path.basename(new URL(source.pinned.url).pathname) };
+    const forgejoHost = source.forgejoHost || "https://git.eden-emu.dev";
     const response = await this.fetch(
       source.forgejo
-        ? `https://git.eden-emu.dev/api/v1/repos/${source.forgejo}/releases?limit=30`
+        ? `${forgejoHost}/api/v1/repos/${source.forgejo}/releases?limit=30`
         : `https://api.github.com/repos/${source.github}/releases?per_page=30`,
       { headers: { Accept: "application/vnd.github+json", "User-Agent": "Vyron-Launcher" } },
     );
@@ -484,7 +491,11 @@ class EmulatorManager {
       if (source.tag && !source.tag.test(release.tag_name || "")) continue;
       const asset = (release.assets || []).find((item) =>
         source.asset.test(item.name) && !(source.exclude && source.exclude.test(item.name)));
-      if (asset) return { version: release.tag_name, url: asset.browser_download_url, fileName: asset.name };
+      if (asset) {
+        // Forgejo: asset tem que vir do próprio host oficial do projeto.
+        if (source.forgejo && new URL(asset.browser_download_url).origin !== new URL(forgejoHost).origin) continue;
+        return { version: release.tag_name, url: asset.browser_download_url, fileName: asset.name };
+      }
     }
     throw new Error(`Não achei build Windows estável do ${entry.name} na fonte oficial.`);
   }

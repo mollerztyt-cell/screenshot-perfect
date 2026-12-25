@@ -13,8 +13,8 @@ test("registry completo da tela: 30, só fonte oficial", () => {
   for (const entry of REGISTRY) {
     if (entry.unavailable) continue;
     const url = entry.source.pinned?.url ||
-      (entry.source.forgejo ? "https://git.eden-emu.dev/" : `https://github.com/${entry.source.github}`);
-    assert.match(url, /^https:\/\/(github\.com|dl\.dolphin-emu\.org|buildbot\.libretro\.com|git\.eden-emu\.dev|mednafen\.github\.io)\//, entry.id);
+      (entry.source.forgejo ? `${entry.source.forgejoHost || "https://git.eden-emu.dev"}/` : `https://github.com/${entry.source.github}`);
+    assert.match(url, /^https:\/\/(github\.com|dl\.dolphin-emu\.org|buildbot\.libretro\.com|git\.eden-emu\.dev|git\.ryujinx\.app|mednafen\.github\.io)\//, entry.id);
   }
   assert.equal(emulatorForConsole("PlayStation 2").id, "pcsx2");
   assert.equal(emulatorForConsole("Wii").id, "dolphin");
@@ -31,13 +31,30 @@ test("registry completo da tela: 30, só fonte oficial", () => {
   assert.equal(emulatorForConsole("3DO").id, "opera");
 });
 
-test("Ryujinx/Sudachi sem download oficial, erro claro", async () => {
-  const manager = new EmulatorManager({ userData: tmp() });
-  await assert.rejects(() => manager.install("ryujinx"), /não tem download oficial/);
-  await assert.rejects(() => manager.install("sudachi"), /não tem download oficial/);
+test("Ryujinx resolve Ryubing estável no Forgejo oficial; Sudachi sem fonte confiável", async () => {
+  const calls = [];
+  const manager = new EmulatorManager({
+    userData: tmp(),
+    fetchImpl: async (url) => {
+      calls.push(String(url));
+      return { ok: true, json: async () => [
+        { tag_name: "canary-1.4.18", draft: false, prerelease: false, assets: [
+          { name: "ryujinx-canary-1.4.18-win_x64.zip", browser_download_url: "https://git.ryujinx.app/projects/Ryubing/releases/download/canary-1.4.18/ryujinx-canary-1.4.18-win_x64.zip" }] },
+        { tag_name: "1.4.0", draft: false, prerelease: false, assets: [
+          { name: "ryujinx-1.4.0-win_arm64.zip", browser_download_url: "https://git.ryujinx.app/projects/Ryubing/releases/download/1.4.0/ryujinx-1.4.0-win_arm64.zip" },
+          { name: "ryujinx-1.4.0-win_x64.zip", browser_download_url: "https://git.ryujinx.app/projects/Ryubing/releases/download/1.4.0/ryujinx-1.4.0-win_x64.zip" }] },
+      ] };
+    },
+  });
+  const resolved = await manager.resolveDownload(manager.entry("ryujinx"));
+  assert.equal(calls[0], "https://git.ryujinx.app/api/v1/repos/projects/Ryubing/releases?limit=30");
+  assert.equal(resolved.version, "1.4.0");
+  assert.equal(resolved.fileName, "ryujinx-1.4.0-win_x64.zip");
+  await assert.rejects(() => manager.install("sudachi"), /sem download oficial confiável|não restou download oficial confiável/);
   const list = await manager.list();
   assert.equal(list.length, 30);
-  assert.match(list.find((e) => e.id === "ryujinx").unavailable, /Eden/);
+  assert.equal(list.find((e) => e.id === "ryujinx").unavailable, "");
+  assert.match(list.find((e) => e.id === "sudachi").unavailable, /Eden/);
 });
 
 test("instala da fonte oficial via download manager, detecta e abre jogo", async () => {
