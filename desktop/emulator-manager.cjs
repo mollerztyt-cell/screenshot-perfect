@@ -4,8 +4,9 @@
 // oficial), build portátil Windows x64 estável quando o projeto publica
 // estável. Nada de endpoint/host de terceiro, nada de BIOS/ROM/keys:
 // o Vyron baixa só o emulador; BIOS e jogo são do usuário.
-// Ryujinx NÃO entra: o projeto original encerrou em 2024 e não tem mais
-// download oficial (forks não são fonte oficial do Ryujinx).
+// Ryujinx e Sudachi entram só pra detectar/abrir cópia já instalada: os
+// projetos encerraram e não têm download oficial atual (fork/reupload não
+// é fonte oficial). Instalar devolve erro claro.
 const fs = require("node:fs");
 const fsp = require("node:fs/promises");
 const path = require("node:path");
@@ -13,8 +14,10 @@ const { spawn, execFile } = require("node:child_process");
 const { DownloadManager } = require("./download-manager.cjs");
 
 /**
- * source: { github: "owner/repo", asset: /regex/, exclude?: /regex/,
- *           tag?: /regex/ (só releases estáveis), pinned?: {version,url} }
+ * source: { github|forgejo: "owner/repo", asset, exclude?, tag?,
+ *           prerelease?: true, pinned?: {version,url} }
+ * core: core libretro oficial (buildbot) rodando dentro do RetroArch.
+ * unavailable: sem download oficial; só detecta/abre cópia manual.
  * args(gameFile): argumentos pra abrir direto no jogo, tela cheia quando
  * o emulador tem flag conhecida.
  */
@@ -127,6 +130,134 @@ const REGISTRY = [
     extensions: [".sfc", ".smc", ".zip"],
     args: (game) => ["-fullscreen", game],
   },
+  {
+    id: "eglantine", name: "Eglantine", consoles: ["SWITCH2"], exe: ["eglantine.exe"],
+    homepage: "https://github.com/Eglantine-Community/Eglantine",
+    // Experimental: só publica daily/rc; é o canal oficial do projeto.
+    source: { github: "Eglantine-Community/Eglantine", prerelease: true, asset: /windows.*(?:x86_64|amd64).*\.zip$/i, exclude: /arm64|aarch64|source/i },
+    extensions: [".nsp", ".xci", ".nca", ".nro"],
+    args: (game) => ["-f", "-g", game],
+    note: "Experimental. Precisa das suas keys/firmware do Switch 2.",
+  },
+  {
+    id: "eden", name: "Eden", consoles: ["SWITCH"], exe: ["eden.exe"],
+    homepage: "https://eden-emu.dev",
+    source: { forgejo: "eden-emu/eden", asset: /Eden-Windows-.*-amd64-msvc-standard\.zip$/i },
+    extensions: [".nsp", ".xci", ".nca", ".nro"],
+    args: (game) => ["-f", "-g", game],
+    note: "Precisa das suas keys/firmware do Switch.",
+  },
+  {
+    id: "ryujinx", name: "Ryujinx", consoles: ["SWITCH"], exe: ["Ryujinx.exe"],
+    homepage: "https://ryujinx.app",
+    unavailable: "Ryujinx encerrou em 2024 e não tem download oficial. Se já estiver instalado neste PC, o Vyron detecta e abre; pra baixar, use o Eden.",
+    extensions: [".nsp", ".xci", ".nca", ".nro"],
+    args: (game) => ["--fullscreen", game],
+    note: "Sem download oficial atual.",
+  },
+  {
+    id: "sudachi", name: "Sudachi", consoles: ["SWITCH"], exe: ["sudachi.exe", "Sudachi.exe"],
+    homepage: "",
+    unavailable: "Sudachi encerrou em 2025 e não tem download oficial. Se já estiver instalado neste PC, o Vyron detecta e abre; pra baixar, use o Eden.",
+    extensions: [".nsp", ".xci", ".nca", ".nro"],
+    args: (game) => ["-f", "-g", game],
+    note: "Sem download oficial atual.",
+  },
+  {
+    id: "mesen", name: "Mesen", consoles: ["NES"], exe: ["Mesen.exe"],
+    homepage: "https://www.mesen.ca",
+    // MesenCE é a continuação oficial indicada pelo repositório arquivado.
+    source: { github: "nesdev-org/MesenCE", asset: /Mesen_.*_Windows\.zip$/i, exclude: /7_And_8/i },
+    extensions: [".nes", ".fds", ".unf", ".unif", ".zip"],
+    args: (game) => ["--fullscreen", game],
+  },
+  {
+    id: "mednafen", name: "Mednafen", consoles: ["SATURN", "PCENGINE"], exe: ["mednafen.exe"],
+    homepage: "https://mednafen.github.io",
+    source: { pinned: { version: "1.32.1", url: "https://mednafen.github.io/releases/files/mednafen-1.32.1-win64.zip" } },
+    extensions: [".cue", ".ccd", ".toc", ".m3u", ".pce", ".sgx"],
+    args: (game) => ["-video.fs", "1", game],
+    note: "Saturn/PC Engine CD precisam da BIOS do seu console.",
+  },
+  {
+    id: "rmg", name: "RMG", consoles: ["N64"], exe: ["RMG.exe"],
+    homepage: "https://github.com/Rosalie241/RMG",
+    source: { github: "Rosalie241/RMG", asset: /RMG-Portable-Windows64-.*\.zip$/i },
+    extensions: [".n64", ".z64", ".v64", ".ndd", ".zip"],
+    args: (game) => ["--fullscreen", game],
+  },
+  {
+    id: "sameboy", name: "SameBoy", consoles: ["GB", "GBC"], exe: ["sameboy.exe", "SameBoy.exe"],
+    homepage: "https://sameboy.github.io",
+    source: { github: "LIJI32/SameBoy", asset: /sameboy_winsdl_.*\.zip$/i },
+    extensions: [".gb", ".gbc", ".sgb", ".zip"],
+    args: (game) => [game],
+  },
+  {
+    id: "genesis-plus-gx", name: "Genesis Plus GX", consoles: ["MEGADRIVE", "MASTERSYSTEM", "GAMEGEAR", "SEGACD", "SG1000"],
+    exe: ["retroarch.exe"], core: "genesis_plus_gx_libretro.dll",
+    homepage: "https://docs.libretro.com/library/genesis_plus_gx/",
+    source: { pinned: { version: "nightly", url: "https://buildbot.libretro.com/nightly/windows/x86_64/latest/genesis_plus_gx_libretro.dll.zip" } },
+    extensions: [".md", ".gen", ".smd", ".sms", ".gg", ".sg", ".cue", ".chd", ".zip"],
+    note: "Core oficial do RetroArch. Sega CD precisa da BIOS do seu console.",
+  },
+  {
+    id: "mame", name: "MAME", consoles: ["ARCADE"], exe: ["mame.exe"],
+    homepage: "https://www.mamedev.org",
+    source: { github: "mamedev/mame", asset: /b_x64\.exe$/i, exclude: /arm64|source/i },
+    extensions: [".zip", ".7z"],
+    // MAME abre pelo nome do romset, procurando na pasta do arquivo.
+    args: (game) => [path.basename(game).replace(/\.(zip|7z)$/i, ""), "-rompath", path.dirname(game), "-nowindow", "-skip_gameinfo"],
+    note: "O romset precisa ser da mesma versão do MAME; BIOS são suas.",
+  },
+  {
+    id: "finalburn-neo", name: "FinalBurn Neo", consoles: ["ARCADE"], exe: ["fbneo.exe", "fbneo64.exe"],
+    homepage: "https://github.com/finalburnneo/FBNeo",
+    // Canal oficial atual é o build "latest" do próprio projeto.
+    source: { github: "finalburnneo/FBNeo", asset: /^windows-x86_64\.zip$/i },
+    extensions: [".zip", ".7z"],
+    args: (game) => [path.basename(game).replace(/\.(zip|7z)$/i, ""), "-fullscreen"],
+    note: "BIOS/romset são seus e precisam casar com a versão.",
+  },
+  {
+    id: "stella", name: "Stella", consoles: ["ATARI2600"], exe: ["Stella.exe", "stella.exe"],
+    homepage: "https://stella-emu.github.io",
+    source: { github: "stella-emu/stella", asset: /Stella-.*-windows\.zip$/i },
+    extensions: [".a26", ".bin", ".rom", ".zip"],
+    args: (game) => ["-fullscreen", "1", game],
+  },
+  {
+    id: "fs-uae", name: "FS-UAE", consoles: ["AMIGA"], exe: ["fs-uae.exe", "FS-UAE.exe"],
+    homepage: "https://fs-uae.net",
+    source: { pinned: { version: "3.2.35", url: "https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Windows_x86-64.zip" } },
+    extensions: [".adf", ".adz", ".dms", ".ipf", ".cue", ".iso", ".lha", ".zip"],
+    args: (game) => ["--fullscreen", `--floppy-drive-0=${game}`],
+    note: "Precisa da Kickstart ROM do seu Amiga.",
+  },
+  {
+    id: "beetle-neopop", name: "Beetle NeoPop", consoles: ["NGP", "NGPC"],
+    exe: ["retroarch.exe"], core: "mednafen_ngp_libretro.dll",
+    homepage: "https://docs.libretro.com/library/beetle_neopop/",
+    source: { pinned: { version: "nightly", url: "https://buildbot.libretro.com/nightly/windows/x86_64/latest/mednafen_ngp_libretro.dll.zip" } },
+    extensions: [".ngp", ".ngc", ".zip"],
+    note: "Core oficial do RetroArch.",
+  },
+  {
+    id: "pokemini", name: "PokeMini", consoles: ["POKEMONMINI"],
+    exe: ["retroarch.exe"], core: "pokemini_libretro.dll",
+    homepage: "https://docs.libretro.com/library/pokemini/",
+    source: { pinned: { version: "nightly", url: "https://buildbot.libretro.com/nightly/windows/x86_64/latest/pokemini_libretro.dll.zip" } },
+    extensions: [".min", ".zip"],
+    note: "Core oficial do RetroArch. BIOS é sua.",
+  },
+  {
+    id: "opera", name: "Opera", consoles: ["3DO"],
+    exe: ["retroarch.exe"], core: "opera_libretro.dll",
+    homepage: "https://docs.libretro.com/library/opera/",
+    source: { pinned: { version: "nightly", url: "https://buildbot.libretro.com/nightly/windows/x86_64/latest/opera_libretro.dll.zip" } },
+    extensions: [".cue", ".iso", ".chd", ".m3u"],
+    note: "Core oficial do RetroArch. BIOS do 3DO é sua.",
+  },
 ];
 
 const CONSOLE_ALIASES = {
@@ -150,6 +281,14 @@ const CONSOLE_ALIASES = {
   "master system": "MASTERSYSTEM", "game gear": "GAMEGEAR",
   "sega saturn": "SATURN", saturn: "SATURN",
   "atari 2600": "ATARI2600", arcade: "ARCADE", mame: "ARCADE",
+  "nintendo switch": "SWITCH", switch: "SWITCH",
+  "nintendo switch 2": "SWITCH2", "switch 2": "SWITCH2", switch2: "SWITCH2",
+  "pc engine": "PCENGINE", turbografx: "PCENGINE", "turbografx-16": "PCENGINE",
+  "sega cd": "SEGACD", "mega cd": "SEGACD", "sg-1000": "SG1000",
+  amiga: "AMIGA", "commodore amiga": "AMIGA",
+  "neo geo pocket": "NGP", "neo geo pocket color": "NGPC", ngp: "NGP", ngpc: "NGPC",
+  "pokemon mini": "POKEMONMINI", "pokémon mini": "POKEMONMINI",
+  "3do": "3DO", "panasonic 3do": "3DO",
 };
 
 function normalizeConsole(value) {
@@ -157,9 +296,19 @@ function normalizeConsole(value) {
   return CONSOLE_ALIASES[key] || key.toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
+const PREFERRED = {
+  SWITCH: "eden", SWITCH2: "eglantine", NES: "mesen", N64: "rmg",
+  GB: "sameboy", GBC: "sameboy", SATURN: "mednafen", PCENGINE: "mednafen",
+  MEGADRIVE: "genesis-plus-gx", MASTERSYSTEM: "genesis-plus-gx",
+  GAMEGEAR: "genesis-plus-gx", SEGACD: "genesis-plus-gx", SG1000: "genesis-plus-gx",
+  ARCADE: "mame", ATARI2600: "stella", AMIGA: "fs-uae",
+  NGP: "beetle-neopop", NGPC: "beetle-neopop", POKEMONMINI: "pokemini", "3DO": "opera",
+};
+
 function emulatorForConsole(consoleName) {
   const code = normalizeConsole(consoleName);
-  return REGISTRY.find((item) => item.consoles.includes(code)) || null;
+  return REGISTRY.find((item) => item.id === PREFERRED[code]) ||
+    REGISTRY.find((item) => item.consoles.includes(code)) || null;
 }
 
 async function readJson(file, fallback) {
@@ -273,7 +422,18 @@ class EmulatorManager {
   }
 
   /** Instalado pelo Vyron ou já presente no Windows (Program Files etc.). */
+  corePath(entry) { return path.join(this.root, entry.id, entry.core || ""); }
+
   async detect(entry) {
+    if (entry.core) {
+      const retro = await this.detect(this.entry("retroarch"));
+      const core = this.corePath(entry);
+      if (retro.installed && fs.existsSync(core)) {
+        const state = await this.state();
+        return { installed: true, source: "vyron", exePath: retro.exePath, corePath: core, version: state[entry.id]?.version || "" };
+      }
+      return { installed: false, source: "", exePath: "", corePath: "", version: "" };
+    }
     const state = await this.state();
     const saved = state[entry.id];
     if (saved?.exePath && fs.existsSync(saved.exePath)) {
@@ -299,6 +459,7 @@ class EmulatorManager {
       out.push({
         id: entry.id, name: entry.name, consoles: entry.consoles,
         homepage: entry.homepage, note: entry.note || "",
+        unavailable: entry.unavailable || "", core: entry.core || "",
         installing: this.installing.has(entry.id), ...found,
       });
     }
@@ -307,16 +468,19 @@ class EmulatorManager {
 
   /** URL oficial da versão estável mais nova (ou a fixada no registry). */
   async resolveDownload(entry) {
+    if (entry.unavailable) throw new Error(entry.unavailable);
     const { source } = entry;
     if (source.pinned) return { version: source.pinned.version, url: source.pinned.url, fileName: path.basename(new URL(source.pinned.url).pathname) };
     const response = await this.fetch(
-      `https://api.github.com/repos/${source.github}/releases?per_page=30`,
+      source.forgejo
+        ? `https://git.eden-emu.dev/api/v1/repos/${source.forgejo}/releases?limit=30`
+        : `https://api.github.com/repos/${source.github}/releases?per_page=30`,
       { headers: { Accept: "application/vnd.github+json", "User-Agent": "Vyron-Launcher" } },
     );
     if (!response.ok) throw new Error(`Fonte oficial do ${entry.name} respondeu ${response.status}.`);
     const releases = await response.json();
     for (const release of Array.isArray(releases) ? releases : []) {
-      if (release.draft || release.prerelease) continue;
+      if (release.draft || (release.prerelease && !source.prerelease)) continue;
       if (source.tag && !source.tag.test(release.tag_name || "")) continue;
       const asset = (release.assets || []).find((item) =>
         source.asset.test(item.name) && !(source.exclude && source.exclude.test(item.name)));
@@ -329,6 +493,11 @@ class EmulatorManager {
     const entry = this.entry(id);
     if (this.installing.has(entry.id)) return this.installing.get(entry.id);
     const work = (async () => {
+      if (entry.unavailable) throw new Error(entry.unavailable);
+      if (entry.core) {
+        const retro = await this.detect(this.entry("retroarch"));
+        if (!retro.installed) await this.install("retroarch");
+      }
       const { version, url, fileName } = await this.resolveDownload(entry);
       this.onProgress({ id: entry.id, emulatorId: entry.id, status: "downloading", percent: 0, version });
       const jobId = `emulator-${entry.id}`;
@@ -347,13 +516,18 @@ class EmulatorManager {
       await fsp.rm(destination, { recursive: true, force: true });
       await fsp.mkdir(destination, { recursive: true });
       const archive = path.join(job.installPath, fileName);
-      if (/\.(7z|rar|tar|xz|gz)$/i.test(fileName) && fs.existsSync(archive)) {
+      if (/\.(7z|rar|tar|xz|gz|exe)$/i.test(fileName) && fs.existsSync(archive)) {
         await this.extract(archive, destination);
       } else {
         // ZIP já veio extraído pelo download manager.
         await fsp.cp(job.installPath, destination, { recursive: true });
       }
-      const exePath = await findExe(destination, entry.exe);
+      const exePath = entry.core
+        ? (await this.detect(this.entry("retroarch"))).exePath
+        : await findExe(destination, entry.exe);
+      if (entry.core && !fs.existsSync(this.corePath(entry))) {
+        throw new Error(`Baixei o ${entry.name}, mas não achei o core dele.`);
+      }
       if (!exePath) throw new Error(`Baixei o ${entry.name}, mas não achei o executável dele.`);
       const state = await this.state();
       state[entry.id] = { version, exePath, sourceUrl: url, installedAt: new Date().toISOString() };
@@ -392,8 +566,8 @@ class EmulatorManager {
   async open(id) {
     const entry = this.entry(id);
     const found = await this.detect(entry);
-    if (!found.installed) throw new Error(`${entry.name} ainda não está instalado.`);
-    return this.launchExe(entry, found.exePath, []);
+    if (!found.installed) throw new Error(entry.unavailable || `${entry.name} ainda não está instalado.`);
+    return this.launchExe(entry, found.exePath, entry.core ? ["-f", "-L", found.corePath] : []);
   }
 
   /**
@@ -405,7 +579,7 @@ class EmulatorManager {
     const entry = input.emulatorId ? this.entry(input.emulatorId) : emulatorForConsole(input.console);
     if (!entry) throw new Error(`Ainda não tem emulador conectado pra ${input.console || "esse console"}.`);
     const found = await this.detect(entry);
-    if (!found.installed) throw new Error(`${entry.name} ainda não está instalado. Instale em Emuladores.`);
+    if (!found.installed) throw new Error(entry.unavailable || `${entry.name} ainda não está instalado. Instale em Emuladores.`);
     let target = input.gamePath || input.path || "";
     if (!target && input.id) {
       const games = await this.installedGames();
@@ -413,7 +587,8 @@ class EmulatorManager {
     }
     if (!target) throw new Error("Jogo ainda não está instalado neste PC.");
     const gameFile = await findGameFile(target, entry.extensions);
-    return { ...this.launchExe(entry, found.exePath, entry.args(gameFile)), gameFile };
+    const args = entry.core ? ["-f", "-L", found.corePath, gameFile] : entry.args(gameFile);
+    return { ...this.launchExe(entry, found.exePath, args), gameFile };
   }
 }
 

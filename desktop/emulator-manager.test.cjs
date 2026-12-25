@@ -7,15 +7,37 @@ const { EmulatorManager, REGISTRY, emulatorForConsole } = require("./emulator-ma
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "vyron-emu-"));
 
-test("registry só fonte oficial, sem Ryujinx", () => {
-  assert.ok(!REGISTRY.some((e) => e.id === "ryujinx"));
+test("registry completo da tela: 30, só fonte oficial", () => {
+  assert.equal(REGISTRY.length, 30);
+  assert.equal(new Set(REGISTRY.map((e) => e.id)).size, 30);
   for (const entry of REGISTRY) {
-    const url = entry.source.pinned?.url || `https://github.com/${entry.source.github}`;
-    assert.match(url, /^https:\/\/(github\.com|dl\.dolphin-emu\.org|buildbot\.libretro\.com)\//, entry.id);
+    if (entry.unavailable) continue;
+    const url = entry.source.pinned?.url ||
+      (entry.source.forgejo ? "https://git.eden-emu.dev/" : `https://github.com/${entry.source.github}`);
+    assert.match(url, /^https:\/\/(github\.com|dl\.dolphin-emu\.org|buildbot\.libretro\.com|git\.eden-emu\.dev|mednafen\.github\.io)\//, entry.id);
   }
   assert.equal(emulatorForConsole("PlayStation 2").id, "pcsx2");
   assert.equal(emulatorForConsole("Wii").id, "dolphin");
-  assert.equal(emulatorForConsole("Nintendo Switch"), null);
+  assert.equal(emulatorForConsole("Nintendo Switch").id, "eden");
+  assert.equal(emulatorForConsole("Switch 2").id, "eglantine");
+  assert.equal(emulatorForConsole("NES").id, "mesen");
+  assert.equal(emulatorForConsole("Nintendo 64").id, "rmg");
+  assert.equal(emulatorForConsole("Sega Saturn").id, "mednafen");
+  assert.equal(emulatorForConsole("Mega Drive").id, "genesis-plus-gx");
+  assert.equal(emulatorForConsole("Arcade").id, "mame");
+  assert.equal(emulatorForConsole("Amiga").id, "fs-uae");
+  assert.equal(emulatorForConsole("Neo Geo Pocket Color").id, "beetle-neopop");
+  assert.equal(emulatorForConsole("Pokémon mini").id, "pokemini");
+  assert.equal(emulatorForConsole("3DO").id, "opera");
+});
+
+test("Ryujinx/Sudachi sem download oficial, erro claro", async () => {
+  const manager = new EmulatorManager({ userData: tmp() });
+  await assert.rejects(() => manager.install("ryujinx"), /não tem download oficial/);
+  await assert.rejects(() => manager.install("sudachi"), /não tem download oficial/);
+  const list = await manager.list();
+  assert.equal(list.length, 30);
+  assert.match(list.find((e) => e.id === "ryujinx").unavailable, /Eden/);
 });
 
 test("instala da fonte oficial via download manager, detecta e abre jogo", async () => {
@@ -81,7 +103,36 @@ test("instala da fonte oficial via download manager, detecta e abre jogo", async
   assert.equal(launched.pid, 42);
   assert.ok(spawned[0].args.at(-1).endsWith("jogo.cue"), "abre pelo .cue, não pelo .bin");
 
-  await assert.rejects(() => manager.launchGame({ id: "x", console: "Nintendo Switch" }), /emulador conectado/);
+  await assert.rejects(() => manager.launchGame({ id: "x", console: "Nintendo Switch" }), /Eden ainda não está instalado/);
   await manager.uninstall("duckstation");
   assert.equal((await manager.list()).find((e) => e.id === "duckstation").installed, false);
+});
+
+test("core libretro instala com RetroArch e abre jogo com -L", async () => {
+  const userData = tmp();
+  const retroDir = path.join(userData, "emulators", "retroarch");
+  fs.mkdirSync(retroDir, { recursive: true });
+  fs.writeFileSync(path.join(retroDir, "retroarch.exe"), "MZ");
+  const spawned = [];
+  const manager = new EmulatorManager({
+    userData,
+    spawnImpl: (exe, args) => { spawned.push({ exe, args }); return { pid: 7, unref() {} }; },
+  });
+  manager.downloads.start = async (job) => {
+    const dir = path.join(userData, "core-job");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "genesis_plus_gx_libretro.dll"), "DLL");
+    manager._job = { id: job.id, completed: true, installPath: dir };
+  };
+  manager.downloads.list = async () => [manager._job];
+  const installed = await manager.install("genesis-plus-gx");
+  assert.equal(installed.installed, true);
+  assert.ok(fs.existsSync(path.join(userData, "emulators", "genesis-plus-gx", "genesis_plus_gx_libretro.dll")));
+  const game = path.join(userData, "sonic.md");
+  fs.writeFileSync(game, "rom");
+  await manager.launchGame({ console: "Mega Drive", gamePath: game });
+  assert.ok(spawned[0].exe.endsWith("retroarch.exe"));
+  assert.deepEqual(spawned[0].args.slice(0, 2), ["-f", "-L"]);
+  assert.ok(spawned[0].args[2].endsWith("genesis_plus_gx_libretro.dll"));
+  assert.equal(spawned[0].args.at(-1), game);
 });
