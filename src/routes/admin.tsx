@@ -459,19 +459,19 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
               onChange={(event) => setEmail(event.target.value)}
             />
           </div>
-          <div className="pn-field">
-            <label htmlFor="admin-password">
-              Senha{email.trim().toLowerCase() === ADMIN_EMAIL ? "" : " (só o dono principal)"}
-            </label>
-            <input
-              id="admin-password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              required={email.trim().toLowerCase() === ADMIN_EMAIL}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-          </div>
+          {email.trim().toLowerCase() === ADMIN_EMAIL && (
+            <div className="pn-field">
+              <label htmlFor="admin-password">Senha</label>
+              <input
+                id="admin-password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                required
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            </div>
+          )}
           {error && (
             <p role="alert" className="pn-note">
               {error}
