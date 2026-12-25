@@ -13,7 +13,9 @@ export const Route = createFileRoute("/conexoes")({
         ? search["plataforma"].trim().toLowerCase()
         : undefined;
     return {
-      ...(search["comfort"] === 1 || search["comfort"] === "1" ? { comfort: 1 as const } : {}),
+      ...(import.meta.env.DEV && (search["comfort"] === 1 || search["comfort"] === "1")
+        ? { comfort: 1 as const }
+        : {}),
       ...(plataforma && Object.hasOwn(platforms, plataforma) ? { plataforma } : {}),
     };
   },
