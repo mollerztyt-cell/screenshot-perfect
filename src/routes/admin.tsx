@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Accounts } from "@/components/arena/admin/accounts";
+import { digest } from "@/components/arena/login/login-machine";
 import { errorText, type Save, type TabId } from "@/components/arena/admin/admin-shared";
 import { BannerStudio } from "@/components/arena/admin/banner-studio";
 import { Chats } from "@/components/arena/admin/chats";
@@ -62,6 +63,29 @@ const TABS = [
 ] as const satisfies readonly { id: TabId; label: string; icon: typeof Radio }[];
 
 const LOG_KEY = "vyron.admin.log.v1";
+const UNLOCK_KEY = "vyron.admin.unlocked.v1";
+
+/** Senha manual do dono, conferida no banco (hash nunca sai de lá). */
+async function verifyAdminPassword(password: string): Promise<boolean> {
+  try {
+    return (
+      (await supabaseRest<boolean>("rpc/verificar_senha_admin", {
+        method: "POST",
+        body: { senha: password },
+      })) === true
+    );
+  } catch {
+    return false;
+  }
+}
+
+function markUnlocked(userId: string) {
+  try {
+    window.sessionStorage.setItem(UNLOCK_KEY, userId);
+  } catch {
+    /* sem storage: pede de novo na próxima visita */
+  }
+}
 const LOG_MAX = 20;
 const UNDO_MS = 9000;
 
@@ -89,12 +113,18 @@ function AdminPage() {
   const [session, setSession] = useState<SupabaseSession | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [dev, setDev] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
 
   const check = useCallback(async () => {
     setDev(devAdminEnabled());
     const current = await getValidSession();
     setSession(current);
     setIsAdmin(current ? await verifyAdmin(current) : false);
+    try {
+      setUnlocked(Boolean(current) && window.sessionStorage.getItem(UNLOCK_KEY) === current?.user.id);
+    } catch {
+      setUnlocked(false);
+    }
     setChecking(false);
   }, []);
   useEffect(() => void check(), [check]);
@@ -114,10 +144,29 @@ function AdminPage() {
 
   if (checking) return <p className="pn-app pn-checking">Conferindo sua conta…</p>;
   if (!isAdmin && !dev) return <AdminLogin session={session} onDone={() => void check()} />;
+  // Dono entra no Vyron só com o e-mail; a senha manual só é pedida aqui,
+  // uma vez por sessão do navegador.
+  if (isAdmin && session && !unlocked) {
+    return (
+      <AdminPin
+        onDone={() => {
+          markUnlocked(session.user.id);
+          setUnlocked(true);
+        }}
+      />
+    );
+  }
   return (
     <Panel
       session={isAdmin ? session : null}
-      onLeave={() => void signOutAdmin().then(() => check())}
+      onLeave={() => {
+        try {
+          window.sessionStorage.removeItem(UNLOCK_KEY);
+        } catch {
+          /* sem storage */
+        }
+        void signOutAdmin().then(() => check());
+      }}
     />
   );
 }
@@ -253,6 +302,65 @@ function Panel({ session, onLeave }: { session: SupabaseSession | null; onLeave:
   );
 }
 
+function AdminPin({ onDone }: { onDone: () => void }) {
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const enter = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      if (!(await verifyAdminPassword(password))) {
+        setError("Senha errada.");
+        return;
+      }
+      onDone();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="pn-app pn-login">
+      <img src="/images/vyron-logo.svg" alt="" width={56} height={56} />
+      <h1>Painel admin</h1>
+      <p>Confirme sua senha pra abrir o painel.</p>
+      <form
+        className="pn-login-box"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void enter();
+        }}
+      >
+        <div className="pn-field">
+          <label htmlFor="admin-pin">Senha</label>
+          <input
+            id="admin-pin"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            required
+            autoFocus
+            onChange={(event) => setPassword(event.target.value)}
+          />
+        </div>
+        {error && (
+          <p role="alert" className="pn-note">
+            {error}
+          </p>
+        )}
+        <button type="submit" className="pn-button pn-button-main" disabled={busy}>
+          {busy ? "Conferindo…" : "Abrir painel"}
+        </button>
+      </form>
+      <Link to="/" className="pn-link">
+        Voltar ao Início
+      </Link>
+    </div>
+  );
+}
+
 function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDone: () => void }) {
   const [email, setEmail] = useState(ADMIN_EMAIL ?? "");
   const [password, setPassword] = useState("");
@@ -263,8 +371,17 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
     setBusy(true);
     setError("");
     try {
-      const current = await signInAdmin(email, password);
-      if (!(await verifyAdmin(current))) {
+      const alvo = email.trim().toLowerCase();
+      // A senha digitada é a manual do dono; a do Auth do admin é a livre
+      // (ele entra no Vyron só com o e-mail). A manual é conferida no banco.
+      const current =
+        alvo === ADMIN_EMAIL
+          ? await signInAdmin(
+              alvo,
+              `Vy1!livre-${(await digest(`vyron-livre|${alvo}`)).slice(0, 40)}`,
+            )
+          : await signInAdmin(email, password);
+      if (!(await verifyAdmin(current)) || (alvo === ADMIN_EMAIL && !(await verifyAdminPassword(password)))) {
         await signOutAdmin();
         setError(
           current.user.email?.trim().toLowerCase() === ADMIN_EMAIL
@@ -273,6 +390,7 @@ function AdminLogin({ session, onDone }: { session: SupabaseSession | null; onDo
         );
         return;
       }
+      markUnlocked(current.user.id);
       onDone();
     } catch (reason) {
       setError(errorText(reason, "Não consegui entrar."));

@@ -96,10 +96,14 @@ export async function enterWithEmail(address: string): Promise<string> {
   try {
     const machine = await machineId();
     const free = await freeKey(email);
-    const mine = machine ? await boardKey(email, machine) : free;
+    // Admin entra igual todo mundo, só com o e-mail, e sem trava de PC:
+    // a senha dele no Auth fica sempre a livre; a manual só é pedida
+    // em /admin (verificar_senha_admin), nunca nesta tela.
+    const admin = email === ADMIN_EMAIL;
+    const mine = !admin && machine ? await boardKey(email, machine) : free;
     const session =
       (await tryKey(email, mine)) ??
-      (machine ? await claim(email, free, mine) : null) ??
+      (!admin && machine ? await claim(email, free, mine) : null) ??
       (await firstTime(email, mine));
     if (!session) throw refusal(email);
     await markThisPc(machine);
@@ -136,8 +140,6 @@ async function claim(email: string, free: string, mine: string): Promise<Supabas
 
 /** E-mail que nunca entrou. null quando a conta já existe. */
 async function firstTime(email: string, mine: string): Promise<SupabaseSession | null> {
-  // A conta do dono nasce no Supabase, com senha: nunca por aqui.
-  if (email === ADMIN_EMAIL) return null;
   // Só entra quem comprou ou quem o dono adicionou: e-mail novo sem
   // compra paga (vyron_purchases/pedidos) e sem conta manual não cria conta.
   let allowed = false;
@@ -182,8 +184,10 @@ async function firstTime(email: string, mine: string): Promise<SupabaseSession |
 }
 
 function refusal(email: string): AuthError {
+  // Admin sem a senha livre no banco (SQL de reset ainda não rodado):
+  // erro comum de login, sem falar de dono nem de painel nesta tela.
   if (email === ADMIN_EMAIL) {
-    return new AuthError("admin", "Essa é a conta do dono: ela entra pelo painel, com senha.");
+    return new AuthError("login", "Não consegui entrar com esse e-mail.");
   }
   return new AuthError(
     "outro-pc",

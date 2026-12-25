@@ -26,6 +26,9 @@ create table if not exists public.admin_accounts (
   -- então o banco recusa uma segunda conta admin.
   id boolean primary key default true check (id),
   user_id uuid not null unique references auth.users (id) on delete cascade,
+  -- Hash da senha manual do dono (só pedida em /admin). Nunca sai do banco:
+  -- a conferência é pela função verificar_senha_admin, abaixo.
+  senha_hash text,
   created_at timestamptz not null default now()
 );
 
@@ -390,6 +393,72 @@ end;
 $$;
 revoke all on function public.email_pode_entrar(text) from public;
 grant execute on function public.email_pode_entrar(text) to anon, authenticated;
+
+-- ---------- Senha manual do dono, só em /admin ----------
+-- O dono entra no Vyron só com o e-mail, igual todo mundo: a senha dele
+-- no Auth é a livre (derivada do e-mail). A senha manual que ele escolheu
+-- vira trava só do painel: fica guardada como hash em admin_accounts e é
+-- conferida por esta função, sem o hash sair do banco.
+-- ORDEM IMPORTA ao migrar: 1) coluna, 2) copiar o hash atual do Auth,
+-- 3) função e permissões, 4) só então resetar a senha do Auth pra livre.
+-- O coalesce no passo 2 impede rodar de novo e sobrescrever a senha
+-- manual com o hash da livre depois do reset.
+alter table public.admin_accounts add column if not exists senha_hash text;
+
+update public.admin_accounts a
+set senha_hash = coalesce(a.senha_hash, u.encrypted_password)
+from auth.users u
+where u.id = a.user_id
+  and lower(u.email) = 'bielpxl7@gmail.com';
+
+create or replace function public.verificar_senha_admin(senha text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if senha is null or senha = '' then return false; end if;
+  return exists (
+    select 1
+    from public.admin_accounts a
+    join auth.users u on u.id = a.user_id
+    where a.user_id = auth.uid()
+      and lower(u.email) = 'bielpxl7@gmail.com'
+      and a.senha_hash is not null
+      and extensions.crypt(senha, a.senha_hash) = a.senha_hash
+  );
+end;
+$$;
+revoke all on function public.verificar_senha_admin(text) from public, anon;
+grant execute on function public.verificar_senha_admin(text) to authenticated;
+
+-- O hash não pode ser lido pela API: só as colunas de identificação.
+revoke select on public.admin_accounts from anon, authenticated;
+grant select (id, user_id, created_at) on public.admin_accounts to authenticated;
+
+-- Reset da senha do Auth do dono pra livre (igual ao freeKey do login):
+-- a partir daqui ele entra no Vyron só com o e-mail, e a manual só vale
+-- na tela do painel. Derruba as sessões abertas: ele entra de novo.
+update auth.users
+set encrypted_password = extensions.crypt(
+      'Vy1!livre-' || left(encode(extensions.digest('vyron-livre|bielpxl7@gmail.com', 'sha256'), 'hex'), 40),
+      extensions.gen_salt('bf')
+    ),
+    updated_at = now()
+where lower(email) = 'bielpxl7@gmail.com'
+  -- Só reseta depois que o hash manual foi copiado (passo 2): sem isso,
+  -- rodar o schema antes de vincular o admin apagaria a senha manual.
+  and exists (
+    select 1 from public.admin_accounts a
+    where a.user_id = auth.users.id and a.senha_hash is not null
+  );
+delete from auth.sessions
+where user_id in (
+  select a.user_id from public.admin_accounts a
+  join auth.users u on u.id = a.user_id
+  where lower(u.email) = 'bielpxl7@gmail.com' and a.senha_hash is not null
+);
 
 -- ---------- VINCULAR A SUA CONTA (rode uma vez, troque o e-mail) ----------
 -- insert into public.admin_accounts (user_id)
