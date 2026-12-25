@@ -49,7 +49,12 @@ function translate(error: unknown): AuthError {
       "Muitas tentativas seguidas. Espere um minuto e tente de novo.",
     ],
     [/invalid.*(email|format)|validate email/i, "outro", "Esse e-mail não parece certo."],
-    [/signups? not allowed|disabled/i, "outro", "Esse e-mail ainda não tem acesso ao Vyron."],
+    // Contas novas fechadas no Supabase, ou compra devolvida: só entra quem comprou.
+    [
+      /signups? not allowed|disabled|banned/i,
+      "sem-acesso",
+      "Esse e-mail ainda não tem o Vyron, ou já está ligado a outro PC.",
+    ],
     [/não configurado/i, "outro", "A entrada ainda não está ligada neste Vyron."],
   ];
   const hit = known.find(([pattern]) => pattern.test(text));
