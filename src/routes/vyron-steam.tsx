@@ -11,7 +11,8 @@ import { OWNED, useSteamShelf, type ShelfGame } from "@/components/arena/steam/s
 import { unlockBigPictureAudio } from "@/lib/big-picture-audio";
 import { playBpSound } from "@/lib/big-picture-sounds";
 import { pageHead } from "@/lib/metadata";
-import { VYRON_STEAM_PRICE, useVyronSteamOwned } from "@/lib/vyron-steam";
+import { usePrice } from "@/components/arena/access/access";
+import { useVyronSteamOwned } from "@/lib/vyron-steam";
 import { useAdminContent, videoUrl } from "@/lib/admin-content";
 import { SteamApp } from "@/components/arena/steam/steam-app";
 import "@/components/arena/steam/steam.css";
@@ -51,6 +52,7 @@ function VyronSteamPage() {
 
 function VyronSteamSales() {
   const adminContent = useAdminContent();
+  const price = usePrice("vyron-steam");
   const vslSrc = videoUrl(adminContent, "vsl-vyron-steam") || VSL_SRC;
   const { ready, mine, added, add, remove } = useSteamShelf();
   const [stage, setStage] = useState<Stage>("room");
@@ -476,12 +478,12 @@ function VyronSteamSales() {
 
       {/* Solto no meio da cena: apertar A de novo não pode levar pra Loja. */}
       <Link
-        to="/loja"
+        to="/comprar"
         search={{ produto: "vyron-steam" }}
         inert={busy}
         className="vs-button vs-buy"
       >
-        Quero o Vyron Steam · {VYRON_STEAM_PRICE}
+        Quero o Vyron Steam · {price}
       </Link>
 
       {flights.map((flight) => (
