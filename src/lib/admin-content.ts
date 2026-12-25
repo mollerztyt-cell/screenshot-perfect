@@ -299,7 +299,7 @@ export async function syncEntitlementsToLocal(): Promise<boolean> {
     return false;
   }
   // O dono nunca fica trancado do lado de fora do próprio Vyron.
-  if (email === ADMIN_EMAIL) owned.add("infinity");
+  if (email === ADMIN_EMAIL) for (const id of ACCOUNT_PRODUCTS) owned.add(id);
   // O Infinity leva tudo do Legacy ("vyron").
   if (owned.has("infinity")) owned.add("vyron");
   // Trocou de conta enquanto conferia: esta resposta é da outra.

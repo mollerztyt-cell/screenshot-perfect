@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Check, Copy, KeyRound, Search } from "lucide-react";
 import { toast } from "sonner";
 import { useProfileIdentity } from "@/lib/profile";
-import { supabaseRest } from "@/lib/supabase";
+import { ADMIN_EMAIL, supabaseRest } from "@/lib/supabase";
 import { ConfirmButton, Empty, Field, Switch, errorText, plain, when } from "./admin-shared";
 
 const PRODUCTS = [
@@ -58,6 +58,9 @@ type LicenseKeyRow = {
   redeemed_by: string | null;
   created_at: string;
 };
+
+/** O dono tem tudo liberado no sync, sem linha de licença no banco. */
+const isOwner = (email: string) => email.trim().toLowerCase() === ADMIN_EMAIL;
 
 const valid = (row: EntitlementRow) =>
   row.active && (!row.expires_at || new Date(row.expires_at).getTime() > Date.now());
@@ -195,12 +198,15 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
     );
 
   const active = person ? of(person.id) : [];
+  const owner = account ? isOwner(account.email) : false;
   const steamByPurchase = account?.purchases.some(opensSteam) ?? false;
-  const missing = PRODUCTS.filter(
-    (item) =>
-      !active.some((row) => row.product_id === item.id) &&
-      !(item.id === "vyron-steam" && steamByPurchase),
-  );
+  const missing = owner
+    ? []
+    : PRODUCTS.filter(
+        (item) =>
+          !active.some((row) => row.product_id === item.id) &&
+          !(item.id === "vyron-steam" && steamByPurchase),
+      );
   return (
     <>
       <div className="pn-split">
@@ -234,13 +240,19 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                       <b>{item.name}</b>
                       <small>
                         {item.email}
-                        {paid > 0 ? ` · Vyron Steam${paid > 1 ? ` ×${paid}` : ""}` : ""}
-                        {late ? " · Vyron Steam vencido" : ""}
-                        {item.profile
-                          ? amount === 0
-                            ? " · Sem licença"
-                            : ` · ${amount} de ${PRODUCTS.length}`
-                          : " · Sem conta no app"}
+                        {isOwner(item.email) ? (
+                          " · Tudo liberado"
+                        ) : (
+                          <>
+                            {paid > 0 ? ` · Vyron Steam${paid > 1 ? ` ×${paid}` : ""}` : ""}
+                            {late ? " · Vyron Steam vencido" : ""}
+                            {item.profile
+                              ? amount === 0
+                                ? " · Sem licença"
+                                : ` · ${amount} de ${PRODUCTS.length}`
+                              : " · Sem conta no app"}
+                          </>
+                        )}
                       </small>
                     </span>
                   </button>
@@ -272,7 +284,7 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                     <select
                       id={id}
                       value={days}
-                      disabled={!person}
+                      disabled={!person || owner}
                       onChange={(event) => setDays(Number(event.target.value))}
                     >
                       {TERMS.map((item) => (
@@ -312,27 +324,29 @@ function RemoteAccounts({ record }: { record: (what: string) => void }) {
                   const row = active.find((item) => item.product_id === product.id);
                   const byPurchase = product.id === "vyron-steam" && steamByPurchase;
                   return (
-                    <li key={product.id} data-on={row || byPurchase ? "" : undefined}>
+                    <li key={product.id} data-on={owner || row || byPurchase ? "" : undefined}>
                       <Switch
-                        checked={Boolean(row) || byPurchase}
-                        disabled={!person}
+                        checked={owner || Boolean(row) || byPurchase}
+                        disabled={!person || owner}
                         onChange={(value) =>
                           person && void setLicenses(person, [product.id], value)
                         }
                       >
                         <b>{product.title}</b>
                         <small>
-                          {!row && byPurchase
-                            ? "Comprado antes, liberado pelo e-mail"
-                            : !row
-                              ? "Não tem"
-                              : `${row.expires_at ? `Até ${new Date(row.expires_at).toLocaleDateString("pt-BR")}` : "Sem prazo"}${
-                                  row.source === "admin"
-                                    ? ", liberado por você"
-                                    : row.source === "compra"
-                                      ? ", comprado"
-                                      : ""
-                                }`}
+                          {owner
+                            ? "Dono — tudo liberado"
+                            : !row && byPurchase
+                              ? "Comprado antes, liberado pelo e-mail"
+                              : !row
+                                ? "Não tem"
+                                : `${row.expires_at ? `Até ${new Date(row.expires_at).toLocaleDateString("pt-BR")}` : "Sem prazo"}${
+                                    row.source === "admin"
+                                      ? ", liberado por você"
+                                      : row.source === "compra"
+                                        ? ", comprado"
+                                        : ""
+                                  }`}
                         </small>
                       </Switch>
                     </li>
