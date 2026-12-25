@@ -17,14 +17,16 @@ export const storeProducts: Array<{
   buttonClass: string;
 }> = [
   {
-    id: "expansoes",
-    title: "Expansões",
-    description: "Stars Pack e Expand: 22.309 jogos a mais na sua biblioteca.",
-    priceLabel: "Uma vez só · sem mensalidade",
-    price: "R$ 129,90",
-    image: "/images/vyron-expansions.webp",
-    priceClass: "text-[#f5c518]",
-    buttonClass: "bg-[#f5c518] text-background",
+    // O preço de cada plano (Legacy e Infinity) vem do checkout.
+    id: "vyron",
+    title: "Vyron",
+    description:
+      "Emuladores, capas, amigos e o Big Picture pra jogar do sofá, tudo no mesmo lugar.",
+    priceLabel: "Uma vez só, sem mensalidade.",
+    price: "R$ 47,90",
+    image: "/images/vyron-logo.svg",
+    priceClass: "text-primary",
+    buttonClass: "bg-primary text-primary-foreground",
   },
   {
     id: "comfort",
@@ -65,7 +67,7 @@ export const storeProducts: Array<{
     title: "Licença Adicional",
     description: "Uma licença do Vyron para presentear um amigo ou alguém da família.",
     priceLabel: "Cada uma",
-    price: "R$ 69,90",
+    price: "R$ 47,90",
     image: vyronGiftCardV2,
     priceClass: "text-foreground",
     buttonClass: "bg-foreground text-background",
